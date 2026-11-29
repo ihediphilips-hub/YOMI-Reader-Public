@@ -53,6 +53,13 @@ public final class BrowserVerificationSelfTest {
             guarded.incrementAndGet();boolean valid="test_session=valid".equals(ex.getRequestHeaders().getFirst("Cookie"));
             send(ex,200,valid?"<div class='page-item-detail'><h3 class='post-title'><a href='/manga/sample/'>Sample</a></h3></div>":"<title>Just a moment...</title>","Content-Type","text/html");
         }catch(Exception e){throw new RuntimeException(e);}});
+        AtomicInteger delayedGuard=new AtomicInteger();
+        server.createContext("/delayed-guard",ex->{try{
+            int n=delayedGuard.incrementAndGet();
+            boolean valid="test_session=valid".equals(ex.getRequestHeaders().getFirst("Cookie"));
+            boolean ready=valid && n>=4;
+            send(ex,ready?200:403,ready?"<div class='page-item-detail'><h3>Delayed Sample</h3></div>":"<title>Just a moment...</title>","Content-Type","text/html");
+        }catch(Exception e){throw new RuntimeException(e);}});
         server.createContext("/deny403",ex->{try{send(ex,403,"denied");}catch(Exception e){throw new RuntimeException(e);}});
         server.createContext("/rate",ex->{try{send(ex,429,"rate limited");}catch(Exception e){throw new RuntimeException(e);}});
         server.createContext("/mime",ex->{try{send(ex,200,"fake","Content-Type","image/jpeg");}catch(Exception e){throw new RuntimeException(e);}});
@@ -67,6 +74,11 @@ public final class BrowserVerificationSelfTest {
             FakeSession s=new FakeSession();HttpClient client=new HttpClient(1000,1000,1,0);client.setWebsiteSession(s);CancellationToken token=new CancellationToken().allowInteractiveVerification();
             check(client.getString(base+"/guard",null,token).contains("Sample"),"HTTP200 challenge retries the original catalogue after interactive approval");
             check(s.calls==1 && guarded.get()==2,"one verification and one continuation GET");
+            s.cookie=null;s.calls=0;s.generation++;
+            int delayedBefore=delayedGuard.get();
+            check(client.getString(base+"/delayed-guard",null,token).contains("Delayed Sample") &&
+                    s.calls==1 && delayedGuard.get()-delayedBefore==4,
+                    "original catalogue GET automatically retries while verified clearance propagates");
             check(client.getString(base+"/detail",null,token).contains("Sample details"),"verified session is reused on manga details");
             check(client.getString(base+"/chapters",null,token).contains("Chapter 1"),"verified session is reused on chapter list");
             check(client.getBytes(base+"/reader-image",null,token).length==8,"verified session is reused on reader image request");
