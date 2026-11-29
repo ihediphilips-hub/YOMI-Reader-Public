@@ -66,7 +66,7 @@ public final class FavouritesScreen extends Screen {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // Only this one line when the library is empty, centred in the middle of the screen.
-        empty = Ui.emptyFace(activity, "(;\u203E\u0414\u203E)", "Your library is empty.");
+        empty = Ui.emptyFace(activity, Faces.library(), "Your library is empty.");
         frame.addView(empty, Ui.center());
         empty.setVisibility(View.GONE);
         reload();
@@ -89,7 +89,7 @@ public final class FavouritesScreen extends Screen {
         bar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                activity.openSearch();
+                activity.openSearch(SearchScreen.Mode.LIBRARY);
             }
         });
         LinearLayout holder = Ui.vertical(activity);

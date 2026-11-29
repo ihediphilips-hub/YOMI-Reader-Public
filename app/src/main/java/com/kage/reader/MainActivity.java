@@ -359,9 +359,14 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Opens global search from any tab header. */
+    /** Opens source search (the Browse tab's search). */
     public void openSearch() {
-        push(new com.kage.reader.ui.SearchScreen(this));
+        openSearch(com.kage.reader.ui.SearchScreen.Mode.BROWSE);
+    }
+
+    /** Opens the search screen for one tab: Library, History, Updates or Browse. */
+    public void openSearch(com.kage.reader.ui.SearchScreen.Mode mode) {
+        push(new com.kage.reader.ui.SearchScreen(this, mode));
     }
 
     // ----------------------------------------------------------- shortcuts
