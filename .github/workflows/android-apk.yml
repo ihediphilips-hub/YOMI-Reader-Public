@@ -608,23 +608,23 @@ jobs:
                   raise SystemExit("Could not safely patch catalogue " + label)
               catalog_text = catalog_text.replace(old, new, 1)
           replace_catalog(
-              "import android.app.AlertDialog;\\n",
-              "import android.app.AlertDialog;\\nimport android.app.Dialog;\\nimport android.graphics.drawable.ColorDrawable;\\nimport android.view.Gravity;\\nimport android.view.Window;\\nimport android.view.WindowManager;\\nimport android.widget.HorizontalScrollView;\\nimport android.widget.ScrollView;\\n",
+              "import android.app.AlertDialog;\n",
+              "import android.app.AlertDialog;\nimport android.app.Dialog;\nimport android.graphics.drawable.ColorDrawable;\nimport android.view.Gravity;\nimport android.view.Window;\nimport android.view.WindowManager;\nimport android.widget.HorizontalScrollView;\nimport android.widget.ScrollView;\n",
               "imports"
           )
           replace_catalog(
-              "    private TextView latestChip;\\n",
-              "    private TextView latestChip;\\n    private LinearLayout genreRow;\\n    private final List<CatalogueOption> catalogueOptions = new ArrayList<>();\\n",
+              "    private TextView latestChip;\n",
+              "    private TextView latestChip;\n    private LinearLayout genreRow;\n    private final List<CatalogueOption> catalogueOptions = new ArrayList<>();\n",
               "fields"
           )
           replace_catalog(
-              "        if (canSearch) {\\n            bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {\\n                @Override\\n                public void onClick(View v) {\\n                    toggleSearch();\\n                }\\n            }));\\n        }",
-              "        bar.addView(Ui.barIcon(activity, IconView.Kind.DICE, new View.OnClickListener() {\\n            @Override public void onClick(View v) { openRandomTitle(); }\\n        }));\\n        if (canSearch) {\\n            bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {\\n                @Override\\n                public void onClick(View v) {\\n                    toggleSearch();\\n                }\\n            }));\\n        }",
+              "        if (canSearch) {\n            bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {\n                @Override\n                public void onClick(View v) {\n                    toggleSearch();\n                }\n            }));\n        }",
+              "        bar.addView(Ui.barIcon(activity, IconView.Kind.DICE, new View.OnClickListener() {\n            @Override public void onClick(View v) { openRandomTitle(); }\n        }));\n        if (canSearch) {\n            bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {\n                @Override\n                public void onClick(View v) {\n                    toggleSearch();\n                }\n            }));\n        }",
               "random action"
           )
           replace_catalog(
-              "        page.addView(bar);\\n\\n        searchInput = new EditText(activity);",
-              "        page.addView(bar);\\n\\n        HorizontalScrollView genreScroll = new HorizontalScrollView(activity);\\n        genreScroll.setHorizontalScrollBarEnabled(false);\\n        genreRow = Ui.horizontal(activity);\\n        genreRow.setGravity(Gravity.CENTER_VERTICAL);\\n        genreRow.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 16), Ui.dp(activity, 10));\\n        genreScroll.addView(genreRow, new HorizontalScrollView.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));\\n        page.addView(genreScroll);\\n        if (source != null && info.supports(Capability.FILTERS)) loadCatalogueOptions();\\n\\n        searchInput = new EditText(activity);",
+              "        page.addView(bar);\n\n        searchInput = new EditText(activity);",
+              "        page.addView(bar);\n\n        HorizontalScrollView genreScroll = new HorizontalScrollView(activity);\n        genreScroll.setHorizontalScrollBarEnabled(false);\n        genreRow = Ui.horizontal(activity);\n        genreRow.setGravity(Gravity.CENTER_VERTICAL);\n        genreRow.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 16), Ui.dp(activity, 10));\n        genreScroll.addView(genreRow, new HorizontalScrollView.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));\n        page.addView(genreScroll);\n        if (source != null && info.supports(Capability.FILTERS)) loadCatalogueOptions();\n\n        searchInput = new EditText(activity);",
               "genre strip"
           )
           method_start = catalog_text.index("    private void showCatalogueOptions() {")
