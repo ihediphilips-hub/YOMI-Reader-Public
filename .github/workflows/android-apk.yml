@@ -213,8 +213,20 @@ jobs:
 
           icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
           icon_text = icon.read_text(encoding="utf-8")
-          old_icon = "            case MORE:\\n                          c.drawCircle(5.5f, 12, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(18.5f, 12, 1.8f, fill);\\n                          break;"
-          new_icon = "            case MORE:\\n                          c.drawCircle(12, 5.5f, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(12, 18.5f, 1.8f, fill);\\n                          break;"
+          old_icon = "\\n".join([
+              "            case MORE:",
+              "                c.drawCircle(5.5f, 12, 1.8f, fill);",
+              "                c.drawCircle(12, 12, 1.8f, fill);",
+              "                c.drawCircle(18.5f, 12, 1.8f, fill);",
+              "                break;"
+          ])
+          new_icon = "\\n".join([
+              "            case MORE:",
+              "                c.drawCircle(12, 5.5f, 1.8f, fill);",
+              "                c.drawCircle(12, 12, 1.8f, fill);",
+              "                c.drawCircle(12, 18.5f, 1.8f, fill);",
+              "                break;"
+          ])
           if old_icon not in icon_text:
               raise SystemExit("Could not safely locate horizontal MORE icon")
           icon.write_text(icon_text.replace(old_icon, new_icon, 1), encoding="utf-8")
@@ -466,8 +478,20 @@ jobs:
 
           icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
           icon_text = icon.read_text(encoding="utf-8")
-          old_icon = "            case MORE:\\n                          c.drawCircle(5.5f, 12, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(18.5f, 12, 1.8f, fill);\\n                          break;"
-          new_icon = "            case MORE:\\n                          c.drawCircle(12, 5.5f, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(12, 18.5f, 1.8f, fill);\\n                          break;"
+          old_icon = "\\n".join([
+              "            case MORE:",
+              "                c.drawCircle(5.5f, 12, 1.8f, fill);",
+              "                c.drawCircle(12, 12, 1.8f, fill);",
+              "                c.drawCircle(18.5f, 12, 1.8f, fill);",
+              "                break;"
+          ])
+          new_icon = "\\n".join([
+              "            case MORE:",
+              "                c.drawCircle(12, 5.5f, 1.8f, fill);",
+              "                c.drawCircle(12, 12, 1.8f, fill);",
+              "                c.drawCircle(12, 18.5f, 1.8f, fill);",
+              "                break;"
+          ])
           if old_icon not in icon_text:
               raise SystemExit("Could not safely locate horizontal MORE icon")
           icon.write_text(icon_text.replace(old_icon, new_icon, 1), encoding="utf-8")
