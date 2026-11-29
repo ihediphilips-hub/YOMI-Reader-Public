@@ -128,7 +128,7 @@ public final class CatalogScreen extends Screen {
             bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    activity.openSearch();
+                    activity.push(new SourceSearchScreen(activity, sourceId));
                 }
             }));
         }
