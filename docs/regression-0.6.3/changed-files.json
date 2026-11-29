@@ -1,0 +1,39 @@
+{
+  "patchFiles": [
+    {
+      "file": "yomi-engine/build.gradle",
+      "before": "8d96393c2967cb8ca31facee1fbb378596872137bde92efe3b861048d0ae6b81",
+      "after": "96603f8daef9cfe779eb8366a354214614b6fa9c0eaaeb52c5c185e1f89068c6"
+    },
+    {
+      "file": "yomi-engine/src/test/kotlin/com/kage/reader/yomi/bridge/YomiEngineSelfTest.kt",
+      "before": "b2dda8f58d2f72b13d6065947ef5492e5b46fc3543375e5f6df4590721a7f408",
+      "after": "f0982c870439b2390c3560d57ee3795639da7feff58e46c74624d86e4d46107c"
+    },
+    {
+      "file": "yomi-engine/src/main/kotlin/com/kage/reader/yomi/bridge/YomiEngine.kt",
+      "before": "d309980a0af5739065ee2c395da55227034fe505fa8f827227af796465ac6f07",
+      "after": "8ea50bd6f06fb801dba959730eb8c028f302c8994e08a61d0d5f5aa5786b62cc"
+    },
+    {
+      "file": ".github/workflows/android-apk.yml",
+      "before": "a0a44885c64106700cc61ed5178e77c0903f9914f0d105a3e3162ec02b025a5d",
+      "after": "484a90554c116cfe44e46c101d671f10e51c99c9488d47affbcd1d62969efb53"
+    },
+    {
+      "file": "source-engine/src/test/java/com/kage/reader/sources/YomiWaveTest.java",
+      "before": "005ff56d4b556468e6e763a7337b3c480abc244e5a4164aef663cfd58fa53b9e",
+      "after": "6ea06ea09a7d44455397374355cee5209f7d7693d596a63fefa07d9a22c86e17"
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/core/SourceConfig.java",
+      "before": "8b5b6ba23a8568137bb0c73255f85450c247b76637fa90eb85240d716ae94f6e",
+      "after": "2ab1ee9c653f330bae929a10d04e411ffc3421d4e67bd1d3e1ef84bbf0b4880c"
+    },
+    {
+      "file": "yomi-engine/src/test/kotlin/com/kage/reader/yomi/bridge/SourceMetadataSelfTest.kt",
+      "before": null,
+      "after": "657ae3e6c6bd67043332554c522816bc6b3f633d881f6d8c72f466466baade5e"
+    }
+  ]
+}

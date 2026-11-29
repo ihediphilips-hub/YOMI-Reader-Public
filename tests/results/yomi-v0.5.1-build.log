@@ -1,0 +1,235 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :database:preBuild UP-TO-DATE
+> Task :database:preDebugBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :database:writeDebugAarMetadata
+> Task :app:javaPreCompileDebug
+> Task :database:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :database:generateDebugResources
+> Task :database:packageDebugResources
+> Task :app:generateDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :database:extractDeepLinksDebug
+> Task :database:processDebugManifest
+> Task :database:compileDebugLibraryResources
+> Task :database:parseDebugLocalResources
+> Task :app:mergeDebugResources
+> Task :database:javaPreCompileDebug
+> Task :database:generateDebugRFile
+> Task :database:mergeDebugShaders
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:parseDebugLocalResources
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :source-engine:compileJava
+> Task :source-engine:processResources
+> Task :source-engine:classes
+> Task :database:compileDebugJavaWithJavac
+> Task :app:processDebugManifest
+> Task :database:compileDebugShaders NO-SOURCE
+> Task :database:generateDebugAssets UP-TO-DATE
+> Task :database:bundleLibCompileToJarDebug
+> Task :database:packageDebugAssets
+> Task :database:bundleLibRuntimeToJarDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+
+> Task :source-engine:compileTestJava
+Note: [workspace]/temp/yomi-startup-fix/YOMI/source-engine/src/test/java/com/kage/reader/sources/LiveWorkflowCheck.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :database:processDebugJavaRes NO-SOURCE
+> Task :database:mergeDebugJniLibFolders
+> Task :database:mergeDebugNativeLibs NO-SOURCE
+> Task :database:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:mergeExtDexDebug
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:generateDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:processDebugAndroidTestManifest
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:processDebugAndroidTestResources
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:processDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :source-engine:processTestResources
+> Task :source-engine:testClasses
+> Task :app:l8DexDesugarLibDebug
+
+> Task :source-engine:browserVerificationTest
+PASS HTTP200 challenge retries the original catalogue after interactive approval
+PASS one verification and one continuation GET
+PASS selected original URL retained
+PASS native request uses WebView session user agent
+PASS same session uses cached response
+PASS session generation partitions text cache
+PASS invalidated simulated session requests re-verification
+PASS denial remains restricted without loop
+PASS plain403 gets one interactive opportunity, not an infinite loop
+PASS plain rate limit does not launch verification
+PASS form POST never auto-replayed or verified by transport
+PASS explicit read-only AJAX gets one replay after verifying its parent page
+PASS verification probe never recursively launches browser
+PASS image fetch detects HTML challenge without launching browser
+PASS HTTP200 wrong MIME is not verified catalogue success
+PASS Set-Cookie response synchronized before subsequent requests
+PASS Set-Cookie on redirect applied to destination request
+PASS cross-host redirect does not forward session cookie
+PASS cf-mitigated challenge header recognized even without usual HTML markers
+PASS cancelled original request cannot continue
+PASS title-based human verification detection
+PASS normal CAPTCHA plugin mention is not a challenge
+PASS Cloudflare analytics/JSD script on normal page is not itself a challenge
+PASS cleared200 without manga structure is rejected
+PASS runtime manga structure gate accepts synthetic catalogue fixture
+25 verification checks, 0 failures (simulation only)
+
+> Task :source-engine:correctionTest
+PASS ToonGod uses its own archive route, not homepage or manga/
+PASS ToonGod explicit source profile
+PASS ToonGod source identity retained
+PASS synthetic title-container/cover-anchor variation extracted
+PASS synthetic chapter/title paths not rewritten
+PASS only source-provided sort/genre links discovered; foreign excluded
+PASS sort/genre semantics retained
+PASS arbitrary/unobserved option blocked before network
+PASS HTTP200 empty shell is not catalogue success
+PASS explicit no-results differs from parser failure
+PASS brand metadata preferred; manga cover metadata not mistaken for logo
+PASS explicit captured profile hentaixdickgirl
+PASS hentaixdickgirl recorded options domain-confined
+PASS explicit captured profile hm2d
+PASS hm2d recorded options domain-confined
+PASS explicit captured profile mangadistrict
+PASS mangadistrict recorded options domain-confined
+PASS explicit captured profile mangalc
+PASS mangalc recorded options domain-confined
+PASS explicit captured profile mangamaniacs
+PASS mangamaniacs recorded options domain-confined
+PASS explicit captured profile manhuahot
+PASS manhuahot recorded options domain-confined
+PASS explicit captured profile mundomanhwa
+PASS mundomanhwa recorded options domain-confined
+PASS explicit captured profile petrotechsociety
+PASS petrotechsociety recorded options domain-confined
+PASS explicit captured profile richtoscan
+PASS richtoscan recorded options domain-confined
+PASS explicit captured profile ruyamanga
+PASS ruyamanga recorded options domain-confined
+PASS explicit captured profile tiamanhwa
+PASS tiamanhwa recorded options domain-confined
+PASS explicit captured profile toonily
+PASS toonily recorded options domain-confined
+PASS Unicode image path encoded for native transport, not sent as raw HTTP characters
+PASS LiteSpeed browser verification is distinct from a normal HTTP200 page
+PASS HTTP-only image source not advertised as secure native reader
+38 correction checks, 0 failures (recorded fixtures and labeled synthetic cases)
+
+> Task :source-engine:fixtureTest
+20224 checks, 0 failures
+
+> Task :source-engine:selfTest
+PASS  200 returns body and sends custom headers
+PASS  POST sends an encoded form body and headers
+PASS  404 maps to NOT_FOUND
+PASS  404 is not retried
+PASS  503 twice then 200 succeeds after bounded retries
+PASS  persistent 500 maps to SITE_UNAVAILABLE
+PASS  persistent 500 stops after exactly 3 attempts, not forever
+PASS  captcha page maps to ACCESS_RESTRICTED (captcha)
+PASS  captcha is not retried or bypassed
+PASS  captcha message is explicit
+PASS  plain 403 maps to ACCESS_RESTRICTED without retry
+PASS  read timeout maps to TIMEOUT
+PASS  connection refused maps to NETWORK
+PASS  non-http(s) URL is rejected
+PASS  cancelled token stops before any request
+PASS  registry keeps 3 distinct sources
+PASS  declared source without connector is PLANNED
+PASS  unsupported flag yields UNSUPPORTED
+PASS  registered connector is WORKING
+PASS  only connectors are listed as working
+PASS  duplicate id is reported, not silently accepted
+PASS  unimplemented operation throws UNSUPPORTED
+PASS  default image headers carry Referer
+PASS  challenge detector recognises a bot-check page
+PASS  challenge detector ignores normal pages
+PASS  normal HTML mentioning captcha is not blocked
+PASS  JSON containing captcha is not a challenge
+PASS  incorrect MIME maps to FORMAT
+PASS  HTTP200 browser verification is restricted
+PASS  redirect final URL retained
+PASS  identical request uses bounded text cache
+PASS  captcha keyword alone does not classify a challenge
+
+32 checks, 0 failed
+
+> Task :source-engine:jar
+> Task :source-engine:test
+> Task :source-engine:check
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeProjectDexDebug
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 59s
+86 actionable tasks: 86 executed

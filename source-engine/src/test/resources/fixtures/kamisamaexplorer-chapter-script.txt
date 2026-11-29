@@ -1,0 +1,2 @@
+Observed script URL: https://leitor.kamisama.com.br/wp-content/plugins/madara-core/assets/js/script.js?ver=1.7.1
+Contains manga.base_url + ajax/chapters/: True

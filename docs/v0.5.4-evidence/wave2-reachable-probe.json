@@ -1,0 +1,1294 @@
+[
+ {
+  "sourceId": "apollcomics",
+  "base": "https://apollcomics.es/",
+  "home": 200,
+  "final": "https://apollcomics.es/",
+  "bytes": 117188,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "arabtoons",
+  "base": "https://arabtoons.net/",
+  "home": 200,
+  "final": "https://arabtoons.net/",
+  "bytes": 179032,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "araznovel",
+  "base": "https://araznovel.com/",
+  "home": 200,
+  "final": "https://araznovel.com/",
+  "bytes": 7501,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "arcanescans",
+  "base": "https://arcanescans.org/",
+  "home": 200,
+  "final": "https://arcanescans.org/",
+  "bytes": 24,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "arcrelight",
+  "base": "https://arc-relight.com/",
+  "home": 200,
+  "final": "https://arc-relight.com/",
+  "bytes": 13585,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "armageddon",
+  "base": "https://www.silentquill.net/",
+  "home": 200,
+  "final": "https://silentquill.net/",
+  "bytes": 286453,
+  "cat": "https://silentquill.net/series/my-life-turned-around-after-being-cheated-on-and-falsely-accused-i-ended-up-being-adored-by-the-most-beautiful-girl-in-school/",
+  "cards": 13,
+  "detail": "https://silentquill.net/user/Xaruzo%20Manzano/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "arthurscan",
+  "base": "https://arthurscan.xyz/",
+  "home": 200,
+  "final": "https://arthurscan.xyz/",
+  "bytes": 1873663,
+  "cat": "https://arthurscan.xyz/manga/",
+  "cards": 12,
+  "detail": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/",
+  "detail_status": 200,
+  "ajax": false,
+  "chapters": 0
+ },
+ {
+  "sourceId": "artlapsa",
+  "base": "https://artlapsa.com/",
+  "home": 200,
+  "final": "https://artlapsa.com/",
+  "bytes": 503471,
+  "cat": "https://artlapsa.com/series/0070c20a-6954-4c39-bfde-7df67deff2a7",
+  "cards": 11,
+  "detail": "https://artlapsa.com/users/18459",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "asmotoon",
+  "base": "https://asmotoon.com/",
+  "home": 200,
+  "final": "https://asmotoon.com/",
+  "bytes": 602012,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "asura",
+  "base": "https://asuracomic.net/",
+  "home": 200,
+  "final": "https://asurascans.com/",
+  "bytes": 777613,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "azora",
+  "base": "https://azoramoon.com/",
+  "home": 200,
+  "final": "https://azorafly.com/",
+  "bytes": 783714,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "battleinfivesecondsaftermeeting",
+  "base": "https://www.deatte5.com/",
+  "home": 200,
+  "final": "https://www.deatte5.com/",
+  "bytes": 286893,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "bibliopanda",
+  "base": "https://bibliopanda.com/",
+  "home": 200,
+  "final": "https://bibliopanda.com/",
+  "bytes": 477,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "catmanhwas",
+  "base": "https://newcat1.xyz/",
+  "home": 200,
+  "final": "https://cattoons.org/",
+  "bytes": 40212,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "cbhentai",
+  "base": "https://hentaicb.live/",
+  "home": 200,
+  "final": "https://hentaicb.live/",
+  "bytes": 2199,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "cocomic",
+  "base": "https://cocomic.co/",
+  "home": 200,
+  "final": "https://cocomic.co/",
+  "bytes": 404479,
+  "cat": "https://cocomic.co/manga/",
+  "cards": 24,
+  "detail": "https://cocomic.co/manga/the-cheat-batter-takes-all/",
+  "detail_status": 200,
+  "chapters": 216,
+  "pages": 0
+ },
+ {
+  "sourceId": "coffeemangaink",
+  "base": "https://coffeemanga.ink/",
+  "home": 200,
+  "final": "https://coffeemanga.ink/",
+  "bytes": 4730,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "darkscans",
+  "base": "https://darkscans.net/",
+  "home": 200,
+  "final": "https://online177live.com/mobile/login",
+  "bytes": 349800,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "dragontranslationorg",
+  "base": "https://dragontranslation.org/",
+  "home": 200,
+  "final": "https://dragontranslation.org/",
+  "bytes": 94328,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "elftoon",
+  "base": "https://elftoon.com/",
+  "home": 200,
+  "final": "https://elftoon.net/",
+  "bytes": 886308,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "emperorscan",
+  "base": "https://emperorscan.mundoalterno.org/",
+  "home": 200,
+  "final": "https://imperiomanhwa.com/",
+  "bytes": 363152,
+  "cat": "https://imperiomanhwa.com/manga/",
+  "cards": 24,
+  "detail": "https://imperiomanhwa.com/manga/el-pfewo-lfewde-de-la-mansian-del-dew/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "empirewebtoon",
+  "base": "https://webtoonempire-bl.com/",
+  "home": 200,
+  "final": "https://webtoonempire-bl.com/",
+  "bytes": 121635,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "evascans",
+  "base": "https://evascans.org/",
+  "home": 200,
+  "final": "https://evascans.net/",
+  "bytes": 270960,
+  "cat": "https://evascans.net/series/",
+  "cards": 80,
+  "detail": "https://evascans.net/series/7th-time-loop-the-villainess-enjoys-a-carefree-life-married-to-her-worst-enemy/",
+  "detail_status": 200,
+  "chapters": 54,
+  "pages": 0
+ },
+ {
+  "sourceId": "flamecomics",
+  "base": "https://flamecomics.xyz/",
+  "home": 200,
+  "final": "https://flamecomics.xyz/",
+  "bytes": 458905,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "freemanga",
+  "base": "https://freemanga.me/",
+  "home": 200,
+  "final": "https://stripchat.com/LittleMissEeve?abTest=gototheroom_adsrankCusD20260923&abTestVariant=gototheroom_adsrankCusD20260923_pf1GD_1&affiliateId=2811263wm26592md29uqsn61c2pol110lpbwol0p2z2kzhr7f53udpv2peuolahu&campaignId=1f2e37304cf88d60d1e6679d5ab8ba778791685ef0f3f41a5c5e41f8152313c0&campaignType=smartpop&landing=goToTheRoom&modelId=44927537&modelName=LittleMissEeve&realDomain=go.greentrafsa.com&schemeType=mediabuyer&smartpopBucketId=18&sound=off&trafficType=popunder&userId=318ae1f319b6a0ba51fa7159f8746cd6117d63c82ab61b791acc5d52009b130d&variationId=35373",
+  "bytes": 426473,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "freemangatop",
+  "base": "https://freemangatop.com/",
+  "home": 200,
+  "final": "https://freemangatop.com/",
+  "bytes": 126280,
+  "cat": "https://freemangatop.com/manga/",
+  "cards": 18,
+  "detail": "https://freemangatop.com/manga/the-indomitable-martial-king/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "garciamanga",
+  "base": "https://garciamanga.com/",
+  "home": 200,
+  "final": "https://garciamanga.com/cgi-sys/suspendedpage.cgi",
+  "bytes": 7624,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "gourmetscans",
+  "base": "https://gourmetsupremacy.com/",
+  "home": 200,
+  "final": "https://gourmetsupremacy.com/",
+  "bytes": 410699,
+  "cat": "https://gourmetsupremacy.com/tag/manga/",
+  "cards": 15,
+  "detail": "https://gourmetsupremacy.com/project/ipc/",
+  "detail_status": 200,
+  "chapters": 19,
+  "pages": 0
+ },
+ {
+  "sourceId": "haremdekira",
+  "base": "https://kiraproject.lat/",
+  "home": "ConnectionError"
+ },
+ {
+  "sourceId": "harimanga",
+  "base": "https://harimanga.me/",
+  "home": 200,
+  "final": "https://harimanga.me/",
+  "bytes": 1156,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "hentai20",
+  "base": "https://hentai20.io/",
+  "home": 200,
+  "final": "https://hentai20.io/home1/",
+  "bytes": 254728,
+  "cat": "https://hentai20.io/manga/?order=update",
+  "cards": 60,
+  "detail": "https://hentai20.io/manga/the-saintess-s-petals-are-drenched-uncensored/",
+  "detail_status": 200,
+  "chapters": 31,
+  "pages": 26,
+  "reader": "https://hentai20.io/the-saintess-s-petals-are-drenched-uncensored-chapter-30/",
+  "firstImage": "200 image/jpeg",
+  "imageBytes": 579190
+ },
+ {
+  "sourceId": "hentai4free",
+  "base": "https://hentai4free.net/",
+  "home": 200,
+  "final": "https://hentai4free.net/",
+  "bytes": 1029707,
+  "cat": "https://hentai4free.net/latest-manga/",
+  "cards": 24,
+  "detail": "https://hentai4free.net/hentai/nightmare/",
+  "detail_status": 200,
+  "chapters": 8,
+  "pages": 0
+ },
+ {
+  "sourceId": "hentaimanga",
+  "base": "https://hentaimanga.me/",
+  "home": 200,
+  "final": "https://hentaimanga.me/",
+  "bytes": 33022,
+  "cat": "https://hentaimanga.me/manga/",
+  "cards": 29,
+  "detail": "https://hentaimanga.me/manga/the-cheat-code-hitter-fucks-them-all/",
+  "detail_status": 200,
+  "chapters": 17,
+  "pages": 0
+ },
+ {
+  "sourceId": "hentaiwebtoon",
+  "base": "https://hentaiwebtoon.com/",
+  "home": 200,
+  "final": "https://hentaiwebtoon.com/",
+  "bytes": 22097,
+  "cat": "https://hentaiwebtoon.com/manga/",
+  "cards": 12,
+  "detail": "https://hentaiwebtoon.com/manga/past-life-returner/",
+  "detail_status": 200,
+  "chapters": 86,
+  "pages": 0
+ },
+ {
+  "sourceId": "hiperdex",
+  "base": "https://hiperdex.com/",
+  "home": 200,
+  "final": "https://hiperdex.com/",
+  "bytes": 371866,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "hotcabaretscan",
+  "base": "https://hotcabaretscan.com/",
+  "home": 200,
+  "final": "https://hotcabaretscan.com/",
+  "bytes": 168022,
+  "cat": "https://hotcabaretscan.com/manga-genre/manga/",
+  "cards": 14,
+  "detail": "https://hotcabaretscan.com/manga/kyou-mo-korosezu-ni-ai-shiau-dake/",
+  "detail_status": 200,
+  "chapters": 7,
+  "pages": 34,
+  "reader": "https://hotcabaretscan.com/manga/kyou-mo-korosezu-ni-ai-shiau-dake/capitulo-07/",
+  "firstImage": "200 image/webp",
+  "imageBytes": 155626
+ },
+ {
+  "sourceId": "jeazscans",
+  "base": "https://lectorhub.j5z.xyz/",
+  "home": 200,
+  "final": "https://lectorhub.j5z.xyz/",
+  "bytes": 184703,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "kagane",
+  "base": "https://kagane.org/",
+  "home": 200,
+  "final": "https://kagane.org/",
+  "bytes": 1194308,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "kappabeast",
+  "base": "https://kappabeast.com/",
+  "home": 200,
+  "final": "https://kappabeast.com/",
+  "bytes": 2043,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "klikmanga",
+  "base": "https://klikmanga.org/",
+  "home": 200,
+  "final": "https://klikmanga.org/",
+  "bytes": 285896,
+  "cat": "https://klikmanga.org/genre/webtoon/",
+  "cards": 42,
+  "detail": "https://klikmanga.org/manga/lookism/",
+  "detail_status": 200,
+  "chapters": 2,
+  "pages": 105,
+  "reader": "https://klikmanga.org/manga/lookism/chapter-1/",
+  "firstImage": "521 text/html; charset=UTF-8",
+  "imageBytes": 6986
+ },
+ {
+  "sourceId": "kunmanga",
+  "base": "https://kunmanga.com/",
+  "home": 200,
+  "final": "https://manhuatop.org/kunmanga-down-top-best-kunmanga-alternatives-you-should-try-104034/",
+  "bytes": 108985,
+  "cat": "https://manhuatop.org/manhwa-web/",
+  "cards": 6,
+  "detail": "https://manhuatop.org/kunmanga-down-top-best-kunmanga-alternatives-you-should-try-104034/",
+  "detail_status": 200,
+  "chapters": 3,
+  "pages": 0
+ },
+ {
+  "sourceId": "kuroimanga",
+  "base": "https://www.kuroimanga.com/",
+  "home": 200,
+  "final": "https://www.kuroimanga.com/",
+  "bytes": 209763,
+  "cat": "https://www.kuroimanga.com/manga/",
+  "cards": 15,
+  "detail": "https://www.kuroimanga.com/manga/himokuzu-hana-kun-wa-shinitagari/",
+  "detail_status": 200,
+  "chapters": 6,
+  "pages": 0
+ },
+ {
+  "sourceId": "lagoonscans",
+  "base": "https://lagoonscans.com/",
+  "home": 200,
+  "final": "https://lagoonscans.com/",
+  "bytes": 138997,
+  "cat": "https://lagoonscans.com/manga/?order=latest",
+  "cards": 40,
+  "detail": "https://lagoonscans.com/manga/waiting-in-the-wheat-field/",
+  "detail_status": 200,
+  "chapters": 40,
+  "pages": 0
+ },
+ {
+  "sourceId": "lectormangalat",
+  "base": "https://lectormangaa.com/",
+  "home": 200,
+  "final": "https://lectormangass.com/",
+  "bytes": 1403,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "leemiau",
+  "base": "https://leemiau.com/",
+  "home": 200,
+  "final": "https://leer.lectovela.com/",
+  "bytes": 273815,
+  "cat": "https://leer.lectovela.com/manga/",
+  "cards": 40,
+  "detail": "https://leer.lectovela.com/manga/quiero-comerme-tus-guisantes/",
+  "detail_status": 200,
+  "chapters": 18,
+  "pages": 3,
+  "reader": "https://leer.lectovela.com/quiero-comerme-tus-guisantes-capitulo-16/",
+  "firstImage": "200 image/svg+xml",
+  "imageBytes": 1058
+ },
+ {
+  "sourceId": "likemanga",
+  "base": "https://likemanga.ink/",
+  "home": 200,
+  "final": "https://mgread.io/",
+  "bytes": 273448,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "madaradex",
+  "base": "https://madaradex.org/",
+  "home": 200,
+  "final": "https://madaradex.org/",
+  "bytes": 297392,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "madarascans",
+  "base": "https://madarascans.com/",
+  "home": 200,
+  "final": "https://madarascans.net/",
+  "bytes": 251439,
+  "cat": "https://madarascans.net/series/",
+  "cards": 60,
+  "detail": "https://madarascans.net/series/0th-correctional-officer/",
+  "detail_status": 200,
+  "chapters": 39,
+  "pages": 0
+ },
+ {
+  "sourceId": "manga18free",
+  "base": "https://manga18free.com/",
+  "home": 200,
+  "final": "https://manga18free.com/",
+  "bytes": 125629,
+  "cat": "https://manga18free.com/manga/",
+  "cards": 15,
+  "detail": "https://manga18free.com/manga/switch-on/",
+  "detail_status": 200,
+  "chapters": 14,
+  "pages": 20,
+  "reader": "https://manga18free.com/manga/stop-smoking/chapter-121-raw/",
+  "firstImage": "200 image/jpeg",
+  "imageBytes": 366713
+ },
+ {
+  "sourceId": "manga18fx",
+  "base": "https://manga18fx.com/",
+  "home": 200,
+  "final": "https://manga18fx.com/",
+  "bytes": 120886,
+  "cat": "https://manga18fx.com/manga/falling-dog",
+  "cards": 5,
+  "detail": "https://manga18fx.com/manga/falling-dog#comment-5439",
+  "detail_status": 200,
+  "chapters": 106,
+  "pages": 0
+ },
+ {
+  "sourceId": "manga18x",
+  "base": "https://manga18x.net/",
+  "home": 200,
+  "final": "https://manga18x.net/",
+  "bytes": 123243,
+  "cat": "https://manga18x.net/manga/",
+  "cards": 28,
+  "detail": "https://manga18x.net/manga/its-a-lie-but-its-okay/",
+  "detail_status": 200,
+  "chapters": 44,
+  "pages": 107,
+  "reader": "https://manga18x.net/manga/whats-wrong-with-this-family/chapter-78/",
+  "firstImage": "200 text/html; charset=UTF-8",
+  "imageBytes": 146148
+ },
+ {
+  "sourceId": "mangacrab",
+  "base": "https://mangacrab.org/",
+  "home": 200,
+  "final": "https://es.mangacrab.org/",
+  "bytes": 81797,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangadass",
+  "base": "https://mangadass.com/",
+  "home": 200,
+  "final": "https://mangadass.com/",
+  "bytes": 147878,
+  "cat": "https://mangadass.com/manga",
+  "cards": 24,
+  "detail": "https://mangadass.com/manga/evolution-begins-with-a-big-tree",
+  "detail_status": 200,
+  "chapters": 560,
+  "pages": 0
+ },
+ {
+  "sourceId": "mangafire",
+  "base": "https://mangafire.to/",
+  "home": 200,
+  "final": "https://mangafire.to/",
+  "bytes": 3589,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangaforfreefactorymultilanguage",
+  "base": "https://mangaforfree.net/",
+  "home": 200,
+  "final": "https://mangaforfree.net/",
+  "bytes": 160174,
+  "cat": "https://mangaforfree.net/manga/",
+  "cards": 30,
+  "detail": "https://mangaforfree.net/manga/your-mom-is-the-best/",
+  "detail_status": 200,
+  "ajax": false,
+  "chapters": 0
+ },
+ {
+  "sourceId": "mangafox",
+  "base": "https://fanfox.net/",
+  "home": 200,
+  "final": "https://fanfox.net/",
+  "bytes": 163452,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangafoxfull",
+  "base": "https://mangafoxfull.com/",
+  "home": 200,
+  "final": "https://mangafoxfull.com/",
+  "bytes": 388,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangago",
+  "base": "https://mangago.me/",
+  "home": 200,
+  "final": "https://www.mangago.me/",
+  "bytes": 320660,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangahentai",
+  "base": "https://mangahentai.me/",
+  "home": 200,
+  "final": "https://mangahentai.me/",
+  "bytes": 70366,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangahub",
+  "base": "https://mangahub.io/",
+  "home": 200,
+  "final": "https://mangahub.io/",
+  "bytes": 77264,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangakatana",
+  "base": "https://mangakatana.com/",
+  "home": 200,
+  "final": "https://mangakatana.com/",
+  "bytes": 138724,
+  "cat": "no link"
+ },
+ {
+  "sourceId": "mangalek",
+  "base": "https://lekmanga.net/",
+  "home": 200,
+  "final": "https://mangalik.net/",
+  "bytes": 173858,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangaleveling",
+  "base": "https://mangaleveling.com/",
+  "home": 200,
+  "final": "https://mangaleveling.com/",
+  "bytes": 27540,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manganato",
+  "base": "https://mangabats.com/",
+  "home": 200,
+  "final": "https://www.mangabats.com/",
+  "bytes": 221284,
+  "cat": "https://www.mangabats.com/manga-list/latest-manga",
+  "cards": 20,
+  "detail": "https://www.mangabats.com/manga/touch-your-body-uncut",
+  "detail_status": 200,
+  "chapters": 24,
+  "pages": 0
+ },
+ {
+  "sourceId": "mangataro",
+  "base": "https://mangataro.org/",
+  "home": 200,
+  "final": "https://mangataro.org/",
+  "bytes": 75828,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangatuk",
+  "base": "https://mangatuk.com/",
+  "home": 200,
+  "final": "https://mangatuk.com/",
+  "bytes": 686768,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mangatxunoriginal",
+  "base": "https://mangaempress.com/",
+  "home": 200,
+  "final": "https://mangaempress.com/",
+  "bytes": 27494,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manhastro",
+  "base": "https://manhastro.net/",
+  "home": 200,
+  "final": "https://manhastro.net/",
+  "bytes": 3857,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manhatic",
+  "base": "https://manhatic.com/",
+  "home": 200,
+  "final": "https://hentailek.com/",
+  "bytes": 250280,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manhuaga",
+  "base": "https://manhua-ga.org/",
+  "home": 401,
+  "final": "http://ww547.manhua-ga.org/?tkn=19vnMT3S",
+  "bytes": 9
+ },
+ {
+  "sourceId": "manhuanext",
+  "base": "https://manhuanext.com/",
+  "home": 200,
+  "final": "https://manhuanext.com/",
+  "bytes": 258825,
+  "cat": "https://manhuanext.com/manga-genre/manhua/",
+  "cards": 20,
+  "detail": "https://manhuanext.com/manga/calamity-summoner/",
+  "detail_status": 200,
+  "chapters": 14,
+  "pages": 17,
+  "reader": "https://manhuanext.com/manga/calamity-summoner/chapter-01/",
+  "firstImage": "200 image/webp",
+  "imageBytes": 8655979
+ },
+ {
+  "sourceId": "manhuatop",
+  "base": "https://manhuatop.org/",
+  "home": 200,
+  "final": "https://manhuatop.org/",
+  "bytes": 266298,
+  "cat": "no link"
+ },
+ {
+  "sourceId": "manhwahentaime",
+  "base": "https://manhwahentai.me/",
+  "home": 200,
+  "final": "https://manhwahentai.me/",
+  "bytes": 149829,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manhwatoon",
+  "base": "https://www.manhwatoon.me/",
+  "home": 200,
+  "final": "https://www.manhwatoon.com/",
+  "bytes": 202279,
+  "cat": "https://www.manhwatoon.com/manhwa/",
+  "cards": 28,
+  "detail": "https://www.manhwatoon.com/manhwa/the-vengeful-villain-slayer/",
+  "detail_status": 200,
+  "ajax": false,
+  "chapters": 0
+ },
+ {
+  "sourceId": "manhwax",
+  "base": "https://manhwax.top/",
+  "home": 200,
+  "final": "https://manhwax.top/",
+  "bytes": 105553,
+  "cat": "https://manhwax.top/manga/",
+  "cards": 40,
+  "detail": "https://manhwax.top/manga/315671/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "manycomic",
+  "base": "https://manycomic.com/",
+  "home": 200,
+  "final": "https://manycomic.com/",
+  "bytes": 682927,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manytoon",
+  "base": "https://manytoon.com/",
+  "home": 200,
+  "final": "https://stripchat.com/LittleMissEeve?abTest=gototheroom_adsrankCusD20260923&abTestVariant=gototheroom_adsrankCusD20260923_pf1GC_25&affiliateId=2811268t87wzqc8hbzpphsyrwnh8kwizk8npkhrhcbi6pcayl2sms9u9wod5pdc0&campaignId=1f2e37304cf88d60d1e6679d5ab8ba778791685ef0f3f41a5c5e41f8152313c0&campaignType=smartpop&landing=goToTheRoom&modelId=44927537&modelName=LittleMissEeve&realDomain=go.greentrafsa.com&schemeType=mediabuyer&smartpopBucketId=7&sound=off&trafficType=popunder&userId=318ae1f319b6a0ba51fa7159f8746cd6117d63c82ab61b791acc5d52009b130d&variationId=35372",
+  "bytes": 426521,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "manytoonme",
+  "base": "https://manytoon.me/",
+  "home": 200,
+  "final": "https://manytoon.me/",
+  "bytes": 6990,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "mihentai",
+  "base": "https://mihentai.net/",
+  "home": 200,
+  "final": "https://mihentai.net/",
+  "bytes": 256099,
+  "cat": "https://mihentai.net/manga/?order=update",
+  "cards": 60,
+  "detail": "https://mihentai.net/manga/kyonyuu-yome-istri-yang-bertubuh-seksi/",
+  "detail_status": 200,
+  "chapters": 2,
+  "pages": 32,
+  "reader": "https://mihentai.net/kyonyuu-yome-istri-yang-bertubuh-seksi-chapter-1/",
+  "firstImage": "200 image/webp",
+  "imageBytes": 71986
+ },
+ {
+  "sourceId": "milftoon",
+  "base": "https://milftoon.xxx/",
+  "home": 200,
+  "final": "https://milftoon.xxx/",
+  "bytes": 127488,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "montetai",
+  "base": "https://montetaiscanlator.xyz/",
+  "home": 200,
+  "final": "https://montetaiscanlator.xyz/",
+  "bytes": 187264,
+  "cat": "https://montetaiscanlator.xyz/manga/",
+  "cards": 20,
+  "detail": "https://montetaiscanlator.xyz/manga/artes-marciais-de-elite-ser-um-genio-e-apenas-o-requisito-para-me-conhecer/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "mryaoi",
+  "base": "https://mrtenzus.com/",
+  "home": 200,
+  "final": "https://mrtenzus.com/",
+  "bytes": 6022,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "ninjascan",
+  "base": "https://ninjacomics.xyz/",
+  "home": 200,
+  "final": "https://ninjacomics.xyz/",
+  "bytes": 144488,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "niverafansub",
+  "base": "https://niverafansub.org/",
+  "home": 200,
+  "final": "https://niverafansub.org/",
+  "bytes": 182027,
+  "cat": "https://niverafansub.org/manga/",
+  "cards": 15,
+  "detail": "https://niverafansub.org/manga/boyfriends/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "nocturnesummer",
+  "base": "https://nocfsb.com/",
+  "home": 200,
+  "final": "https://nocfsb.com/",
+  "bytes": 300444,
+  "cat": "https://nocfsb.com/manga/",
+  "cards": 27,
+  "detail": "https://nocfsb.com/manga/a-pequena-bela-policial-de-hong-kong-herda-o-jovem-herdeiro-do-magnata/",
+  "detail_status": 200,
+  "chapters": 57,
+  "pages": 0
+ },
+ {
+  "sourceId": "noindexscan",
+  "base": "https://noindexscan.com/",
+  "home": 200,
+  "final": "https://noindexscan.com/",
+  "bytes": 4045,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "omegascans",
+  "base": "https://omegascans.org/",
+  "home": 200,
+  "final": "https://omegascans.org/",
+  "bytes": 198190,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "pantheonscan",
+  "base": "https://pantheon-scan.com/",
+  "home": 200,
+  "final": "https://pantheon-scan.com/",
+  "bytes": 163005,
+  "cat": "https://pantheon-scan.com/manga/",
+  "cards": 18,
+  "detail": "https://pantheon-scan.com/manga/amaama-cinderella/",
+  "detail_status": 200,
+  "ajax": false,
+  "chapters": 0
+ },
+ {
+  "sourceId": "pawmanga",
+  "base": "https://pawmanga.com/",
+  "home": 200,
+  "final": "https://pawmanga.com/",
+  "bytes": 474,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "platinumcrown",
+  "base": "https://platinumscans.com/",
+  "home": 200,
+  "final": "https://www.hokiperdana.xyz/slots",
+  "bytes": 1108310,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "rackusreads",
+  "base": "https://rackusreads.com/",
+  "home": 200,
+  "final": "https://rackusreads.com/",
+  "bytes": 153151,
+  "cat": "https://rackusreads.com/manga/",
+  "cards": 58,
+  "detail": "https://rackusreads.com/manga/a-streamer-in-the-past/",
+  "detail_status": 200,
+  "chapters": 91,
+  "pages": 10,
+  "reader": "https://rackusreads.com/a-streamer-in-the-past-chapter-89-final-chapter/",
+  "firstImage": "200 image/webp",
+  "imageBytes": 151380
+ },
+ {
+  "sourceId": "ragnarokscanlation",
+  "base": "https://ragnarokscanlation.org/",
+  "home": 200,
+  "final": "https://ragnarokscanlation.org/",
+  "bytes": 110321,
+  "cat": "https://ragnarokscanlation.org/manga/",
+  "cards": 12,
+  "detail": "https://ragnarokscanlation.org/series/one-piece/",
+  "detail_status": 200,
+  "chapters": 2,
+  "pages": 13,
+  "reader": "https://ragnarokscanlation.org/series/one-piece/chapter-1110-falling-stars/",
+  "firstImage": "200 image/png",
+  "imageBytes": 1010231
+ },
+ {
+  "sourceId": "rawdex",
+  "base": "https://rawdex.net/",
+  "home": 200,
+  "final": "https://rawdex.net/",
+  "bytes": 161120,
+  "cat": "https://rawdex.net/manga/",
+  "cards": 24,
+  "detail": "https://rawdex.net/manga/my-senior-is-the-strange-one/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "rdscans",
+  "base": "https://rdscans.com/",
+  "home": 200,
+  "final": "https://rdscans.com/",
+  "bytes": 139104,
+  "cat": "https://rdscans.com/",
+  "cards": 7,
+  "detail": "https://rdscans.com/manga/isekai-harem-loop/",
+  "detail_status": 200,
+  "chapters": 12,
+  "pages": 33,
+  "reader": "https://rdscans.com/manga/isekai-harem-loop/chapter-1/",
+  "firstImage": "200 image/jpeg",
+  "imageBytes": 448213
+ },
+ {
+  "sourceId": "readfreecomics",
+  "base": "https://readfreecomics.com/",
+  "home": 200,
+  "final": "https://aidude.app/home?union_id=MjE3",
+  "bytes": 33789,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "rizzfables",
+  "base": "https://rizzfables.com/",
+  "home": 200,
+  "final": "https://rizzfables.com/",
+  "bytes": 339703,
+  "cat": "https://rizzfables.com/series/",
+  "cards": 174,
+  "detail": "https://rizzfables.com/series/r2311170-a-bad-person",
+  "detail_status": 200,
+  "chapters": 130,
+  "pages": 32,
+  "reader": "https://rizzfables.com/chapter/r2311170-a-bad-person-chapter-1",
+  "firstImage": "200 image/webp",
+  "imageBytes": 448934
+ },
+ {
+  "sourceId": "rokaricomics",
+  "base": "https://rokaricomics.com/",
+  "home": 200,
+  "final": "https://rokaricomics.com/",
+  "bytes": 113061,
+  "cat": "https://rokaricomics.com/manga/?order=update",
+  "cards": 40,
+  "detail": "https://rokaricomics.com/manga/i-will-become-the-ex-wife-of-the-beast/",
+  "detail_status": 200,
+  "chapters": 26,
+  "pages": 19,
+  "reader": "https://rokaricomics.com/i-will-become-the-ex-wife-of-the-beast-chapter-25/",
+  "firstImage": "200 image/png",
+  "imageBytes": 1021099
+ },
+ {
+  "sourceId": "rosesquadscans",
+  "base": "https://rosesquadscans.aishiteru.org/",
+  "home": 200,
+  "final": "https://rosesquadscans.aishiteru.org/wp-login.php?redirect_to=https%3A%2F%2Frosesquadscans.aishiteru.org%2F",
+  "bytes": 7278,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "s2manga",
+  "base": "https://s2manga.com/",
+  "home": 200,
+  "final": "https://s2manga.com/",
+  "bytes": 473,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "seraphicdeviltryfactorymultilanguage",
+  "base": "https://seraphic-deviltry.com/",
+  "home": 200,
+  "final": "https://seraphic-deviltry.com/",
+  "bytes": 93110,
+  "cat": "https://seraphic-deviltry.com/manga-tag/active/",
+  "cards": 6,
+  "detail": "https://seraphic-deviltry.com/manga/haiyuki-no-machi-no-sabaaka/",
+  "detail_status": 200,
+  "chapters": 3,
+  "pages": 0
+ },
+ {
+  "sourceId": "shibamanga",
+  "base": "https://shibamanga.com/",
+  "home": 200,
+  "final": "https://sukaindoslot.com/",
+  "bytes": 2557172,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "sleepytranslations",
+  "base": "https://sleepytranslations.com/",
+  "home": 200,
+  "final": "https://sleepytranslations.com/",
+  "bytes": 243312,
+  "cat": "https://sleepytranslations.com/series/",
+  "cards": 20,
+  "detail": "https://sleepytranslations.com/series/retired-villainess-transmigrates-into-a-cannon-fodder/",
+  "detail_status": 200,
+  "chapters": 20,
+  "pages": 0
+ },
+ {
+  "sourceId": "spanishseraphicdeviltrycom",
+  "base": "https://spanish.seraphic-deviltry.com/",
+  "home": 200,
+  "final": "https://spanish.seraphic-deviltry.com/",
+  "bytes": 103334,
+  "cat": "https://spanish.seraphic-deviltry.com/manga-tag/oneshot/",
+  "cards": 9,
+  "detail": "https://spanish.seraphic-deviltry.com/manga/erotoro-18-hatsukoi/capitulo-2/",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "spmanhwa",
+  "base": "https://spmanhwa.online/",
+  "home": 200,
+  "final": "https://spmanhwa.online/",
+  "bytes": 6990,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "stonescape",
+  "base": "https://stonescape.xyz/",
+  "home": 200,
+  "final": "https://stonescape.xyz/",
+  "bytes": 9356,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "tankouhentai",
+  "base": "https://tankouhentai.com/",
+  "home": 200,
+  "final": "https://tankouhentai.com/",
+  "bytes": 127839,
+  "cat": "https://tankouhentai.com/manga-tag/doujin/",
+  "cards": 12,
+  "detail": "https://tankouhentai.com/manga/oyasaka-byouin-soushuuhen/",
+  "detail_status": 200,
+  "ajax": false,
+  "chapters": 0
+ },
+ {
+  "sourceId": "tapas",
+  "base": "https://tapas.io/",
+  "home": 200,
+  "final": "https://tapas.io/",
+  "bytes": 152941,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "tappytoonnet",
+  "base": "https://tappytoon.net/",
+  "home": 200,
+  "final": "https://tappytoon.net/",
+  "bytes": 2115,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "tatakaescan",
+  "base": "https://tatakaescan.com/",
+  "home": 200,
+  "final": "https://mega288.org/",
+  "bytes": 579233,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "tercoscans",
+  "base": "https://tecnoxmoon.xyz/",
+  "home": 200,
+  "final": "https://tecnoxmoon.xyz/",
+  "bytes": 1025,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "territoriolealtad",
+  "base": "https://territorioleal.com/",
+  "home": 200,
+  "final": "https://territorioleal.com/",
+  "bytes": 41425,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "tonizutoon",
+  "base": "https://tonizu.top/",
+  "home": 200,
+  "final": "https://tonizu.top/",
+  "bytes": 162800,
+  "cat": "https://tonizu.top/manga/kis-ormani/bolum-39/",
+  "cards": 5,
+  "detail": "https://tonizu.top/manga/kis-ormani/bolum-39/#comment-11435",
+  "detail_status": 200,
+  "chapters": 0
+ },
+ {
+  "sourceId": "toonchill",
+  "base": "https://toonchill.com/",
+  "home": 200,
+  "final": "https://toonchill.com/",
+  "bytes": 27420,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "toonizy",
+  "base": "https://toonizy.com/",
+  "home": 200,
+  "final": "https://toonizy.com/",
+  "bytes": 154744,
+  "cat": "https://toonizy.com/webtoon/",
+  "cards": 28,
+  "detail": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/",
+  "detail_status": 200,
+  "ajax": false,
+  "chapters": 0
+ },
+ {
+  "sourceId": "topmanhuanet",
+  "base": "https://topmanhua.net/",
+  "home": 200,
+  "final": "https://topmanhua.net/",
+  "bytes": 127125,
+  "cat": "https://topmanhua.net/manga/",
+  "cards": 28,
+  "detail": "https://topmanhua.net/manga/the-shepherd-wizard/",
+  "detail_status": 200,
+  "chapters": 44,
+  "pages": 10,
+  "reader": "https://topmanhua.net/manga/the-return-of-the-crazy-demon/chapter-192/",
+  "firstImage": "526 text/html; charset=UTF-8",
+  "imageBytes": 7721
+ },
+ {
+  "sourceId": "topreadmanhwa",
+  "base": "https://topreadmanhwa.com/",
+  "home": "ConnectTimeout"
+ },
+ {
+  "sourceId": "truyentranhdammy",
+  "base": "https://truyentranhdammyy.site/",
+  "home": 200,
+  "final": "https://truyentranhdammyy.site/",
+  "bytes": 185883,
+  "cat": "https://truyentranhdammyy.site/manga-genre/dam-my/",
+  "cards": 18,
+  "detail": "https://truyentranhdammyy.site/manga/tu-the-hien-te-dung-cach/",
+  "detail_status": 200,
+  "chapters": 8,
+  "pages": 42,
+  "reader": "https://truyentranhdammyy.site/manga/nghich-tap-chi-hao-dung-nhan-sinh/chapter-408-end/",
+  "firstImage": "200 image/jpeg",
+  "imageBytes": 192498
+ },
+ {
+  "sourceId": "utoon",
+  "base": "https://utoon.net/",
+  "home": 200,
+  "final": "https://utoon.net/",
+  "bytes": 183032,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "voyceme",
+  "base": "https://voyce.me/",
+  "home": 200,
+  "final": "https://www.voyce.me/",
+  "bytes": 16734,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "webdexscans",
+  "base": "https://webdexscans.com/",
+  "home": 200,
+  "final": "https://webdexscans.com/",
+  "bytes": 114793,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "webniichan",
+  "base": "https://webniichan.online/",
+  "home": 200,
+  "final": "https://expireddomains.com/domain/webniichan.online?utm_source=redi",
+  "bytes": 41081,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "webtoontr",
+  "base": "https://webtoontr.net/",
+  "home": 200,
+  "final": "https://webtoontr.net/",
+  "bytes": 182808,
+  "cat": "https://webtoontr.net/webtoon/",
+  "cards": 16,
+  "detail": "https://webtoontr.net/webtoon/revelation-of-youth/",
+  "detail_status": 200,
+  "chapters": 115,
+  "pages": 0
+ },
+ {
+  "sourceId": "webtoonxyz",
+  "base": "https://webtoonxyz.co/",
+  "home": 200,
+  "final": "https://webtoonxyz.co/",
+  "bytes": 0,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "weebcentral",
+  "base": "https://weebcentral.com/",
+  "home": 200,
+  "final": "https://weebcentral.com/",
+  "bytes": 164498,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "whalemanga",
+  "base": "https://whalemanga.com/",
+  "home": 200,
+  "final": "https://whalemanga.com/",
+  "bytes": 2270,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "woopread",
+  "base": "https://woopread.com/",
+  "home": 200,
+  "final": "https://woopread.com/",
+  "bytes": 489776,
+  "cat": "no link"
+ },
+ {
+  "sourceId": "yaoitoon",
+  "base": "https://yaoitoon.net/",
+  "home": 200,
+  "final": "https://yaoitoon.net/",
+  "bytes": 505,
+  "cat": "no cards"
+ },
+ {
+  "sourceId": "zeroscans",
+  "base": "https://zeroscans.com/",
+  "home": 200,
+  "final": "https://zeroscans.com/",
+  "bytes": 1823,
+  "cat": "no cards"
+ }
+]

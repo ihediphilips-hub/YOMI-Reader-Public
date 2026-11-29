@@ -1,0 +1,1219 @@
+[
+  {
+    "sourceId": "allporncomic",
+    "operation": "catalogue",
+    "url": "https://allporncomic.com/porncomic/?m_orderby=views",
+    "finalUrl": "https://allporncomic.com/porncomic/?m_orderby=views",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:07Z",
+    "sha256": "8bbbd9f6c401d6073f875c42c05844a4c69e1e77f6b67fac41f0f72861be4ca4"
+  },
+  {
+    "sourceId": "allporncomic",
+    "operation": "details",
+    "url": "https://allporncomic.com/porncomic/trick-or-treat-pegasus-smithb/",
+    "finalUrl": "https://allporncomic.com/porncomic/trick-or-treat-pegasus-smithb/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:07Z",
+    "sha256": "5ca51946655e31b3f8a4b13b3f801bcd2c97b613e66b06ee66af7be61487bc78"
+  },
+  {
+    "sourceId": "allporncomic",
+    "operation": "reader",
+    "url": "https://allporncomic.com/porncomic/trick-or-treat-pegasus-smithb/16-timmy-strikes-back/",
+    "finalUrl": "https://allporncomic.com/porncomic/trick-or-treat-pegasus-smithb/16-timmy-strikes-back/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:07Z",
+    "sha256": "0ac1f4fb2514a66f9d6766a664e33464829a0b823ed4639d1f04b7eeb68be94c"
+  },
+  {
+    "sourceId": "allporncomic",
+    "operation": "search",
+    "url": "https://allporncomic.com/?s=Trick",
+    "finalUrl": "https://allporncomic.com/?s=Trick",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:08Z",
+    "sha256": "d6cc5e8c0e6fb78b1e8364873f3fff0f8e2519cb423232cf8e3730d0cc7ba30e"
+  },
+  {
+    "sourceId": "allporncomic",
+    "operation": "expectations",
+    "expectedTitle": "Trick Or Treat [Pegasus Smith]",
+    "expectedChapters": 17,
+    "expectedPages": 46,
+    "firstChapter": "https://allporncomic.com/porncomic/trick-or-treat-pegasus-smithb/16-timmy-strikes-back/",
+    "sampleImage": {
+      "url": "https://cdn.allporncomic.com/wp-content/uploads/WP-manga/data/manga_5eb6fffc1d757/0729944b04ce5a7196a11e66b6b09d75/000.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 2422476
+    }
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "catalogue",
+    "url": "https://apcomics.org/?m_orderby=views",
+    "finalUrl": "https://apcomics.org/?m_orderby=views",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:09Z",
+    "sha256": "127068256a3cd421f8f0d4549fa5efed0c97f74d3a1a19a7cf9e035ff6c056a7"
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "details",
+    "url": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/",
+    "finalUrl": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:10Z",
+    "sha256": "3d717651aee8edc0fce81a4149120a02cf769dbd222f9475b80c13079919ab5e"
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "chapters",
+    "url": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/ajax/chapters/",
+    "finalUrl": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:10Z",
+    "sha256": "f92712e705cb08c3178d20050c48d802ada1b24f50ffab822599eb8f91d8310f"
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "reader",
+    "url": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/7-chapter-7/",
+    "finalUrl": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/7-chapter-7/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:11Z",
+    "sha256": "ff34bdb43282068582b0c322493bfdc0d432ec483e6f6e31b44734f57a711c88"
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "latest",
+    "url": "https://apcomics.org/?m_orderby=latest",
+    "finalUrl": "https://apcomics.org/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:12Z",
+    "sha256": "5ce6d6a0e5aac87204ccf71cb5fa6d8da3f4b373e18a4cbe983d0e8682e82205"
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "search",
+    "url": "https://apcomics.org/?s=Sinful",
+    "finalUrl": "https://apcomics.org/?s=Sinful",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:12Z",
+    "sha256": "7069e69326ee30c220f6f2c3e82af02d27c05673ce5c146b6896e3a8c90294f5"
+  },
+  {
+    "sourceId": "apcomics",
+    "operation": "expectations",
+    "expectedTitle": "Sinful Lust",
+    "expectedChapters": 14,
+    "expectedPages": 175,
+    "firstChapter": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/7-chapter-7/",
+    "sampleImage": {
+      "url": "https://apcomics.org/wp-content/uploads/WP-manga/data/manga_6715c1f43595c/384b2056f32c73e36913e76796734e73/001.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 92653
+    }
+  },
+  {
+    "sourceId": "arthurscan",
+    "operation": "catalogue",
+    "url": "https://arthurscan.xyz/manga/",
+    "finalUrl": "https://arthurscan.xyz/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:14Z",
+    "sha256": "f6df0c77832ffb3374a8dc4e147a90bac7043b446c2776194dd383b9f173791c"
+  },
+  {
+    "sourceId": "arthurscan",
+    "operation": "details",
+    "url": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/",
+    "finalUrl": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:14Z",
+    "sha256": "75620811d1efff4c186599d5fddad0e25f533c22836bdc3b65c89b3e03eaba50"
+  },
+  {
+    "sourceId": "arthurscan",
+    "operation": "chapters",
+    "url": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/ajax/chapters/",
+    "finalUrl": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:16Z",
+    "sha256": "f823ecc41c065a52ecc3a70ad2a51a8355c02a564e5e13c2a249ea301df34935"
+  },
+  {
+    "sourceId": "arthurscan",
+    "operation": "reader",
+    "url": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/capitulo-296/",
+    "finalUrl": "https://arthurscan.xyz/manga/i-randomly-have-a-new-career-every-week-1/capitulo-296/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:17Z",
+    "sha256": "aafe178d3669612499b70808e69f3ba867898f4ec90d945a99e52cec49db3268"
+  },
+  {
+    "sourceId": "freemangatop",
+    "operation": "catalogue",
+    "url": "https://freemangatop.com/manga/",
+    "finalUrl": "https://freemangatop.com/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:17Z",
+    "sha256": "2cd576969bc2c79f97ca1ba3264060bd585b83fdc25835c2ae0ea1b2f7485b7b"
+  },
+  {
+    "sourceId": "freemangatop",
+    "operation": "details",
+    "url": "https://freemangatop.com/manga/the-indomitable-martial-king/",
+    "finalUrl": "https://freemangatop.com/manga/the-indomitable-martial-king/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:18Z",
+    "sha256": "80a873a761d4d298f8a6ea2620091fa4e51a804ce601c8302d358c5875c9ace7"
+  },
+  {
+    "sourceId": "gedecomix",
+    "operation": "catalogue",
+    "url": "https://gedecomix.com/porn-comics/?m_orderby=views",
+    "finalUrl": "https://gedecomix.com/porn-comics/?m_orderby=views",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:18Z",
+    "sha256": "9e3c9a6d9e835b3446c9d6018a1705e5a98f2cd6cf0d3cc81e626de0b8481eb6"
+  },
+  {
+    "sourceId": "gedecomix",
+    "operation": "details",
+    "url": "https://gedecomix.com/porncomic/ai-collab-redoxa/",
+    "finalUrl": "https://gedecomix.com/porncomic/ai-collab-redoxa/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:18Z",
+    "sha256": "2028315da961ca3b3b55929a8819845b41bc56ecf849da32ec7cf2a62f7bb272"
+  },
+  {
+    "sourceId": "gedecomix",
+    "operation": "reader",
+    "url": "https://gedecomix.com/porncomic/ai-collab-redoxa/ai-collab-5/",
+    "finalUrl": "https://gedecomix.com/porncomic/ai-collab-redoxa/ai-collab-5/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:19Z",
+    "sha256": "becbc9bf7d3a2fd21baadaf72dfd02be6e0b1fc04751d5f72e58eca33ba39fe1"
+  },
+  {
+    "sourceId": "gedecomix",
+    "operation": "search",
+    "url": "https://gedecomix.com/?s=AI",
+    "finalUrl": "https://gedecomix.com/?s=AI",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:20Z",
+    "sha256": "a39de3978bc40f4f15d00d9dfdb09a26ff7781f91f99e043097fb10eebcac0a4"
+  },
+  {
+    "sourceId": "gedecomix",
+    "operation": "expectations",
+    "expectedTitle": "AI Collab [Redoxa]",
+    "expectedChapters": 5,
+    "expectedPages": 19,
+    "firstChapter": "https://gedecomix.com/porncomic/ai-collab-redoxa/ai-collab-5/",
+    "sampleImage": {
+      "url": "https://gedecomix.com/static/WP-manga/data/manga_6464949fc1e45/e205d714d7eda7ea955979d691c5ccff/1.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 237613
+    }
+  },
+  {
+    "sourceId": "hentai4free",
+    "operation": "catalogue",
+    "url": "https://hentai4free.net/?m_orderby=latest",
+    "finalUrl": "https://hentai4free.net/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:22Z",
+    "sha256": "99d54987e7404a32612d175cab586cfe281bdb3006d9d2885fd37eb61f32c5e0"
+  },
+  {
+    "sourceId": "hentai4free",
+    "operation": "details",
+    "url": "https://hentai4free.net/hentai/i-swear-i-didnt-want-to-do-it/",
+    "finalUrl": "https://hentai4free.net/hentai/i-swear-i-didnt-want-to-do-it/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:22Z",
+    "sha256": "12c2556587dc2a1baefb8d705b7b89c58d442ebebbeaa5c1f0e97927480e408b"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "catalogue",
+    "url": "https://hentaixcomic.com/?m_orderby=latest",
+    "finalUrl": "https://hentaixcomic.com/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:23Z",
+    "sha256": "8cb52402e76c06e734f1f819030264701f503808e9964e9fbd551344fd9987a9"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "details",
+    "url": "https://hentaixcomic.com/manga/study-break/",
+    "finalUrl": "https://hentaixcomic.com/manga/study-break/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:23Z",
+    "sha256": "a2147753890cfaf715ab7a1daa258b208ea49cf2c664b8d933b83be8019056b3"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "chapters",
+    "url": "https://hentaixcomic.com/manga/study-break/ajax/chapters/",
+    "finalUrl": "https://hentaixcomic.com/manga/study-break/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:24Z",
+    "sha256": "43fd86593816dda38291d84c0880a2994b482c7dd4ca9d3e2c90f3590278aa2c"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "reader",
+    "url": "https://hentaixcomic.com/manga/study-break/oneshot/",
+    "finalUrl": "https://hentaixcomic.com/manga/study-break/oneshot/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:24Z",
+    "sha256": "55f3137e09b5bfc03edd32cf22b9f5b766d1869d385807d2104ab6035859324d"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "latest",
+    "url": "https://hentaixcomic.com/?m_orderby=latest",
+    "finalUrl": "https://hentaixcomic.com/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:25Z",
+    "sha256": "0544c4f6f4677dcf7a3cb597fb430813106ae994930d58790c9f09d5997a0287"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "search",
+    "url": "https://hentaixcomic.com/?s=Study",
+    "finalUrl": "https://hentaixcomic.com/?s=Study",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:26Z",
+    "sha256": "014ee324ad9f3587c4cdb56f5904a7f7ee8acc9bd675e7a3154089910c1aed54"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "operation": "expectations",
+    "expectedTitle": "Study Break",
+    "expectedChapters": 1,
+    "expectedPages": 12,
+    "firstChapter": "https://hentaixcomic.com/manga/study-break/oneshot/",
+    "sampleImage": {
+      "url": "https://hentaixcomic.com/wp-content/uploads/WP-manga/data/manga_6af8db41c5ac4/2a299a978b88550c070e5b1c24d9ca70/Study_Break_01.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 180480
+    }
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "catalogue",
+    "url": "https://hentaixyuri.com/?m_orderby=latest",
+    "finalUrl": "https://hentaixyuri.com/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:27Z",
+    "sha256": "c2dece7c592ff49cf84d6469388cc486c4d75af5c70644f2113b1b523a252246"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "details",
+    "url": "https://hentaixyuri.com/manga/deep-magenta/",
+    "finalUrl": "https://hentaixyuri.com/manga/deep-magenta/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:27Z",
+    "sha256": "8fb54060508bd34e2c3c101d8f8538c69f973ec6c509cb16fdfdc0de16ab7416"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "chapters",
+    "url": "https://hentaixyuri.com/manga/deep-magenta/ajax/chapters/",
+    "finalUrl": "https://hentaixyuri.com/manga/deep-magenta/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:27Z",
+    "sha256": "a636c38e99bbbc604c66b3bf9e8415e0546ccf6d09f7fa4d4e52b26e12c4774a"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "reader",
+    "url": "https://hentaixyuri.com/manga/deep-magenta/oneshot/",
+    "finalUrl": "https://hentaixyuri.com/manga/deep-magenta/oneshot/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:28Z",
+    "sha256": "2cc6428410bbb7d2ab748b3cce78d736f04170969539dcf2beb5fa50a22e9a6a"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "latest",
+    "url": "https://hentaixyuri.com/?m_orderby=latest",
+    "finalUrl": "https://hentaixyuri.com/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:28Z",
+    "sha256": "c2dece7c592ff49cf84d6469388cc486c4d75af5c70644f2113b1b523a252246"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "search",
+    "url": "https://hentaixyuri.com/?s=Deep",
+    "finalUrl": "https://hentaixyuri.com/?s=Deep",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:28Z",
+    "sha256": "9c04a6ade7e3b43ae1a48f1fc7551334d01bd4de59a0b1627cf1cef6e094dfdd"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "operation": "expectations",
+    "expectedTitle": "Deep Magenta",
+    "expectedChapters": 1,
+    "expectedPages": 34,
+    "firstChapter": "https://hentaixyuri.com/manga/deep-magenta/oneshot/",
+    "sampleImage": {
+      "url": "https://hentaixyuri.com/wp-content/uploads/WP-manga/data/manga_6b0879f482eb1/2571b08e8b4693d23da8b12d83590d30/01_001.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 169103
+    }
+  },
+  {
+    "sourceId": "hotcabaretscan",
+    "operation": "catalogue",
+    "url": "https://hotcabaretscan.com/manga/",
+    "finalUrl": "https://hotcabaretscan.com/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:29Z",
+    "sha256": "0513f7dcd20ce901f1887bce39c5108841c09a733ccb5b2ede0d51f72607edd0"
+  },
+  {
+    "sourceId": "hotcabaretscan",
+    "operation": "details",
+    "url": "https://hotcabaretscan.com/manga/an-ode-to-youth/",
+    "finalUrl": "https://hotcabaretscan.com/manga/an-ode-to-youth/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:29Z",
+    "sha256": "50fbb576fce202af54c5c826d6f4324a9ec15cdd639002072b5d71353a3a4e54"
+  },
+  {
+    "sourceId": "hotcabaretscan",
+    "operation": "reader",
+    "url": "https://hotcabaretscan.com/manga/an-ode-to-youth/1a-temporada/capitulo-29/",
+    "finalUrl": "https://hotcabaretscan.com/manga/an-ode-to-youth/1a-temporada/capitulo-29/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:29Z",
+    "sha256": "c549f0cc8e156944a5a4d7076cfe208d0bfb439dac1991ef88dd88696f71015b"
+  },
+  {
+    "sourceId": "hotcabaretscan",
+    "operation": "latest",
+    "url": "https://hotcabaretscan.com/manga/?m_orderby=latest",
+    "finalUrl": "https://hotcabaretscan.com/manga/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:31Z",
+    "sha256": "9d861dd4fadd434d997202a4e6c436038f6ee5e7ae97b0eff9e7256e3da970e3"
+  },
+  {
+    "sourceId": "hotcabaretscan",
+    "operation": "search",
+    "url": "https://hotcabaretscan.com/?s=An",
+    "finalUrl": "https://hotcabaretscan.com/?s=An",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:31Z",
+    "sha256": "77623d5a3c2e4ef4109d3709386a26d684d6d78eb4f11add1c7a99a11610e4ed"
+  },
+  {
+    "sourceId": "hotcabaretscan",
+    "operation": "expectations",
+    "expectedTitle": "An Ode To Youth",
+    "expectedChapters": 29,
+    "expectedPages": 23,
+    "firstChapter": "https://hotcabaretscan.com/manga/an-ode-to-youth/1a-temporada/capitulo-29/",
+    "sampleImage": {
+      "url": "http://hotcabaretscan.com/wp-content/uploads/WP-manga/data/manga_65abdf966bed1/31540e8cb63522aeb7cface875e81562/Capa-An-Ode-(2).jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 147527
+    }
+  },
+  {
+    "sourceId": "kuroimanga",
+    "operation": "catalogue",
+    "url": "https://www.kuroimanga.com/manga/",
+    "finalUrl": "https://www.kuroimanga.com/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:33Z",
+    "sha256": "24cf7fe4410c40286eca282c4e6aa2a42b8462cb95bb2a6596281cb4bad6d08f"
+  },
+  {
+    "sourceId": "kuroimanga",
+    "operation": "details",
+    "url": "https://www.kuroimanga.com/manga/himokuzu-hana-kun-wa-shinitagari/",
+    "finalUrl": "https://www.kuroimanga.com/manga/himokuzu-hana-kun-wa-shinitagari/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:35Z",
+    "sha256": "3023f928d8862b8c4013d08d3c46b4e07d63280420b6596c73d1061d78e31e74"
+  },
+  {
+    "sourceId": "kuroimanga",
+    "operation": "reader",
+    "url": "https://www.kuroimanga.com/manga/himokuzu-hana-kun-wa-shinitagari/cilt-2/bolum-6/",
+    "finalUrl": "https://www.kuroimanga.com/manga/himokuzu-hana-kun-wa-shinitagari/cilt-2/bolum-6/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:36Z",
+    "sha256": "d72d28a63a85d772fdda5d702f23ef93e281e4d7506817fb9fc725fd7ddc72a5"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "catalogue",
+    "url": "https://lilymanga.net/gl/?m_orderby=latest",
+    "finalUrl": "https://lilymanga.net/gl-manga-recently-update/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:37Z",
+    "sha256": "84006fef6af2bbb83dcf7226a2fefe7470e5265b4189bc98014f8ec3eee0ca23"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "details",
+    "url": "https://lilymanga.net/comic/the-best-ending-in-the-world/",
+    "finalUrl": "https://lilymanga.net/comic/the-best-ending-in-the-world/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:37Z",
+    "sha256": "6c511443fc23da8d92dd9057863f73402889ea7d8e9fb82f4f484e17e7a608ec"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "chapters",
+    "url": "https://lilymanga.net/comic/the-best-ending-in-the-world/ajax/chapters/",
+    "finalUrl": "https://lilymanga.net/comic/the-best-ending-in-the-world/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:38Z",
+    "sha256": "44fe891c12cb6bae5d77e4cb5d0b6b467b4bb475fa55cecdf7ffc526de9ef534"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "reader",
+    "url": "https://lilymanga.net/comic/the-best-ending-in-the-world/chapter-08/",
+    "finalUrl": "https://lilymanga.net/comic/the-best-ending-in-the-world/chapter-08/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:39Z",
+    "sha256": "8f6e9f43f4dce37d008e08923fbadd78fc68d635203020ae73bcc453b77d343a"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "latest",
+    "url": "https://lilymanga.net/gl/?m_orderby=latest",
+    "finalUrl": "https://lilymanga.net/gl-manga-recently-update/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:40Z",
+    "sha256": "0673d73f6c52571e571cd521d5409a4aa3a8a765bfd29e59e525087767c8f88e"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "search",
+    "url": "https://lilymanga.net/?s=The",
+    "finalUrl": "https://lilymanga.net/?s=The",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:40Z",
+    "sha256": "e190d5ba73b42f640f13c9624ef1fde27063dbce7616981a1015268fe6badd4b"
+  },
+  {
+    "sourceId": "lilymanga",
+    "operation": "expectations",
+    "expectedTitle": "The Best Ending in the World",
+    "expectedChapters": 9,
+    "expectedPages": 31,
+    "firstChapter": "https://lilymanga.net/comic/the-best-ending-in-the-world/chapter-08/",
+    "sampleImage": {
+      "url": "https://lilymanga.net/wp-content/uploads/WP-manga/data/manga_638025405b656/1226ed4183a7e3e61cca5956a62b18f7/001.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 532648
+    }
+  },
+  {
+    "sourceId": "manga18free",
+    "operation": "catalogue",
+    "url": "https://manga18free.com/manga/",
+    "finalUrl": "https://manga18free.com/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:41Z",
+    "sha256": "79785c08ac3f6c3747e6c180eebf1d27596daa206f1ebe4d9304754ca35549fc"
+  },
+  {
+    "sourceId": "manga18free",
+    "operation": "details",
+    "url": "https://manga18free.com/manga/switch-on/",
+    "finalUrl": "https://manga18free.com/manga/switch-on/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:42Z",
+    "sha256": "ae23915bac37edaf96909e5e70ada05e6166c95e8647e38d107193c3fd6098be"
+  },
+  {
+    "sourceId": "manga18x",
+    "operation": "catalogue",
+    "url": "https://manga18x.net/manga",
+    "finalUrl": "https://manga18x.net/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:43Z",
+    "sha256": "febcd3cbc30139fc0c15cf8ec55900b2ec82cbe1709dbf67fd8a1d1785dc101b"
+  },
+  {
+    "sourceId": "manga18x",
+    "operation": "details",
+    "url": "https://manga18x.net/manga/its-a-lie-but-its-okay/",
+    "finalUrl": "https://manga18x.net/manga/its-a-lie-but-its-okay/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:44Z",
+    "sha256": "9db3359dc23ff95048da8cd5f91e9fa9a44a67b68418eb585474087894e9cd30"
+  },
+  {
+    "sourceId": "manga18x",
+    "operation": "chapters",
+    "url": "https://manga18x.net/manga/its-a-lie-but-its-okay/ajax/chapters/",
+    "finalUrl": "https://manga18x.net/manga/its-a-lie-but-its-okay/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:44Z",
+    "sha256": "6798135fd5b6d362d5fdb677af89891f9f312d62f26949b1624fafa0223ef148"
+  },
+  {
+    "sourceId": "manga18x",
+    "operation": "reader",
+    "url": "https://manga18x.net/manga/its-a-lie-but-its-okay/chapter-5-raw/",
+    "finalUrl": "https://manga18x.net/manga/its-a-lie-but-its-okay/chapter-5-raw/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:45Z",
+    "sha256": "f21cdf981d75cdb6fffd955f4b04131a5aa5fa7be8ed4bbf0f763f8f3fb98065"
+  },
+  {
+    "sourceId": "mangadass",
+    "operation": "catalogue",
+    "url": "https://mangadass.com/manga",
+    "finalUrl": "https://mangadass.com/manga",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:47Z",
+    "sha256": "93ec93d1f73ddd7480bc148f427f6b6f0dba96048060350200c2c3962ad2bb18"
+  },
+  {
+    "sourceId": "mangadass",
+    "operation": "details",
+    "url": "https://mangadass.com/manga/sweet-ruin-uncensored",
+    "finalUrl": "https://mangadass.com/manga/sweet-ruin-uncensored",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:47Z",
+    "sha256": "e5b1120cf9f15037dfbe50a910d23787fd4fdc79811ecc23532b1285df1e3415"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "operation": "catalogue",
+    "url": "https://mangaforfree.com/manga/?m_orderby=views",
+    "finalUrl": "https://mangaforfree.com/manga/?m_orderby=views",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:49Z",
+    "sha256": "46c58315709d2336fb7e6408628d7925999654d33ad6462f98452efd29ba2c55"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "operation": "details",
+    "url": "https://mangaforfree.com/manga/secret-class-41/",
+    "finalUrl": "https://mangaforfree.com/manga/secret-class-41/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:49Z",
+    "sha256": "36ad2866501356ae2f25744d843619c59f880c037e86538dcbda6c7c0c092e1c"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "operation": "chapters",
+    "url": "https://mangaforfree.com/manga/secret-class-41/ajax/chapters/",
+    "finalUrl": "https://mangaforfree.com/manga/secret-class-41/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:50Z",
+    "sha256": "2745cb8213eb569a70cab7d33cac709224c8a674b349afa26605cbf6a74d00eb"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "operation": "reader",
+    "url": "https://mangaforfree.com/manga/secret-class-41/chapter-325-raw/",
+    "finalUrl": "https://mangaforfree.com/manga/secret-class-41/chapter-325-raw/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:51Z",
+    "sha256": "806b084f01a36eaaef12533444dbd804903a2d00f21efca30bf00bc73eeb2f6b"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "operation": "search",
+    "url": "https://mangaforfree.com/?s=Secret",
+    "finalUrl": "https://mangaforfree.com/?s=Secret",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:52Z",
+    "sha256": "53bb21dc46e43c085a12c8eba9b77a0dffc291d3302f9d1cc5458d22b165c527"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "operation": "expectations",
+    "expectedTitle": "Secret Class",
+    "expectedChapters": 352,
+    "expectedPages": 83,
+    "firstChapter": "https://mangaforfree.com/manga/secret-class-41/chapter-325-raw/",
+    "sampleImage": {
+      "url": "https://mangaforfree.com/wp-content/uploads/WP-manga/data/manga_6b068b46c878d/d07ea3619fd1c73e758805896931d401/000.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 125384
+    }
+  },
+  {
+    "sourceId": "mangaforfreefactorymultilanguage",
+    "operation": "catalogue",
+    "url": "https://mangaforfree.net/manga/",
+    "finalUrl": "https://mangaforfree.net/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:54Z",
+    "sha256": "68f2c988c506fa0338f9222ed4bdfcdf3c45b79fb46a15388ec37b9887ac0de9"
+  },
+  {
+    "sourceId": "mangaforfreefactorymultilanguage",
+    "operation": "details",
+    "url": "https://mangaforfree.net/manga/mom-and-daughters-rural-return/",
+    "finalUrl": "https://mangaforfree.net/manga/mom-and-daughters-rural-return/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:54Z",
+    "sha256": "7fbb5861f732e7bdd73c46942dcf20e31260d5d5e810839b5d52d7d3d984a461"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "catalogue",
+    "url": "https://mangagg.com/comic/?m_orderby=latest",
+    "finalUrl": "https://mangagg.com/comic/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:55Z",
+    "sha256": "df90f46047f7fa9b9c24a828e7b946b1931f64b9b55ed48df3183ab9b7a2046f"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "details",
+    "url": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/",
+    "finalUrl": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:56Z",
+    "sha256": "32f716e15ece3c3ece038635b7dc1fd92bc5f03a489f76011224086d37c07e08"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "chapters",
+    "url": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/ajax/chapters/",
+    "finalUrl": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:57Z",
+    "sha256": "f29053231fa6a96342de356f5c9afebdac9d2152ea70ba4752498e9364a3e2c9"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "reader",
+    "url": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/chapter-199/",
+    "finalUrl": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/chapter-199/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:57Z",
+    "sha256": "ef3af463b9dec3adc09d72e295f5b62be4e7e050f9966b8ec61dbebdf4d48035"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "latest",
+    "url": "https://mangagg.com/comic/?m_orderby=latest",
+    "finalUrl": "https://mangagg.com/comic/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:31:58Z",
+    "sha256": "1febad55fd3b977f22a20919817d91ab08726a0a07e58daefb368b715d5abbce"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "search",
+    "url": "https://mangagg.com/?s=The",
+    "finalUrl": "https://mangagg.com/?s=The",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:00Z",
+    "sha256": "44b0a135be5d745c6ad97085427f9256330dbe00902c514ecb346c2bf36f0945"
+  },
+  {
+    "sourceId": "mangagg",
+    "operation": "expectations",
+    "expectedTitle": "The Start of a Stunning and Feisty Master: A System with Ten Pounds of Rebellion",
+    "expectedChapters": 24,
+    "expectedPages": 55,
+    "firstChapter": "https://mangagg.com/comic/the-start-of-a-stunning-and-feisty-master-a-system-with-ten-pounds-of-rebellion/chapter-199/",
+    "sampleImage": {
+      "url": "https://s4.mangagg.com/manga_b6c922dce4aa04629f1a632349fcba94/chapter_204/ch_204_1.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 143450
+    }
+  },
+  {
+    "sourceId": "mangalek",
+    "operation": "catalogue",
+    "url": "https://mangalik.net/manga/",
+    "finalUrl": "https://mangalik.net/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:00Z",
+    "sha256": "84415156abdfe15d5483a81c110d4ccec6c8d5f24654c316d39d45ae89c53c34"
+  },
+  {
+    "sourceId": "mangalek",
+    "operation": "details",
+    "url": "https://mangalik.net/manga/the-villain-familys-strongest-butler/",
+    "finalUrl": "https://mangalik.net/manga/the-villain-familys-strongest-butler/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:01Z",
+    "sha256": "8ed369c3bd7e96aac4cd68800c90c933248328f086a8871e5758bb66ae719502"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "catalogue",
+    "url": "https://mangaowl.io/manga-list/?m_orderby=latest",
+    "finalUrl": "https://mangaowl.io/manga-list/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:10Z",
+    "sha256": "83f536e8e1d82ae0290888003198aab31e2ea6db68f43b5882fde30328e310f8"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "details",
+    "url": "https://mangaowl.io/read-1/lf4rz81wv64x/",
+    "finalUrl": "https://mangaowl.io/read-1/lf4rz81wv64x/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:14Z",
+    "sha256": "80b380703308864d81e6bd9299284f91915f6c6c6965f07fbcf3a87e13f90ee0"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "chapters",
+    "url": "https://mangaowl.io/read-1/lf4rz81wv64x/ajax/chapters/",
+    "finalUrl": "https://mangaowl.io/read-1/lf4rz81wv64x/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:15Z",
+    "sha256": "df653bb7391669705ee1106670813d7dae4d86f24d72d7e84b8874896ff9f2d8"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "reader",
+    "url": "https://mangaowl.io/read-1/lf4rz81wv64x/dont-mess-with-the-puppy-chapter-84-5-warning-18/",
+    "finalUrl": "https://mangaowl.io/read-1/lf4rz81wv64x/dont-mess-with-the-puppy-chapter-84-5-warning-18/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:18Z",
+    "sha256": "a134258830d0f2901ef396cbafd121716a8f2791d8ee9c056198aea21b8954f8"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "latest",
+    "url": "https://mangaowl.io/manga-list/?m_orderby=latest",
+    "finalUrl": "https://mangaowl.io/manga-list/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:24Z",
+    "sha256": "10737c3b4744c3f52af4c9e3d02610e90ce9625a3e1fd2774f4746680591501d"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "search",
+    "url": "https://mangaowl.io/?s=Don%E2%80%99t",
+    "finalUrl": "https://mangaowl.io/?s=Don%E2%80%99t",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:32Z",
+    "sha256": "a99dca9523216ab9beada993103e698bcdb7bf40042cd601468b3e2e69874734"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "operation": "expectations",
+    "expectedTitle": "Don\u2019t Mess With the Puppy!",
+    "expectedChapters": 15,
+    "expectedPages": 15,
+    "firstChapter": "https://mangaowl.io/read-1/lf4rz81wv64x/dont-mess-with-the-puppy-chapter-84-5-warning-18/",
+    "sampleImage": {
+      "url": "https://mangaowl.io/wp-content/uploads/WP-manga/data/manga_6b09da1a38cb6/dont-mess-with-the-puppy-chapter-84-5-warning-18/001.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 85061
+    }
+  },
+  {
+    "sourceId": "mangawow",
+    "operation": "catalogue",
+    "url": "https://mangawow.org/manga/",
+    "finalUrl": "https://mangawow.org/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:33Z",
+    "sha256": "eb71ff919d19dc8f1955d5a3eed27caeb1171ddb0b42c163cb954fd921d7bba0"
+  },
+  {
+    "sourceId": "mangawow",
+    "operation": "details",
+    "url": "https://mangawow.org/manga/my-wife-is-a-demon-queen/",
+    "finalUrl": "https://mangawow.org/manga/my-wife-is-a-demon-queen/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:34Z",
+    "sha256": "1de81d148673f618e04dad27d88f39644fb7d25416f3b5e62e1de940ac893fca"
+  },
+  {
+    "sourceId": "mangawow",
+    "operation": "reader",
+    "url": "https://mangawow.org/manga/my-wife-is-a-demon-queen/bolum-460/",
+    "finalUrl": "https://mangawow.org/manga/my-wife-is-a-demon-queen/bolum-460/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:35Z",
+    "sha256": "5d651ce6b3be19a6ec713d178dbe3c9ff2c46f3e48690e40c3000a557a561ca9"
+  },
+  {
+    "sourceId": "mangawow",
+    "operation": "latest",
+    "url": "https://mangawow.org/manga/?m_orderby=latest",
+    "finalUrl": "https://mangawow.org/manga/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:37Z",
+    "sha256": "cb282422af1670e523a7dee6720c5452ff32227396a74dd10ead445f1e262d49"
+  },
+  {
+    "sourceId": "mangawow",
+    "operation": "search",
+    "url": "https://mangawow.org/?s=My",
+    "finalUrl": "https://mangawow.org/?s=My",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:38Z",
+    "sha256": "5f25223ecac2c2da1821774e13336ebc49fda6b8b1ec7fd178de14f8cbbbb5a2"
+  },
+  {
+    "sourceId": "mangawow",
+    "operation": "expectations",
+    "expectedTitle": "My Wife is a Demon Queen",
+    "expectedChapters": 460,
+    "expectedPages": 14,
+    "firstChapter": "https://mangawow.org/manga/my-wife-is-a-demon-queen/bolum-460/",
+    "sampleImage": {
+      "url": "https://c.mng1.lol/wow/blm/manga_5ed29986d721f/4b21e083a1af42c144fae2e60337ccb6/00000.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 353812
+    }
+  },
+  {
+    "sourceId": "niverafansub",
+    "operation": "catalogue",
+    "url": "https://niverafansub.org/manga/",
+    "finalUrl": "https://niverafansub.org/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:39Z",
+    "sha256": "cad5f370e9d22e1664745989e9817ced3c4e888104d2187fd006f3cba52fe2fa"
+  },
+  {
+    "sourceId": "niverafansub",
+    "operation": "details",
+    "url": "https://niverafansub.org/manga/boyfriends/",
+    "finalUrl": "https://niverafansub.org/manga/boyfriends/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:39Z",
+    "sha256": "94814fd001654d4da277658cfa3b996d789fa3f1c3c36e96cab9b292a256513f"
+  },
+  {
+    "sourceId": "nocturnesummer",
+    "operation": "catalogue",
+    "url": "https://nocfsb.com/manga/",
+    "finalUrl": "https://nocfsb.com/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:40Z",
+    "sha256": "43cc07d615c2dcfd7f07e950881605b063f55f615b66c73ab75e320cdf47705a"
+  },
+  {
+    "sourceId": "nocturnesummer",
+    "operation": "details",
+    "url": "https://nocfsb.com/manga/a-pequena-bela-policial-de-hong-kong-herda-o-jovem-herdeiro-do-magnata/",
+    "finalUrl": "https://nocfsb.com/manga/a-pequena-bela-policial-de-hong-kong-herda-o-jovem-herdeiro-do-magnata/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:40Z",
+    "sha256": "1290ed9280c1f3b1181485ee9d04a1eac9af328cca1b37e08a4ad18919a08f9f"
+  },
+  {
+    "sourceId": "nocturnesummer",
+    "operation": "reader",
+    "url": "https://nocfsb.com/manga/a-pequena-bela-policial-de-hong-kong-herda-o-jovem-herdeiro-do-magnata/capitulo-57/",
+    "finalUrl": "https://nocfsb.com/manga/a-pequena-bela-policial-de-hong-kong-herda-o-jovem-herdeiro-do-magnata/capitulo-57/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:41Z",
+    "sha256": "c2964100e72971b2bcfd3efef4453817bcde9ce0bc08147fb9879133e2e21659"
+  },
+  {
+    "sourceId": "ragnarokscanlation",
+    "operation": "catalogue",
+    "url": "https://ragnarokscanlation.org/manga/",
+    "finalUrl": "https://ragnarokscanlation.org/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:42Z",
+    "sha256": "256732fe5b97fdf5f828fc7dbfc1bfa736289ed06c497c7afe9fcd7a6f79ffb3"
+  },
+  {
+    "sourceId": "ragnarokscanlation",
+    "operation": "details",
+    "url": "https://ragnarokscanlation.org/series/one-piece/",
+    "finalUrl": "https://ragnarokscanlation.org/series/one-piece/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:42Z",
+    "sha256": "aa96c2dda6598d102af2205ac35d78d373276b346e2a991f62edac5bedc36e07"
+  },
+  {
+    "sourceId": "ragnarokscanlation",
+    "operation": "chapters",
+    "url": "https://ragnarokscanlation.org/series/one-piece/ajax/chapters/",
+    "finalUrl": "https://ragnarokscanlation.org/series/one-piece/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:43Z",
+    "sha256": "542ba343dc0f79d1dc88cbe33770ed5ff7a85d0ab42396468c439f143047ed84"
+  },
+  {
+    "sourceId": "ragnarokscanlation",
+    "operation": "reader",
+    "url": "https://ragnarokscanlation.org/series/one-piece/chapter-1200/",
+    "finalUrl": "https://ragnarokscanlation.org/series/one-piece/chapter-1200/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:43Z",
+    "sha256": "b19716cf4b131b0af6b89985ef0d18beed3df3898569b8735a54684018377de3"
+  },
+  {
+    "sourceId": "sleepytranslations",
+    "operation": "catalogue",
+    "url": "https://sleepytranslations.com/series/",
+    "finalUrl": "https://sleepytranslations.com/series/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:45Z",
+    "sha256": "f338450832cbfb12720dbacb2665820327d86350911a9dc489dfdba48c3550fe"
+  },
+  {
+    "sourceId": "sleepytranslations",
+    "operation": "details",
+    "url": "https://sleepytranslations.com/series/retired-villainess-transmigrates-into-a-cannon-fodder/",
+    "finalUrl": "https://sleepytranslations.com/series/retired-villainess-transmigrates-into-a-cannon-fodder/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:47Z",
+    "sha256": "0c31c049ea7932e8f5c5753a1fedfb54efddd294778df8a6b1485aab639904bb"
+  },
+  {
+    "sourceId": "toonizy",
+    "operation": "catalogue",
+    "url": "https://toonizy.com/?m_orderby=latest",
+    "finalUrl": "https://toonizy.com/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:52Z",
+    "sha256": "0585e850c015971a742adba41e64dc2886f710fdc8c80da9fa818d11918f2657"
+  },
+  {
+    "sourceId": "toonizy",
+    "operation": "details",
+    "url": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/",
+    "finalUrl": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:54Z",
+    "sha256": "fd5f2b37b947a926f888fef187f0cecb12bf8c1f6434215c77912564a25344de"
+  },
+  {
+    "sourceId": "toonizy",
+    "operation": "chapters",
+    "url": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/ajax/chapters/",
+    "finalUrl": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:56Z",
+    "sha256": "4e4b39d0e02c43f821602f690d1a74f0938bb01640c37dc124f94fe53dd6e675"
+  },
+  {
+    "sourceId": "toonizy",
+    "operation": "reader",
+    "url": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/00/p2630-ch-094/",
+    "finalUrl": "https://toonizy.com/webtoon/stuck-living-with-my-in-laws/00/p2630-ch-094/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:32:59Z",
+    "sha256": "232f030418ebaa8fa0ea802a62e589d71dcc9ceb8519f62fee62c1529c3a2dc8"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "catalogue",
+    "url": "https://topcomicporno.com/manga/",
+    "finalUrl": "https://topcomicporno.com/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:00Z",
+    "sha256": "8f1c081377c2c4f0528d2f09ad29957f0d95497ce175f116b691176fada4dcf9"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "details",
+    "url": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/",
+    "finalUrl": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:00Z",
+    "sha256": "5392813155f79fa61116e4b49867d4fa90e027e14b76c5593da1f0e4f1e6752d"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "chapters",
+    "url": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/ajax/chapters/",
+    "finalUrl": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:01Z",
+    "sha256": "e37eebfec9ff7bd7442616dd7a37f250e8b33400afa4ff3f57513bedb81d293b"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "reader",
+    "url": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/capitulo-30/",
+    "finalUrl": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/capitulo-30/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:02Z",
+    "sha256": "256b74dc10fb93c13779c7eef4c50bb6254ed4f45025f47bb72c2797e931d656"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "latest",
+    "url": "https://topcomicporno.com/manga/?m_orderby=latest",
+    "finalUrl": "https://topcomicporno.com/manga/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:04Z",
+    "sha256": "2cda8e0f10ecd7507c84fabc5a5a921603fe1df044b31fffb6435375b54e6279"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "search",
+    "url": "https://topcomicporno.com/?s=%C2%BFque",
+    "finalUrl": "https://topcomicporno.com",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:05Z",
+    "sha256": "344cdab13321018c6782a80dcfd7252a7def7ec476d051aaebcf6abdb1597d54"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "operation": "expectations",
+    "expectedTitle": "\u00bfque puedo hacer si estoy en un isla al juego del fap?",
+    "expectedChapters": 30,
+    "expectedPages": 33,
+    "firstChapter": "https://topcomicporno.com/manga/que-puedo-hacer-si-estoy-en-un-isla-al-juego-del-fap/capitulo-30/",
+    "sampleImage": {
+      "url": "https://TopComicPorno2.b-cdn.net/manga_6262bb80c3c74/69817c64338dff3a8177f9acf0273229/001.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 221122
+    }
+  },
+  {
+    "sourceId": "topmanhuanet",
+    "operation": "catalogue",
+    "url": "https://topmanhua.net/manga",
+    "finalUrl": "https://topmanhua.net/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:06Z",
+    "sha256": "3e6f60b2be46fa5b66ee87cc04bb58b563ab404db372081d0388766bc62c6d1e"
+  },
+  {
+    "sourceId": "topmanhuanet",
+    "operation": "details",
+    "url": "https://topmanhua.net/manga/the-shepherd-wizard/",
+    "finalUrl": "https://topmanhua.net/manga/the-shepherd-wizard/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:06Z",
+    "sha256": "cb4edd53a224c5467af51888280e08a7d7023dda369a68cfd53cbb4a6fec1037"
+  },
+  {
+    "sourceId": "topmanhuanet",
+    "operation": "chapters",
+    "url": "https://topmanhua.net/manga/the-shepherd-wizard/ajax/chapters/",
+    "finalUrl": "https://topmanhua.net/manga/the-shepherd-wizard/ajax/chapters/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:07Z",
+    "sha256": "f610bf3751546170d7c87e817ab134d02befb346032076edca0cb107ed3bc039"
+  },
+  {
+    "sourceId": "topmanhuanet",
+    "operation": "reader",
+    "url": "https://topmanhua.net/manga/the-shepherd-wizard/chapter-11/",
+    "finalUrl": "https://topmanhua.net/manga/the-shepherd-wizard/chapter-11/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:08Z",
+    "sha256": "307659f96f7e8fecdbab373819e0fd36f1b6aa6809d1188f412f285b6a42d0e3"
+  },
+  {
+    "sourceId": "webtoontr",
+    "operation": "catalogue",
+    "url": "https://webtoontr.net/manga/",
+    "finalUrl": "https://webtoontr.net/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:10Z",
+    "sha256": "77f26ef4d65d28b58092d24fef864af21a4f9a933853956fd87652c3ddf67c3d"
+  },
+  {
+    "sourceId": "webtoontr",
+    "operation": "details",
+    "url": "https://webtoontr.net/webtoon/revelation-of-youth/",
+    "finalUrl": "https://webtoontr.net/webtoon/revelation-of-youth/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:11Z",
+    "sha256": "0511a2c7ea0349c908248f7040ebd5a407ed6fdba783ee87c91d14a11b378cd6"
+  },
+  {
+    "sourceId": "webtoontr",
+    "operation": "reader",
+    "url": "https://webtoontr.net/webtoon/revelation-of-youth/bolum-115/",
+    "finalUrl": "https://webtoontr.net/webtoon/revelation-of-youth/bolum-115/",
+    "status": 404,
+    "checkedAt": "2026-11-28T03:33:12Z",
+    "sha256": "7e7b316dac87e59bc1cec124f75d950bcc125d886501bcded699d8e7cb998dfb"
+  },
+  {
+    "sourceId": "zinmanga",
+    "operation": "catalogue",
+    "url": "https://mangazin.org/manga",
+    "finalUrl": "https://mangazin.org/manga/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:14Z",
+    "sha256": "7a322c8a97da7d2b26e48b6bfa37ef7c91eaa090579507c3fd334be6a7f893b4"
+  },
+  {
+    "sourceId": "zinmanga",
+    "operation": "details",
+    "url": "https://mangazin.org/manga/the-knight-of-balance/",
+    "finalUrl": "https://mangazin.org/manga/the-knight-of-balance/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:15Z",
+    "sha256": "8d34efcd36f1bf82736b5842828b94b0e90a9bee6aa90a2d0aa9f6d4c3957863"
+  },
+  {
+    "sourceId": "zinmanga",
+    "operation": "reader",
+    "url": "https://mangazin.org/manga/the-knight-of-balance/chapter-22/",
+    "finalUrl": "https://mangazin.org/manga/the-knight-of-balance/chapter-22/",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:16Z",
+    "sha256": "00b94f3c7476c5e98bbd002c19fd6478f1aa9106086f1e8db70a75be353c8569"
+  },
+  {
+    "sourceId": "zinmanga",
+    "operation": "latest",
+    "url": "https://mangazin.org/manga/?m_orderby=latest",
+    "finalUrl": "https://mangazin.org/manga/?m_orderby=latest",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:17Z",
+    "sha256": "595c02159161e30761dbb50d1edd49dc54922fd327d37244c341eadcb161b8df"
+  },
+  {
+    "sourceId": "zinmanga",
+    "operation": "search",
+    "url": "https://mangazin.org/?s=The",
+    "finalUrl": "https://mangazin.org/?s=The",
+    "status": 200,
+    "checkedAt": "2026-11-28T03:33:18Z",
+    "sha256": "bf6b85703f86e433530d6eeb20f034006f149420beb95d6c5b73a48e2df0a34d"
+  },
+  {
+    "sourceId": "zinmanga",
+    "operation": "expectations",
+    "expectedTitle": "The Knight of Balance",
+    "expectedChapters": 22,
+    "expectedPages": 118,
+    "firstChapter": "https://mangazin.org/manga/the-knight-of-balance/chapter-22/",
+    "sampleImage": {
+      "url": "https://s3.manhuatop.org/manga_a6cc10be12c1063d2a6dca7452504c5d/v2/chapter-22/ch-22-img-1.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 157340
+    }
+  }
+]

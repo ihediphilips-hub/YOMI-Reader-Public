@@ -1,0 +1,1 @@
+adb devices: List of devices attached; no device/emulator entries. Instrumentation and actual screen capture not executed.

@@ -1,0 +1,19 @@
+// Android library module: local SQLite persistence (favourites, history,
+// progress, bookmarks, sources, downloads). Framework SQLite only.
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.kage.reader.database'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 23
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

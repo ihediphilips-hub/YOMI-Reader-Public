@@ -1,0 +1,148 @@
+name: Verify and build Yomi
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Independent jobs: build failures cannot suppress validation, or vice versa.
+# No continue-on-error, task exclusions, or automatic cancellation.
+jobs:
+  validation:
+    name: Required source and engine validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK 35
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Source regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          chmod +x gradlew
+          ./gradlew --no-daemon --console=plain :source-engine:check 2>&1 | tee ci-logs/source-validation.log
+      - name: Parser and processor checks
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          ./gradlew --no-daemon --console=plain :yomi-parsers:check :yomi-parser-processor:check 2>&1 | tee ci-logs/parser-validation.log
+      - name: Actual engine and metadata regressions
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          ./gradlew --no-daemon --console=plain :yomi-engine:check 2>&1 | tee ci-logs/engine-validation.log
+      - name: Upload validation diagnostics even on failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yomi-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ci-logs/
+            source-engine/build/reports/
+            source-engine/build/test-results/
+            yomi-engine/build/selftest/*.json
+            yomi-engine/build/metadata-selftest/source-map.json
+            yomi-engine/build/reports/
+            yomi-engine/build/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  build:
+    name: Required Android compilation and APK assembly
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK 35
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Configure stable Yomi APK signing
+        env:
+          YOMI_KEYSTORE_BASE64: ${{ secrets.YOMI_KEYSTORE_BASE64 }}
+          YOMI_KEYSTORE_PASSWORD: ${{ secrets.YOMI_KEYSTORE_PASSWORD }}
+          YOMI_KEY_ALIAS: ${{ secrets.YOMI_KEY_ALIAS }}
+          YOMI_KEY_PASSWORD: ${{ secrets.YOMI_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${YOMI_KEYSTORE_BASE64:-}" ]; then
+            echo "::warning::Stable signing is not configured. This APK uses the runner's temporary debug certificate and cannot be guaranteed to update an existing installation."
+            exit 0
+          fi
+          printf '%s' "$YOMI_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/yomi-signing.jks"
+
+          # Validate the store password and alias without printing any secret.
+          if ! keytool -list -keystore "$RUNNER_TEMP/yomi-signing.jks" -storepass "$YOMI_KEYSTORE_PASSWORD" -alias "$YOMI_KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::The keystore password or key alias is incorrect, or the uploaded keystore is invalid."
+            exit 1
+          fi
+
+          # Validate the private-key password by signing a disposable test JAR.
+          mkdir -p "$RUNNER_TEMP/yomi-signing-check"
+          printf 'Yomi signing check\n' > "$RUNNER_TEMP/yomi-signing-check/check.txt"
+          jar --create --file "$RUNNER_TEMP/yomi-signing-check/unsigned.jar" -C "$RUNNER_TEMP/yomi-signing-check" check.txt
+          if ! jarsigner -keystore "$RUNNER_TEMP/yomi-signing.jks" -storepass "$YOMI_KEYSTORE_PASSWORD" -keypass "$YOMI_KEY_PASSWORD" -signedjar "$RUNNER_TEMP/yomi-signing-check/signed.jar" "$RUNNER_TEMP/yomi-signing-check/unsigned.jar" "$YOMI_KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::The private-key password is incorrect. Check YOMI_KEY_PASSWORD."
+            exit 1
+          fi
+          echo "Stable Yomi signing credentials validated."
+
+          {
+            echo "YOMI_SIGNING_STORE_FILE=$RUNNER_TEMP/yomi-signing.jks"
+            echo "YOMI_SIGNING_STORE_PASSWORD=$YOMI_KEYSTORE_PASSWORD"
+            echo "YOMI_SIGNING_KEY_ALIAS=$YOMI_KEY_ALIAS"
+            echo "YOMI_SIGNING_KEY_PASSWORD=$YOMI_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+      - name: Assemble debug APK (includes Java and Kotlin compilation)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          chmod +x gradlew
+          ./gradlew --no-daemon --console=plain :app:assembleDebug 2>&1 | tee ci-logs/assemble-debug.log
+      - name: Compile and assemble existing Android device tests
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          ./gradlew --no-daemon --console=plain :app:assembleDebugAndroidTest 2>&1 | tee ci-logs/assemble-android-test.log
+      - name: Upload Android build diagnostics even on failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yomi-build-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ci-logs/
+            app/build/reports/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload debug APK only after successful build stages
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yomi-v0.6.3-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

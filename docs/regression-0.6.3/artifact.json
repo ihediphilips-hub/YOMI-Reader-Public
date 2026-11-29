@@ -1,0 +1,12 @@
+{
+  "apk": "artifacts/YOMI-v0.6.3-regression-debug.apk",
+  "bytes": 7183954,
+  "sha256": "e052934403d6d7294f4feb766d2ade2ff68652683394904f0f5146601b5d0f24",
+  "package": "com.kage.reader",
+  "versionName": "0.6.3",
+  "versionCode": 17,
+  "signatureVerified": true,
+  "deviceExecuted": false,
+  "hostedRunStatus": "PENDING_REPOSITORY_INACCESSIBLE",
+  "hostedArtifact": null
+}

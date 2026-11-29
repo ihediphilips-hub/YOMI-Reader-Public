@@ -1,0 +1,21 @@
+{
+  "sourceIdsPreserved": 300,
+  "sourceBaseUrlsPreserved": 300,
+  "databaseFilesCompared": 9,
+  "allDatabaseFilesByteIdentical": true,
+  "applicationId": "com.kage.reader",
+  "databaseSchemaVersion": 1,
+  "onDeviceUpgradeNotTested": true,
+  "browserAdditionComparedTo": "Previously delivered v0.4.0 source ZIP",
+  "browserAdditionSourceIdsPreserved": 300,
+  "browserAdditionSourceBaseUrlsPreserved": 300,
+  "browserAdditionDatabaseFilesCompared": 9,
+  "browserAdditionDatabaseByteIdentical": true,
+  "apkVersionCode": 6,
+  "sameCertificateAsPriorDeliveredDebugApk": true,
+  "apkVersionName": "0.4.1",
+  "currentCorrectionComparedTo": "Previously delivered v0.4.0 browser source ZIP",
+  "currentCorrectionIdsPreserved": 300,
+  "currentCorrectionBaseUrlsPreserved": 300,
+  "currentCorrectionDatabaseByteIdentical": true
+}

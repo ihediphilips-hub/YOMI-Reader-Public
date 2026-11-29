@@ -1,0 +1,1 @@
+PASS baseline preflight; PASS apply; PASS idempotent preflight; PASS upstream conflict refused without writes.

@@ -1,0 +1,130 @@
+package com.kage.reader;
+
+import android.app.Application;
+
+import com.kage.reader.core.Async;
+import com.kage.reader.core.BrowserSessions;
+import com.kage.reader.core.Connectors;
+import com.kage.reader.core.ImageLoader;
+import com.kage.reader.core.Prefs;
+import com.kage.reader.core.SourceConfig;
+import com.kage.reader.database.KageDatabase;
+import com.kage.reader.database.SourceRow;
+import com.kage.reader.sources.Capability;
+import com.kage.reader.sources.HttpClient;
+import com.kage.reader.sources.MangaSource;
+import com.kage.reader.sources.SourceInfo;
+import com.kage.reader.sources.SourceRegistry;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class KageApp extends Application {
+    private static KageApp instance;
+
+    private ExecutorService io;
+    private KageDatabase database;
+    private SourceRegistry registry;
+    private HttpClient http;
+    private BrowserSessions browserSessions;
+    private ImageLoader images;
+    private com.kage.reader.yomi.bridge.YomiEngine yomiEngine;
+    private Prefs prefs;
+    private final Map<String, Boolean> enabled = new ConcurrentHashMap<>();
+
+    public static KageApp get() {
+        return instance;
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        instance = this;
+        io = Executors.newFixedThreadPool(4);
+        http = new HttpClient();
+        images = new ImageLoader(http, getCacheDir());
+        prefs = new Prefs(this);
+        database = new KageDatabase(this);
+
+        registry = new SourceRegistry();
+        SourceConfig.load(this, registry);
+        Connectors.registerAll(registry, http);
+        yomiEngine = new com.kage.reader.yomi.bridge.YomiEngine(new java.io.File(getFilesDir(), "yomi-engine"), new com.kage.reader.core.YomiPlatformAndroid(this));
+        yomiEngine.register(registry);
+        images.setSourceImages(new com.kage.reader.core.YomiImages(yomiEngine));
+        browserSessions = new BrowserSessions(this, registry);
+        http.setWebsiteSession(browserSessions);
+        yomiEngine.getContext().setSession(browserSessions);
+        images.setWebsiteSession(browserSessions);
+
+        Async.io(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    List<SourceRow> rows = new ArrayList<>();
+                    for (SourceInfo i : registry.getInfos()) {
+                        rows.add(new SourceRow(i.id, i.name, i.baseUrl, i.language,
+                                capabilityCsv(i), i.connectorVersion));
+                    }
+                    database.syncSources(rows);
+                    enabled.putAll(database.getSourceEnabledMap());
+                } catch (RuntimeException ignored) {
+                    // pins stay off if storage is unavailable
+                }
+            }
+        });
+    }
+
+    private static String capabilityCsv(SourceInfo info) {
+        StringBuilder sb = new StringBuilder();
+        for (Capability c : info.capabilities) {
+            if (sb.length() > 0) sb.append(',');
+            sb.append(c.name());
+        }
+        return sb.toString();
+    }
+
+    public ExecutorService io() { return io; }
+    public KageDatabase db() { return database; }
+    public SourceRegistry registry() { return registry; }
+    public HttpClient http() { return http; }
+    public com.kage.reader.yomi.bridge.YomiEngine yomiEngine() { return yomiEngine; }
+    public BrowserSessions browserSessions() { return browserSessions; }
+    public ImageLoader images() { return images; }
+    public Prefs prefs() { return prefs; }
+
+    /** "Enabled" means pinned: included in global search and the feed. Off by default. */
+    public boolean isEnabled(String sourceId) {
+        Boolean b = enabled.get(sourceId);
+        return b != null && b;
+    }
+
+    public void setEnabled(final String sourceId, final boolean value) {
+        enabled.put(sourceId, value);
+        Async.io(new Runnable() {
+            @Override
+            public void run() {
+                database.setSourceEnabled(sourceId, value);
+            }
+        });
+    }
+
+    /** Working, enabled connectors that implement the given capability. */
+    public List<MangaSource> sourcesWith(Capability capability) {
+        List<MangaSource> out = new ArrayList<>();
+        for (MangaSource s : registry.getWorking()) {
+            if (isEnabled(s.getInfo().id) && s.getInfo().supports(capability)) out.add(s);
+        }
+        return out;
+    }
+
+    public Map<String, String> imageHeaders(String sourceId) {
+        MangaSource s = registry.getConnector(sourceId);
+        return s != null ? s.getImageHeaders() : Collections.<String, String>emptyMap();
+    }
+}

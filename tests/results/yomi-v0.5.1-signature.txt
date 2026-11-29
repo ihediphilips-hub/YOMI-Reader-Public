@@ -1,0 +1,19 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 1c7db87c00f89dd9c3a07736d97d6945cfe81038b2b2df4003e6f6f0042bc499
+Signer #1 certificate SHA-1 digest: 7555cbf9a565544e21624bb52e179d51556fe1c4
+Signer #1 certificate MD5 digest: 323a2929e798cc37ca9f9286d87bdea1
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 87617887661c3b8f0ae78da799101062887588dfda856ac66c163ec4d432344a
+Signer #1 public key SHA-1 digest: 839c04193b2b83fe51fe5988cd234e914ccd9ac2
+Signer #1 public key MD5 digest: bcdc08c18ea66969fbf7c142bf5e7313
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/README.md not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.

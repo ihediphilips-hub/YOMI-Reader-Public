@@ -1,0 +1,39 @@
+{
+  "newRecordedProfiles": [
+    "hentaixdickgirl",
+    "hm2d",
+    "mangadistrict",
+    "mangalc",
+    "mangamaniacs",
+    "manhuahot",
+    "mundomanhwa",
+    "petrotechsociety",
+    "richtoscan",
+    "ruyamanga",
+    "tiamanhwa",
+    "toonily"
+  ],
+  "existingFixtureProfiles": [
+    "assortedscans",
+    "borutoexplorer",
+    "decadencescans",
+    "galaxydegenscans",
+    "grabberzone",
+    "inventariooculto",
+    "kamisamaexplorer",
+    "ksgroupscans",
+    "lhtranslation",
+    "mangapill",
+    "mangareadorg",
+    "mangasushi",
+    "manhuaplus",
+    "tcbscans",
+    "yakshacomics"
+  ],
+  "experimentalSources": [
+    "toongod"
+  ],
+  "capturedButDisabled": {
+    "hotcabaretscan": "Recorded reader exposes HTTP-only image URLs; no cleartext/TLS relaxation permitted"
+  }
+}

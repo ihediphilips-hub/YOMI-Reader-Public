@@ -1,0 +1,58 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=<workspace>/temp/android-user -Djava.io.tmpdir=<workspace>/temp/yomi-regression-handoff/jvm-tmp
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :yomi-parser-processor:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-parsers:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-engine:processResources NO-SOURCE
+> Task :yomi-engine:processTestResources NO-SOURCE
+> Task :source-engine:compileJava UP-TO-DATE
+> Task :source-engine:processResources UP-TO-DATE
+> Task :source-engine:classes UP-TO-DATE
+> Task :source-engine:jar UP-TO-DATE
+> Task :yomi-parser-processor:compileKotlin UP-TO-DATE
+> Task :yomi-parser-processor:compileJava NO-SOURCE
+> Task :yomi-parser-processor:processResources UP-TO-DATE
+> Task :yomi-parser-processor:classes UP-TO-DATE
+> Task :yomi-parser-processor:jar UP-TO-DATE
+> Task :yomi-parsers:kspKotlin UP-TO-DATE
+> Task :yomi-parsers:compileKotlin UP-TO-DATE
+> Task :yomi-parsers:compileJava NO-SOURCE
+> Task :yomi-parsers:processResources NO-SOURCE
+> Task :yomi-parsers:classes UP-TO-DATE
+> Task :yomi-parsers:jar UP-TO-DATE
+
+> Task :yomi-engine:compileKotlin
+w: file://<workspace>/temp/yomi-regression-handoff/YOMI-Reader/yomi-engine/src/main/kotlin/com/kage/reader/yomi/bridge/YomiEngine.kt:80:26 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+
+> Task :yomi-engine:compileJava NO-SOURCE
+> Task :yomi-engine:classes UP-TO-DATE
+> Task :yomi-engine:jar
+> Task :yomi-engine:compileTestKotlin
+> Task :yomi-engine:compileTestJava NO-SOURCE
+> Task :yomi-engine:testClasses UP-TO-DATE
+
+> Task :yomi-engine:sourceMetadataSelfTest
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=<workspace>/temp/android-user -Djava.io.tmpdir=<workspace>/temp/yomi-regression-handoff/jvm-tmp
+SourceMetadataSelfTest: 3777 checks, 0 failures; 1255 registered content types verified
+
+> Task :yomi-engine:engineSelfTest
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=<workspace>/temp/android-user -Djava.io.tmpdir=<workspace>/temp/yomi-regression-handoff/jvm-tmp
+REGISTRATION {upstreamCatalogue=1255, registered=1255, legacyRetained=0} elapsedMs=715
+FIXTURE PASS lianscans chapters=1 pages=5
+FIXTURE PASS bymichiby chapters=2 pages=18
+FIXTURE PASS tsundoku chapters=115 pages=4
+FIXTURE PASS lelmanga chapters=1 pages=13
+FIXTURE PASS sereinscan chapters=96 pages=10
+FIXTURE PASS lamimanga chapters=102 pages=170
+FIXTURE PASS toomtammanga chapters=1 pages=23
+FIXTURE PASS mangasusuku chapters=12 pages=33
+FIXTURE PASS doujin69 chapters=1 pages=28
+FIXTURE PASS manhwabreakup chapters=15 pages=21
+FIXTURE PASS mangaeclipse chapters=61 pages=30
+FIXTURE PASS tortugaceviri chapters=479 pages=19
+FIXTURE PASS doujinza chapters=135 pages=82
+YomiEngine: 3927 checks; 13/13 captured workflows; Android not tested
+
+BUILD SUCCESSFUL in 1m 47s
+14 actionable tasks: 5 executed, 9 up-to-date
