@@ -14,6 +14,13 @@ import android.widget.GridView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.app.AlertDialog;
+import android.app.Dialog;
+import android.graphics.drawable.ColorDrawable;
+import android.view.Gravity;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.HorizontalScrollView;
+import android.widget.ScrollView;
 
 import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
@@ -60,6 +67,8 @@ public final class CatalogScreen extends Screen {
     private EditText searchInput;
     private TextView popularChip;
     private TextView latestChip;
+    private LinearLayout genreRow;
+    private final List<CatalogueOption> catalogueOptions = new ArrayList<>();
 
     public CatalogScreen(MainActivity activity, String sourceId, String initialQuery) {
         super(activity);
@@ -84,6 +93,9 @@ public final class CatalogScreen extends Screen {
         });
         titleView = (TextView) bar.findViewWithTag("title");
         final boolean canSearch = source != null && info.supports(Capability.SEARCH);
+        bar.addView(Ui.barIcon(activity, IconView.Kind.DICE, new View.OnClickListener() {
+            @Override public void onClick(View v) { openRandomTitle(); }
+        }));
         if (canSearch) {
             bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {
                 @Override
@@ -98,6 +110,16 @@ public final class CatalogScreen extends Screen {
             }));
         }
         page.addView(bar);
+
+        HorizontalScrollView genreScroll = new HorizontalScrollView(activity);
+        genreScroll.setHorizontalScrollBarEnabled(false);
+        genreRow = Ui.horizontal(activity);
+        genreRow.setGravity(Gravity.CENTER_VERTICAL);
+        genreRow.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 16), Ui.dp(activity, 10));
+        genreScroll.addView(genreRow, new HorizontalScrollView.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.addView(genreScroll);
+        if (source != null && info.supports(Capability.FILTERS)) loadCatalogueOptions();
 
         searchInput = new EditText(activity);
         searchInput.setHint("Search " + name);
@@ -298,32 +320,123 @@ public final class CatalogScreen extends Screen {
         }
     }
 
-    private void showCatalogueOptions() {
+    private void loadCatalogueOptions() {
+        final MangaSource src = source;
         Async.run(new Async.Work<List<CatalogueOption>>() {
-            @Override public List<CatalogueOption> run() throws Exception { return source.getCatalogueOptions(token); }
+            @Override public List<CatalogueOption> run() throws Exception {
+                return src.getCatalogueOptions(new CancellationToken());
+            }
         }, new Async.Done<List<CatalogueOption>>() {
             @Override public void done(List<CatalogueOption> result, Exception error) {
-                if (!usable()) return;
-                if (error != null || result == null || result.isEmpty()) {
-                    Ui.message(activity, "Catalogue options", error == null
-                            ? "This source did not expose sort or genre links on its catalogue page."
-                            : SourceException.wrap(error).userMessage());
-                    return;
-                }
-                final List<CatalogueOption> options = new ArrayList<>();
-                for (CatalogueOption o : result) if (o.kind == CatalogueOption.Kind.GENRE) options.add(o);
-                for (CatalogueOption o : result) if (o.kind == CatalogueOption.Kind.SORT) options.add(0, o);
-                if (options.isEmpty()) return;
-                final String[] labels = new String[options.size()];
-                for (int i=0;i<options.size();i++) labels[i]=(options.get(i).kind==CatalogueOption.Kind.SORT?"Sort · ":"Genre · ")+options.get(i).title;
-                Ui.dialog(activity).setTitle("Browse by")
-                        .setItems(labels, (dialog, which) -> {
-                            CatalogueOption o = options.get(which);
-                            mode = Mode.OPTION; optionUrl = o.url; optionTitle = o.title; query = ""; searchInput.setText("");
-                            updateChrome(); reloadFirst();
-                        }).setNegativeButton("Cancel", null).show();
+                if (!usable() || error != null || result == null) return;
+                catalogueOptions.clear();
+                catalogueOptions.addAll(result);
+                renderGenreChips();
             }
         });
+    }
+
+    private void renderGenreChips() {
+        if (genreRow == null) return;
+        genreRow.removeAllViews();
+        for (final CatalogueOption option : catalogueOptions) {
+            if (option.kind != CatalogueOption.Kind.GENRE) continue;
+            TextView chip = Ui.text(activity, option.title, 13, Ui.TEXT, true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(Ui.dp(activity, 18), 0, Ui.dp(activity, 18), 0);
+            chip.setMinHeight(Ui.dp(activity, 42));
+            chip.setBackground(Ui.interactive(activity, Ui.PANEL, 18));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(activity, 42));
+            lp.rightMargin = Ui.dp(activity, 8);
+            genreRow.addView(chip, lp);
+            chip.setOnClickListener(v -> applyCatalogueOption(option));
+        }
+    }
+
+    private void showCatalogueOptions() {
+        if (catalogueOptions.isEmpty()) {
+            loadCatalogueOptions();
+            Ui.message(activity, "Filters", "Loading the filters provided by this source. Please try again in a moment.");
+            return;
+        }
+        final Dialog dialog = new Dialog(activity);
+        LinearLayout sheet = Ui.vertical(activity);
+        sheet.setBackground(Ui.round(activity, Ui.PANEL, 28));
+        sheet.setPadding(Ui.dp(activity, 22), Ui.dp(activity, 14), Ui.dp(activity, 22), Ui.dp(activity, 20));
+        View handle = new View(activity);
+        handle.setBackground(Ui.round(activity, Ui.TEXT2, 3));
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(Ui.dp(activity, 42), Ui.dp(activity, 5));
+        hp.gravity = Gravity.CENTER;
+        hp.bottomMargin = Ui.dp(activity, 22);
+        sheet.addView(handle, hp);
+        TextView heading = Ui.text(activity, "Sorting order", 17, Ui.TEXT, true);
+        sheet.addView(heading);
+        ScrollView scroll = new ScrollView(activity);
+        LinearLayout content = Ui.vertical(activity);
+        for (final CatalogueOption option : catalogueOptions) {
+            TextView item = Ui.text(activity,
+                    (option.kind == CatalogueOption.Kind.SORT ? "↕  " : "◇  ") + option.title,
+                    15, Ui.TEXT, false);
+            item.setGravity(Gravity.CENTER_VERTICAL);
+            item.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 16), 0);
+            item.setMinHeight(Ui.dp(activity, 52));
+            item.setBackground(Ui.interactive(activity, Ui.BG, 14));
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 52));
+            ip.topMargin = Ui.dp(activity, 8);
+            content.addView(item, ip);
+            item.setOnClickListener(v -> {
+                dialog.dismiss();
+                applyCatalogueOption(option);
+            });
+        }
+        scroll.addView(content);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
+        sp.topMargin = Ui.dp(activity, 12);
+        sheet.addView(scroll, sp);
+        TextView done = Ui.button(activity, "Done", true, v -> dialog.dismiss());
+        LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dp.topMargin = Ui.dp(activity, 12);
+        sheet.addView(done, dp);
+        dialog.setContentView(sheet);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+            window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, (int)(activity.getResources().getDisplayMetrics().heightPixels * 0.78f));
+            window.setGravity(Gravity.BOTTOM);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            WindowManager.LayoutParams attrs = window.getAttributes();
+            attrs.dimAmount = 0.48f;
+            window.setAttributes(attrs);
+        }
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT,
+                    (int)(activity.getResources().getDisplayMetrics().heightPixels * 0.78f));
+            dialog.getWindow().setGravity(Gravity.BOTTOM);
+        }
+    }
+
+    private void applyCatalogueOption(CatalogueOption option) {
+        mode = Mode.OPTION;
+        optionUrl = option.url;
+        optionTitle = option.title;
+        query = "";
+        if (searchInput != null) searchInput.setText("");
+        updateChrome();
+        reloadFirst();
+    }
+
+    private void openRandomTitle() {
+        if (adapter == null || adapter.items().isEmpty()) {
+            android.widget.Toast.makeText(activity, "Load the catalogue first to pick a random title", android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int index = new java.util.Random().nextInt(adapter.items().size());
+        activity.openDetails(adapter.items().get(index));
     }
 
     private void submitSearch() {
