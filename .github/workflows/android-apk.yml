@@ -18,6 +18,31 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Apply the ten UI changes from the committed patch archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="YOMI-changes1-3-ui.zip"
+          test -f "$archive" || { echo "::error::UI patch archive is missing"; exit 1; }
+          patch_dir="$(mktemp -d)"
+          trap 'rm -rf "$patch_dir"' EXIT
+          unzip -q "$archive" -d "$patch_dir"
+          manifest="$patch_dir/MANIFEST.txt"
+          test -f "$manifest" || { echo "::error::UI patch manifest is missing"; exit 1; }
+          count=0
+          while IFS= read -r file || [ -n "$file" ]; do
+            [ -n "$file" ] || continue
+            case "$file" in app/src/main/java/com/kage/reader/*.java|app/src/main/java/com/kage/reader/ui/*.java|app/src/main/java/com/kage/reader/core/*.java) ;; *)
+              echo "::error::Unexpected UI patch path: $file"
+              exit 1
+              ;;
+            esac
+            test -f "$patch_dir/$file" || { echo "::error::Manifest file missing: $file"; exit 1; }
+            install -D "$patch_dir/$file" "$file"
+            count=$((count + 1))
+          done < "$manifest"
+          [ "$count" -eq 10 ] || { echo "::error::Expected 10 UI files, found $count"; exit 1; }
+          echo "Applied and verified all $count UI source files."
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -69,6 +94,31 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Apply the ten UI changes from the committed patch archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="YOMI-changes1-3-ui.zip"
+          test -f "$archive" || { echo "::error::UI patch archive is missing"; exit 1; }
+          patch_dir="$(mktemp -d)"
+          trap 'rm -rf "$patch_dir"' EXIT
+          unzip -q "$archive" -d "$patch_dir"
+          manifest="$patch_dir/MANIFEST.txt"
+          test -f "$manifest" || { echo "::error::UI patch manifest is missing"; exit 1; }
+          count=0
+          while IFS= read -r file || [ -n "$file" ]; do
+            [ -n "$file" ] || continue
+            case "$file" in app/src/main/java/com/kage/reader/*.java|app/src/main/java/com/kage/reader/ui/*.java|app/src/main/java/com/kage/reader/core/*.java) ;; *)
+              echo "::error::Unexpected UI patch path: $file"
+              exit 1
+              ;;
+            esac
+            test -f "$patch_dir/$file" || { echo "::error::Manifest file missing: $file"; exit 1; }
+            install -D "$patch_dir/$file" "$file"
+            count=$((count + 1))
+          done < "$manifest"
+          [ "$count" -eq 10 ] || { echo "::error::Expected 10 UI files, found $count"; exit 1; }
+          echo "Applied and verified all $count UI source files."
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
