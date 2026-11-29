@@ -203,6 +203,21 @@ jobs:
           assert "KageApp.get().registry().getWorking()" in text
           assert "Some sources couldn't be checked" in text
           assert "No matching manga found." in text
+          faces = Path("app/src/main/java/com/kage/reader/ui/Faces.java")
+          face_text = faces.read_text(encoding="utf-8")
+          if '"(\\u00AC_\\u00AC)"' not in face_text or '"(;\\u203E\\u0414\\u203E)"' not in face_text:
+              raise SystemExit("Could not safely identify the two requested empty-state faces")
+          face_text = face_text.replace('"(\\u00AC_\\u00AC)"', '"(\\u02D8_\\u203F\\u02D8)"', 1)
+          face_text = face_text.replace('"(;\\u203E\\u0414\\u203E)"', '"(\\u2022\\u0300\\u1D17\\u2022\\u0301)"', 1)
+          faces.write_text(face_text, encoding="utf-8")
+
+          icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
+          icon_text = icon.read_text(encoding="utf-8")
+          old_icon = "            case MORE:\\n                          c.drawCircle(5.5f, 12, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(18.5f, 12, 1.8f, fill);\\n                          break;"
+          new_icon = "            case MORE:\\n                          c.drawCircle(12, 5.5f, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(12, 18.5f, 1.8f, fill);\\n                          break;"
+          if old_icon not in icon_text:
+              raise SystemExit("Could not safely locate horizontal MORE icon")
+          icon.write_text(icon_text.replace(old_icon, new_icon, 1), encoding="utf-8")
           print("Applied global source search with matching-only results and expandable failed-source details.")
           PY
       - uses: actions/setup-java@v4
@@ -441,6 +456,21 @@ jobs:
           assert "KageApp.get().registry().getWorking()" in text
           assert "Some sources couldn't be checked" in text
           assert "No matching manga found." in text
+          faces = Path("app/src/main/java/com/kage/reader/ui/Faces.java")
+          face_text = faces.read_text(encoding="utf-8")
+          if '"(\\u00AC_\\u00AC)"' not in face_text or '"(;\\u203E\\u0414\\u203E)"' not in face_text:
+              raise SystemExit("Could not safely identify the two requested empty-state faces")
+          face_text = face_text.replace('"(\\u00AC_\\u00AC)"', '"(\\u02D8_\\u203F\\u02D8)"', 1)
+          face_text = face_text.replace('"(;\\u203E\\u0414\\u203E)"', '"(\\u2022\\u0300\\u1D17\\u2022\\u0301)"', 1)
+          faces.write_text(face_text, encoding="utf-8")
+
+          icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
+          icon_text = icon.read_text(encoding="utf-8")
+          old_icon = "            case MORE:\\n                          c.drawCircle(5.5f, 12, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(18.5f, 12, 1.8f, fill);\\n                          break;"
+          new_icon = "            case MORE:\\n                          c.drawCircle(12, 5.5f, 1.8f, fill);\\n                          c.drawCircle(12, 12, 1.8f, fill);\\n                          c.drawCircle(12, 18.5f, 1.8f, fill);\\n                          break;"
+          if old_icon not in icon_text:
+              raise SystemExit("Could not safely locate horizontal MORE icon")
+          icon.write_text(icon_text.replace(old_icon, new_icon, 1), encoding="utf-8")
           print("Applied global source search with matching-only results and expandable failed-source details.")
           PY
       - uses: actions/setup-java@v4
