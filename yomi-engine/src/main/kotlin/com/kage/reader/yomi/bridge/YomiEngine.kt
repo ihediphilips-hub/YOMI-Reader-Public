@@ -73,13 +73,27 @@ class YomiContext(private val root: File, private val platform: YomiPlatform) : 
                 if(req.method=="GET" && bridge!=null && token!=null && token.isInteractiveVerificationAllowed()){
                     val headers=req.headers.toMultimap().mapValues { it.value.lastOrNull().orEmpty() }
                     if(bridge.verify(req.url.toString(),headers,token)){
-                        token.throwIfCancelled()
-                        val retry=chain.proceed(req.newBuilder().header("Cache-Control","no-cache").build())
-                        val retryType=retry.header("Content-Type").orEmpty()
-                        val stillChallenge=retry.header("cf-mitigated").equals("challenge",ignoreCase=true) ||
-                            (retryType.contains("html",ignoreCase=true) && HttpClient.looksLikeChallenge(retry.peekBody(32768).string()))
-                        if(stillChallenge){retry.close();throw YomiBrowserRequired(req.url.toString())}
-                        return@addInterceptor retry
+                        // A newly issued Cloudflare clearance can take a moment to
+                        // propagate to the edge serving this request. Keep retrying this
+                        // original GET briefly instead of returning a Retry screen.
+                        var recoveryRetries=0
+                        while(true){
+                            token.throwIfCancelled()
+                            val retry=chain.proceed(req.newBuilder().header("Cache-Control","no-cache").build())
+                            val retryType=retry.header("Content-Type").orEmpty()
+                            val stillChallenge=retry.header("cf-mitigated").equals("challenge",ignoreCase=true) ||
+                                (retryType.contains("html",ignoreCase=true) && HttpClient.looksLikeChallenge(retry.peekBody(32768).string()))
+                            if(!stillChallenge)return@addInterceptor retry
+                            retry.close()
+                            if(recoveryRetries>=3)throw YomiBrowserRequired(req.url.toString())
+                            recoveryRetries++
+                            try { Thread.sleep(350L * recoveryRetries) }
+                            catch(e:InterruptedException){
+                                Thread.currentThread().interrupt()
+                                token.throwIfCancelled()
+                                throw java.io.InterruptedIOException("Interrupted while waiting for verified session")
+                            }
+                        }
                     }
                 }
                 throw YomiBrowserRequired(req.url.toString())
