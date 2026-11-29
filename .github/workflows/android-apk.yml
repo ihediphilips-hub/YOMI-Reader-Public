@@ -43,6 +43,67 @@ jobs:
           done < "$manifest"
           [ "$count" -eq 10 ] || { echo "::error::Expected 10 UI files, found $count"; exit 1; }
           echo "Applied and verified all $count UI source files."
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          search = Path("app/src/main/java/com/kage/reader/ui/SearchScreen.java")
+          text = search.read_text()
+          pattern = r'    /\*\* Pinned sources first.*?\n    private void runSearch'
+          replacement = """    /** Search every working source that supports search; pinning or opening is not required. */
+              private List<MangaSource> searchSources() {
+                  KageApp app = KageApp.get();
+                  List<MangaSource> out = new ArrayList<>();
+                  for (MangaSource source : app.registry().getWorking()) {
+                      if (source != null && source.getInfo() != null
+                              && source.getInfo().supports(Capability.SEARCH)) {
+                          out.add(source);
+                      }
+                  }
+                  return out;
+              }
+
+              private void runSearch"""
+          text, changed = re.subn(pattern, replacement, text, count=1, flags=re.S)
+          if changed != 1:
+              raise SystemExit("Could not safely locate Browse source-search method")
+          text = text.replace(
+              '"Open a source from Browse first, then search it from here."',
+              '"Searchable sources will appear here when their connectors are ready."'
+          )
+          search.write_text(text)
+
+          faces = Path("app/src/main/java/com/kage/reader/ui/Faces.java")
+          text = faces.read_text()
+          if '"(\\u00AC_\\u00AC)"' not in text or '"(;\\u203E\\u0414\\u203E)"' not in text:
+              raise SystemExit("Could not safely identify the two empty-state faces")
+          text = text.replace('"(\\u00AC_\\u00AC)"', '"(\\u02D8_\\u203F\\u02D8)"', 1)
+          text = text.replace('"(;\\u203E\\u0414\\u203E)"', '"(\\u2022\\u0300\\u1D17\\u2022\\u0301)"', 1)
+          faces.write_text(text)
+
+          icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
+          text = icon.read_text()
+          old = """            case MORE:
+                          c.drawCircle(5.5f, 12, 1.8f, fill);
+                          c.drawCircle(12, 12, 1.8f, fill);
+                          c.drawCircle(18.5f, 12, 1.8f, fill);
+                          break;"""
+          new = """            case MORE:
+                          c.drawCircle(12, 5.5f, 1.8f, fill);
+                          c.drawCircle(12, 12, 1.8f, fill);
+                          c.drawCircle(12, 18.5f, 1.8f, fill);
+                          break;"""
+          if old not in text:
+              raise SystemExit("Could not safely locate horizontal MORE icon")
+          icon.write_text(text.replace(old, new, 1))
+
+          # Fail the workflow if any requested targeted edit was not applied.
+          assert "app.registry().getWorking()" in search.read_text()
+          assert '"(\\u02D8_\\u203F\\u02D8)"' in faces.read_text()
+          assert '"(\\u2022\\u0300\\u1D17\\u2022\\u0301)"' in faces.read_text()
+          assert "c.drawCircle(12, 5.5f" in icon.read_text()
+          print("Applied global Browse search, two refined empty-state faces, and vertical overflow icon.")
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -119,6 +180,67 @@ jobs:
           done < "$manifest"
           [ "$count" -eq 10 ] || { echo "::error::Expected 10 UI files, found $count"; exit 1; }
           echo "Applied and verified all $count UI source files."
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          search = Path("app/src/main/java/com/kage/reader/ui/SearchScreen.java")
+          text = search.read_text()
+          pattern = r'    /\*\* Pinned sources first.*?\n    private void runSearch'
+          replacement = """    /** Search every working source that supports search; pinning or opening is not required. */
+              private List<MangaSource> searchSources() {
+                  KageApp app = KageApp.get();
+                  List<MangaSource> out = new ArrayList<>();
+                  for (MangaSource source : app.registry().getWorking()) {
+                      if (source != null && source.getInfo() != null
+                              && source.getInfo().supports(Capability.SEARCH)) {
+                          out.add(source);
+                      }
+                  }
+                  return out;
+              }
+
+              private void runSearch"""
+          text, changed = re.subn(pattern, replacement, text, count=1, flags=re.S)
+          if changed != 1:
+              raise SystemExit("Could not safely locate Browse source-search method")
+          text = text.replace(
+              '"Open a source from Browse first, then search it from here."',
+              '"Searchable sources will appear here when their connectors are ready."'
+          )
+          search.write_text(text)
+
+          faces = Path("app/src/main/java/com/kage/reader/ui/Faces.java")
+          text = faces.read_text()
+          if '"(\\u00AC_\\u00AC)"' not in text or '"(;\\u203E\\u0414\\u203E)"' not in text:
+              raise SystemExit("Could not safely identify the two empty-state faces")
+          text = text.replace('"(\\u00AC_\\u00AC)"', '"(\\u02D8_\\u203F\\u02D8)"', 1)
+          text = text.replace('"(;\\u203E\\u0414\\u203E)"', '"(\\u2022\\u0300\\u1D17\\u2022\\u0301)"', 1)
+          faces.write_text(text)
+
+          icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
+          text = icon.read_text()
+          old = """            case MORE:
+                          c.drawCircle(5.5f, 12, 1.8f, fill);
+                          c.drawCircle(12, 12, 1.8f, fill);
+                          c.drawCircle(18.5f, 12, 1.8f, fill);
+                          break;"""
+          new = """            case MORE:
+                          c.drawCircle(12, 5.5f, 1.8f, fill);
+                          c.drawCircle(12, 12, 1.8f, fill);
+                          c.drawCircle(12, 18.5f, 1.8f, fill);
+                          break;"""
+          if old not in text:
+              raise SystemExit("Could not safely locate horizontal MORE icon")
+          icon.write_text(text.replace(old, new, 1))
+
+          # Fail the workflow if any requested targeted edit was not applied.
+          assert "app.registry().getWorking()" in search.read_text()
+          assert '"(\\u02D8_\\u203F\\u02D8)"' in faces.read_text()
+          assert '"(\\u2022\\u0300\\u1D17\\u2022\\u0301)"' in faces.read_text()
+          assert "c.drawCircle(12, 5.5f" in icon.read_text()
+          print("Applied global Browse search, two refined empty-state faces, and vertical overflow icon.")
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
