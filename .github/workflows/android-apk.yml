@@ -66,7 +66,11 @@ jobs:
                   }
                   results.removeAllViews();
                   if (sources.isEmpty()) {
-                      setStatus(new FrameLayout(activity), "No searchable sources are currently available.", Ui.TEXT2);
+                      TextView empty = Ui.text(activity, "No searchable sources are currently available.",
+                              14, Ui.TEXT2, false);
+                      empty.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 20),
+                              Ui.dp(activity, 16), Ui.dp(activity, 20));
+                      results.addView(empty);
                       return;
                   }
 
@@ -300,7 +304,11 @@ jobs:
                   }
                   results.removeAllViews();
                   if (sources.isEmpty()) {
-                      setStatus(new FrameLayout(activity), "No searchable sources are currently available.", Ui.TEXT2);
+                      TextView empty = Ui.text(activity, "No searchable sources are currently available.",
+                              14, Ui.TEXT2, false);
+                      empty.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 20),
+                              Ui.dp(activity, 16), Ui.dp(activity, 20));
+                      results.addView(empty);
                       return;
                   }
 
