@@ -2,6 +2,10 @@ package com.kage.reader.ui;
 
 import android.content.Context;
 import android.view.Gravity;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,6 +35,8 @@ public final class SearchScreen extends Screen {
     private EditText input;
     private LinearLayout results;
     private int generation = 0;
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
+    private Runnable pendingSearch;
     private final List<CancellationToken> tokens = new ArrayList<>();
 
     public SearchScreen(MainActivity activity) {
@@ -71,6 +77,7 @@ public final class SearchScreen extends Screen {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    hideKeyboard();
                     runSearch(input.getText().toString().trim());
                     return true;
                 }
@@ -80,7 +87,33 @@ public final class SearchScreen extends Screen {
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(0, Ui.dp(activity, 48), 1);
         ilp.rightMargin = Ui.dp(activity, 4);
         bar.addView(input, ilp);
-        bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, v -> runSearch(input.getText().toString().trim())));
+        input.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (pendingSearch != null) searchHandler.removeCallbacks(pendingSearch);
+                final String query = s.toString().trim();
+                if (query.isEmpty()) {
+                    generation++;
+                    cancelAll();
+                    showIntro();
+                    return;
+                }
+                if (query.length() < 2) return;
+                pendingSearch = new Runnable() {
+                    @Override public void run() {
+                        if (usable() && input != null && query.equals(input.getText().toString().trim())) {
+                            runSearch(query);
+                        }
+                    }
+                };
+                searchHandler.postDelayed(pendingSearch, 450);
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+        bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, v -> {
+            hideKeyboard();
+            runSearch(input.getText().toString().trim());
+        }));
         page.addView(bar);
 
         ScrollView scroll = new ScrollView(activity);
@@ -105,6 +138,7 @@ public final class SearchScreen extends Screen {
     @Override
     public void onDestroy() {
         cancelAll();
+        if (pendingSearch != null) searchHandler.removeCallbacks(pendingSearch);
         super.onDestroy();
     }
 
@@ -133,7 +167,6 @@ public final class SearchScreen extends Screen {
 
     private void runSearch(final String q) {
         if (q.isEmpty()) return;
-        hideKeyboard();
         generation++;
         final int gen = generation;
         cancelAll();
