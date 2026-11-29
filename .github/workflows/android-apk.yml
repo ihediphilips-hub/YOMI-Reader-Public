@@ -213,12 +213,16 @@ jobs:
 
           icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
           icon_text = icon.read_text(encoding="utf-8")
-          pattern = r'(?m)^([ \\t]*)case MORE:\\r?\\n([ \\t]*)c\\.drawCircle\\(5\\.5f, 12, 1\\.8f, fill\\);\\r?\\n[ \\t]*c\\.drawCircle\\(12, 12, 1\\.8f, fill\\);\\r?\\n[ \\t]*c\\.drawCircle\\(18\\.5f, 12, 1\\.8f, fill\\);'
+          nl = chr(10)
+          pattern = (r'(?m)^([ ]*)case MORE:' + nl
+              + r'([ ]*)c[.]drawCircle[(]5[.]5f, 12, 1[.]8f, fill[)];' + nl
+              + r'[ ]*c[.]drawCircle[(]12, 12, 1[.]8f, fill[)];' + nl
+              + r'[ ]*c[.]drawCircle[(]18[.]5f, 12, 1[.]8f, fill[)];')
           def vertical_more(match):
               case_indent, draw_indent = match.group(1), match.group(2)
-              return (case_indent + "case MORE:\\n"
-                      + draw_indent + "c.drawCircle(12, 5.5f, 1.8f, fill);\\n"
-                      + draw_indent + "c.drawCircle(12, 12, 1.8f, fill);\\n"
+              return (case_indent + "case MORE:" + nl
+                      + draw_indent + "c.drawCircle(12, 5.5f, 1.8f, fill);" + nl
+                      + draw_indent + "c.drawCircle(12, 12, 1.8f, fill);" + nl
                       + draw_indent + "c.drawCircle(12, 18.5f, 1.8f, fill);")
           icon_text, icon_changes = re.subn(pattern, vertical_more, icon_text, count=1)
           if icon_changes != 1:
@@ -472,12 +476,16 @@ jobs:
 
           icon = Path("app/src/main/java/com/kage/reader/ui/IconView.java")
           icon_text = icon.read_text(encoding="utf-8")
-          pattern = r'(?m)^([ \\t]*)case MORE:\\r?\\n([ \\t]*)c\\.drawCircle\\(5\\.5f, 12, 1\\.8f, fill\\);\\r?\\n[ \\t]*c\\.drawCircle\\(12, 12, 1\\.8f, fill\\);\\r?\\n[ \\t]*c\\.drawCircle\\(18\\.5f, 12, 1\\.8f, fill\\);'
+          nl = chr(10)
+          pattern = (r'(?m)^([ ]*)case MORE:' + nl
+              + r'([ ]*)c[.]drawCircle[(]5[.]5f, 12, 1[.]8f, fill[)];' + nl
+              + r'[ ]*c[.]drawCircle[(]12, 12, 1[.]8f, fill[)];' + nl
+              + r'[ ]*c[.]drawCircle[(]18[.]5f, 12, 1[.]8f, fill[)];')
           def vertical_more(match):
               case_indent, draw_indent = match.group(1), match.group(2)
-              return (case_indent + "case MORE:\\n"
-                      + draw_indent + "c.drawCircle(12, 5.5f, 1.8f, fill);\\n"
-                      + draw_indent + "c.drawCircle(12, 12, 1.8f, fill);\\n"
+              return (case_indent + "case MORE:" + nl
+                      + draw_indent + "c.drawCircle(12, 5.5f, 1.8f, fill);" + nl
+                      + draw_indent + "c.drawCircle(12, 12, 1.8f, fill);" + nl
                       + draw_indent + "c.drawCircle(12, 18.5f, 1.8f, fill);")
           icon_text, icon_changes = re.subn(pattern, vertical_more, icon_text, count=1)
           if icon_changes != 1:
