@@ -100,7 +100,7 @@ public final class CatalogScreen extends Screen {
             bar.addView(Ui.barIcon(activity, IconView.Kind.SEARCH, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    toggleSearch();
+                    activity.openSearch();
                 }
             }));
         }
@@ -147,18 +147,6 @@ public final class CatalogScreen extends Screen {
         slp.bottomMargin = Ui.dp(activity, 8);
         searchInput.setVisibility(View.GONE);
         page.addView(searchInput, slp);
-
-        boolean hasPopular = source != null && info.supports(Capability.POPULAR);
-        boolean hasLatest = source != null && info.supports(Capability.LATEST);
-        if (hasPopular && hasLatest) {
-            LinearLayout chips = Ui.horizontal(activity);
-            chips.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 16), Ui.dp(activity, 8));
-            popularChip = sortChip("Popular", Mode.POPULAR);
-            latestChip = sortChip("Latest", Mode.LATEST);
-            chips.addView(popularChip);
-            chips.addView(latestChip);
-            page.addView(chips);
-        }
 
         FrameLayout frame = new FrameLayout(activity);
         adapter = new MangaGridAdapter(activity);
@@ -243,10 +231,6 @@ public final class CatalogScreen extends Screen {
             query = initialQuery;
             searchInput.setText(initialQuery);
             searchInput.setVisibility(View.VISIBLE);
-        } else if (hasPopular) {
-            mode = Mode.POPULAR;
-        } else if (hasLatest) {
-            mode = Mode.LATEST;
         } else if (canSearch) {
             showState(Ui.emptyState(activity, IconView.Kind.SEARCH, "Search this source",
                     "This source has no browsable catalogue. Use the search icon to find titles."));
@@ -303,9 +287,7 @@ public final class CatalogScreen extends Screen {
         }
         String name = info != null ? info.name : sourceId;
         sourceName = name;
-        if (mode == Mode.SEARCH) titleView.setText(name + " · \"" + query + "\"");
-        else if (mode == Mode.OPTION && optionTitle != null) titleView.setText(name + " · " + optionTitle);
-        else titleView.setText(name);
+        titleView.setText(name);
     }
 
     private void toggleSearch() {
@@ -370,18 +352,33 @@ public final class CatalogScreen extends Screen {
         hp.gravity = Gravity.CENTER;
         hp.bottomMargin = Ui.dp(activity, 22);
         sheet.addView(handle, hp);
-        TextView heading = Ui.text(activity, "Sorting order", 17, Ui.TEXT, true);
+        TextView heading = Ui.text(activity, "Filter and sort", 20, Ui.TEXT, true);
         sheet.addView(heading);
+        TextView subtitle = Ui.text(activity, "Choose a category or sorting option", 13, Ui.TEXT2, false);
+        LinearLayout.LayoutParams subp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subp.topMargin = Ui.dp(activity, 5);
+        sheet.addView(subtitle, subp);
         ScrollView scroll = new ScrollView(activity);
         LinearLayout content = Ui.vertical(activity);
+        String section = "";
         for (final CatalogueOption option : catalogueOptions) {
-            TextView item = Ui.text(activity,
-                    (option.kind == CatalogueOption.Kind.SORT ? "↕  " : "◇  ") + option.title,
-                    15, Ui.TEXT, false);
+            String nextSection = option.kind == CatalogueOption.Kind.SORT ? "SORT BY" : "GENRES AND CATEGORIES";
+            if (!nextSection.equals(section)) {
+                section = nextSection;
+                TextView sectionTitle = Ui.text(activity, section, 11, Ui.TEXT2, true);
+                LinearLayout.LayoutParams sectionLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                sectionLp.topMargin = Ui.dp(activity, 18);
+                sectionLp.bottomMargin = Ui.dp(activity, 4);
+                content.addView(sectionTitle, sectionLp);
+            }
+            TextView item = Ui.text(activity, option.title, 15, Ui.TEXT, false);
             item.setGravity(Gravity.CENTER_VERTICAL);
             item.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 16), 0);
-            item.setMinHeight(Ui.dp(activity, 52));
-            item.setBackground(Ui.interactive(activity, Ui.BG, 14));
+            item.setMinHeight(Ui.dp(activity, 54));
+            item.setCompoundDrawablePadding(Ui.dp(activity, 12));
+            item.setBackground(Ui.interactive(activity, Ui.BG, 16));
+            item.setCompoundDrawablesWithIntrinsicBounds(0, 0,
+                    android.R.drawable.checkbox_off_background, 0);
             LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 52));
             ip.topMargin = Ui.dp(activity, 8);
