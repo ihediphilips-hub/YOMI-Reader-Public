@@ -83,7 +83,7 @@ public final class BrowserVerificationSelfTest {
             check(client.getString(base+"/chapters",null,token).contains("Chapter 1"),"verified session is reused on chapter list");
             check(client.getBytes(base+"/reader-image",null,token).length==8,"verified session is reused on reader image request");
             check(s.calls==1,"catalogue, details, chapters and reader image share one verification session");
-            check(s.verifiedUrl.equals(base+"/guard"),"selected original URL retained");
+            check(s.verifiedUrl.equals(base+"/delayed-guard"),"selected original URL retained after clearance propagation retries");
 
             s.cookie=null;s.calls=0;s.generation++;
             check(client.getBytes(base+"/reader-image",null,token).length==8 && s.calls==1,
