@@ -149,6 +149,7 @@ public final class HttpClient {
         if (token == null) token = new CancellationToken();
         SourceException last = null;
         boolean verifiedOnce = false;
+        int postVerificationRetries = 0;
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             token.throwIfCancelled();
             try {
@@ -165,6 +166,18 @@ public final class HttpClient {
                    e.kind==SourceException.Kind.ACCESS_RESTRICTED && (e.captcha || e.httpCode==403)) {
                     verifiedOnce=true;
                     if(bridge.verify(url,headers,token)) { clearTextCache(); attempt--; continue; }
+                }
+                // Cloudflare can briefly keep serving the challenge while the newly
+                // issued clearance propagates. Continue the original GET a few times
+                // without reopening the browser or consuming the normal retry budget.
+                if(allowRecovery && verifiedOnce && postBody==null && interactiveVerification &&
+                   token.isInteractiveVerificationAllowed() && bridge!=null &&
+                   e.kind==SourceException.Kind.ACCESS_RESTRICTED && (e.captcha || e.httpCode==403) &&
+                   postVerificationRetries<3) {
+                    postVerificationRetries++;
+                    sleep(350L * postVerificationRetries, token);
+                    attempt--;
+                    continue;
                 }
                 if (postBody != null || !e.isRetryable() || attempt == maxAttempts) throw e;
                 sleep(retryDelayMs * attempt, token);

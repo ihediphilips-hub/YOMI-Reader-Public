@@ -71,13 +71,14 @@ public final class FeedScreen extends Screen implements UpdateChecker.Listener {
         list.setDivider(null);
         list.setSelector(android.R.color.transparent);
         list.setClipToPadding(false);
-        list.setPadding(0, Ui.dp(activity, 16), 0, Ui.dp(activity, 16));
+        list.setPadding(0, 0, 0, Ui.dp(activity, 16));
+        list.addHeaderView(searchBar(), null, false);
         adapter = new RowAdapter();
         list.setAdapter(adapter);
         frame.addView(list, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        empty = Ui.emptyFace(activity, "(\u00AC_\u00AC)", "No recent updates.");
+        empty = Ui.emptyFace(activity, Faces.updates(), "No recent updates.");
         frame.addView(empty, Ui.center());
         empty.setVisibility(View.GONE);
 
@@ -85,6 +86,33 @@ public final class FeedScreen extends Screen implements UpdateChecker.Listener {
         UpdateChecker.get().check(true);   // pressing Updates always looks for new chapters
         reload();
         return frame;
+    }
+
+    /** Large pill search bar, the same as Library and History. It scrolls away with the covers. */
+    private View searchBar() {
+        LinearLayout bar = Ui.horizontal(activity);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackground(Ui.interactive(activity, Ui.PANEL, 32));
+        bar.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 20), 0);
+        bar.setContentDescription("Search manga");
+        bar.addView(new IconView(activity, IconView.Kind.SEARCH, Ui.TEXT2),
+                new LinearLayout.LayoutParams(Ui.dp(activity, 22), Ui.dp(activity, 22)));
+        TextView hint = Ui.text(activity, "Search manga", 16, Ui.TEXT2, false);
+        hint.setSingleLine(true);
+        hint.setPadding(Ui.dp(activity, 18), 0, 0, 0);
+        bar.addView(hint);
+        bar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                activity.openSearch(SearchScreen.Mode.UPDATES);
+            }
+        });
+        LinearLayout holder = Ui.vertical(activity);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 64));
+        lp.setMargins(Ui.dp(activity, SIDE_DP), Ui.dp(activity, 4), Ui.dp(activity, SIDE_DP), Ui.dp(activity, SIDE_DP));
+        holder.addView(bar, lp);
+        return holder;
     }
 
     @Override

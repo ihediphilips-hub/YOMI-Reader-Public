@@ -12,7 +12,7 @@ public class IconView extends View {
     public enum Kind {
         SEARCH, BACK, HISTORY, HEART, COMPASS, FEED, DOWNLOAD, BOOKMARK, DICE,
         STORAGE, CLOSE, SETTINGS, SORT, PREV, NEXT, LIST,
-        LIBRARY, UPDATES, MORE, TRASH, REFRESH, INFO, GHOST, CHECK, PLAY, PLUS
+        LIBRARY, UPDATES, MORE, TRASH, REFRESH, INFO, GHOST, CHECK, PLAY, PLUS, GLOBE
     }
 
     private Kind kind;
@@ -215,6 +215,12 @@ public class IconView extends View {
                 path.lineTo(15.5f, 5);
                 path.lineTo(12, 8.5f);
                 c.drawPath(path, stroke);
+                break;
+            case GLOBE:
+                c.drawCircle(12, 12, 9, stroke);
+                rect.set(8.2f, 3, 15.8f, 21);
+                c.drawOval(rect, stroke);
+                c.drawLine(3, 12, 21, 12, stroke);
                 break;
             case INFO:
                 c.drawCircle(12, 12, 9, stroke);

@@ -71,7 +71,7 @@ public final class HistoryScreen extends Screen {
         frame.addView(list, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        empty = Ui.emptyFace(activity, "(\u00B4\u2022_\u2022`)", "Nothing read recently.");
+        empty = Ui.emptyFace(activity, Faces.history(), "Nothing read recently.");
         frame.addView(empty, Ui.center());
         empty.setVisibility(View.GONE);
 
@@ -103,7 +103,7 @@ public final class HistoryScreen extends Screen {
         bar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                activity.openSearch();
+                activity.openSearch(SearchScreen.Mode.HISTORY);
             }
         });
 

@@ -1,0 +1,219 @@
+{
+  "format": "yomi-source-repository",
+  "formatVersion": 1,
+  "name": "Yomi default sources",
+  "sources": [
+    {
+      "id": "toonily",
+      "name": "Toonily",
+      "site": "https://toonily.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://toonily.com/webtoons/",
+      "hosts": [
+        "toonily.com"
+      ],
+      "chapterAjax": false,
+      "latest": "https://toonily.com/webtoons/?m_orderby=latest",
+      "search": "https://toonily.com/?s={query}&post_type=wp-manga"
+    },
+    {
+      "id": "manhuaplus",
+      "name": "ManhuaPlus",
+      "site": "https://manhuaplus.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://manhuaplus.com/manga/?m_orderby=views",
+      "hosts": [
+        "manhuaplus.com"
+      ],
+      "chapterAjax": false,
+      "latest": "https://manhuaplus.com/?m_orderby=latest"
+    },
+    {
+      "id": "mangareadorg",
+      "name": "MangaRead",
+      "site": "https://www.mangaread.org",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://www.mangaread.org/manga/?m_orderby=views",
+      "hosts": [
+        "www.mangaread.org"
+      ],
+      "chapterAjax": false,
+      "latest": "https://www.mangaread.org/?m_orderby=latest",
+      "search": "https://www.mangaread.org/?s={query}&post_type=wp-manga"
+    },
+    {
+      "id": "manhwatop",
+      "name": "ManhwaTop",
+      "site": "https://manhwatop.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://manhwatop.com/manga/?m_orderby=views",
+      "hosts": [
+        "manhwatop.com"
+      ],
+      "chapterAjax": true,
+      "latest": "https://manhwatop.com/manga-tag/hot-comic-update-series/?m_orderby=latest"
+    },
+    {
+      "id": "mangasushi",
+      "name": "MangaSushi",
+      "site": "https://mangasushi.org",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangasushi.org/manga/?m_orderby=views",
+      "hosts": [
+        "mangasushi.org"
+      ],
+      "chapterAjax": true,
+      "latest": "https://mangasushi.org/?m_orderby=latest",
+      "search": "https://mangasushi.org/?s={query}&post_type=wp-manga"
+    },
+    {
+      "id": "zinmanga",
+      "name": "ZinManga",
+      "site": "https://mangazin.org",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangazin.org/manga/",
+      "hosts": [
+        "mangazin.org"
+      ],
+      "chapterAjax": false,
+      "latest": "https://mangazin.org/manga/?m_orderby=latest"
+    },
+    {
+      "id": "topmanhua",
+      "name": "TopManhua",
+      "site": "https://mangatop.org",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangatop.org/manga/?m_orderby=views",
+      "hosts": [
+        "mangatop.org"
+      ],
+      "chapterAjax": true,
+      "latest": "https://mangatop.org/manga/?m_orderby=latest"
+    },
+    {
+      "id": "mangaforfreecom",
+      "name": "MangaForFree",
+      "site": "https://mangaforfree.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangaforfree.com/manga/?m_orderby=views",
+      "hosts": [
+        "mangaforfree.com"
+      ],
+      "chapterAjax": true
+    },
+    {
+      "id": "manhwaden",
+      "name": "ManhwaDen",
+      "site": "https://www.manhwaden.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://www.manhwaden.com/manga/?m_orderby=views",
+      "hosts": [
+        "www.manhwaden.com"
+      ],
+      "chapterAjax": true,
+      "latest": "https://www.manhwaden.com/manga/?m_orderby=latest"
+    },
+    {
+      "id": "mangaowlio",
+      "name": "MangaOwl",
+      "site": "https://mangaowl.io",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangaowl.io/manga-list/?m_orderby=latest",
+      "hosts": [
+        "mangaowl.io"
+      ],
+      "chapterAjax": true,
+      "latest": "https://mangaowl.io/manga-list/?m_orderby=latest"
+    },
+    {
+      "id": "manhuahot",
+      "name": "ManhuaHot",
+      "site": "https://manhuahot.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://manhuahot.com/manga/",
+      "hosts": [
+        "manhuahot.com"
+      ],
+      "chapterAjax": false,
+      "latest": "https://manhuahot.com/manga/?m_orderby=latest"
+    },
+    {
+      "id": "mangagg",
+      "name": "MangaGG",
+      "site": "https://mangagg.com",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangagg.com/comic/?m_orderby=latest",
+      "hosts": [
+        "mangagg.com"
+      ],
+      "chapterAjax": true,
+      "latest": "https://mangagg.com/comic/?m_orderby=latest"
+    },
+    {
+      "id": "mangacrazy",
+      "name": "MangaCrazy",
+      "site": "https://mangacrazy.net",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://mangacrazy.net/manga/?m_orderby=views",
+      "hosts": [
+        "mangacrazy.net"
+      ],
+      "chapterAjax": true,
+      "latest": "https://mangacrazy.net/manga/?m_orderby=latest"
+    },
+    {
+      "id": "lilymanga",
+      "name": "LilyManga",
+      "site": "https://lilymanga.net",
+      "lang": "en",
+      "version": "1.0.0",
+      "engine": "madara",
+      "chapterOrder": "NEWEST_FIRST",
+      "popular": "https://lilymanga.net/gl-manga-recently-update/?m_orderby=latest",
+      "hosts": [
+        "lilymanga.net"
+      ],
+      "chapterAjax": true,
+      "latest": "https://lilymanga.net/gl-manga-recently-update/?m_orderby=latest"
+    }
+  ]
+}
