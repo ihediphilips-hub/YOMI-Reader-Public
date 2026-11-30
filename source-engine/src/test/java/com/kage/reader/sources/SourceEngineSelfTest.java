@@ -55,7 +55,7 @@ public final class SourceEngineSelfTest {
         VerifiedSource(String id) {
             info = new SourceInfo.Builder(id, "Verified " + id)
                     .baseUrl("https://verified.example")
-                    .verified(true).researchStatus("WORKING")
+                    .verified(true).deviceVerified(true).researchStatus("WORKING")
                     .capability(Capability.POPULAR).capability(Capability.DETAILS)
                     .capability(Capability.CHAPTERS).capability(Capability.PAGES).build();
         }
@@ -262,6 +262,17 @@ public final class SourceEngineSelfTest {
         check(registry.getWorking().size() == 1, "only connectors are listed as working");
         check(!registry.isAvailable("working"), "connector registration alone does not qualify as app-available");
         check(registry.getAvailableWorking().isEmpty(), "unverified connector is excluded from user-facing source lists");
+        registry.registerConnector(new MangaSource() {
+            private final SourceInfo info = new SourceInfo.Builder("device-pending", "Device Pending")
+                    .verified(true).researchStatus("WORKING")
+                    .capability(Capability.POPULAR).capability(Capability.DETAILS)
+                    .capability(Capability.CHAPTERS).capability(Capability.PAGES).build();
+            @Override public SourceInfo getInfo() { return info; }
+        });
+        check(registry.statusOf("device-pending") == SourceStatus.UNVERIFIED,
+                "metadata/fixture verification without Android device verification remains UNVERIFIED");
+        check(!registry.isAvailable("device-pending"),
+                "device-unverified source is excluded even with all reader capabilities");
         registry.registerConnector(new VerifiedSource("verified"));
         check(registry.isAvailable("verified"), "verified WORKING source with reader capabilities is app-available");
         check(registry.statusOf("verified") == SourceStatus.WORKING, "only verified source reports WORKING");
