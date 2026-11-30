@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Build a read-only crosswalk of YOMI's declared, profiled, and generated sources.
+
+This script performs no network requests and never edits source definitions.
+It runs in CI after :yomi-engine:check has generated the runtime source map.
+"""
+from __future__ import annotations
+
+import csv
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "ci-logs" / "source-audit"
+
+
+def load_json(relative: str) -> Any:
+    path = ROOT / relative
+    if not path.is_file():
+        raise SystemExit(f"Required audit input is missing: {relative}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise SystemExit(f"Cannot parse {relative}: {exc}") from exc
+
+
+def duplicates(values: list[str]) -> dict[str, int]:
+    counts = Counter(value for value in values if value)
+    return dict(sorted((key, count) for key, count in counts.items() if count > 1))
+
+
+def truth(value: Any) -> bool | None:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        lowered = value.strip().lower()
+        if lowered == "true":
+            return True
+        if lowered == "false":
+            return False
+    return None
+
+
+def counts(rows: list[dict[str, Any]], key: str) -> dict[str, int]:
+    values = [str(row.get(key) or "<blank>") for row in rows]
+    return dict(sorted(Counter(values).items()))
+
+
+def main() -> None:
+    source_root = load_json("app/src/main/assets/sources.json")
+    declared = source_root.get("sources") if isinstance(source_root, dict) else None
+    if not isinstance(declared, list):
+        raise SystemExit("sources.json must contain a 'sources' array")
+
+    profiles = load_json("source-engine/src/main/resources/connector-profiles.json")
+    if not isinstance(profiles, list):
+        raise SystemExit("connector-profiles.json must be an array")
+
+    default_root = load_json("app/src/main/assets/default-repository.json")
+    default_entries = default_root.get("sources", []) if isinstance(default_root, dict) else []
+    if not isinstance(default_entries, list):
+        raise SystemExit("default-repository.json must contain a 'sources' array")
+
+    static_catalogue = load_json("docs/yomi-source-catalogue.json")
+    if not isinstance(static_catalogue, list):
+        raise SystemExit("docs/yomi-source-catalogue.json must be an array")
+
+    runtime_map = load_json("yomi-engine/build/selftest/source-map.json")
+    if not isinstance(runtime_map, list):
+        raise SystemExit("Generated runtime source-map.json must be an array")
+
+    declared_by_id = {str(row.get("id")): row for row in declared if row.get("id")}
+    profiles_by_id = {str(row.get("sourceId")): row for row in profiles if row.get("sourceId")}
+    runtime_by_id = {str(row.get("sourceId")): row for row in runtime_map if row.get("sourceId")}
+    static_by_id = {str(row.get("sourceId")): row for row in static_catalogue if row.get("sourceId")}
+
+    if len(declared_by_id) != len(declared):
+        raise SystemExit("sources.json contains missing or duplicate source IDs")
+    if len(profiles_by_id) != len(profiles):
+        raise SystemExit("connector-profiles.json contains missing or duplicate source IDs")
+    if len(runtime_by_id) != len(runtime_map):
+        raise SystemExit("Generated runtime source map contains missing or duplicate source IDs")
+
+    declared_ids = set(declared_by_id)
+    profile_ids = set(profiles_by_id)
+    runtime_ids = set(runtime_by_id)
+    static_ids = set(static_by_id)
+
+    inventory: list[dict[str, Any]] = []
+    for source_id in sorted(declared_ids | runtime_ids):
+        source = declared_by_id.get(source_id)
+        profile = profiles_by_id.get(source_id)
+        parser = runtime_by_id.get(source_id)
+        inventory.append({
+            "sourceId": source_id,
+            "name": (source or {}).get("name") or (profile or {}).get("name") or source_id,
+            "baseUrl": (source or {}).get("baseUrl") or (profile or {}).get("site") or (
+                "https://" + parser["domain"] if parser else ""
+            ),
+            "language": (source or {}).get("language") or (profile or {}).get("lang") or "",
+            "declaredInSourcesJson": source is not None,
+            "hasRuntimeParser": parser is not None,
+            "parserId": parser.get("parserId") if parser else None,
+            "parserDomain": parser.get("domain") if parser else None,
+            "upstreamBroken": truth(parser.get("broken")) if parser else None,
+            "declaredEngine": (source or {}).get("engine") or "",
+            "researchStatus": (source or {}).get("researchStatus") or "",
+            "researchNote": (source or {}).get("researchNote") or "",
+            "legacyStatus": (source or {}).get("status") or "",
+            "verified": (source or {}).get("verified"),
+            "unsupported": (source or {}).get("unsupported"),
+            "hasConnectorProfile": profile is not None,
+            "connectorProfileType": profile.get("type") if profile else None,
+            "connectorProfileHosts": profile.get("hosts", []) if profile else [],
+            "alsoInStaticCatalogue": source_id in static_ids,
+        })
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT / "source-inventory.json").write_text(
+        json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    columns = [
+        "sourceId", "name", "baseUrl", "language", "declaredInSourcesJson",
+        "hasRuntimeParser", "parserId", "parserDomain", "upstreamBroken",
+        "declaredEngine", "researchStatus", "researchNote", "legacyStatus",
+        "verified", "unsupported", "hasConnectorProfile", "connectorProfileType",
+        "connectorProfileHosts", "alsoInStaticCatalogue",
+    ]
+    with (OUTPUT / "source-inventory.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        for row in inventory:
+            writer.writerow({
+                **row,
+                "connectorProfileHosts": ";".join(row["connectorProfileHosts"]),
+            })
+
+    source_domains = [str(row.get("baseUrl") or "") for row in declared]
+    catalogue_domains = [str(row.get("domain") or "") for row in static_catalogue]
+    runtime_domains = [str(row.get("domain") or "") for row in runtime_map]
+    profile_mismatches = sorted(
+        source_id for source_id in profile_ids
+        if source_id not in declared_by_id
+        or profiles_by_id[source_id].get("type") != declared_by_id[source_id].get("engine")
+    )
+
+    summary = {
+        "schemaVersion": 1,
+        "counts": {
+            "declaredSources": len(declared),
+            "connectorProfiles": len(profiles),
+            "defaultRepositoryEntries": len(default_entries),
+            "staticCatalogueEntries": len(static_catalogue),
+            "runtimeParserEntries": len(runtime_map),
+            "mergedCoreSourceIds": len(declared_ids | runtime_ids),
+            "declaredSourceIdsMappedToRuntimeParser": len(declared_ids & runtime_ids),
+            "declaredSourceIdsWithoutRuntimeParser": len(declared_ids - runtime_ids),
+            "profileIdsMappedToRuntimeParser": len(profile_ids & runtime_ids),
+            "profileIdsWithoutRuntimeParser": len(profile_ids - runtime_ids),
+            "staticCatalogueIdsMissingFromRuntime": len(static_ids - runtime_ids),
+            "runtimeIdsMissingFromStaticCatalogue": len(runtime_ids - static_ids),
+            "runtimeBroken": sum(truth(row.get("broken")) is True for row in runtime_map),
+            "runtimeNotMarkedBroken": sum(truth(row.get("broken")) is False for row in runtime_map),
+            "verifiedTrue": sum(row.get("verified") is True for row in declared),
+            "legacyStatusWorking": sum(row.get("status") == "working" for row in declared),
+            "unsupportedTrue": sum(row.get("unsupported") is True for row in declared),
+        },
+        "declaredResearchStatusCounts": counts(declared, "researchStatus"),
+        "declaredEngineCounts": counts(declared, "engine"),
+        "connectorProfileTypeCounts": counts(profiles, "type"),
+        "defaultRepositoryEngineCounts": counts(default_entries, "engine"),
+        "duplicateIds": {
+            "declaredSources": duplicates([str(row.get("id") or "") for row in declared]),
+            "connectorProfiles": duplicates([str(row.get("sourceId") or "") for row in profiles]),
+            "staticCatalogue": duplicates([str(row.get("sourceId") or "") for row in static_catalogue]),
+            "runtimeSourceMap": duplicates([str(row.get("sourceId") or "") for row in runtime_map]),
+        },
+        "duplicateDomains": {
+            "declaredBaseUrls": duplicates(source_domains),
+            "staticCatalogueDomains": duplicates(catalogue_domains),
+            "runtimeParserDomains": duplicates(runtime_domains),
+        },
+        "profileDeclarationMismatches": profile_mismatches,
+        "profileIdsWithoutRuntimeParser": sorted(profile_ids - runtime_ids),
+        "declaredSourceIdsWithoutRuntimeParser": sorted(declared_ids - runtime_ids),
+        "staticCatalogueIdsMissingFromRuntime": sorted(static_ids - runtime_ids),
+        "runtimeIdsMissingFromStaticCatalogue": sorted(runtime_ids - static_ids),
+        "notes": [
+            "This is a static crosswalk; it performs no live network checks.",
+            "Upstream broken flags are parser-maintenance metadata, not live domain availability results.",
+            "A runtime parser registration is not proof of successful Android/device use.",
+            "The Java profile-to-runtime overlap is based on the generated parser source map; the full Android startup path still requires device-level confirmation.",
+        ],
+    }
+    (OUTPUT / "source-inventory-summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(summary["counts"], ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
