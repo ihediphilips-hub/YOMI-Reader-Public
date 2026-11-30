@@ -215,7 +215,11 @@ public final class VerificationActivity extends Activity {
         setContentView(root);
         if (silent) {
             // Nothing is shown: the browser only re-loads a page on a site the reader already cleared.
-            try { getWindow().setAlpha(0f); } catch (RuntimeException ignored) { }
+            try {
+                WindowManager.LayoutParams windowParams = getWindow().getAttributes();
+                windowParams.alpha = 0f;
+                getWindow().setAttributes(windowParams);
+            } catch (RuntimeException ignored) { }
         }
 
         // The sheet is anchored to the bottom; only its own content should be inset, not the scrim.
@@ -240,7 +244,11 @@ public final class VerificationActivity extends Activity {
     private void reveal() {
         if (!silent) return;
         silent = false;
-        try { getWindow().setAlpha(1f); } catch (RuntimeException ignored) { }
+        try {
+            WindowManager.LayoutParams windowParams = getWindow().getAttributes();
+            windowParams.alpha = 1f;
+            getWindow().setAttributes(windowParams);
+        } catch (RuntimeException ignored) { }
         if (statusText != null) statusText.setText("Complete the website's check above to continue\u2026");
         if (statusSpinner != null) statusSpinner.setVisibility(View.VISIBLE);
     }
