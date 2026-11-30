@@ -56,7 +56,7 @@ The bundled default repository contains 14 entries, all using the Madara engine.
 
 The checked-in catalogue has 1,256 rows, 1,256 unique source IDs, 1,191 unique domain strings, 374 `broken: "true"` rows and 882 `broken: "false"` rows. The `broken` values in this JSON are strings, not JSON booleans.
 
-The latest successful CI validation for the inspected commit generated and registered **1,255** parser entries, with 1,190 unique domain strings: 374 marked broken and 881 not marked broken. The checked-in catalogue and `docs/yomi-import-audit.json` therefore appear stale by one non-broken parser row. The exact extra row has not yet been identified.
+The latest successful CI validation for the inspected commit generated and registered **1,255** parser entries, with 1,190 unique domain strings: 374 marked broken and 881 not marked broken. The checked-in catalogue is not simply one extra row: the 1,256-row snapshot has 11 source IDs absent from the current runtime map, while the runtime map has 10 source IDs absent from the snapshot. Parser identity comparison shows 1,249 parser IDs in common, seven static parser IDs no longer generated, and six current parser IDs not represented in the static snapshot. Four parser IDs remain present but now map to different source IDs. This is identity/catalogue drift, not a reason to delete or merge entries automatically.
 
 The upstream `@Broken` annotation explicitly means “mark this parser as broken instead of removing it.” It is an upstream parser-maintenance flag, not proof that a domain is permanently dead or that a normal user cannot access it.
 
@@ -169,3 +169,61 @@ The current Android verification flow is deliberately user-operated:
 - Persisted `cf_clearance` cookies are deliberately cleared once per source on first use in an app process. Manual verification is then remembered process-locally. The current code permits at most one interactive challenge per source per process; if clearance expires after that verification, it does not reopen the browser during that same process.
 
 This is evidence that a normal manual verification path exists, not proof that every challenged source succeeds on Android. The one-challenge-per-process and clearance-expiry behaviour should be explicitly considered in later device testing. Do not weaken TLS validation, automate challenges, or treat a failed browser probe as proof that a source is dead.
+
+
+## Phase 2 — Identity reconciliation findings (read-only)
+
+The first CI-generated crosswalk was downloaded and inspected. It confirms:
+
+- 314 declared Java source IDs.
+- 1,255 runtime parser IDs.
+- 1,332 merged declared/runtime IDs.
+- 1,256 static catalogue IDs.
+- 1,343 total rows are needed for a complete crosswalk when static-only catalogue IDs are retained as well.
+- 237 declared IDs map to runtime parsers; 77 declared IDs do not.
+- 65 of the 73 Java profile IDs also occur in the parser source map; eight do not.
+- 28 declared source records have a declared base URL host different from the generated parser domain. This is a review queue, not proof of an error: some entries may be legitimate migrations, subdomains, aliases, or stale declarations.
+
+### Static catalogue versus generated parser identity
+
+The seven parser IDs present in the static catalogue but absent from the current generated parser map are:
+
+`MAIDSECRET`, `MANHWAHENTAI`, `MANGALEK`, `MANGAREAD`, `MANHWADEN`, `WEBTOONHATTI`, and `ZINMANGA`.
+
+The six parser IDs in the current generated map but absent from the static catalogue are:
+
+`MANGARBIC`, `MANGAREADCO`, `MANGAZIN`, `MANHWAHENTAITO`, `ROMANTIKMANGA`, and `XMANHWA`.
+
+Four parser IDs occur in both snapshots but use different source IDs:
+
+| Parser ID | Static source ID | Current runtime source ID | Parser domain |
+|---|---|---|---|
+| `RIZZCOMIC` | `rizzfables` | `rizzcomic` | `rizzfables.com` |
+| `TOPMANHUA` | `manhuatop` | `topmanhua` | `manhuatop.org` |
+| `ASURASCANS` | `asura` | `yomi_asurascans` | `asuracomic.net` |
+| `AZORAMOON` | `azora` | `yomi_azoramoon` | `azoramoon.com` |
+
+These differences are especially important because the existing declarations do not always use the same base URL as the parser domain. For example, the `rizzcomic` declaration points at `rizzcomic.com`, while its mapped parser uses `rizzfables.com`; `topmanhua` declares `mangatop.org`, while its parser uses `manhuatop.org`. The Asura and Azora entries also have prior research notes describing domain relationships. These are candidates for careful first-party domain and identity review, not automatic source merges.
+
+The ten current runtime source IDs absent from the static catalogue are:
+
+- `rizzcomic` — parser `RIZZCOMIC`, domain `rizzfables.com`, upstream marked broken.
+- `topmanhua` — parser `TOPMANHUA`, domain `manhuatop.org`.
+- `yomi_asurascans` — parser `ASURASCANS`, domain `asuracomic.net`.
+- `yomi_azoramoon` — parser `AZORAMOON`, domain `azoramoon.com`.
+- `yomi_mangarbic` — parser `MANGARBIC`, domain `lekmanga.net`, upstream marked broken.
+- `yomi_mangareadco` — parser `MANGAREADCO`, domain `mangaread.co`.
+- `yomi_mangazin` — parser `MANGAZIN`, domain `mangazin.org`.
+- `yomi_manhwahentaito` — parser `MANHWAHENTAITO`, domain `manhwahentai.to`.
+- `yomi_romantikmanga` — parser `ROMANTIKMANGA`, domain `webtoonhatti.club`.
+- `yomi_xmanhwa` — parser `XMANHWA`, domain `www.manhwaden.com`.
+
+### Identity and URL safety rules for the next audit pass
+
+1. Keep every static-only, declared-only, runtime-only, and profile-only record in the crosswalk until its references and history have been checked.
+2. Compare source IDs, parser IDs, declared URLs, profile hosts, static domains, and runtime parser domains independently. Never infer equivalence from a similar name alone.
+3. Preserve bookmarks and reading history when investigating possible source ID changes. Any eventual migration needs an explicit alias/migration plan and reversible mapping.
+4. Do not replace a declared URL merely because a parser uses another domain. Require a verified redirect, official site notice, or other first-party evidence.
+5. Keep upstream `broken` metadata separate from live availability. It is not a live HTTP test.
+
+The inventory generator has been updated to include static-only rows and to emit both declared and parser domains, static and runtime parser IDs, identity-presence classification, and domain-mismatch reports. The updated CI run must pass before its expanded artifact is treated as the current canonical crosswalk.
