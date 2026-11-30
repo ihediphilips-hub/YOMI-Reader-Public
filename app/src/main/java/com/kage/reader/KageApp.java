@@ -9,6 +9,7 @@ import com.kage.reader.core.Connectors;
 import com.kage.reader.core.ImageLoader;
 import com.kage.reader.core.PluginManager;
 import com.kage.reader.core.Prefs;
+import com.kage.reader.core.RemovedSources;
 import com.kage.reader.core.SourceConfig;
 import com.kage.reader.database.KageDatabase;
 import com.kage.reader.database.SourceRow;
