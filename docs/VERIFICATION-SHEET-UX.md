@@ -159,3 +159,62 @@ Still static: no Android SDK, no Kotlin/Java compiler and no device in this envi
 run. The two website probes above are the only live evidence. On device, the expected sequence for a series page
 is: sheet → complete the check → sheet closes → details description and chapter list appear without pressing
 Retry.
+
+---
+
+# Round 3 — one verification, reused for every chapter
+
+Rounds 1 and 2 made the sheet usable, but every *new page URL* still opened it again (details page, then each
+chapter). Reading ten chapters meant ten prompts. Round 3 removes that.
+
+## 1. A source that needs the browser is remembered, and served silently
+
+New in `WebsiteSession` (default no-ops, so other connectors are unaffected):
+
+- `markBrowserServed(url)` — called by both HTTP stacks when they had to serve the captured page because this
+  socket was still challenged after verification. It records the *source id* in `BrowserSessions.browserSources`.
+- `prefersBrowser(url)` — true for a source in that set. The stacks then take the captured page straight away
+  instead of burning four retries on a socket that is known to be refused.
+
+A source only enters the set the first time a real request proves it is needed, so sites whose socket accepts the
+clearance (most sources) keep the plain native path with no extra cost.
+
+## 2. Silent verification
+
+For a source in `browserSources`, `BrowserSessions.verify()` starts `VerificationActivity` with the
+`silent` extra:
+
+- the window alpha is `0`, so nothing is drawn over the reader;
+- the probe of the app's own socket is skipped (`browserOnly`), the page state is read from the WebView only;
+- on success the page is captured and the activity finishes in about a second — the reader keeps its scroll
+  position, the chapter opens.
+
+The silent window can never hide a real problem:
+
+- if the page reports `challenge`, `reveal()` turns the same activity into the normal visible sheet immediately —
+  the reader never gets a dead silent retry;
+- if nothing resolves within 10 s, or after ~220 polls, it reveals itself as well;
+- the WebView is user-visible and user-operated at all times; nothing is solved on the reader's behalf.
+
+## 3. Details: cover comes from the list
+
+`AsuraScansParser.getDetails` now keeps `manga.coverUrl` (the cover the grid already decoded) instead of replacing
+it with `og:image`, which pointed at a different asset. `DetailsScreen` loads `entry.coverUrl` and only swaps when
+`details.coverUrl` differs, so the card is filled from the disk/memory cache with no new fetch and no blank block.
+
+## Files touched in this round
+
+| File | Change |
+|---|---|
+| `app/src/main/java/com/kage/reader/core/BrowserSessions.java` | `browserSources` set, `prefersBrowser`, `markBrowserServed`, silent pending |
+| `source-engine/src/main/java/com/kage/reader/sources/WebsiteSession.java` | Two new default methods |
+| `source-engine/.../HttpClient.java`, `yomi-engine/.../YomiEngine.kt` | Capture-first only for browser-served sources; remember them when used |
+| `app/src/main/java/com/kage/reader/VerificationActivity.java` | Silent mode, `reveal()`, challenge/timeout self-reveal |
+| `yomi-parsers/.../AsuraScansParser.kt` | Details keep the list cover |
+
+## Verification status
+
+Static only: no Android SDK, no compiler and no device here, so this round is not compiled or run either. The
+expected on-device sequence is: first series page → one sheet → check passed → details + chapters appear; every
+later chapter (and a fresh details page) opens with a brief background load and no visible prompt. If the site
+drops the clearance again, the sheet shows itself once and the loop repeats from there.

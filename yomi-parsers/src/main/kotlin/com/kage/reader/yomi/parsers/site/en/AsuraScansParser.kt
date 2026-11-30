@@ -164,9 +164,11 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 		return manga.copy(
 			title = doc.selectFirst("h1")?.text()?.trim().orEmpty().ifEmpty { manga.title },
 			description = doc.selectFirst("#description-text")?.html()?.takeIf { it.isNotBlank() },
-			coverUrl = doc.selectFirst("meta[property=og:image]")?.attr("content")?.takeIf { it.isNotBlank() }
+			// Keep the cover the list already loaded (identical URL, so it is on screen instantly)
+			// instead of swapping in a different URL that has to be fetched again after the check.
+			coverUrl = manga.coverUrl?.takeIf { it.isNotBlank() }
 				?: meta?.astroValue("coverUrl")
-				?: manga.coverUrl,
+				?: doc.selectFirst("meta[property=og:image]")?.attr("content")?.takeIf { it.isNotBlank() },
 			altTitles = alt,
 			tags = tags,
 			authors = setOfNotNull(meta?.astroValue("author")?.takeIf { it.isNotBlank() && it != "null" }),

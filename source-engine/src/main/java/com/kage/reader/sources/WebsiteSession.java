@@ -24,6 +24,14 @@ public interface WebsiteSession {
      */
     default String browserHtml(String url) { return null; }
     /**
+     * True once this source proved that the app's own socket is refused even after the reader cleared
+     * the check in the browser. Such a source is served from the browser instead of retrying a socket
+     * that will keep being challenged.
+     */
+    default boolean prefersBrowser(String url) { return false; }
+    /** Records that this source had to be served from the browser page for this URL. */
+    default void markBrowserServed(String url) { }
+    /**
      * The source answered with a challenge again after a browser verification: forget the
      * "already verified" state so the next attempt may ask the reader to verify again instead of
      * failing permanently.

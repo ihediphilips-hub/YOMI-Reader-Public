@@ -165,7 +165,19 @@ public final class HttpClient {
                 if(allowRecovery && !verifiedOnce && postBody==null && interactiveVerification && token.isInteractiveVerificationAllowed() && bridge!=null &&
                    e.kind==SourceException.Kind.ACCESS_RESTRICTED && (e.captcha || e.httpCode==403)) {
                     verifiedOnce=true;
-                    if(bridge.verify(url,headers,token)) { clearTextCache(); attempt--; continue; }
+                    if(bridge.verify(url,headers,token)) {
+                        // The browser just delivered this exact page. A site that already refused this
+                        // socket after verification is served straight from the browser; everything
+                        // else still gets one real request first.
+                        String captured=bridge.browserHtml(url);
+                        if(captured!=null && !looksLikeChallenge(captured) && bridge.prefersBrowser(url)) {
+                            byte[] pageBody=captured.getBytes(StandardCharsets.UTF_8);
+                            if(pageBody.length<=maxBytes)return new Response(pageBody,"text/html; charset=utf-8",url);
+                        }
+                        clearTextCache();
+                        attempt--;
+                        continue;
+                    }
                 }
                 // Cloudflare can briefly keep serving the challenge while the newly
                 // issued clearance propagates. Continue the original GET a few times
@@ -189,6 +201,7 @@ public final class HttpClient {
                     if (page != null && !looksLikeChallenge(page)) {
                         byte[] body = page.getBytes(StandardCharsets.UTF_8);
                         if (body.length <= maxBytes) {
+                            bridge.markBrowserServed(url);
                             return new Response(body, "text/html; charset=utf-8", url);
                         }
                     }

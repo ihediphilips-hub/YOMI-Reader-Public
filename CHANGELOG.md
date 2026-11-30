@@ -7,6 +7,9 @@
 - Verification no longer locks a source permanently: a clearance that the site stops accepting is forgotten, so the sheet can open again instead of showing a dead "CAPTCHA required" screen.
 - The sheet keeps the page the reader just cleared and the app parses it when the site keeps challenging the app's own socket (asurascans `/comics/...` answers `403 cf-mitigated: challenge` while `/browse` is served from cache).
 - Not compiled or device-tested in this environment (no Android SDK/device); static review only.
+- One verification now covers the whole source: a site whose socket stays challenged after the check is remembered and its later pages are loaded silently in the hidden browser (no prompt per chapter), while sources whose socket accepts the clearance keep the plain native path.
+- A silent load that meets a chunk of the challenge shows the sheet immediately (also after 10 s), so nothing is ever hidden from the reader.
+- Details page reuses the cover the grid already loaded instead of swapping in a different URL, so the cover block is filled instantly and survives the check.
 
 ## 0.6.2 — 2026-11-28
 

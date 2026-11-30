@@ -25,6 +25,8 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
     private final Map<String,SourceInfo> sourcesById=new HashMap<>();
     /** Source id -> time of the last successful browser verification (short grace window only). */
     private final Map<String,Long> verifiedAt=new ConcurrentHashMap<>();
+    /** Sources that must be served from the verification browser (their socket is always challenged). */
+    private final Set<String> browserSources=Collections.newSetFromMap(new ConcurrentHashMap<String,Boolean>());
     /** Pages the verification browser legitimately received, keyed by requested URL. */
     private final Map<String,Page> browserPages=new ConcurrentHashMap<>();
     private static final long VERIFIED_GRACE_MS=12_000L;
@@ -50,6 +52,8 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
         public final CountDownLatch done=new CountDownLatch(1);
         public final CancellationToken browserToken=new CancellationToken();
         public volatile boolean success;
+        /** Load hidden: the reader already cleared this site, so only a surprise challenge is shown. */
+        public volatile boolean silent;
         int waiters;
         Pending(long id,SourceInfo source,String url,Map<String,String> headers,Set<String> hosts) {
             this.id=id;this.source=source;this.url=url;
@@ -184,6 +188,16 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
         if(HttpClient.looksLikeChallenge(page.html)){browserPages.remove(key);return null;}
         return page.html;
     }
+    @Override public boolean prefersBrowser(String url) {
+        String h=host(url);if(h==null)return false;
+        SourceInfo source;synchronized(this){source=owners.get(h);}
+        return source!=null && browserSources.contains(source.id);
+    }
+    @Override public void markBrowserServed(String url) {
+        String h=host(url);if(h==null)return;
+        SourceInfo source;synchronized(this){source=owners.get(h);}
+        if(source!=null)browserSources.add(source.id);
+    }
     /** The site still challenges this source after verification: allow the sheet to open again. */
     @Override public void clearanceRejected(String url) {
         String h=host(url);if(h==null)return;
@@ -245,7 +259,9 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
                     token.throwIfCancelled();if(System.currentTimeMillis()>deadline)return false;wait(100);
                 }
                 if(active==null) {
-                    p=new Pending(ids.incrementAndGet(),source,url,headers,sourceHosts.get(source.id));active=p;
+                    p=new Pending(ids.incrementAndGet(),source,url,headers,sourceHosts.get(source.id));
+                    p.silent=browserSources.contains(source.id);
+                    active=p;
                     final Pending launch=p;
                     final long launchDeadline=System.currentTimeMillis()+5000;
                     main.post(new Runnable() { public void run() {
@@ -255,7 +271,7 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
                             if(System.currentTimeMillis()<launchDeadline){main.postDelayed(this,150);return;}
                             complete(launch.id,false);return;
                         }
-                        try { a.startActivity(new Intent(a,VerificationActivity.class).putExtra("requestId",launch.id)); }
+                        try { a.startActivity(new Intent(a,VerificationActivity.class).putExtra("requestId",launch.id).putExtra("silent",launch.silent)); }
                         catch(RuntimeException e){complete(launch.id,false);}
                     }});
                 } else p=active;

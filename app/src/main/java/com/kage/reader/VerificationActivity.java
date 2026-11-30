@@ -40,15 +40,23 @@ public final class VerificationActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService probes = Executors.newSingleThreadExecutor();
     private boolean finished, checking, resumed, returning, firstPagePainted;
+    /** Loads without showing anything: used when this site was already cleared minutes ago. */
+    private boolean silent;
+    /** This site already refused the app's own connection, so only the browser page is authoritative. */
+    private boolean browserOnly;
+    private long silentSince;
     private int attempts, stablePagePasses, restrictedProbes;
 
-    // Read-only Cloudflare page-state probe adapted from Kotatsu's CF_STATE_JS.
-    private static final String PAGE_STATE_JS = "(function(){try{var href=(document.location&&document.location.href)||'';if(href===''||href==='about:blank')return 'wait';if(document.readyState!=='interactive'&&document.readyState!=='complete')return 'wait';var t=(document.title||'').toLowerCase();if(t.indexOf('attention required')!==-1||t.indexOf('access denied')!==-1)return 'error';if(t.indexOf('just a moment')!==-1||t.indexOf('un instant')!==-1||t.indexOf('einen moment')!==-1||t.indexOf('un momento')!==-1||t.indexOf('один момент')!==-1)return 'wait';var nodes=document.querySelectorAll('#challenge-running,#challenge-stage,#cf-challenge-running,.cf-browser-verification,#turnstile-wrapper,#cf-please-wait');for(var i=0;i<nodes.length;i++){var n=nodes[i],s=window.getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0')continue;var r=n.getBoundingClientRect();if(r.width>0&&r.height>0)return 'wait';}var b=document.body;if(!b)return 'wait';if(b.children.length===0&&(b.textContent||'').trim().length===0)return 'wait';return 'ok';}catch(e){return 'wait';}})()";
+    // Read-only page-state probe: "loading", "challenge" or "ok". No CAPTCHA interaction, no injection.
+    private static final String PAGE_STATE_JS = "(function(){try{var doc=document;var href=(doc.location&&doc.location.href)||'';if(href===''||href==='about:blank')return 'loading';var t=(doc.title||'').toLowerCase();var nodes=doc.querySelectorAll('#challenge-running,#challenge-stage,#cf-challenge-running,.cf-browser-verification,#turnstile-wrapper,#cf-please-wait,#challenge-body-text');for(var i=0;i<nodes.length;i++){var n=nodes[i],s=window.getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0')continue;var r=n.getBoundingClientRect();if(r.width>0&&r.height>0)return 'challenge';}if(t.indexOf('just a moment')!==-1||t.indexOf('attention required')!==-1||t.indexOf('verify you are human')!==-1||t.indexOf('security verification')!==-1||t.indexOf('access denied')!==-1)return 'challenge';if(doc.readyState!=='interactive'&&doc.readyState!=='complete')return 'loading';var b=doc.body;if(!b)return 'loading';if(b.children.length===0&&(b.textContent||'').trim().length===0)return 'loading';return 'ok';}catch(e){return 'loading';}})()";
     private final Runnable poll = () -> checkSession();
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         Ui.applyTheme(this);
+        silent = getIntent().getBooleanExtra("silent", false);
+        browserOnly = silent;
+        silentSince = System.currentTimeMillis();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         sessions = KageApp.get().browserSessions();
         request = sessions.pending(getIntent().getLongExtra("requestId", -1));
@@ -205,6 +213,10 @@ public final class VerificationActivity extends Activity {
         sheetLp.gravity = Gravity.BOTTOM;
         root.addView(sheet, sheetLp);
         setContentView(root);
+        if (silent) {
+            // Nothing is shown: the browser only re-loads a page on a site the reader already cleared.
+            try { getWindow().setAlpha(0f); } catch (RuntimeException ignored) { }
+        }
 
         // The sheet is anchored to the bottom; only its own content should be inset, not the scrim.
         sheet.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -224,6 +236,15 @@ public final class VerificationActivity extends Activity {
         main.postDelayed(poll, 1200);
     }
 
+    /** Turns a hidden load into the visible sheet, keeping the same pending request. */
+    private void reveal() {
+        if (!silent) return;
+        silent = false;
+        try { getWindow().setAlpha(1f); } catch (RuntimeException ignored) { }
+        if (statusText != null) statusText.setText("Complete the website's check above to continue\u2026");
+        if (statusSpinner != null) statusSpinner.setVisibility(View.VISIBLE);
+    }
+
     private void setStatus(String message) {
         if (returning || finished) return;
         if (statusText != null) statusText.setText(message);
@@ -233,21 +254,31 @@ public final class VerificationActivity extends Activity {
         if (finished || checking || !resumed || request == null || returning) return;
         if (request.done.getCount() == 0) { end(request.success); return; }
         if (attempts++ >= 220) { // ~2.5 minutes: stop polling, leave the sheet interactive.
+            reveal();
             setStatus("Still waiting for the website. Complete the challenge above, or close and try again.");
             return;
         }
+        if (silent && System.currentTimeMillis() - silentSince > 10_000) reveal();
         checking = true;
         // Do not accept a cookie change or a single transient page load. Wait until the
         // actual WebView has left the challenge and reports a stable, non-empty page.
         browser.evaluateJavascript(PAGE_STATE_JS, raw -> {
             if (finished) { checking = false; return; }
-            String pageState = raw == null ? "wait" : raw.replace("\"", "").trim();
+            String pageState = raw == null ? "loading" : raw.replace("\"", "").trim();
+            if ("challenge".equals(pageState)) {
+                stablePagePasses = 0;
+                checking = false;
+                // A hidden load is only used for sites that were already cleared. If the site asks
+                // again, the reader has to see it and act.
+                if (silent) reveal();
+                else setStatus("Complete the website's check above to continue\u2026");
+                if (resumed) main.postDelayed(poll, 800);
+                return;
+            }
             if (!"ok".equals(pageState)) {
                 stablePagePasses = 0;
                 checking = false;
-                if ("error".equals(pageState))
-                    setStatus("The website is still blocking this request. Complete any verification shown above.");
-                if (resumed) main.postDelayed(poll, 700);
+                if (resumed) main.postDelayed(poll, 600);
                 return;
             }
             if (++stablePagePasses < 2) { // two consecutive stable reads in a row
@@ -261,6 +292,13 @@ public final class VerificationActivity extends Activity {
 
     /** Confirms through Yomi's own HTTP stack, then returns to the page that asked for verification. */
     private void verifySessionRequest() {
+        if (browserOnly) {
+            // This site already answered the app's own socket with a challenge; the page the browser
+            // holds is the only authority here, so skip a probe that is known to fail.
+            checking = false;
+            succeed();
+            return;
+        }
         probes.execute(() -> {
             int result;
             try {
@@ -332,11 +370,12 @@ public final class VerificationActivity extends Activity {
                         try {
                             if (raw != null && raw.length() > 2 && raw.startsWith("\""))
                                 html = new JSONObject("{\"h\":" + raw + "}").optString("h", "");
-                        } catch (org.json.JSONException | RuntimeException ignored) { /* malformed payload: close anyway */ }
+                        } catch (RuntimeException ignored) { /* malformed payload: close anyway */ }
                         if (html != null && html.length() > 200 && request != null)
                             sessions.putBrowserHtml(request.url, browser == null ? null : browser.getUrl(), html);
-                        // Keep the confirmation visible long enough to read.
-                        main.postDelayed(close, Math.max(0L, 700L - (System.currentTimeMillis() - startedAt)));
+                        // Keep the confirmation visible long enough to read; a hidden load closes at once.
+                        if (silent) close.run();
+                        else main.postDelayed(close, Math.max(0L, 700L - (System.currentTimeMillis() - startedAt)));
                     });
         } catch (RuntimeException e) {
             end(true);

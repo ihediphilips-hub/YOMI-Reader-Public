@@ -75,6 +75,13 @@ class YomiContext(private val root: File, private val platform: YomiPlatform) : 
                 if(req.method=="GET" && bridge!=null && token!=null && token.isInteractiveVerificationAllowed()){
                     val headers=req.headers.toMultimap().mapValues { it.value.lastOrNull().orEmpty() }
                     if(bridge.verify(req.url.toString(),headers,token)){
+                        // The browser just delivered this exact page. A site that already refused
+                        // this socket after verification is served straight from the browser;
+                        // everything else still gets one real request first.
+                        val captured=session?.browserHtml(req.url.toString())
+                        if(captured!=null && !HttpClient.looksLikeChallenge(captured) &&
+                           session?.prefersBrowser(req.url.toString())==true)
+                            return@addInterceptor pageResponse(req,captured)
                         // A newly issued Cloudflare clearance can take a moment to
                         // propagate to the edge serving this request. Keep retrying this
                         // original GET briefly instead of returning a Retry screen.
@@ -94,14 +101,8 @@ class YomiContext(private val root: File, private val platform: YomiPlatform) : 
                                 // instead of ending on an unrecoverable "CAPTCHA required".
                                 val page=session?.browserHtml(req.url.toString())
                                 if(page!=null && !HttpClient.looksLikeChallenge(page)){
-                                    return@addInterceptor Response.Builder()
-                                        .request(req)
-                                        .protocol(Protocol.HTTP_1_1)
-                                        .code(200)
-                                        .message("OK")
-                                        .header("Content-Type","text/html; charset=utf-8")
-                                        .body(page.toResponseBody("text/html; charset=utf-8".toMediaType()))
-                                        .build()
+                                    session?.markBrowserServed(req.url.toString())
+                                    return@addInterceptor pageResponse(req,page)
                                 }
                                 // Nothing to reuse: forget the stale "verified" state so the next
                                 // reader action may open the sheet again rather than failing forever.
@@ -122,6 +123,15 @@ class YomiContext(private val root: File, private val platform: YomiPlatform) : 
             }
             response
         }.build()
+    /** A 200 response built from HTML the verification browser legitimately received. */
+    private fun pageResponse(req: Request, html: String): Response = Response.Builder()
+        .request(req)
+        .protocol(Protocol.HTTP_1_1)
+        .code(200)
+        .message("OK")
+        .header("Content-Type","text/html; charset=utf-8")
+        .body(html.toResponseBody("text/html; charset=utf-8".toMediaType()))
+        .build()
     override fun getConfig(source: ParserSource) = platform.config(source)
     override fun getDefaultUserAgent() = session?.userAgent() ?: "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36"
     override suspend fun evaluateJs(script: String) = evaluateJs("", script)
