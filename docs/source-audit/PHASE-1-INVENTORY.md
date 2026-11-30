@@ -227,3 +227,15 @@ The ten current runtime source IDs absent from the static catalogue are:
 5. Keep upstream `broken` metadata separate from live availability. It is not a live HTTP test.
 
 The inventory generator has been updated to include static-only rows and to emit both declared and parser domains, static and runtime parser IDs, identity-presence classification, and domain-mismatch reports. The updated CI run must pass before its expanded artifact is treated as the current canonical crosswalk.
+
+
+### First-party domain evidence reviewed during Phase 2
+
+These are useful leads for the next repair phase. They do not authorize automatic source deletion or merging.
+
+- **Asura Scans:** its own March 26, 2026 announcement says the site fully transitioned and moved back from `asuracomic.net` to `asurascans.com`, and that images moved to a CDN. The bundled `AsuraScansParser.kt` still hard-codes `asuracomic.net` and uses the older site's page/API structure. The domain is demonstrably stale; the parser may need a route/reader rewrite as well as a domain update. Official announcement: https://asurascans.com/announcement/project-asura-revival
+- **Azora:** opening `https://azoramoon.com` redirects to `https://azorafly.com/`, whose live homepage identifies itself as Azora Manga and contains current catalogue content. The `AzoraMoon.kt` parser still hard-codes `azoramoon.com`, while the declared `azora` record already uses `azorafly.com`. This is a confirmed domain redirect, but the Madara parser's route compatibility still needs checking before changing the parser configuration. Evidence: https://azoramoon.com/ and https://azorafly.com/
+- **RizzComic / RizzFables:** the current RizzComic parser is configured for `rizzfables.com` and marked `@Broken`. The RizzFables homepage is live. A Keiyoushi extension issue records the RizzComic domain change to RizzFables, but this is community-maintained evidence rather than a first-party migration announcement. The repository also has a separate `rizzfables` Java connector profile. Preserve both IDs while testing; do not merge or overwrite user history. Evidence: https://rizzfables.com/ and https://github.com/keiyoushi/extensions-source/issues/2590
+- **ManhuaTop:** the parser is configured for `manhuatop.org`, and that domain currently serves a ManhuaTop catalogue. The declared `topmanhua` URL is `mangatop.org`, which did not load in the web check. No first-party redirect or migration notice connecting those two domains was established, so keep this as an unresolved mismatch. Evidence: https://manhuatop.org/ and https://wp.manhuatop.org/contact/
+
+The Asura and Azora cases are strong parser-domain repair candidates. RizzComic and ManhuaTop remain identity/compatibility review cases. None has been modified yet, and web-page availability is not equivalent to successful YOMI catalogue, chapter, page, or image parsing.
