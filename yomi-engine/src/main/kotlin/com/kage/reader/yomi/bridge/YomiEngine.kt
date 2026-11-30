@@ -245,7 +245,9 @@ class YomiEngine(private val root: File, platform: YomiPlatform) {
             val id=if(match!=null && !adapters.containsKey(match.id))match.id else "yomi_"+s.name.lowercase()
             val label=s.title+if(s.contentType==ContentType.HENTAI) " (18+)" else ""
             val info=SourceInfo.Builder(id,match?.name?.takeIf { it.isNotBlank() } ?: label)
-                .baseUrl(match?.baseUrl?.takeIf { it.isNotBlank() } ?: "https://"+p.domain)
+                // The upstream parser's configured domain is the canonical current host.
+                // Source JSON can lag behind redirects and renamed domains.
+                .baseUrl("https://"+p.domain)
                 .language(match?.language?.takeIf { it.isNotBlank() } ?: s.locale)
                 .contentType(match?.contentType?.takeIf { it.isNotBlank() } ?: s.contentType.name)
                 .logoAsset(match?.logoAsset).attribution(match?.attribution)
