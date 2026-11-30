@@ -64,7 +64,7 @@ public final class SourceRegistry {
         MangaSource connector = connectors.get(id);
         if (connector == null) return false;
         SourceInfo info = connector.getInfo();
-        return info != null && !info.unsupported && info.verified
+        return info != null && !info.unsupported && info.verified && info.deviceVerified
                 && "WORKING".equalsIgnoreCase(info.researchStatus)
                 && info.supports(Capability.POPULAR)
                 && info.supports(Capability.DETAILS)
