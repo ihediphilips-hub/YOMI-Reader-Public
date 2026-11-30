@@ -156,3 +156,16 @@ Add tests for status/provenance handling, source mapping, verification-session r
 - Static catalogue: `docs/yomi-source-catalogue.json`
 - Static import audit: `docs/yomi-import-audit.json`
 
+
+
+## Manual verification implementation details
+
+The current Android verification flow is deliberately user-operated:
+
+- `HttpClient` detects challenge responses and can request an interactive verification session only for an eligible user-initiated request.
+- `VerificationActivity` opens the actual source URL in a WebView using the installed WebView user agent. It does not automate CAPTCHA interaction, inject challenge-solving scripts, or ignore TLS errors. Navigation outside the registered source host group is blocked.
+- Completion requires a stable non-challenge WebView page and a second request through YOMI's own HTTP stack. For reader-page URLs, the check accepts a valid image response instead of requiring HTML.
+- `BrowserSessions` shares WebView cookies with the HTTP/image clients for registered source and returned CDN hosts. The Yomi engine self-test includes a browser-cookie-to-CDN test.
+- Persisted `cf_clearance` cookies are deliberately cleared once per source on first use in an app process. Manual verification is then remembered process-locally. The current code permits at most one interactive challenge per source per process; if clearance expires after that verification, it does not reopen the browser during that same process.
+
+This is evidence that a normal manual verification path exists, not proof that every challenged source succeeds on Android. The one-challenge-per-process and clearance-expiry behaviour should be explicitly considered in later device testing. Do not weaken TLS validation, automate challenges, or treat a failed browser probe as proof that a source is dead.
