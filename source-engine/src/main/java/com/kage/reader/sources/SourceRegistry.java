@@ -60,9 +60,10 @@ public final class SourceRegistry {
     }
 
     public synchronized SourceStatus statusOf(String id) {
-        if (connectors.containsKey(id)) return SourceStatus.WORKING;
         SourceInfo info = infos.get(id);
         if (info != null && info.unsupported) return SourceStatus.UNSUPPORTED;
+        if (connectors.containsKey(id) && info != null && info.verified
+                && "WORKING".equalsIgnoreCase(info.researchStatus)) return SourceStatus.WORKING;
         return SourceStatus.PLANNED;
     }
 
@@ -76,7 +77,7 @@ public final class SourceRegistry {
         List<MangaSource> out = new ArrayList<>();
         for (String id : infos.keySet()) {
             MangaSource c = connectors.get(id);
-            if (c != null) out.add(c);
+            if (c != null && statusOf(id) == SourceStatus.WORKING) out.add(c);
         }
         return out;
     }

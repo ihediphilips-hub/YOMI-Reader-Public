@@ -229,6 +229,21 @@ jobs:
               raise SystemExit("Could not safely locate horizontal MORE icon in IconView.java")
           icon.write_text(icon_text, encoding="utf-8")
           print("Applied global source search with matching-only results and expandable failed-source details.")
+
+          # Keep the visible source catalogue limited to sources that passed the
+          # explicit real-site verification gate. This runs after the UI archive
+          # overlay so CI builds and ordinary source builds use the same rule.
+          catalogue = Path("app/src/main/java/com/kage/reader/ui/SourceListScreen.java")
+          catalogue_text = catalogue.read_text(encoding="utf-8")
+          old_catalogue_load = "        all.addAll(KageApp.get().registry().getInfos());"
+          new_catalogue_load = """        for (SourceInfo info : KageApp.get().registry().getInfos()) {
+                      if (KageApp.get().registry().statusOf(info.id) == SourceStatus.WORKING) all.add(info);
+                  }"""
+          if old_catalogue_load in catalogue_text:
+              catalogue_text = catalogue_text.replace(old_catalogue_load, new_catalogue_load, 1)
+          elif "statusOf(info.id) == SourceStatus.WORKING" not in catalogue_text:
+              raise SystemExit("Could not safely apply verified-source catalogue filter")
+          catalogue.write_text(catalogue_text, encoding="utf-8")
           PY
       - uses: actions/setup-java@v4
         with:
@@ -492,6 +507,21 @@ jobs:
               raise SystemExit("Could not safely locate horizontal MORE icon in IconView.java")
           icon.write_text(icon_text, encoding="utf-8")
           print("Applied global source search with matching-only results and expandable failed-source details.")
+
+          # Keep the visible source catalogue limited to sources that passed the
+          # explicit real-site verification gate. This runs after the UI archive
+          # overlay so CI builds and ordinary source builds use the same rule.
+          catalogue = Path("app/src/main/java/com/kage/reader/ui/SourceListScreen.java")
+          catalogue_text = catalogue.read_text(encoding="utf-8")
+          old_catalogue_load = "        all.addAll(KageApp.get().registry().getInfos());"
+          new_catalogue_load = """        for (SourceInfo info : KageApp.get().registry().getInfos()) {
+                      if (KageApp.get().registry().statusOf(info.id) == SourceStatus.WORKING) all.add(info);
+                  }"""
+          if old_catalogue_load in catalogue_text:
+              catalogue_text = catalogue_text.replace(old_catalogue_load, new_catalogue_load, 1)
+          elif "statusOf(info.id) == SourceStatus.WORKING" not in catalogue_text:
+              raise SystemExit("Could not safely apply verified-source catalogue filter")
+          catalogue.write_text(catalogue_text, encoding="utf-8")
           PY
       - uses: actions/setup-java@v4
         with:

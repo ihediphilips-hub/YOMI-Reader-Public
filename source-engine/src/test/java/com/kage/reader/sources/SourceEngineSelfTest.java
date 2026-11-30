@@ -39,8 +39,13 @@ public final class SourceEngineSelfTest {
     private static final class EmptySource implements MangaSource {
         private final SourceInfo info;
 
-        EmptySource(String id) {
-            info = new SourceInfo.Builder(id, "Empty " + id).baseUrl("https://example.invalid").build();
+        EmptySource(String id) { this(id, false); }
+
+        EmptySource(String id, boolean verified) {
+            info = new SourceInfo.Builder(id, "Empty " + id).baseUrl("https://example.invalid")
+                    .verified(verified)
+                    .researchStatus(verified ? "WORKING" : "IMPLEMENTED_DEVICE_UNVERIFIED")
+                    .build();
         }
 
         @Override
@@ -241,12 +246,16 @@ public final class SourceEngineSelfTest {
         registry.addInfo(new SourceInfo.Builder("planned", "Planned One").build());
         registry.addInfo(new SourceInfo.Builder("blocked", "Blocked One").unsupported(true).note("needs login").build());
         registry.addInfo(new SourceInfo.Builder("planned", "Duplicate").build());
-        registry.registerConnector(new EmptySource("working"));
-        check(registry.getInfos().size() == 3, "registry keeps 3 distinct sources");
+        registry.registerConnector(new EmptySource("unverified"));
+        registry.registerConnector(new EmptySource("working", true));
+        check(registry.getInfos().size() == 4, "registry keeps 4 distinct sources");
         check(registry.statusOf("planned") == SourceStatus.PLANNED, "declared source without connector is PLANNED");
         check(registry.statusOf("blocked") == SourceStatus.UNSUPPORTED, "unsupported flag yields UNSUPPORTED");
-        check(registry.statusOf("working") == SourceStatus.WORKING, "registered connector is WORKING");
-        check(registry.getWorking().size() == 1, "only connectors are listed as working");
+        check(registry.statusOf("unverified") == SourceStatus.PLANNED,
+                "registered but unverified connector is not advertised as working");
+        check(registry.statusOf("working") == SourceStatus.WORKING,
+                "verified connector with WORKING research status is WORKING");
+        check(registry.getWorking().size() == 1, "only verified working connectors are listed");
         check(registry.getProblems().size() == 1, "duplicate id is reported, not silently accepted");
 
         // Default connector operations are honestly unsupported

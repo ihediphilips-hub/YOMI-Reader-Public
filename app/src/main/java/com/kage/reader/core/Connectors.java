@@ -9,6 +9,8 @@ public final class Connectors {
         for (SourceInfo info : registry.getInfos()) {
             ConnectorProfile p = profiles.get(info.id);
             if (p == null || info.unsupported || !p.type.equals(info.engine)) continue;
+            // A parser/profile is not proof that the complete public reading workflow works.
+            if (!info.verified || !"WORKING".equalsIgnoreCase(info.researchStatus)) continue;
             MangaSource source = ConnectorFactory.create(info, http, p);
             if (source != null) registry.registerConnector(source);
         }

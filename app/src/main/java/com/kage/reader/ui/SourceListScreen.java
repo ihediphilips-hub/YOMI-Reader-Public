@@ -68,7 +68,9 @@ public final class SourceListScreen extends Screen {
 
     @Override
     protected View build() {
-        all.addAll(KageApp.get().registry().getInfos());
+        for (SourceInfo info : KageApp.get().registry().getInfos()) {
+            if (KageApp.get().registry().statusOf(info.id) == SourceStatus.WORKING) all.add(info);
+        }
         Collections.sort(all, new Comparator<SourceInfo>() {
             @Override
             public int compare(SourceInfo a, SourceInfo b) {
