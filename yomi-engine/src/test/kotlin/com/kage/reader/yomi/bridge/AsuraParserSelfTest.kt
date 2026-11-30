@@ -5,7 +5,6 @@ import com.kage.reader.sources.SourceInfo
 import com.kage.reader.sources.SourceRegistry
 import com.kage.reader.yomi.parsers.bitmap.Bitmap
 import com.kage.reader.yomi.parsers.bitmap.Rect
-import com.kage.reader.yomi.parsers.config.ConfigKey
 import com.kage.reader.yomi.parsers.config.MangaSourceConfig
 import com.kage.reader.yomi.parsers.model.MangaListFilter
 import com.kage.reader.yomi.parsers.model.MangaSource as ParserSource
@@ -20,9 +19,6 @@ import java.io.ByteArrayOutputStream
 import javax.imageio.ImageIO
 import kotlinx.coroutines.runBlocking
 import okhttp3.Protocol
-import okhttp3.Response
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.ResponseBody.Companion.toResponseBody
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 
