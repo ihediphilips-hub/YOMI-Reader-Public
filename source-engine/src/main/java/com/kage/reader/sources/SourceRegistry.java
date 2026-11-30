@@ -55,6 +55,41 @@ public final class SourceRegistry {
         return infos.get(id);
     }
 
+    /**
+     * True only when a registered connector has explicit verification evidence and
+     * the source's research record is WORKING. Connector registration alone is not
+     * proof that a source can deliver a complete reader workflow.
+     */
+    public synchronized boolean isAvailable(String id) {
+        MangaSource connector = connectors.get(id);
+        if (connector == null) return false;
+        SourceInfo info = connector.getInfo();
+        return info != null && !info.unsupported && info.verified
+                && "WORKING".equalsIgnoreCase(info.researchStatus)
+                && info.supports(Capability.POPULAR)
+                && info.supports(Capability.DETAILS)
+                && info.supports(Capability.CHAPTERS)
+                && info.supports(Capability.PAGES);
+    }
+
+    /** Only verified, fully capable sources suitable for the app's user-facing catalogue. */
+    public synchronized List<SourceInfo> getAvailableInfos() {
+        List<SourceInfo> out = new ArrayList<>();
+        for (String id : infos.keySet()) {
+            if (isAvailable(id)) out.add(connectors.get(id).getInfo());
+        }
+        return Collections.unmodifiableList(out);
+    }
+
+    /** Only verified, fully capable connectors may power browse, search, and discovery. */
+    public synchronized List<MangaSource> getAvailableWorking() {
+        List<MangaSource> out = new ArrayList<>();
+        for (String id : infos.keySet()) {
+            if (isAvailable(id)) out.add(connectors.get(id));
+        }
+        return out;
+    }
+
     public synchronized MangaSource getConnector(String id) {
         return connectors.get(id);
     }
