@@ -28,9 +28,12 @@ public final class ConcurrentSearch {
     private final AtomicBoolean cancelled = new AtomicBoolean();
     private final CancellationToken token = new CancellationToken();
     private ExecutorService pool;
+    private final java.util.Timer timer = new java.util.Timer("search-timeout", true);
+    /** A source that has not answered after this long is given up on (reported as failed). */
+    public static final long SOURCE_TIMEOUT_MS = 12000L;
 
     public void start(final List<MangaSource> sources, final String query, int concurrency, final Listener listener) {
-        final int workers = Math.max(1, Math.min(concurrency, 10));
+        final int workers = Math.max(1, Math.min(concurrency, 16));
         final AtomicInteger ok = new AtomicInteger();
         final AtomicInteger failed = new AtomicInteger();
         final AtomicInteger left = new AtomicInteger(sources.size());
@@ -47,7 +50,20 @@ public final class ConcurrentSearch {
                         if (!cancelled.get()) {
                             listener.onSourceStarted(s);
                             try {
-                                PageResult<MangaEntry> r = s.search(query, 1, token);
+                                final CancellationToken mine = new CancellationToken();
+                                token.onCancel(new Runnable() { @Override public void run() { mine.cancel(); } });
+                                java.util.TimerTask limit = new java.util.TimerTask() {
+                                    @Override public void run() { mine.cancel(); }
+                                };
+                                try {
+                                    timer.schedule(limit, SOURCE_TIMEOUT_MS);
+                                } catch (IllegalStateException ignored) { }
+                                PageResult<MangaEntry> r;
+                                try {
+                                    r = s.search(query, 1, mine);
+                                } finally {
+                                    limit.cancel();
+                                }
                                 if (!cancelled.get()) {
                                     listener.onSourceResult(s, r == null ? java.util.Collections.<MangaEntry>emptyList() : r.items);
                                     ok.incrementAndGet();
@@ -67,6 +83,7 @@ public final class ConcurrentSearch {
                     } finally {
                         if (left.decrementAndGet() == 0) {
                             pool.shutdown();
+                            timer.cancel();
                             listener.onFinished(ok.get(), failed.get(), cancelled.get());
                         }
                     }
@@ -78,6 +95,7 @@ public final class ConcurrentSearch {
     public void cancel() {
         cancelled.set(true);
         token.cancel();
+        timer.cancel();
         if (pool != null) pool.shutdownNow();
     }
 }

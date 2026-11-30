@@ -9,7 +9,7 @@ import java.util.Set;
 /** Browse-only settings, kept in their own preferences file so no other setting is touched. */
 public final class BrowsePrefs {
     public static final int MIN_CONCURRENT = 1;
-    public static final int MAX_CONCURRENT = 10;
+    public static final int MAX_CONCURRENT = 16;
     /** Language code used for sources that do not declare a language. */
     public static final String VARIOUS = "";
 
@@ -32,9 +32,9 @@ public final class BrowsePrefs {
 
     public void setBundledRepositoryEnabled(boolean v) { sp.edit().putBoolean("bundled_repo", v).apply(); }
 
-    /** How many sources global search queries at the same time (1-10, default 3). */
+    /** How many sources global search queries at the same time (1-16, default 8). */
     public int concurrentSearches() {
-        return Math.max(MIN_CONCURRENT, Math.min(MAX_CONCURRENT, sp.getInt("concurrent_searches", 3)));
+        return Math.max(MIN_CONCURRENT, Math.min(MAX_CONCURRENT, sp.getInt("concurrent_searches", 8)));
     }
 
     public void setConcurrentSearches(int v) {

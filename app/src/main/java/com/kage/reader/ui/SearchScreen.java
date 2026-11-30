@@ -88,6 +88,11 @@ public final class SearchScreen extends Screen {
     private FrameLayout spinnerHolder;
     private ConcurrentSearch search;
     private boolean inResults = false;
+    private FrameLayout clearBox;
+    private final List<MangaRecord> localRecords = new ArrayList<>();
+    private final LinkedHashSet<String> liveTitles = new LinkedHashSet<>();
+    private int suggestGen = 0;
+    private Runnable suggestTask;
     private int pending = 0, hitCount = 0, errorCount = 0;
     private FrameLayout stripHolder;
     private int generation = 0;
@@ -187,6 +192,20 @@ public final class SearchScreen extends Screen {
         countLabel.setVisibility(View.GONE);
         bar.addView(countLabel, new LinearLayout.LayoutParams(0, Ui.dp(activity, 48), 1));
 
+        clearBox = new FrameLayout(activity);
+        clearBox.setBackground(Ui.interactive(activity, 0x00000000, 24));
+        clearBox.setContentDescription("Clear");
+        clearBox.addView(new IconView(activity, IconView.Kind.CLOSE, Ui.TEXT),
+                new FrameLayout.LayoutParams(Ui.dp(activity, 22), Ui.dp(activity, 22), Gravity.CENTER));
+        clearBox.setVisibility(View.GONE);
+        clearBox.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                input.setText("");
+                input.requestFocus();
+            }
+        });
+        bar.addView(clearBox, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
+
         FrameLayout more = new FrameLayout(activity);
         more.setBackground(Ui.interactive(activity, 0x00000000, 24));
         more.setContentDescription("More options");
@@ -222,6 +241,7 @@ public final class SearchScreen extends Screen {
         page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         stripHolder = new FrameLayout(activity);
+        if (mode == Mode.BROWSE) loadLocalTitles();
         loadStrip();
         if (mode != Mode.BROWSE) loadPool();
         showIdle();
@@ -269,7 +289,7 @@ public final class SearchScreen extends Screen {
         cancelAll();
         updateBar();
         String q = input.getText().toString().trim();
-        if (q.isEmpty()) showIdle(); else showSourceMatches(q);
+        if (q.isEmpty()) showIdle(); else renderSuggestions(q);
         input.requestFocus();
     }
 
@@ -283,14 +303,19 @@ public final class SearchScreen extends Screen {
             selSources.clear();
             updateBar();
         }
+        updateBar();
         if (q.isEmpty()) {
             generation++;
+            suggestGen++;
+            liveTitles.clear();
             cancelAll();
             showIdle();
         } else if (mode != Mode.BROWSE) {
             showLocal(q);
-        } else {
-            showSourceMatches(q);
+        } else if (!inResults) {
+            liveTitles.clear();
+            renderSuggestions(q);
+            scheduleLiveSuggestions(q);
         }
     }
 
@@ -325,21 +350,145 @@ public final class SearchScreen extends Screen {
         }
     }
 
-    /** Browse: while typing, sources whose name matches are listed; the search key searches every source. */
-    private void showSourceMatches(String q) {
+    // ------------------------------------------------------------ suggestions while typing
+
+    private void loadLocalTitles() {
+        Async.run(new Async.Work<List<MangaRecord>>() {
+            @Override public List<MangaRecord> run() {
+                List<MangaRecord> out = new ArrayList<>(KageApp.get().db().listFavourites());
+                for (HistoryRecord h : KageApp.get().db().listHistory()) out.add(h.manga);
+                return out;
+            }
+        }, new Async.Done<List<MangaRecord>>() {
+            @Override public void done(List<MangaRecord> r, Exception e) {
+                if (r != null) {
+                    localRecords.clear();
+                    localRecords.addAll(r);
+                }
+                String q = input == null ? "" : input.getText().toString().trim();
+                if (usable() && !q.isEmpty() && !inResults) renderSuggestions(q);
+            }
+        });
+    }
+
+    /** Instant suggestions: matching covers, matching titles, saved searches and sources. */
+    private void renderSuggestions(final String q) {
         results.removeAllViews();
         spinnerHolder.setVisibility(View.GONE);
         String needle = q.toLowerCase(Locale.ROOT);
+
+        // titles we already know (library, history, covers shown before), without duplicates
+        List<MangaEntry> known = new ArrayList<>();
+        Set<String> seenKeys = new HashSet<>();
+        for (MangaRecord r : localRecords) {
+            if (r == null || r.title == null || !r.title.toLowerCase(Locale.ROOT).contains(needle)) continue;
+            if (seenKeys.add(r.sourceId + "/" + r.sourceMangaId)) known.add(Records.entryOf(r));
+        }
+        synchronized (POOL) {
+            for (MangaEntry e : POOL) {
+                if (e.title == null || !e.title.toLowerCase(Locale.ROOT).contains(needle)) continue;
+                if (seenKeys.add(e.sourceId + "/" + e.id)) known.add(e);
+            }
+        }
+        // 1. search-all row, always first
+        results.addView(suggestionRow(IconView.Kind.SEARCH, "Search \"" + q + "\" in all sources", q));
+        // 2. covers of matching titles
+        List<MangaEntry> covers = new ArrayList<>();
+        for (MangaEntry e : known) {
+            if (e.coverUrl != null && !e.coverUrl.isEmpty()) covers.add(e);
+            if (covers.size() >= 10) break;
+        }
+        if (!covers.isEmpty()) {
+            results.addView(Strips.build(activity, covers, new MangaClick() {
+                @Override public void onClick(MangaEntry entry) {
+                    hideKeyboard();
+                    activity.openDetails(entry);
+                }
+            }));
+        }
+        // 3. text suggestions: saved searches, known titles, titles found by sources while typing
+        LinkedHashSet<String> texts = new LinkedHashSet<>();
+        Set<String> lower = new HashSet<>();
+        lower.add(needle);
+        for (String saved : SearchStore.queries(mode.key)) {
+            if (saved.toLowerCase(Locale.ROOT).contains(needle) && lower.add(saved.toLowerCase(Locale.ROOT))) {
+                results.addView(suggestionRow(IconView.Kind.HISTORY, saved, saved));
+            }
+        }
+        for (MangaEntry e : known) {
+            if (e.title != null && lower.add(e.title.toLowerCase(Locale.ROOT))) texts.add(e.title);
+            if (texts.size() >= 4) break;
+        }
+        for (String t : liveTitles) {
+            if (texts.size() >= 12) break;
+            if (lower.add(t.toLowerCase(Locale.ROOT))) texts.add(t);
+        }
+        for (String t : texts) results.addView(suggestionRow(IconView.Kind.SEARCH, t, t));
+        // 4. sources whose name matches
         List<SourceInfo> found = new ArrayList<>();
-        for (MangaSource s : KageApp.get().registry().getWorking()) {
-            SourceInfo info = s.getInfo();
+        for (MangaSource src : KageApp.get().registry().getWorking()) {
+            SourceInfo info = src.getInfo();
             if (info.name.toLowerCase(Locale.ROOT).contains(needle)) found.add(info);
         }
         Collections.sort(found, new Comparator<SourceInfo>() {
             @Override public int compare(SourceInfo a, SourceInfo b) { return a.name.compareToIgnoreCase(b.name); }
         });
-        for (SourceInfo info : found) results.addView(sourceRow(info));
-        if (found.isEmpty()) results.addView(status("Press search to look for \"" + q + "\" in all sources.", Ui.TEXT2));
+        for (int i = 0; i < found.size() && i < 8; i++) results.addView(sourceRow(found.get(i)));
+    }
+
+    private View suggestionRow(IconView.Kind icon, String label, final String query) {
+        LinearLayout row = Ui.horizontal(activity);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Ui.dp(activity, 56));
+        row.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 8), 0);
+        row.setBackground(Ui.interactive(activity, 0x00000000, 0));
+        row.addView(new IconView(activity, icon, Ui.TEXT2),
+                new LinearLayout.LayoutParams(Ui.dp(activity, 24), Ui.dp(activity, 24)));
+        TextView t = Ui.text(activity, label, 17, Ui.TEXT, false);
+        t.setSingleLine(true);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 8), 0);
+        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { applyQuery(query); }
+        });
+        return row;
+    }
+
+    /** After a short pause in typing, ask a few quick sources for matching titles to suggest. */
+    private void scheduleLiveSuggestions(final String q) {
+        if (suggestTask != null) input.removeCallbacks(suggestTask);
+        final int gen = ++suggestGen;
+        suggestTask = new Runnable() {
+            @Override public void run() {
+                if (!usable() || gen != suggestGen || inResults) return;
+                List<MangaSource> picks = new ArrayList<>();
+                for (MangaSource src : orderedSearchSources()) {
+                    picks.add(src);
+                    if (picks.size() >= 4) break;
+                }
+                for (final MangaSource src : picks) {
+                    final CancellationToken token = new CancellationToken();
+                    tokens.add(token);
+                    Async.run(new Async.Work<PageResult<MangaEntry>>() {
+                        @Override public PageResult<MangaEntry> run() throws Exception {
+                            return src.search(q, 1, token);
+                        }
+                    }, new Async.Done<PageResult<MangaEntry>>() {
+                        @Override public void done(PageResult<MangaEntry> r, Exception e) {
+                            if (e != null || r == null || !usable() || gen != suggestGen || inResults) return;
+                            int n = 0;
+                            for (MangaEntry m : r.items) {
+                                if (m.title != null && !m.title.isEmpty()) liveTitles.add(m.title);
+                                if (++n >= 4) break;
+                            }
+                            renderSuggestions(input.getText().toString().trim());
+                        }
+                    });
+                }
+            }
+        };
+        input.postDelayed(suggestTask, 350);
     }
 
     private View queryRow(final String q) {
@@ -522,6 +671,7 @@ public final class SearchScreen extends Screen {
     private void updateBar() {
         boolean sel = selecting();
         input.setVisibility(sel || inResults ? View.GONE : View.VISIBLE);
+        clearBox.setVisibility(!sel && !inResults && input.getText().length() > 0 ? View.VISIBLE : View.GONE);
         resultTitle.setVisibility(!sel && inResults ? View.VISIBLE : View.GONE);
         countLabel.setVisibility(sel ? View.VISIBLE : View.GONE);
         countLabel.setText((selQueries.size() + selSources.size()) + " selected");
@@ -774,6 +924,20 @@ public final class SearchScreen extends Screen {
 
     // ------------------------------------------------------------ Browse search (sources)
 
+    /** Recently opened sources first, then the rest: the first results appear sooner. */
+    private List<MangaSource> orderedSearchSources() {
+        List<MangaSource> all = searchSources();
+        List<MangaSource> first = new ArrayList<>();
+        List<MangaSource> rest = new ArrayList<>(all);
+        for (String id : SearchStore.recentSources()) {
+            for (MangaSource src : all) {
+                if (src.getInfo().id.equals(id) && rest.remove(src)) first.add(src);
+            }
+        }
+        first.addAll(rest);
+        return first;
+    }
+
     /** Every working source that can search, in the languages switched on in Browse Settings. */
     private List<MangaSource> searchSources() {
         KageApp app = KageApp.get();
@@ -796,7 +960,7 @@ public final class SearchScreen extends Screen {
         inResults = true;
         updateBar();
         results.removeAllViews();
-        List<MangaSource> sources = searchSources();
+        List<MangaSource> sources = orderedSearchSources();
         if (sources.isEmpty()) {
             FrameLayout f = new FrameLayout(activity);
             f.addView(Ui.emptyState(activity, IconView.Kind.SEARCH, "No sources to search",
@@ -808,9 +972,9 @@ public final class SearchScreen extends Screen {
         pending = sources.size();
         hitCount = 0;
         errorCount = 0;
-        spinnerHolder.setVisibility(View.VISIBLE);
+        adjustSpinner();
         search = new ConcurrentSearch();
-        search.start(sources, q, KageApp.get().browsePrefs().concurrentSearches(), new ConcurrentSearch.Listener() {
+        search.start(sources, q, Math.max(8, KageApp.get().browsePrefs().concurrentSearches()), new ConcurrentSearch.Listener() {
             @Override public void onSourceStarted(MangaSource source) { }
 
             @Override public void onSourceResult(final MangaSource source, final List<MangaEntry> items) {
@@ -851,8 +1015,14 @@ public final class SearchScreen extends Screen {
         });
     }
 
+    private void adjustSpinner() {
+        spinnerHolder.setVisibility(View.VISIBLE);
+        int top = results.getChildCount() == 0 ? Ui.dp(activity, 200) : Ui.dp(activity, 20);
+        spinnerHolder.setPadding(0, top, 0, Ui.dp(activity, 28));
+    }
+
     private void afterSource() {
-        if (pending > 0) return;
+        if (pending > 0) { adjustSpinner(); return; }
         spinnerHolder.setVisibility(View.GONE);
         if (hitCount == 0 && errorCount == 0) results.addView(status("No results", Ui.TEXT2));
     }
