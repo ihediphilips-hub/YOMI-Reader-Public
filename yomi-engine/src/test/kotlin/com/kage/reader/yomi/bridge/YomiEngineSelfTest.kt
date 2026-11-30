@@ -104,7 +104,7 @@ object YomiEngineSelfTest {
             "apollcomics" to ("APOLL_COMICS" to "apollcomics.es"),
             "arthurscan" to ("ARTHUR_SCAN" to "arthurscan.xyz"),
             "arvencomics" to ("ARVENSCANS" to "arvencomics.com"),
-            "yomi_asurascans" to ("ASURASCANS" to "asuracomic.net"),
+            "asura" to ("ASURASCANS" to "asurascans.com"),
             "yomi_azoramoon" to ("AZORAMOON" to "azoramoon.com")
         )
         for((sourceId,expected) in expectedA) {

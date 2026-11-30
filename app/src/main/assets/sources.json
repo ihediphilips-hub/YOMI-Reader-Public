@@ -276,15 +276,23 @@
   },
   {
    "id": "asura",
-   "name": "asura",
+   "name": "Asura Scans",
    "baseUrl": "https://asurascans.com",
-   "language": "",
+   "language": "en",
    "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "LIVE_UPSTREAM_API_DEVICE_UNVERIFIED",
-   "researchNote": "Canonical domain confirmed: asuracomic.net redirects to asurascans.com. Upstream parser uses api.asurascans.com and reconstructs tiled reader images; live chapter pages expose CDN images. Android verification pending.",
+   "engine": "yomi-parser",
+   "verified": true,
+   "capabilities": [
+    "POPULAR",
+    "LATEST",
+    "DETAILS",
+    "CHAPTERS",
+    "PAGES",
+    "SEARCH",
+    "FILTERS"
+   ],
+   "researchStatus": "LIVE_HTTP_VERIFIED_DEVICE_UNVERIFIED",
+   "researchNote": "asuracomic.net now redirects to asurascans.com, an Astro build: /browse (page, q, genres, order), /comics/<slug>, /comics/<slug>/chapter/<n>; reader images come from the ChapterReader island props in reading order. Content pages answer automated clients with a Cloudflare interstitial, so the app's existing verify-then-retry browser session is required (no bypass).",
    "unsupported": false
   },
   {
@@ -4215,10 +4223,12 @@
     "DETAILS",
     "CHAPTERS",
     "PAGES",
-    "LATEST"
+    "LATEST",
+    "SEARCH",
+    "FILTERS"
    ],
    "researchStatus": "WORKING",
-   "researchNote": "Public HTTP workflow and recorded parsers; Android device unverified. No search; latest and popular use the same updates list."
+   "researchNote": "The catalogue pages through /browse-comics/data/?page=N, a JSON envelope with rendered cards, num_pages, sort, q and include_genres; the old ?results= pages and the JavaScript-only /browse-comics/ shell are no longer used. Series, all-chapters and reader pages stay server-rendered. Android device unverified."
   },
   {
    "id": "lianscans",

@@ -12,7 +12,9 @@ public final class MgekoSource extends HtmlSource {
     private static final Pattern RATING=Pattern.compile("^\\s*\\d(?:\\.\\d)?\\s+");
     static String updatesUrl(int page)throws SourceException{
         if(page<1)throw SourceException.parse("Page index must be positive",null);
-        return "https://www.mgeko.cc/jumbo/manga/"+(page==1?"":"?page="+page);
+        // The update page pages through ?results=N (a plain ?page=N is ignored by the site and
+        // always returned the first page, so pagination silently repeated page one).
+        return "https://www.mgeko.cc/jumbo/manga/?results="+page+"&filter=All";
     }
     public PageResult<MangaEntry> getPopular(int page,CancellationToken t)throws SourceException{return parseListing(document(updatesUrl(page),t));}
     public PageResult<MangaEntry> getLatest(int page,CancellationToken t)throws SourceException{return parseListing(document(updatesUrl(page),t));}
@@ -31,7 +33,11 @@ public final class MgekoSource extends HtmlSource {
             out.add(new MangaEntry(info.id,id,title,cover));
         }
         if(out.isEmpty())throw SourceException.parse("Mgeko updates page contains no series links",null);
-        boolean more=false;for(Element a:doc.select("a[href]"))if(a.text().trim().matches("(?i)next|›|»")||a.absUrl("href").matches(".*[?&]page=\\d+.*"))more=true;
+        boolean more=false;
+        for(Element a:doc.select("a[href]")){
+            String href=a.absUrl("href");
+            if(href.matches(".*[?&](results|page)=\\d+.*")){more=true;break;}
+        }
         return new PageResult<>(out,more);
     }
     public MangaDetails getDetails(String id,CancellationToken t)throws SourceException{return parseDetails(document(urlOf(id),t));}

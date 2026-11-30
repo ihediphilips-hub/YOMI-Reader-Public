@@ -1,6 +1,5 @@
 package com.kage.reader.yomi.parsers.site.en
 
-import androidx.collection.ArrayMap
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
@@ -10,17 +9,25 @@ import com.kage.reader.yomi.parsers.config.ConfigKey
 import com.kage.reader.yomi.parsers.core.PagedMangaParser
 import com.kage.reader.yomi.parsers.model.*
 import com.kage.reader.yomi.parsers.util.*
-import com.kage.reader.yomi.parsers.util.json.asTypedList
-import com.kage.reader.yomi.parsers.util.json.toJSONArrayOrNull
-import com.kage.reader.yomi.parsers.util.json.toJSONObjectOrNull
-import java.text.SimpleDateFormat
 import java.util.*
 
-@MangaSourceParser("ASURASCANS", "AsuraComic", "en")
+/**
+ * Asura Scans (asurascans.com).
+ *
+ * The site moved from the old Next.js/`gg.` API layout (asuracomic.net) to an Astro build that
+ * renders its catalogue server-side at `/browse`, series pages at `/comics/<slug>` and reader
+ * pages at `/comics/<slug>/chapter/<n>`. Reader images are published inside the `ChapterReader`
+ * island props, in reading order, so no tiling reconstruction is needed any more.
+ *
+ * Content pages sit behind Cloudflare. Requests that receive an interstitial are surfaced by the
+ * host app as a normal verification screen (never bypassed), then retried with the verified
+ * session.
+ */
+@MangaSourceParser("ASURASCANS", "Asura Scans", "en")
 internal class AsuraScansParser(context: MangaLoaderContext) :
 	PagedMangaParser(context, MangaParserSource.ASURASCANS, pageSize = 30) {
 
-	override val configKeyDomain = ConfigKey.Domain("asuracomic.net")
+	override val configKeyDomain = ConfigKey.Domain("asurascans.com")
 
 	override fun onCreateConfig(keys: MutableCollection<ConfigKey<*>>) {
 		super.onCreateConfig(keys)
@@ -28,10 +35,9 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 	}
 
 	override val availableSortOrders: Set<SortOrder> = EnumSet.of(
-		SortOrder.RATING,
 		SortOrder.UPDATED,
 		SortOrder.POPULARITY,
-		SortOrder.ALPHABETICAL_DESC,
+		SortOrder.RATING,
 		SortOrder.ALPHABETICAL,
 	)
 
@@ -62,12 +68,12 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 		val url = buildString {
 			append("https://")
 			append(domain)
-			append("/series?page=")
+			append("/browse?page=")
 			append(page)
 
-			filter.query?.let {
-				append("&name=")
-				append(filter.query.urlEncoded())
+			filter.query?.takeIf { it.isNotBlank() }?.let {
+				append("&q=")
+				append(it.urlEncoded())
 			}
 
 			if (filter.tags.isNotEmpty()) {
@@ -75,117 +81,115 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 				append(filter.tags.joinToString(separator = ",") { it.key })
 			}
 
-			filter.states.oneOrThrowIfMany()?.let {
-				append("&status=")
-				append(
-					when (it) {
-						MangaState.ONGOING -> "1"
-						MangaState.FINISHED -> "3"
-						MangaState.ABANDONED -> "4"
-						MangaState.PAUSED -> "2"
-						MangaState.UPCOMING -> "6"
-						else -> throw IllegalArgumentException("$it not supported")
-					},
-				)
-			}
-
-			filter.types.oneOrThrowIfMany()?.let {
-				append("&types=")
-				append(
-					when (it) {
-						ContentType.MANGA -> "3"
-						ContentType.MANHWA -> "1"
-						ContentType.MANHUA -> "2"
-						else -> ""
-					},
-				)
-			}
-
 			append("&order=")
 			when (order) {
 				SortOrder.RATING -> append("rating")
-				SortOrder.UPDATED -> append("update")
-				SortOrder.POPULARITY -> append("bookmarks")
-				SortOrder.ALPHABETICAL_DESC -> append("desc")
-				SortOrder.ALPHABETICAL -> append("asc")
+				SortOrder.POPULARITY -> append("popular")
+				SortOrder.ALPHABETICAL -> append("title")
 				else -> append("update")
 			}
 		}
 		val doc = webClient.httpGet(url).parseHtml()
-		return doc.select("div.grid > a[href]").map { a ->
-			val href = "/" + a.attrAsRelativeUrl("href")
+		return doc.select("div#series-grid > div.series-card, div#series-grid > a[href]").mapNotNull { card ->
+			val link = if (card.tagName() == "a") card else card.selectFirst("a[href*=/comics/]")
+				?: return@mapNotNull null
+			val path = AsuraPaths.of(link.absUrl("href").ifEmpty { link.attr("href") }) ?: return@mapNotNull null
+			val title = card.selectFirst("h3")?.text()?.trim().orEmpty()
+			if (title.isEmpty()) return@mapNotNull null
 			Manga(
-				id = generateUid(href),
-				url = href,
-				publicUrl = href.toAbsoluteUrl(domain),
-				coverUrl = a.selectFirst("img")?.src(),
-				title = a.selectFirst("div.block > span.block")?.text().orEmpty(),
+				id = generateUid(path),
+				url = path,
+				publicUrl = path.toAbsoluteUrl(domain),
+				coverUrl = card.selectFirst("img")?.src(),
+				title = title,
 				altTitles = emptySet(),
-				rating = a.selectFirst("div.block  label.ml-1")?.text()?.toFloatOrNull()?.div(10f) ?: RATING_UNKNOWN,
+				rating = card.selectFirst("span.text-\\[10px\\]")?.text()?.toFloatOrNull()
+					?.let { if (it > 1f) it / 10f else it }
+					?: RATING_UNKNOWN,
 				tags = emptySet(),
 				authors = emptySet(),
-				state = when (a.selectLast("span.status")?.text()) {
-					"Ongoing" -> MangaState.ONGOING
-					"Completed" -> MangaState.FINISHED
-					"Hiatus" -> MangaState.PAUSED
-					"Dropped" -> MangaState.ABANDONED
-					"Coming Soon" -> MangaState.UPCOMING
-					else -> null
-				},
+				state = null,
 				source = source,
-				contentRating = if (isNsfwSource) ContentRating.ADULT else null,
+				contentRating = null,
 			)
 		}
 	}
 
-	private var tagCache: ArrayMap<String, MangaTag>? = null
+	private var tagCache: Map<String, MangaTag>? = null
 	private val mutex = Mutex()
 
+	/** Genre keys are the slugs used by `/browse?genres=`; they are stable across page loads. */
 	private suspend fun getOrCreateTagMap(): Map<String, MangaTag> = mutex.withLock {
 		tagCache?.let { return@withLock it }
-		val tagMap = ArrayMap<String, MangaTag>()
-		val json =
-			webClient.httpGet("https://gg.$domain/api/series/filters").parseJson().getJSONArray("genres")
-				.asTypedList<JSONObject>()
-		for (el in json) {
-			if (el.getString("name").isEmpty()) continue
-			tagMap[el.getString("name")] = MangaTag(
-				key = el.getInt("id").toString(),
-				title = el.getString("name"),
-				source = source,
-			)
-		}
-		tagCache = tagMap
-		tagMap
+		val doc = webClient.httpGet("https://$domain/browse").parseHtml()
+		val tags = doc.select("a[href*=/browse?genres=]")
+			.mapNotNull { a ->
+				val slug = a.attr("href").substringAfter("genres=", "").substringBefore('&').trim()
+				val title = a.text().trim()
+				if (slug.isEmpty() || title.isEmpty()) null else MangaTag(key = slug, title = title, source = source)
+			}
+			.distinctBy { it.key }
+			.associateBy { it.key }
+		tagCache = tags
+		tags
 	}
 
-	private val regexDate = """(\d+)(st|nd|rd|th)""".toRegex()
+	/** Astro islands declare their hydrated props as a JSON attribute on the element. */
+	private fun islandProps(doc: org.jsoup.nodes.Document, component: String): JSONObject? {
+		val el = doc.selectFirst("astro-island[component-url*=$component]") ?: return null
+		val raw = el.attr("props")
+		if (raw.isBlank()) return null
+		return runCatching { JSONObject(raw) }.getOrNull()
+	}
+
+	private fun JSONObject.astroValue(key: String): String? {
+		val arr = optJSONArray(key) ?: return null
+		if (arr.length() < 2) return null
+		return arr.optString(1).takeIf { it.isNotEmpty() }
+	}
 
 	override suspend fun getDetails(manga: Manga): Manga {
-		val doc = webClient.httpGet(manga.url.toAbsoluteUrl(domain)).parseHtml()
-		val tagMap = getOrCreateTagMap()
-		val selectTag = doc.select("div[class^=space] > div.flex > button.text-white")
-		val tags = selectTag.mapNotNullToSet { tagMap[it.text()] }
-		val author = doc.selectFirst("div.grid > div:has(h3:eq(0):containsOwn(Author)) > h3:eq(1)")?.text().orEmpty()
+		val fullUrl = manga.url.toAbsoluteUrl(domain)
+		val doc = webClient.httpGet(fullUrl).parseHtml()
+		val meta = islandProps(doc, "DescriptionModal")
+		val tagMap = runCatching { getOrCreateTagMap() }.getOrDefault(emptyMap())
+		val tags = doc.select("a[href*=/browse?genres=]").mapNotNullToSet { a ->
+			val slug = a.attr("href").substringAfter("genres=", "").substringBefore('&').trim()
+			tagMap[slug] ?: MangaTag(key = slug, title = a.text().trim(), source = source).takeIf { slug.isNotEmpty() && a.text().isNotBlank() }
+		}
+		val alt = doc.selectFirst("#alt-titles")?.text().orEmpty()
+			.split("\u2022", "\u00b7")
+			.map { it.trim() }
+			.filterTo(LinkedHashSet()) { it.isNotEmpty() }
 		return manga.copy(
-			description = doc.selectFirst("span.font-medium.text-sm")?.text().orEmpty(),
+			title = doc.selectFirst("h1")?.text()?.trim().orEmpty().ifEmpty { manga.title },
+			description = doc.selectFirst("#description-text")?.html()?.takeIf { it.isNotBlank() },
+			coverUrl = doc.selectFirst("meta[property=og:image]")?.attr("content")?.takeIf { it.isNotBlank() }
+				?: meta?.astroValue("coverUrl")
+				?: manga.coverUrl,
+			altTitles = alt,
 			tags = tags,
-			authors = setOf(author),
-			chapters = doc.select("div.scrollbar-thumb-themecolor > div.group").mapChapters(reversed = true) { i, div ->
-				val a = div.selectLastOrThrow("a")
-				val urlRelative = "/series/" + a.attrAsRelativeUrl("href")
-				val url = urlRelative.toAbsoluteUrl(domain)
-				val date = div.selectLast("h3")?.text().orEmpty()
-				val cleanDate = date.replace(regexDate, "$1")
+			authors = setOfNotNull(meta?.astroValue("author")?.takeIf { it.isNotBlank() && it != "null" }),
+			state = when (meta?.astroValue("status")?.lowercase(Locale.ROOT)) {
+				"ongoing" -> MangaState.ONGOING
+				"completed" -> MangaState.FINISHED
+				"hiatus", "on hold" -> MangaState.PAUSED
+				"dropped", "cancelled", "canceled" -> MangaState.ABANDONED
+				"coming soon" -> MangaState.UPCOMING
+				else -> null
+			},
+			chapters = doc.select("a[href*=/chapter/]").mapChapters(reversed = true) { i, a ->
+				val path = AsuraPaths.of(a.absUrl("href")) ?: "/comics/unknown/chapter/$i"
+				val number = path.substringAfterLast("/chapter/", "").toFloatOrNull() ?: (i + 1f)
+				val label = a.selectFirst("span")?.text()?.trim().orEmpty()
 				MangaChapter(
-					id = generateUid(url),
-					title = div.selectFirst("h3")?.textOrNull(),
-					number = i + 1f,
+					id = generateUid(path),
+					title = label.ifEmpty { "Chapter $number" },
+					number = number,
 					volume = 0,
-					url = url,
+					url = path,
 					scanlator = null,
-					uploadDate = SimpleDateFormat("MMMM d yyyy", Locale.US)
-						.parseSafe(cleanDate),
+					uploadDate = 0L,
 					branch = null,
 					source = source,
 				)
@@ -195,19 +199,16 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
 		val doc = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
-		val data = doc.selectOrThrow("script").mapNotNull { x ->
-			x.data().substringBetween("self.__next_f.push(", ")", "")
-				.trim()
-				.nullIfEmpty()
-		}.flatMap { it.jsonStrings() }
-			.joinToString("")
-			.split('\n')
-			.mapNotNull { x ->
-				x.substringAfter(':').toJSONObjectOrNull()
-			}
-		val pages = data.filter { it.has("order") && it.has("url") }
-			.associate { it.getInt("order") to it.getString("url") }.values
-		return pages.map { url ->
+		val props = islandProps(doc, "ChapterReader") ?: return emptyList()
+		val pages = props.optJSONArray("pages")?.optJSONArray(1) ?: return emptyList()
+		val urls = ArrayList<String>(pages.length())
+		for (i in 0 until pages.length()) {
+			val entry = pages.optJSONArray(i) ?: continue
+			val item = entry.optJSONObject(1) ?: continue
+			val url = item.optJSONArray("url")?.optString(1).orEmpty()
+			if (url.isNotEmpty() && !urls.contains(url)) urls.add(url)
+		}
+		return urls.map { url ->
 			MangaPage(
 				id = generateUid(url),
 				url = url,
@@ -216,15 +217,13 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 			)
 		}
 	}
+}
 
-	private fun String.jsonStrings(): List<String> {
-		val ja = toJSONArrayOrNull() ?: return emptyList()
-		val result = ArrayList<String>(ja.length())
-		repeat(ja.length()) { i ->
-			(ja.get(i) as? String)?.let { item ->
-				result.add(item)
-			}
-		}
-		return result
+/** Absolute series/chapter path on the current domain, or null for a foreign link. */
+private object AsuraPaths {
+	fun of(url: String): String? {
+		val path = runCatching { java.net.URI(url) }.getOrNull()?.path ?: return null
+		if (!path.startsWith("/comics/")) return null
+		return path.trimEnd('/')
 	}
 }
