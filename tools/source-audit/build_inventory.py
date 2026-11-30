@@ -43,6 +43,15 @@ def truth(value: Any) -> bool | None:
     return None
 
 
+def host(value: Any) -> str:
+    if not value:
+        return ""
+    from urllib.parse import urlparse
+    text = str(value).strip()
+    parsed = urlparse(text if "://" in text else "//" + text)
+    return (parsed.hostname or "").lower().removeprefix("www.")
+
+
 def counts(rows: list[dict[str, Any]], key: str) -> dict[str, int]:
     values = [str(row.get(key) or "<blank>") for row in rows]
     return dict(sorted(Counter(values).items()))
@@ -89,22 +98,31 @@ def main() -> None:
     static_ids = set(static_by_id)
 
     inventory: list[dict[str, Any]] = []
-    for source_id in sorted(declared_ids | runtime_ids):
+    for source_id in sorted(declared_ids | runtime_ids | static_ids):
         source = declared_by_id.get(source_id)
         profile = profiles_by_id.get(source_id)
         parser = runtime_by_id.get(source_id)
+        static = static_by_id.get(source_id)
+        declared_url = (source or {}).get("baseUrl") or ""
+        profile_url = (profile or {}).get("site") or ""
+        parser_domain = (parser or {}).get("domain") or ""
+        static_domain = (static or {}).get("domain") or ""
         inventory.append({
             "sourceId": source_id,
             "name": (source or {}).get("name") or (profile or {}).get("name") or source_id,
-            "baseUrl": (source or {}).get("baseUrl") or (profile or {}).get("site") or (
-                "https://" + parser["domain"] if parser else ""
-            ),
+            "baseUrl": declared_url or profile_url or ("https://" + parser_domain if parser_domain else ("https://" + static_domain if static_domain else "")),
+            "declaredBaseUrl": declared_url,
+            "connectorProfileSite": profile_url,
+            "parserDomain": parser_domain,
+            "staticDomain": static_domain,
+            "declaredParserDomainMatch": (host(declared_url) == host(parser_domain)) if declared_url and parser_domain else None,
             "language": (source or {}).get("language") or (profile or {}).get("lang") or "",
             "declaredInSourcesJson": source is not None,
             "hasRuntimeParser": parser is not None,
             "parserId": parser.get("parserId") if parser else None,
-            "parserDomain": parser.get("domain") if parser else None,
             "upstreamBroken": truth(parser.get("broken")) if parser else None,
+            "staticParserId": static.get("parserId") if static else None,
+            "staticBroken": truth(static.get("broken")) if static else None,
             "declaredEngine": (source or {}).get("engine") or "",
             "researchStatus": (source or {}).get("researchStatus") or "",
             "researchNote": (source or {}).get("researchNote") or "",
@@ -114,7 +132,15 @@ def main() -> None:
             "hasConnectorProfile": profile is not None,
             "connectorProfileType": profile.get("type") if profile else None,
             "connectorProfileHosts": profile.get("hosts", []) if profile else [],
-            "alsoInStaticCatalogue": source_id in static_ids,
+            "alsoInStaticCatalogue": static is not None,
+            "identityPresence": (
+                "DECLARED_RUNTIME_STATIC" if source is not None and parser is not None and static is not None else
+                "DECLARED_RUNTIME" if source is not None and parser is not None else
+                "DECLARED_STATIC" if source is not None and static is not None else
+                "RUNTIME_STATIC" if parser is not None and static is not None else
+                "DECLARED_ONLY" if source is not None else
+                "RUNTIME_ONLY" if parser is not None else "STATIC_ONLY"
+            ),
         })
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -123,11 +149,12 @@ def main() -> None:
     )
 
     columns = [
-        "sourceId", "name", "baseUrl", "language", "declaredInSourcesJson",
-        "hasRuntimeParser", "parserId", "parserDomain", "upstreamBroken",
+        "sourceId", "name", "baseUrl", "declaredBaseUrl", "connectorProfileSite", "parserDomain", "staticDomain",
+        "declaredParserDomainMatch", "language", "declaredInSourcesJson",
+        "hasRuntimeParser", "parserId", "upstreamBroken", "staticParserId", "staticBroken",
         "declaredEngine", "researchStatus", "researchNote", "legacyStatus",
         "verified", "unsupported", "hasConnectorProfile", "connectorProfileType",
-        "connectorProfileHosts", "alsoInStaticCatalogue",
+        "connectorProfileHosts", "alsoInStaticCatalogue", "identityPresence",
     ]
     with (OUTPUT / "source-inventory.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
@@ -156,6 +183,9 @@ def main() -> None:
             "staticCatalogueEntries": len(static_catalogue),
             "runtimeParserEntries": len(runtime_map),
             "mergedCoreSourceIds": len(declared_ids | runtime_ids),
+            "auditCrosswalkRows": len(declared_ids | runtime_ids | static_ids),
+            "staticOnlyIds": len(static_ids - declared_ids - runtime_ids),
+            "declaredRuntimeAndStaticIds": len(declared_ids & runtime_ids & static_ids),
             "declaredSourceIdsMappedToRuntimeParser": len(declared_ids & runtime_ids),
             "declaredSourceIdsWithoutRuntimeParser": len(declared_ids - runtime_ids),
             "profileIdsMappedToRuntimeParser": len(profile_ids & runtime_ids),
@@ -185,6 +215,21 @@ def main() -> None:
         },
         "profileDeclarationMismatches": profile_mismatches,
         "profileIdsWithoutRuntimeParser": sorted(profile_ids - runtime_ids),
+        "staticOnlyRows": [row for row in inventory if row["identityPresence"] == "STATIC_ONLY"],
+        "declaredParserDomainMismatches": [
+            {"sourceId": row["sourceId"], "declaredBaseUrl": row["declaredBaseUrl"], "parserDomain": row["parserDomain"]}
+            for row in inventory if row["declaredParserDomainMatch"] is False
+        ],
+        "parserIdentitySourceIdChanges": [
+            {"parserId": static_by_id[sid].get("parserId"), "staticSourceId": sid,
+             "runtimeSourceId": next((rid for rid, parser in runtime_by_id.items()
+                                      if parser.get("parserId") == static_by_id[sid].get("parserId")), None),
+             "staticDomain": static_by_id[sid].get("domain")}
+            for sid in sorted(static_ids)
+            if static_by_id[sid].get("parserId") in {row.get("parserId") for row in runtime_map}
+            and next((rid for rid, parser in runtime_by_id.items()
+                      if parser.get("parserId") == static_by_id[sid].get("parserId")), None) != sid
+        ],
         "declaredSourceIdsWithoutRuntimeParser": sorted(declared_ids - runtime_ids),
         "staticCatalogueIdsMissingFromRuntime": sorted(static_ids - runtime_ids),
         "runtimeIdsMissingFromStaticCatalogue": sorted(runtime_ids - static_ids),
@@ -192,6 +237,8 @@ def main() -> None:
             "This is a static crosswalk; it performs no live network checks.",
             "Upstream broken flags are parser-maintenance metadata, not live domain availability results.",
             "A runtime parser registration is not proof of successful Android/device use.",
+            "Static-catalogue-only IDs are retained in the crosswalk; they are not automatically retired.",
+            "Declared base URL versus parser domain differences require evidence-based review, not automatic URL replacement.",
             "The Java profile-to-runtime overlap is based on the generated parser source map; the full Android startup path still requires device-level confirmation.",
         ],
     }
