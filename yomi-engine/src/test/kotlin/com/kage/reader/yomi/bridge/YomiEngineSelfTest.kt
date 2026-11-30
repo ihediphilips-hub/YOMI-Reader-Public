@@ -79,7 +79,16 @@ object YomiEngineSelfTest {
         verificationTokenTest(File(root,"verification-test"))
         val registry=SourceRegistry()
         val original=com.google.gson.JsonParser.parseString(File(project,"app/src/main/assets/sources.json").readText()).asJsonObject.getAsJsonArray("sources")
-        for(x in original){val v=x.asJsonObject;registry.addInfo(SourceInfo.Builder(v["id"].asString,v["name"].asString).baseUrl(v["baseUrl"].asString).build())}
+        for(x in original){
+            val v=x.asJsonObject
+            registry.addInfo(SourceInfo.Builder(v["id"].asString,v["name"].asString)
+                .baseUrl(v["baseUrl"].asString)
+                .note(v.get("note")?.asString ?: "")
+                .verified(v.get("verified")?.asBoolean ?: false)
+                .researchStatus(v.get("researchStatus")?.asString ?: "NOT_YET_RESEARCHED")
+                .researchNote(v.get("researchNote")?.asString ?: "")
+                .build())
+        }
         val engine=YomiEngine(root,platform);val start=System.nanoTime();val stats=engine.register(registry)
         println("REGISTRATION "+stats+" elapsedMs="+(System.nanoTime()-start)/1000000)
         println("MERGED_SOURCE_COUNT="+registry.getInfos().size)
@@ -129,6 +138,12 @@ object YomiEngineSelfTest {
         check(registry.getConnector("mangaeclipse") is YomiSource,"legacy source id preserved")
         check(registry.effectiveInfo("mangaeclipse").engine=="yomi-parser","effective metadata replaced")
         check(!registry.effectiveInfo("mangaeclipse").verified,"not falsely device-verified")
+        check(registry.effectiveInfo("mangaeclipse").researchStatus=="FIXTURE_BACKED_DEVICE_UNVERIFIED",
+            "original source research status survives upstream parser registration")
+        check(registry.effectiveInfo("mangaeclipse").researchNote.contains("Kotatsu parser-catalogue parity wave 6"),
+            "original source research note survives upstream parser registration")
+        check(registry.effectiveInfo("mangaeclipse").note.contains("Smartphone workflow"),
+            "original source note survives upstream parser registration")
         val wave=File(project,"source-engine/src/test/resources/mass/wave6")
         val index=com.google.gson.JsonParser.parseString(File(wave,"index.json").readText()).asJsonArray
         var current:com.google.gson.JsonObject?=null;var requests=0
