@@ -426,7 +426,7 @@ public final class SearchScreen extends Screen {
         for (String t : texts) results.addView(suggestionRow(IconView.Kind.SEARCH, t, t));
         // 4. sources whose name matches
         List<SourceInfo> found = new ArrayList<>();
-        for (MangaSource src : KageApp.get().registry().getWorking()) {
+        for (MangaSource src : KageApp.get().registry().getAvailableWorking()) {
             SourceInfo info = src.getInfo();
             if (info.name.toLowerCase(Locale.ROOT).contains(needle)) found.add(info);
         }
@@ -942,7 +942,7 @@ public final class SearchScreen extends Screen {
     private List<MangaSource> searchSources() {
         KageApp app = KageApp.get();
         List<MangaSource> out = new ArrayList<>();
-        for (MangaSource s : app.registry().getWorking()) {
+        for (MangaSource s : app.registry().getAvailableWorking()) {
             SourceInfo info = s.getInfo();
             if (!info.supports(Capability.SEARCH) || !PluginManager.get().visible(info.id)) continue;
             String lang = info.language == null ? "" : info.language.toLowerCase(Locale.ROOT);
