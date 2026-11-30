@@ -3,9 +3,11 @@ package com.kage.reader;
 import android.app.Application;
 
 import com.kage.reader.core.Async;
+import com.kage.reader.core.BrowsePrefs;
 import com.kage.reader.core.BrowserSessions;
 import com.kage.reader.core.Connectors;
 import com.kage.reader.core.ImageLoader;
+import com.kage.reader.core.PluginManager;
 import com.kage.reader.core.Prefs;
 import com.kage.reader.core.SourceConfig;
 import com.kage.reader.database.KageDatabase;
@@ -35,6 +37,8 @@ public class KageApp extends Application {
     private ImageLoader images;
     private com.kage.reader.yomi.bridge.YomiEngine yomiEngine;
     private Prefs prefs;
+    private BrowsePrefs browsePrefs;
+    private PluginManager plugins;
     private final Map<String, Boolean> enabled = new ConcurrentHashMap<>();
 
     public static KageApp get() {
@@ -49,6 +53,7 @@ public class KageApp extends Application {
         http = new HttpClient();
         images = new ImageLoader(http, getCacheDir());
         prefs = new Prefs(this);
+        browsePrefs = new BrowsePrefs(this);
         database = new KageDatabase(this);
 
         registry = new SourceRegistry();
@@ -56,6 +61,9 @@ public class KageApp extends Application {
         Connectors.registerAll(registry, http);
         yomiEngine = new com.kage.reader.yomi.bridge.YomiEngine(new java.io.File(getFilesDir(), "yomi-engine"), new com.kage.reader.core.YomiPlatformAndroid(this));
         yomiEngine.register(registry);
+        // Sources installed from repositories join the registry before the browser sessions index hosts.
+        plugins = new PluginManager(new java.io.File(getFilesDir(), "yomi-repositories"), http, registry);
+        plugins.loadInstalled();
         images.setSourceImages(new com.kage.reader.core.YomiImages(yomiEngine));
         browserSessions = new BrowserSessions(this, registry);
         http.setWebsiteSession(browserSessions);
@@ -97,6 +105,8 @@ public class KageApp extends Application {
     public BrowserSessions browserSessions() { return browserSessions; }
     public ImageLoader images() { return images; }
     public Prefs prefs() { return prefs; }
+    public BrowsePrefs browsePrefs() { return browsePrefs; }
+    public PluginManager plugins() { return plugins; }
 
     /** "Enabled" means pinned: included in global search and the feed. Off by default. */
     public boolean isEnabled(String sourceId) {

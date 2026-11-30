@@ -119,3 +119,11 @@ tasks.register('yomiWaveLive', JavaExec) {
     mainClass = 'com.kage.reader.sources.YomiWaveLiveCheck'
     args = ['src/test/resources/mass/wave6/index.json', project.findProperty('output') ?: 'build/yomi-wave-live.json']
 }
+
+tasks.register('repositoryTest', JavaExec) {
+    group = 'verification'
+    description = 'Source repository index, address, storage and concurrent-search tests; no network.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.RepositoryTest'
+}
+tasks.named('check') { dependsOn 'repositoryTest' }
