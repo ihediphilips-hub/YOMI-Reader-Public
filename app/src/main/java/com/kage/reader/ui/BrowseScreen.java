@@ -267,7 +267,7 @@ public final class BrowseScreen extends Screen {
         List<SourceInfo> working = new ArrayList<>();
         PluginManager pm = PluginManager.get();
         boolean hiddenBuiltIns = !prefs.showBuiltInSources();
-        for (MangaSource s : app.registry().getWorking()) {
+        for (MangaSource s : app.registry().getAvailableWorking()) {
             if (pm.visible(s.getInfo().id)) working.add(s.getInfo());
         }
 
@@ -275,7 +275,7 @@ public final class BrowseScreen extends Screen {
         List<SourceInfo> last = new ArrayList<>();
         for (String id : SearchStore.recentSources()) {
             SourceInfo i = app.registry().getInfo(id);
-            if (i != null && pm.visible(id) && app.registry().statusOf(id) == SourceStatus.WORKING && matches(i.name)) last.add(i);
+            if (i != null && pm.visible(id) && app.registry().isAvailable(id) && matches(i.name)) last.add(i);
             if (last.size() >= LAST_USED_LIMIT) break;
         }
         if (!last.isEmpty()) {
@@ -515,7 +515,7 @@ public final class BrowseScreen extends Screen {
     private void openRandom() {
         // Random discovery must not depend on the user's pinned search/feed sources.
         final List<MangaSource> candidates = new ArrayList<>();
-        for (MangaSource candidate : KageApp.get().registry().getWorking()) {
+        for (MangaSource candidate : KageApp.get().registry().getAvailableWorking()) {
             SourceInfo info = candidate.getInfo();
             if (info.supports(Capability.POPULAR) && PluginManager.get().visible(info.id)
                     && !"UPSTREAM_BROKEN".equalsIgnoreCase(info.researchStatus)) {
