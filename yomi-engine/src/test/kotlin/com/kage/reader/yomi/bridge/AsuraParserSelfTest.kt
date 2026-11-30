@@ -45,33 +45,35 @@ object AsuraParserSelfTest {
         engine.context.httpClient = engine.context.httpClient.newBuilder().addInterceptor { chain ->
             val request = chain.request()
             val path = request.url.encodedPath
-            val body = when {
+            val (body, contentType) = when {
                 request.url.host == "api.asurascans.com" && path == "/api/series" -> {
                     apiCalls.incrementAndGet()
                     if (request.url.queryParameter("search") != null) searchSeen.incrementAndGet()
-                    """{"data":[{"public_url":"/comics/fixture-random","slug":"fixture","title":"Asura Fixture","coverUrl":"https://cdn.asurascans.com/cover.webp"}],"meta":{"has_more":false}}"""
+                    """{"data":[{"public_url":"/comics/fixture-random","slug":"fixture","title":"Asura Fixture","coverUrl":"https://cdn.asurascans.com/cover.webp"}],"meta":{"has_more":false}}""" to "application/json"
                 }
                 request.url.host == "asurascans.com" && path == "/comics/fixture-random" -> """
                     <html><body>
                     <div props='{"title":"Asura Fixture","description":"A fixture description","coverUrl":"https://cdn.asurascans.com/cover.webp","rating":8.9,"author":"Fixture Author","artist":"Fixture Artist","alternativeTitles":"Alt One • Alt Two","genres":[{"name":"Action","slug":"action"}],"status":"ongoing"}'></div>
                     <div props='{"chapters":[{"number":1,"title":"First Chapter","created_at":"2026-11-29T00:00:00Z","is_premium":false},{"number":2,"title":"Locked Chapter","is_premium":true}]}'></div>
                     </body></html>
-                """.trimIndent()
+                """.trimIndent() to "text/html; charset=utf-8"
                 request.url.host == "asurascans.com" && path == "/comics/fixture-random/chapter/1" -> """
                     <html><body>
                     <div props='{"pages":[{"url":"https://cdn.asurascans.com/chapter-1.webp","tiles":[1,0,3,2],"tile_cols":2,"tile_rows":2}]}'></div>
                     </body></html>
-                """.trimIndent()
-                request.url.host == "cdn.asurascans.com" && path == "/chapter-1.webp" -> pngFixture()
+                """.trimIndent() to "text/html; charset=utf-8"
+                request.url.host == "cdn.asurascans.com" && path == "/chapter-1.webp" -> pngFixture() to "image/png"
                 else -> throw java.io.IOException("Unexpected Asura fixture request: ${request.url}")
             }
+            val responseBody = if (body is ByteArray) body.toResponseBody(contentType.toMediaType())
+                else (body as String).toResponseBody(contentType.toMediaType())
             Response.Builder()
                 .request(request)
                 .protocol(Protocol.HTTP_1_1)
                 .code(200)
                 .message("OK")
-                .header("Content-Type", if (request.url.host == "api.asurascans.com") "application/json" else "text/html; charset=utf-8")
-                .body(body.toResponseBody((if (request.url.host == "api.asurascans.com") "application/json" else "text/html; charset=utf-8").toMediaType()))
+                .header("Content-Type", contentType)
+                .body(responseBody)
                 .build()
         }.build()
 
@@ -114,7 +116,7 @@ object AsuraParserSelfTest {
         println("AsuraParserSelfTest: $checks checks, 0 failures")
     }
 
-    private fun pngFixture(): String {
+    private fun pngFixture(): ByteArray {
         val image = BufferedImage(4, 4, BufferedImage.TYPE_INT_ARGB)
         val colors = intArrayOf(Color.RED.rgb, Color.GREEN.rgb, Color.BLUE.rgb, Color.YELLOW.rgb)
         for (y in 0 until 4) for (x in 0 until 4) {
@@ -122,7 +124,7 @@ object AsuraParserSelfTest {
         }
         val output = ByteArrayOutputStream()
         ImageIO.write(image, "png", output)
-        return java.util.Base64.getEncoder().encodeToString(output.toByteArray())
+        return output.toByteArray()
     }
 
     private class TileTestPlatform : YomiPlatform {
