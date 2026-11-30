@@ -1,2 +1,0 @@
-Observed script URL: https://gdscans.com/wp-content/plugins/madara-core/assets/js/script.js?ver=2.1.0.1
-Contains manga.base_url + ajax/chapters/: True

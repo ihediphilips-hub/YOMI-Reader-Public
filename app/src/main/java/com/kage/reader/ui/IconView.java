@@ -188,9 +188,9 @@ public class IconView extends View {
                 c.drawCircle(12, 16.2f, 1.1f, fill);
                 break;
             case MORE:
-                c.drawCircle(5.5f, 12, 1.8f, fill);
+                c.drawCircle(12, 5.5f, 1.8f, fill);
                 c.drawCircle(12, 12, 1.8f, fill);
-                c.drawCircle(18.5f, 12, 1.8f, fill);
+                c.drawCircle(12, 18.5f, 1.8f, fill);
                 break;
             case TRASH:
                 c.drawLine(5, 7, 19, 7, stroke);

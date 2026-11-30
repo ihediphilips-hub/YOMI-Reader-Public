@@ -10,7 +10,7 @@ public final class Faces {
     private Faces() {}
 
     private static final String[] UPDATES = {
-            "(\u00AC_\u00AC)",
+            "(\u02D8_\u203F\u02D8)",
             "(\u02D8_\u02D8)",
             "(\u25D4_\u25D4)",
             "(\u00AF\uFE35\u00AF)",
@@ -18,7 +18,7 @@ public final class Faces {
     };
 
     private static final String[] LIBRARY = {
-            "(;\u203E\u0414\u203E)",
+            "(\u2022\u0300\u1D17\u2022\u0301)",
             "(;_;)",
             "(\u256F\uFE35\u2570)",
             "(\u2022\uFE35\u2022)",

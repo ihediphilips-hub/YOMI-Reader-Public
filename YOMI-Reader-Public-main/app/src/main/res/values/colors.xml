@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
-    <color name="kage_ink">#101014</color>
-    <!-- Colour behind the opening animation until the first frame is drawn. -->
-    <color name="splash_bg">#FFFFFF</color>
-</resources>

@@ -105,7 +105,7 @@ object YomiEngineSelfTest {
             "arthurscan" to ("ARTHUR_SCAN" to "arthurscan.xyz"),
             "arvencomics" to ("ARVENSCANS" to "arvencomics.com"),
             "asura" to ("ASURASCANS" to "asurascans.com"),
-            "yomi_azoramoon" to ("AZORAMOON" to "azoramoon.com")
+            "azora" to ("AZORAMOON" to "azorafly.com")
         )
         for((sourceId,expected) in expectedA) {
             val (parserId,domain)=expected

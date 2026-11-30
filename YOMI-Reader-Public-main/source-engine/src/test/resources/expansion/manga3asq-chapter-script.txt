@@ -1,2 +1,0 @@
-Observed script URL: https://3asq.online/wp-content/plugins/wp-manga/assets/js/script.js?ver=2.4.1
-Contains ajax/chapters/: true
