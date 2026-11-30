@@ -68,7 +68,7 @@ public final class SourceListScreen extends Screen {
 
     @Override
     protected View build() {
-        all.addAll(KageApp.get().registry().getInfos());
+        all.addAll(KageApp.get().registry().getAvailableInfos());
         Collections.sort(all, new Comparator<SourceInfo>() {
             @Override
             public int compare(SourceInfo a, SourceInfo b) {
@@ -383,7 +383,7 @@ public final class SourceListScreen extends Screen {
                 }
             });
 
-            boolean working = app.registry().statusOf(info.id) == SourceStatus.WORKING;
+            boolean working = app.registry().isAvailable(info.id);
             h.plusBox.setVisibility(working ? View.VISIBLE : View.INVISIBLE);
             if (working) {
                 boolean pinned = app.isEnabled(info.id);
