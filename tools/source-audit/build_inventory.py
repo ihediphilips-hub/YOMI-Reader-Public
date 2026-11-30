@@ -168,6 +168,21 @@ def main() -> None:
     source_domains = [str(row.get("baseUrl") or "") for row in declared]
     catalogue_domains = [str(row.get("domain") or "") for row in static_catalogue]
     runtime_domains = [str(row.get("domain") or "") for row in runtime_map]
+    static_parser_by_id = {str(row.get("parserId")): row for row in static_catalogue if row.get("parserId")}
+    runtime_parser_by_id = {str(row.get("parserId")): row for row in runtime_map if row.get("parserId")}
+    static_parser_ids = set(static_parser_by_id)
+    runtime_parser_ids = set(runtime_parser_by_id)
+    parser_mismatches = []
+    for parser_id in sorted(static_parser_ids & runtime_parser_ids):
+        old = static_parser_by_id[parser_id]
+        new = runtime_parser_by_id[parser_id]
+        if old.get("domain") != new.get("domain"):
+            parser_mismatches.append({
+                "parserId": parser_id, "staticSourceId": old.get("sourceId"),
+                "runtimeSourceId": new.get("sourceId"),
+                "staticDomain": old.get("domain"), "runtimeDomain": new.get("domain"),
+            })
+
     profile_mismatches = sorted(
         source_id for source_id in profile_ids
         if source_id not in declared_by_id
@@ -182,6 +197,11 @@ def main() -> None:
             "defaultRepositoryEntries": len(default_entries),
             "staticCatalogueEntries": len(static_catalogue),
             "runtimeParserEntries": len(runtime_map),
+            "staticParserIds": len(static_parser_ids),
+            "runtimeParserIds": len(runtime_parser_ids),
+            "parserIdsPresentInBoth": len(static_parser_ids & runtime_parser_ids),
+            "staticParserIdsMissingFromRuntime": len(static_parser_ids - runtime_parser_ids),
+            "runtimeParserIdsMissingFromStatic": len(runtime_parser_ids - static_parser_ids),
             "mergedCoreSourceIds": len(declared_ids | runtime_ids),
             "auditCrosswalkRows": len(declared_ids | runtime_ids | static_ids),
             "staticOnlyIds": len(static_ids - declared_ids - runtime_ids),
@@ -216,6 +236,9 @@ def main() -> None:
         "profileDeclarationMismatches": profile_mismatches,
         "profileIdsWithoutRuntimeParser": sorted(profile_ids - runtime_ids),
         "staticOnlyRows": [row for row in inventory if row["identityPresence"] == "STATIC_ONLY"],
+        "staticParserIdsMissingFromRuntime": sorted(static_parser_ids - runtime_parser_ids),
+        "runtimeParserIdsMissingFromStatic": sorted(runtime_parser_ids - static_parser_ids),
+        "parserDomainMismatchesForSharedParserIds": parser_mismatches,
         "declaredParserDomainMismatches": [
             {"sourceId": row["sourceId"], "declaredBaseUrl": row["declaredBaseUrl"], "parserDomain": row["parserDomain"]}
             for row in inventory if row["declaredParserDomainMatch"] is False
