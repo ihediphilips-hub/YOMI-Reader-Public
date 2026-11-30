@@ -103,6 +103,8 @@ object YomiEngineSelfTest {
             val info=registry.effectiveInfo(row["sourceId"].asString)
                 ?: throw AssertionError("missing registered source metadata for ${row["sourceId"].asString}")
             val evidence=info.researchNote
+            check(!registry.isAvailable(row["sourceId"].asString),
+                "${row["parserId"].asString} parser-only registration is not user-visible before verification")
             if(row["broken"].asString=="true") {
                 check(evidence.contains("Upstream parser is marked broken"),
                     "${row["parserId"].asString} preserves its upstream broken marker")
@@ -111,6 +113,25 @@ object YomiEngineSelfTest {
                     "${row["parserId"].asString} records registration without claiming live availability")
             }
         }
+        // A parser-catalogue import must not replace a known, verified legacy connector.
+        val legacyInfo=SourceInfo.Builder("mangaeclipse","Verified legacy MangaEclipse")
+            .baseUrl("https://mangaeclipse.com").verified(true).researchStatus("WORKING")
+            .capability(Capability.POPULAR).capability(Capability.DETAILS)
+            .capability(Capability.CHAPTERS).capability(Capability.PAGES).build()
+        val legacy=object:AppSource { override fun getInfo()=legacyInfo }
+        val protectedRegistry=SourceRegistry()
+        protectedRegistry.registerConnector(legacy)
+        val protectedEngine=YomiEngine(File(root,"verified-legacy"),platform)
+        protectedEngine.register(protectedRegistry)
+        check(protectedRegistry.getConnector("mangaeclipse")===legacy,
+            "unverified upstream parser never replaces an already verified legacy connector")
+        check(protectedRegistry.isAvailable("mangaeclipse"),
+            "verified legacy connector remains available when upstream parser parity is pending")
+        check(protectedRegistry.getConnector("yomi_mangaeclipse") is YomiSource,
+            "unverified upstream parser remains separately registered for repair work")
+        check(!protectedRegistry.isAvailable("yomi_mangaeclipse"),
+            "unverified upstream parser is not exposed as an app source")
+
         val aSources=registry.getInfos().filter { it.name.startsWith("A",ignoreCase=true) }.sortedBy { it.name.lowercase() }
         println("A_SOURCE_AUDIT_BEGIN count=${aSources.size}")
         for(info in aSources) println("A_SOURCE_AUDIT|${info.id}|${info.name}|${info.baseUrl}|${info.engine}|${info.researchStatus}|${registry.statusOf(info.id)}|${info.unsupported}")
