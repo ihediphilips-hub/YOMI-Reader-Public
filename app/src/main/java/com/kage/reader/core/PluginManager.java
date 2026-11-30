@@ -72,7 +72,29 @@ public final class PluginManager {
 
     /** True when a source should appear in Browse lists and global search. */
     public boolean visible(String sourceId) {
-        return pluginIds.contains(sourceId) || KageApp.get().browsePrefs().showBuiltInSources();
+        BrowsePrefs prefs = KageApp.get().browsePrefs();
+        return pluginIds.contains(sourceId) || prefs.showBuiltInSources() || prefs.isBuiltInInstalled(sourceId);
+    }
+
+    /**
+     * True when a plugin is already in the user's Sources, so the Plugins tab must not list it again:
+     * a repository plugin they installed, or a built-in source they installed (or all built-ins are shown).
+     */
+    public boolean inSources(String id) {
+        if (installed.containsKey(id)) return true;
+        BrowsePrefs prefs = KageApp.get().browsePrefs();
+        return isBuiltIn(id) && (prefs.showBuiltInSources() || prefs.isBuiltInInstalled(id));
+    }
+
+    /** True for a built-in source the user installed from the Plugins tab (it can be removed again). */
+    public boolean isInstalledBuiltIn(String id) {
+        return isBuiltIn(id) && KageApp.get().browsePrefs().isBuiltInInstalled(id);
+    }
+
+    /** Takes an installed built-in source out of Sources; it shows up in the Plugins tab again. */
+    public void uninstallBuiltIn(String id) {
+        KageApp.get().browsePrefs().setBuiltInInstalled(id, false);
+        KageApp.get().setEnabled(id, false);
     }
 
     public static PluginManager get() {
@@ -294,7 +316,12 @@ public final class PluginManager {
     /** Installs or updates a plugin. Throws a user-readable IllegalStateException on failure. */
     public void install(PluginEntry entry) throws Exception {
         PluginEntry previous = installed.get(entry.id);
-        if (isBuiltIn(entry.id)) throw new IllegalStateException(entry.name + " is already built into Yomi.");
+        if (isBuiltIn(entry.id)) {
+            // Nothing to download: the source already ships inside Yomi. Installing it just moves it
+            // into Sources (and out of the Plugins tab).
+            KageApp.get().browsePrefs().setBuiltInInstalled(entry.id, true);
+            return;
+        }
         if (previous != null) registry.unregister(entry.id);   // a replaced built-in stays remembered in 'replaced'
         pluginIds.remove(entry.id);
         try {

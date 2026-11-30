@@ -346,28 +346,31 @@ public final class BrowseScreen extends Screen {
             }
         }
 
+        // Installed plugins live in the Sources tab, so they are not listed here again.
+        // The one exception is a plugin with a newer version waiting, so it can be updated.
         List<PluginEntry> installed = pm.installedEntries();
         Collections.sort(installed, new Comparator<PluginEntry>() {
             @Override public int compare(PluginEntry a, PluginEntry b) { return a.name.compareToIgnoreCase(b.name); }
         });
         boolean any = false;
-        List<Row> installedRows = new ArrayList<>();
+        List<Row> updateRows = new ArrayList<>();
         for (PluginEntry e : installed) {
-            if (!matches(e.name)) continue;
+            PluginEntry newer = pm.updateFor(e.id);
+            if (newer == null || !matches(e.name)) continue;
             Row r = new Row(Row.INSTALLED);
             r.entry = e;
-            r.update = pm.updateFor(e.id);
-            installedRows.add(r);
+            r.update = newer;
+            updateRows.add(r);
         }
-        if (!installedRows.isEmpty()) {
-            addHeader("Installed");
-            rows.addAll(installedRows);
+        if (!updateRows.isEmpty()) {
+            addHeader("Updates available");
+            rows.addAll(updateRows);
             any = true;
         }
 
         Map<String, List<PluginEntry>> groups = new TreeMap<>(new LanguageOrder());
         for (PluginEntry e : pm.available()) {
-            if (pm.installedEntry(e.id) != null) continue;
+            if (pm.inSources(e.id)) continue;
             String lang = e.lang == null ? "" : e.lang;
             if (!prefs.languageEnabled(lang) || !matches(e.name)) continue;
             List<PluginEntry> g = groups.get(lang);
@@ -382,7 +385,7 @@ public final class BrowseScreen extends Screen {
             for (PluginEntry e : g.getValue()) {
                 Row r = new Row(Row.AVAILABLE);
                 r.entry = e;
-                r.builtIn = pm.isBuiltIn(e.id);
+                r.builtIn = PluginManager.isBundled(e.repoUrl);
                 rows.add(r);
             }
             any = true;
@@ -461,6 +464,28 @@ public final class BrowseScreen extends Screen {
         row.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openSource(info); }
         });
+        final PluginManager pm = PluginManager.get();
+        if (pm.isPlugin(info.id) || pm.isInstalledBuiltIn(info.id)) {
+            // Hold a source you installed to see its details or uninstall it.
+            row.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override public boolean onLongClick(View v) {
+                    if (pm.isPlugin(info.id)) {
+                        activity.push(new PluginDetailsScreen(activity, info.id));
+                    } else {
+                        Ui.confirm(activity, "Uninstall " + info.name,
+                                "Remove " + info.name + " from your sources? You can install it again from the Plugins tab.",
+                                "Uninstall", new Runnable() {
+                                    @Override public void run() {
+                                        pm.uninstallBuiltIn(info.id);
+                                        Toast.makeText(activity, info.name + " uninstalled", Toast.LENGTH_SHORT).show();
+                                        if (usable()) rebuild();
+                                    }
+                                });
+                    }
+                    return true;
+                }
+            });
+        }
         return row;
     }
 
@@ -494,19 +519,15 @@ public final class BrowseScreen extends Screen {
     private View availableRow(final Row r) {
         final PluginEntry e = r.entry;
         List<View> trailing = new ArrayList<>();
-        trailing.add(BrowseUi.iconAction(activity, IconView.Kind.INFO, "Open the website of " + e.name, new View.OnClickListener() {
-            @Override public void onClick(View v) { BrowseUi.openWebsite(activity, e.site); }
-        }));
-        if (r.builtIn) {
-            TextView t = Ui.text(activity, "Built in", 13, Ui.TEXT2, false);
-            t.setGravity(Gravity.CENTER);
-            t.setPadding(Ui.dp(activity, 8), 0, Ui.dp(activity, 12), 0);
-            trailing.add(t);
-        } else {
-            trailing.add(BrowseUi.iconAction(activity, IconView.Kind.DOWNLOAD, "Install " + e.name, new View.OnClickListener() {
-                @Override public void onClick(View v) { install(e, false); }
+        if (!r.builtIn) {
+            // Plugins that come from a repository the user added also get the website (globe) icon.
+            trailing.add(BrowseUi.iconAction(activity, IconView.Kind.GLOBE, "Open the website of " + e.name, new View.OnClickListener() {
+                @Override public void onClick(View v) { BrowseUi.openWebsite(activity, e.site); }
             }));
         }
+        trailing.add(BrowseUi.iconAction(activity, IconView.Kind.DOWNLOAD, "Install " + e.name, new View.OnClickListener() {
+            @Override public void onClick(View v) { install(e, false); }
+        }));
         String sub = BrowseUi.languageName(e.lang) + " · " + e.version;
         return BrowseUi.row(activity, BrowseUi.logo(activity, e.id, e.name, null, e.baseUrl(), 48), e.name, sub,
                 trailing.toArray(new View[0]));
