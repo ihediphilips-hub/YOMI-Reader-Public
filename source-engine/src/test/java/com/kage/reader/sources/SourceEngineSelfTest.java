@@ -49,6 +49,19 @@ public final class SourceEngineSelfTest {
         }
     }
 
+    /** A source qualifies for user-facing lists only with explicit WORKING evidence. */
+    private static final class VerifiedSource implements MangaSource {
+        private final SourceInfo info;
+        VerifiedSource(String id) {
+            info = new SourceInfo.Builder(id, "Verified " + id)
+                    .baseUrl("https://verified.example")
+                    .verified(true).researchStatus("WORKING")
+                    .capability(Capability.POPULAR).capability(Capability.DETAILS)
+                    .capability(Capability.CHAPTERS).capability(Capability.PAGES).build();
+        }
+        @Override public SourceInfo getInfo() { return info; }
+    }
+
     public static void main(String[] args) throws Exception {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         final AtomicInteger okHits = new AtomicInteger();
@@ -247,6 +260,12 @@ public final class SourceEngineSelfTest {
         check(registry.statusOf("blocked") == SourceStatus.UNSUPPORTED, "unsupported flag yields UNSUPPORTED");
         check(registry.statusOf("working") == SourceStatus.WORKING, "registered connector is WORKING");
         check(registry.getWorking().size() == 1, "only connectors are listed as working");
+        check(!registry.isAvailable("working"), "connector registration alone does not qualify as app-available");
+        check(registry.getAvailableWorking().isEmpty(), "unverified connector is excluded from user-facing source lists");
+        registry.registerConnector(new VerifiedSource("verified"));
+        check(registry.isAvailable("verified"), "verified WORKING source with reader capabilities is app-available");
+        check(registry.getAvailableWorking().size() == 1, "only explicitly verified sources reach app workflows");
+        check(registry.getAvailableInfos().size() == 1, "source catalogue contains only verified working sources");
         check(registry.getProblems().size() == 1, "duplicate id is reported, not silently accepted");
 
         // Default connector operations are honestly unsupported
