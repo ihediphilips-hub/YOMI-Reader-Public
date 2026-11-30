@@ -24,8 +24,15 @@ public final class NewPlatformTest {
         SourceInfo i=new SourceInfo.Builder("mgeko","Mgeko").baseUrl("https://www.mgeko.cc").build();
         MgekoSource s=new MgekoSource(i,new HttpClient(),p);
         check(ConnectorFactory.create(i,new HttpClient(),p) instanceof MgekoSource,"factory builds Mgeko");
+        check(MgekoSource.popularUrl("https://www.mgeko.cc",1).equals("https://www.mgeko.cc/"),
+                "mgeko popular uses the live homepage route");
+        check(MgekoSource.updatesUrl(1).equals("https://www.mgeko.cc/jumbo/manga/"),
+                "mgeko latest uses the live updates route");
+        PageResult<MangaEntry> home=s.parseListing(Jsoup.parse(read("mgeko-home.html"),"https://www.mgeko.cc/"));
+        check(home.items.size()==2 && home.items.get(0).title.equals("Trending Fixture"),
+                "mgeko homepage trending cards parse");
         PageResult<MangaEntry> list=s.parseListing(Jsoup.parse(read("mgeko-catalogue.html"),"https://www.mgeko.cc/jumbo/manga/"));
-        check(list.items.size()>=20,"mgeko catalogue size");
+        check(list.items.size()>=20,"mgeko updates catalogue size");
         for(MangaEntry m:list.items){check(m.id.startsWith("/manga/"),"mgeko id");check(!m.title.matches("^\\d.*") && !m.title.isEmpty(),"mgeko rating stripped: "+m.title);}
         check(list.items.get(0).id.matches("/manga/[a-z0-9\\-_]+/"),"mgeko first card identity");
         MangaDetails d=s.parseDetails(Jsoup.parse(read("mgeko-details.html"),"https://www.mgeko.cc/manga/qjqe-closed-classroom/"));
@@ -35,6 +42,10 @@ public final class NewPlatformTest {
         List<String> pages=s.parsePages(Jsoup.parse(read("mgeko-reader.html"),"https://www.mgeko.cc/reader/en/qjqe-closed-classroom-chapter-9-eng-li/"));
         check(pages.size()>=3,"mgeko pages");for(String u:pages)check(u.contains("imgsrv"),"mgeko page host: "+u);
         check(s.idOf("https://evil.example/manga/x/")==null,"mgeko foreign host rejected");
+        check(MgekoSource.isAllowedImageHost("imgsrv5.com"),"mgeko page CDN host accepted");
+        check(MgekoSource.isAllowedImageHost("reader.imgsrv5.com"),"mgeko CDN subdomain accepted");
+        check(!MgekoSource.isAllowedImageHost("evilimgsrv5.com"),"lookalike image hostname rejected");
+        check(!MgekoSource.isAllowedImageHost("imgsrv5.com.evil.example"),"image hostname suffix attack rejected");
         System.out.println("PASS mgeko chapters="+cs.size()+" pages="+pages.size());
     }
     static void webtoon()throws Exception{
