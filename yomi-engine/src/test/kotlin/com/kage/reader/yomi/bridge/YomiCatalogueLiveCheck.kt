@@ -76,7 +76,10 @@ object YomiCatalogueLiveCheck {
         val engine = YomiEngine(File(output.parentFile ?: File("."), "yomi-live-models"), YomiEngineSelfTest.platform)
         val registration = engine.register(registry)
         val nativeIds = ConnectorFactory.profiles().map { it.sourceId }.toSet()
-        val targets = records.filter { !it.unsupported && it.id !in nativeIds }
+        // Test Yomi parser adapters for every declared source, including sources that also
+        // have a native profile. The separate source-engine live workflow tests that native
+        // implementation, so both paths get evidence before a source is promoted. 
+        val targets = records.filter { !it.unsupported }
 
         val pool = Executors.newFixedThreadPool(8)
         val futures = targets.map { record ->
@@ -108,8 +111,8 @@ object YomiCatalogueLiveCheck {
         val report = JsonObject().apply {
             addProperty("testedAt", Instant.now().toString())
             addProperty("catalogueRecords", records.size)
-            addProperty("nativeProfileSourcesSkipped", records.count { it.id in nativeIds })
-            addProperty("yomiParserSourcesTested", results.size)
+            addProperty("nativeProfileOverlapAlsoTested", records.count { it.id in nativeIds })
+            addProperty("yomiParserSourcesTested", results.count { it.status != "NO_IMPLEMENTATION" })
             add("registration", GsonBuilder().create().toJsonTree(registration))
             add("summary", GsonBuilder().create().toJsonTree(counts))
             add("results", GsonBuilder().setPrettyPrinting().create().toJsonTree(results))
@@ -124,8 +127,8 @@ object YomiCatalogueLiveCheck {
             )
         }
         println(
-            "YOMI_LIVE_SUMMARY|records=${records.size}|nativeSkipped=${records.count { it.id in nativeIds }}|" +
-                "parserTested=${results.size}|counts=${counts}",
+            "YOMI_LIVE_SUMMARY|records=${records.size}|nativeOverlap=${records.count { it.id in nativeIds }}|" +
+                "parserTested=${results.count { it.status != "NO_IMPLEMENTATION" }}|counts=${counts}",
         )
         println("YOMI_LIVE_REPORT|${output.absolutePath}")
     }
