@@ -95,6 +95,22 @@ object YomiEngineSelfTest {
         check(stats["upstreamCatalogue"]!!>1200,"full catalogue imported")
         check(stats["registered"]==stats["upstreamCatalogue"],"every upstream parser registered, no silent exclusion")
         check(registry.problems.isEmpty(),"named registration problems: ${registry.problems}")
+        // Every generated adapter must retain explicit provenance about what registration
+        // proves. An upstream @Broken flag is maintenance metadata, not a live-site probe.
+        val parserMap=com.google.gson.JsonParser.parseString(File(root,"source-map.json").readText()).asJsonArray
+        for(entry in parserMap) {
+            val row=entry.asJsonObject
+            val info=registry.effectiveInfo(row["sourceId"].asString)
+                ?: throw AssertionError("missing registered source metadata for ${row["sourceId"].asString}")
+            val evidence=info.researchNote
+            if(row["broken"].asString=="true") {
+                check(evidence.contains("Upstream parser is marked broken"),
+                    "${row["parserId"].asString} preserves its upstream broken marker")
+            } else {
+                check(evidence.contains("Upstream parser is registered"),
+                    "${row["parserId"].asString} records registration without claiming live availability")
+            }
+        }
         val aSources=registry.getInfos().filter { it.name.startsWith("A",ignoreCase=true) }.sortedBy { it.name.lowercase() }
         println("A_SOURCE_AUDIT_BEGIN count=${aSources.size}")
         for(info in aSources) println("A_SOURCE_AUDIT|${info.id}|${info.name}|${info.baseUrl}|${info.engine}|${info.researchStatus}|${registry.statusOf(info.id)}|${info.unsupported}")
