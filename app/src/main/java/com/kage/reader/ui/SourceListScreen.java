@@ -27,7 +27,6 @@ import android.widget.Toast;
 import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
 import com.kage.reader.sources.SourceInfo;
-import com.kage.reader.sources.SourceStatus;
 
 import java.io.InputStream;
 import java.util.ArrayList;
