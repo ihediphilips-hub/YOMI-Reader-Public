@@ -315,7 +315,7 @@ public final class VerificationActivity extends Activity {
         if (statusCheck != null) statusCheck.setVisibility(View.VISIBLE);
         String name = request.source == null ? "the source" : request.source.name;
         if (statusText != null) statusText.setText("Verification successful. Returning to " + name + "\u2026");
-        try { sessions.flush(); } catch (org.json.JSONException | RuntimeException ignored) { }
+        try { sessions.flush(); } catch (RuntimeException ignored) { }
 
         // Keep the page the reader just cleared. Some sites accept the browser's clearance but keep
         // challenging the app's own socket (it cannot reproduce the browser's TLS fingerprint); in
