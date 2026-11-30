@@ -4,6 +4,8 @@ package com.kage.reader.sources;
 public enum SourceStatus {
     /** A connector exists in the app. */
     WORKING,
+    /** A connector exists, but it has not passed the app's full availability gate. */
+    UNVERIFIED,
     /** Listed in sources.json but no connector has been implemented yet. */
     PLANNED,
     /** Explicitly marked as not possible to support (see SourceInfo.note). */
