@@ -75,7 +75,7 @@ object YomiCatalogueLiveCheck {
 
         val engine = YomiEngine(File(output.parentFile ?: File("."), "yomi-live-models"), YomiEngineSelfTest.platform)
         val registration = engine.register(registry)
-        val nativeIds = ConnectorFactory.profiles().map { it.sourceId }.toSet()
+        val nativeIds = ConnectorFactory.profiles().keys
         // Test Yomi parser adapters for every declared source, including sources that also
         // have a native profile. The separate source-engine live workflow tests that native
         // implementation, so both paths get evidence before a source is promoted. 
