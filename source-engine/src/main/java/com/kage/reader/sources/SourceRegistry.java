@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * Registry of declared sources (from sources.json) and implemented connectors.
- * A declared source without a connector is PLANNED and never presented as working.
+ * A connector is not presented as working until it has explicit verification evidence and all reader capabilities.
  * Built at start-up; repository plugins may be registered or unregistered later (all access is synchronized).
  */
 public final class SourceRegistry {
@@ -108,6 +108,10 @@ public final class SourceRegistry {
         return c != null ? c.getInfo() : infos.get(id);
     }
 
+    /**
+     * All registered connectors, including unverified ones. Internal maintenance only;
+     * user-facing app workflows must use {@link #getAvailableWorking()}.
+     */
     public synchronized List<MangaSource> getWorking() {
         List<MangaSource> out = new ArrayList<>();
         for (String id : infos.keySet()) {
