@@ -1,0 +1,48 @@
+[
+ {
+  "id": "toongod",
+  "status": 403,
+  "title": "Just a moment...",
+  "final": "https://www.toongod.org/",
+  "html": 44654,
+  "cf": []
+ },
+ {
+  "id": "aquamanga",
+  "status": 403,
+  "title": "DNS points to prohibited IP | aquareader.net | Cloudflare",
+  "final": "https://aquareader.net/",
+  "html": 29459,
+  "cf": [
+   "__cf_bm"
+  ]
+ },
+ {
+  "id": "dragontea",
+  "status": 403,
+  "title": "Just a moment...",
+  "final": "https://dragontea.ink/",
+  "html": 44718,
+  "cf": [
+   "cf_clearance",
+   "cf_clearance",
+   "cf_chl_rc_ni"
+  ]
+ },
+ {
+  "id": "ravenscans",
+  "status": 403,
+  "title": "Just a moment...",
+  "final": "https://ravenscans.org/",
+  "html": 44650,
+  "cf": []
+ },
+ {
+  "id": "xmanga",
+  "status": 403,
+  "title": "Just a moment...",
+  "final": "https://x-manga.org/",
+  "html": 44723,
+  "cf": []
+ }
+]

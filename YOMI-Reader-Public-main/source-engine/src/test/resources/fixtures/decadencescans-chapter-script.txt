@@ -1,0 +1,2 @@
+Observed script URL: https://reader.decadencescans.com/wp-content/plugins/wp-manga/assets/js/script.js?ver=2.4.1
+Contains manga.base_url + ajax/chapters/: True

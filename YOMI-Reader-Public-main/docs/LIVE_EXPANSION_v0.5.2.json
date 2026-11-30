@@ -1,0 +1,495 @@
+{
+  "checkedAt": "2026-11-28T00:23:52.753972387Z",
+  "results": [
+    {
+      "sourceId": "manga3asq",
+      "deviceTest": false,
+      "sampleId": "/manga/one-piece/",
+      "catalogue": {
+        "hasNext": false,
+        "count": 12,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "One Piece"
+      },
+      "coverImage": {
+        "bytes": 27372,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "1200 - رسالة ليلي",
+        "count": 50,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 17,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 1826568,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "cataloguePage2": {
+        "message": "No observed catalogue page2",
+        "httpCode": 0,
+        "result": "FAIL",
+        "kind": "PARSE"
+      }
+    },
+    {
+      "sourceId": "mangacrazy",
+      "deviceTest": false,
+      "sampleId": "/manga/summer-vacation-uncensored/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 24,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "Summer Vacation (Uncensored)"
+      },
+      "coverImage": {
+        "bytes": 5966,
+        "androidDecoded": false,
+        "jvmDecoded": false,
+        "result": "PASS",
+        "format": "WebP"
+      },
+      "chapters": {
+        "sampleChapter": "Chapter 115 - [End] The way to you",
+        "count": 116,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 17,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 1161392,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "cataloguePage2": {
+        "count": 24,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 24,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "covenscan",
+      "deviceTest": false,
+      "sampleId": "/bruxonas/manga/rebirth-as-the-villainous-duke/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 14,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "Rebirth as the Villainous Duke"
+      },
+      "coverImage": {
+        "bytes": 41356,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "PNG"
+      },
+      "chapters": {
+        "sampleChapter": "Capítulo 19",
+        "count": 19,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 7,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 2634713,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "cataloguePage2": {
+        "count": 14,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "euphoriascan",
+      "deviceTest": false,
+      "sampleId": "/manga/a-seducao-da-serpente-sagrada/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 10,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "A Sedução da Serpente Sagrada"
+      },
+      "coverImage": {
+        "bytes": 32488,
+        "androidDecoded": false,
+        "jvmDecoded": false,
+        "result": "PASS",
+        "format": "WebP"
+      },
+      "chapters": {
+        "sampleChapter": "Capítulo 26 - Fim da primeira temporada",
+        "count": 52,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 10,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 60166,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "cataloguePage2": {
+        "count": 10,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "manhwaden",
+      "deviceTest": false,
+      "sampleId": "/manga/jinx-season-2/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 10,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "Jinx Season 2"
+      },
+      "coverImage": {
+        "bytes": 6106,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "Chapter 102.6",
+        "count": 50,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 7,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 274867,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "cataloguePage2": {
+        "count": 10,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 10,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "manhwatop",
+      "deviceTest": false,
+      "sampleId": "/manga/martial-peak-series/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 12,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "Martial Peak"
+      },
+      "coverImage": {
+        "bytes": 11688,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "Chapter 3862",
+        "count": 3869,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 12,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 586220,
+        "androidDecoded": false,
+        "jvmDecoded": false,
+        "result": "PASS",
+        "format": "WebP"
+      },
+      "cataloguePage2": {
+        "count": 12,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 12,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "topmanhua",
+      "deviceTest": false,
+      "sampleId": "/series/im-sure-its-my-baby/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 18,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "I’m Sure It’s My Baby"
+      },
+      "coverImage": {
+        "bytes": 14918,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "Chapter 145",
+        "count": 30,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 78,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 382240,
+        "androidDecoded": false,
+        "jvmDecoded": false,
+        "result": "PASS",
+        "format": "WebP"
+      },
+      "cataloguePage2": {
+        "count": 18,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 18,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "tritiniascans",
+      "deviceTest": false,
+      "sampleId": "/manga/2cead637-a3b9-46c1-97e8-25e72d22dcfd/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 12,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "Back from the Grave"
+      },
+      "coverImage": {
+        "bytes": 16719,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "Ch. 212",
+        "count": 212,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 18,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 334918,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "PNG"
+      },
+      "cataloguePage2": {
+        "count": 12,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 12,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "turkcemangaoku",
+      "deviceTest": false,
+      "sampleId": "/manga/blue-lock/",
+      "catalogue": {
+        "hasNext": true,
+        "count": 12,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "Blue Lock Manga"
+      },
+      "coverImage": {
+        "bytes": 55153,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "PNG"
+      },
+      "chapters": {
+        "sampleChapter": "Bölüm 304",
+        "count": 305,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 20,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 32408,
+        "androidDecoded": false,
+        "jvmDecoded": false,
+        "result": "PASS",
+        "format": "WebP"
+      },
+      "cataloguePage2": {
+        "count": 12,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 12,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "dynasty",
+      "deviceTest": false,
+      "sampleId": "/series/i_want_to_touch_is_how_love_starts",
+      "catalogue": {
+        "hasNext": true,
+        "count": 120,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "\"I Want to Touch\" is How Love Starts"
+      },
+      "coverImage": {
+        "bytes": 10290,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "Chapter 13",
+        "count": 18,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 21,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 425062,
+        "androidDecoded": false,
+        "jvmDecoded": false,
+        "result": "PASS",
+        "format": "WebP"
+      },
+      "cataloguePage2": {
+        "count": 120,
+        "result": "PASS"
+      },
+      "search": {
+        "count": 12,
+        "result": "PASS"
+      }
+    },
+    {
+      "sourceId": "mangadex",
+      "deviceTest": false,
+      "sampleId": "77bee52c-d2d6-44ad-a33a-1734c1fe696a",
+      "catalogue": {
+        "hasNext": true,
+        "count": 20,
+        "result": "PASS"
+      },
+      "details": {
+        "result": "PASS",
+        "title": "The Eminence in Shadow"
+      },
+      "coverImage": {
+        "bytes": 62396,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "chapters": {
+        "sampleChapter": "Chapter 85 • My Darling",
+        "count": 96,
+        "result": "PASS"
+      },
+      "readingPages": {
+        "count": 35,
+        "result": "PASS"
+      },
+      "firstPageImage": {
+        "bytes": 391270,
+        "androidDecoded": false,
+        "jvmDecoded": true,
+        "result": "PASS",
+        "format": "JPEG"
+      },
+      "cataloguePage2": {
+        "count": 20,
+        "result": "PASS"
+      },
+      "search": {
+        "count": 20,
+        "result": "PASS"
+      },
+      "latest": {
+        "count": 20,
+        "result": "PASS"
+      }
+    }
+  ],
+  "mode": "native JVM HTTP; one live series per source; Android/WebView not tested"
+}

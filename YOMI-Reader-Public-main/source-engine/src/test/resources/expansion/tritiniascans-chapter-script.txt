@@ -1,0 +1,2 @@
+Observed script URL: https://tritinia.org/wp-content/plugins/madara-core/assets/js/script.js?ver=1.7.1
+Contains ajax/chapters/: true

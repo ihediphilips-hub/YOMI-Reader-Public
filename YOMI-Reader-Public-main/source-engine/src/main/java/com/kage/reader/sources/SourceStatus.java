@@ -1,0 +1,11 @@
+package com.kage.reader.sources;
+
+/** Honest implementation state of a source shown in the app. */
+public enum SourceStatus {
+    /** A connector exists in the app. */
+    WORKING,
+    /** Listed in sources.json but no connector has been implemented yet. */
+    PLANNED,
+    /** Explicitly marked as not possible to support (see SourceInfo.note). */
+    UNSUPPORTED
+}

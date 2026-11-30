@@ -1,0 +1,26 @@
+YOMI READER HANDOFF
+Created: 2026-11-28T18:01:55.356446
+
+Branch:
+main
+
+Latest commit:
+b383813 Fix MangaSusuku catalogue selector
+
+Working tree:
+
+
+Recent history:
+b383813 Fix MangaSusuku catalogue selector
+497fe8f Fix MangaSusuku catalogue and source metadata
+2b06cd0 Fix Android SDK setup action
+f1b63cd Yomi 0.6.3: fix reader loading, Cloudflare verification and random source
+0ca29d8 Fix source metadata and exact parser registration
+
+Latest commit summary:
+b383813 Fix MangaSusuku catalogue selector
+ .../com/kage/reader/yomi/parsers/site/mangareader/id/MangaSusuku.kt     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Uncommitted tracked changes:
+

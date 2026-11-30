@@ -1,0 +1,161 @@
+{
+  "baseline_version": "0.6.1",
+  "final_version": "0.6.2",
+  "baseline_files": 2063,
+  "modified_existing_files": [
+    {
+      "file": ".github/workflows/android-apk.yml",
+      "baseline_sha256": "3bdf963853af624666bc2300796a46b88ae8355b7208313fe80b9cf2bf3435a1",
+      "final_sha256": "e40d492cf2f3a9d2ac5fb9f9077fb5fddefb627ceab975e570f8459927e6a3ca",
+      "bytes": 1047
+    },
+    {
+      "file": "BUILD-NOTES.txt",
+      "baseline_sha256": "aa09f54cbbb760ef194d83fe576fb967edd5986735f51b9b0fd0bc72ef62a869",
+      "final_sha256": "e9ae03d5a3303450a4821f5dd1a9aa9a65c33c72f90d47def620e03217dafb2c",
+      "bytes": 1039
+    },
+    {
+      "file": "CHANGELOG.md",
+      "baseline_sha256": "b0935d3e60e92141be3e9f81d86da1d4f14ea4cee9f7a5d19ab62bc4cd3b60bc",
+      "final_sha256": "8f9f5d2b9f37f2a5fb9b8dd721d1584a821b0687a036dc41141b8f1a4aa25f19",
+      "bytes": 9794
+    },
+    {
+      "file": "README.md",
+      "baseline_sha256": "c7941f71addd27fc2d30eac8dc421fa2acdb95dbba3b72a305d994b1a15a0a11",
+      "final_sha256": "4cdc734c07d121744b8792257017a1e570ffa4e9ef8b8b0891e4daba07efc1cc",
+      "bytes": 6053
+    },
+    {
+      "file": "app/build.gradle",
+      "baseline_sha256": "fc34deac74a1ce4a93c1704608d39ab740a638060966f91d5fd5776e9a94971f",
+      "final_sha256": "7974531b66721b0e8b026ee1bd51c737a3f01f2ff063bb38b1be9be9c59b5d32",
+      "bytes": 914
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/MainActivity.java",
+      "baseline_sha256": "7f858adc5d89d134ace742f1844e75d6a6ad1fab61280121c33997ee0718aaab",
+      "final_sha256": "bc48e8d101692a2b7216c1e19f8cd9fb484a65379b8de310c90ac248908b3990",
+      "bytes": 9658
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ReaderActivity.java",
+      "baseline_sha256": "50e592b7247d364f84094c12ffbeedfa3988dbcd39d7521c347722897bf7201b",
+      "final_sha256": "3f93b88e4de87e5775f6b2416432f30f653883d3d659241afbc9d038a8c9ed61",
+      "bytes": 31753
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/BookmarksScreen.java",
+      "baseline_sha256": "adf1f5a201aea5911b0044e0a7c9bc83b35eea4239433770954d7efae2c07f2c",
+      "final_sha256": "2c5f922c1fac7221c2b08829dc62d64da2197fd78b3b94ce939069dd7821b8c4",
+      "bytes": 5257
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/BrowseScreen.java",
+      "baseline_sha256": "05a763825a62133409df3bcf142f210743d604e4aa5fcb4eb5d84e2562b8d3ff",
+      "final_sha256": "05677afa7b1293d0bea9dfa07bed88cc7d99dbb7c732151314660daffc1ea193",
+      "bytes": 16363
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/CatalogScreen.java",
+      "baseline_sha256": "2563e94148c04af80cb815733c5514b5bc77379f94d1910f03b01839387aaf30",
+      "final_sha256": "00a2fe624865861e73a35adea23eee6eb781506f335d5a5600497fd82e4c1501",
+      "bytes": 21632
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/DetailsScreen.java",
+      "baseline_sha256": "74b19233661259ff9c33efdce31ddc93a3d3897eafc31aebffbfa85def746708",
+      "final_sha256": "aacf717b726cf38b4558ef7f13521a874bffc710773327ffefeaf3dbf46be9e3",
+      "bytes": 20889
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/DownloadsScreen.java",
+      "baseline_sha256": "ce9db4d5741b7eecdb822fb2671209cd0c1b20c2c4c62f9d5ca624ba2ce8db46",
+      "final_sha256": "d6d10fcdd11a0f8aa656f0208afc6c469c8271a233defee4a2fe9dd2dfe5054f",
+      "bytes": 1139
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/FavouritesScreen.java",
+      "baseline_sha256": "0b02d7c7ee62fec4f37dc54562ae0f12348895c97a29eac5771cd763c6ad6c3e",
+      "final_sha256": "9415a01328740aa073746245221e57b32abce0d285d6b4b1d595661c9ac1548b",
+      "bytes": 4770
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/HistoryScreen.java",
+      "baseline_sha256": "867eb8dff2f40fc8486e335bc1e2bb03259b5da571e32206b7b8800e512b56d2",
+      "final_sha256": "564a5d1329fb86a45e07c4723f88657610da40dc43de058a6529378835054b1a",
+      "bytes": 9525
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/IconView.java",
+      "baseline_sha256": "0d3e3373b7d2ecf016cf9d664dc4d0d0546c196390d6e1571e4d1a79f6c32e00",
+      "final_sha256": "3601c7f91ed23a322e26c4f6cb382072cfec4801a7c5b7c8ab6327596dd22cf7",
+      "bytes": 9439
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/MangaGridAdapter.java",
+      "baseline_sha256": "489266bc93afbacb38096d7122b6944417b19cf5a72c0236ad2aecb388413b70",
+      "final_sha256": "f8e012c344a6c6ec2f7188a7ebccee6c9c6b01a62dc61403cc812dc339a3a984",
+      "bytes": 3558
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/MoreScreen.java",
+      "baseline_sha256": "6d8844fa96b9abe26494fde7fcdd78fa4ef9b85e34450133178995393d9a6377",
+      "final_sha256": "125f922c01f4cfcef9f5d9d80054b49e426a694a5ccc3c28fc73a4411914d7a4",
+      "bytes": 5617
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/SearchScreen.java",
+      "baseline_sha256": "f011c6e4d42eaf4f4d6e64b66184f7b018070666e62a16a5e7dcc9ac2466ee31",
+      "final_sha256": "0f0f5c3c663836cb36b2204b5d862151decad6b19203b8ec053e9b2791203529",
+      "bytes": 9738
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/SettingsScreen.java",
+      "baseline_sha256": "48bbc2d25f6a4cb7d5edb032378bdc276688495584a90b1b0e5bdf7af586adde",
+      "final_sha256": "f2a3e2fc1bfd4ce50f8079515013bf0f9bb400195760aa36918acd63c35671db",
+      "bytes": 3706
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/SourceListScreen.java",
+      "baseline_sha256": "06e7fcf3461139caf17bd565e1e69f8eeb48e1f97369cf6bb8513a9a472e182b",
+      "final_sha256": "fb52fb6be87976b78ae5e9b0999f75fda61cfc8c828def5ed5c94c3c740fc436",
+      "bytes": 4481
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/Strips.java",
+      "baseline_sha256": "e52dc81329e8df22a03b32cb29fdb861593c53c36f3c6ba8a93c0e308257e977",
+      "final_sha256": "96d3481b0cce78f04ae37053e7c0fc0281275dd99ca94014784c5f7a0d52e084",
+      "bytes": 2444
+    },
+    {
+      "file": "app/src/main/java/com/kage/reader/ui/Ui.java",
+      "baseline_sha256": "c8ccbff1a42af6fd371c8d19e4b0644f683746e96c780a5df520177b2545d589",
+      "final_sha256": "4bbc6696761aa1fe4253918dfb89fc3d76f3de27bd18f6c99cf95178c99bc6fd",
+      "bytes": 20495
+    }
+  ],
+  "removed_files": [],
+  "added_files": [
+    "app/src/androidTest/java/com/kage/reader/UiPolishDeviceTest.java",
+    "app/src/main/java/com/kage/reader/ui/LayoutMetrics.java",
+    "docs/UI-UX-v0.6.2/01-audit-and-reference-plan.md",
+    "docs/UI-UX-v0.6.2/02-screen-changes.md",
+    "docs/UI-UX-v0.6.2/03-verification.md",
+    "docs/UI-UX-v0.6.2/04-modified-files.md",
+    "docs/UI-UX-v0.6.2/05-baseline-file-hashes.json",
+    "docs/UI-UX-v0.6.2/06-change-manifest.json",
+    "docs/UI-UX-v0.6.2/07-ui-refinement.patch",
+    "docs/UI-UX-v0.6.2/evidence/device-status.txt",
+    "docs/UI-UX-v0.6.2/evidence/final-apk-signature.txt",
+    "docs/UI-UX-v0.6.2/evidence/final-build.log",
+    "docs/UI-UX-v0.6.2/evidence/initial-build.log",
+    "docs/UI-UX-v0.6.2/evidence/layout-test.log",
+    "docs/UI-UX-v0.6.2/evidence/preservation-test.json",
+    "tests/ui-polish/LayoutMetricsTest.java",
+    "tests/ui-polish/README.md",
+    "tests/ui-polish/verify_preservation.py"
+  ],
+  "protected_byte_identical_files": 1951
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "sourceId": "dynasty",
+    "operation": "catalogue",
+    "url": "https://dynasty-scans.com/series?view=cover",
+    "finalUrl": "https://dynasty-scans.com/series?view=cover",
+    "status": 200,
+    "checkedAt": "2026-11-28T00:15:08Z",
+    "sha256": "466f8297a10d00af1b23e11516a55417d16160d386232102cb38fb1e9e8be424"
+  },
+  {
+    "sourceId": "dynasty",
+    "operation": "details",
+    "url": "https://dynasty-scans.com/series/hitokiri_girl_becomes_bodyguard_for_dukes_daughter",
+    "finalUrl": "https://dynasty-scans.com/series/hitokiri_girl_becomes_bodyguard_for_dukes_daughter",
+    "status": 200,
+    "checkedAt": "2026-11-28T00:15:08Z",
+    "sha256": "5d2ba2887390c4b4894d40b43df82c4f17f356560753169e35e092261af11307"
+  },
+  {
+    "sourceId": "dynasty",
+    "operation": "details",
+    "url": "https://dynasty-scans.com/series/i_want_to_touch_is_how_love_starts",
+    "finalUrl": "https://dynasty-scans.com/series/i_want_to_touch_is_how_love_starts",
+    "status": 200,
+    "checkedAt": "2026-11-28T00:15:09Z",
+    "sha256": "62643bf73264eb1d186d4e60823d2c376f7c9c99cd85774e216fda19a968e6ca"
+  },
+  {
+    "sourceId": "dynasty",
+    "operation": "reader",
+    "url": "https://dynasty-scans.com/chapters/i_want_to_touch_is_how_love_starts_ch13",
+    "finalUrl": "https://dynasty-scans.com/chapters/i_want_to_touch_is_how_love_starts_ch13",
+    "status": 200,
+    "checkedAt": "2026-11-28T00:15:09Z",
+    "sha256": "b39985b6140b0021eadeaffe86b06834b72635009814fa44f9b83a1d8d9b5152"
+  },
+  {
+    "sourceId": "dynasty",
+    "operation": "pagination",
+    "url": "https://dynasty-scans.com/series?page=2&view=cover",
+    "finalUrl": "https://dynasty-scans.com/series?page=2&view=cover",
+    "status": 200,
+    "checkedAt": "2026-11-28T00:15:09Z",
+    "sha256": "2274a53c7e32888faca66c6d20504d46a6da593553fed497a3ef11a59a386367"
+  },
+  {
+    "sourceId": "dynasty",
+    "operation": "search",
+    "url": "https://dynasty-scans.com/search?q=love",
+    "finalUrl": "https://dynasty-scans.com/search?q=love",
+    "status": 200,
+    "checkedAt": "2026-11-28T00:15:10Z",
+    "sha256": "152ff7a63061f5a5ed34869dfb4ac03887b4aeaef8fe08018f93aceaa0f50def"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "catalogue",
+    "url": "https://api.mangadex.org/manga?limit=20&offset=0&order[followedCount]=desc&includes[]=cover_art&availableTranslatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive",
+    "finalUrl": "https://api.mangadex.org/manga?limit=20&offset=0&order%5BfollowedCount%5D=desc&includes%5B%5D=cover_art&availableTranslatedLanguage%5B%5D=en&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:49Z",
+    "sha256": "8fbf2e828a061a00f60a83bbe4b94f8b8f82e4682539203639fa8ccc82912b79"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "pagination",
+    "url": "https://api.mangadex.org/manga?limit=20&offset=20&order[followedCount]=desc&includes[]=cover_art&availableTranslatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive",
+    "finalUrl": "https://api.mangadex.org/manga?limit=20&offset=20&order%5BfollowedCount%5D=desc&includes%5B%5D=cover_art&availableTranslatedLanguage%5B%5D=en&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:50Z",
+    "sha256": "784bdf799e3fef14bcaad978f47f31cbdb000d426b07ebefb88c0d95cad7c163"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "chapters",
+    "url": "https://api.mangadex.org/manga/32d76d19-8a05-4db0-9fc2-e0b0648fe9d0/feed?limit=100&offset=0&translatedLanguage[]=en&order[chapter]=desc&order[volume]=desc&includeExternalUrl=0&includeFutureUpdates=0&includeEmptyPages=0&includes[]=scanlation_group",
+    "finalUrl": "https://api.mangadex.org/manga/32d76d19-8a05-4db0-9fc2-e0b0648fe9d0/feed?limit=100&offset=0&translatedLanguage%5B%5D=en&order%5Bchapter%5D=desc&order%5Bvolume%5D=desc&includeExternalUrl=0&includeFutureUpdates=0&includeEmptyPages=0&includes%5B%5D=scanlation_group",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:51Z",
+    "sha256": "e35f9591ab23995f1914e1026572cdea904589db26b2b2db7da10fcda0677948"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "chapters",
+    "url": "https://api.mangadex.org/manga/aa6c76f7-5f5f-46b6-a800-911145f81b9b/feed?limit=100&offset=0&translatedLanguage[]=en&order[chapter]=desc&order[volume]=desc&includeExternalUrl=0&includeFutureUpdates=0&includeEmptyPages=0&includes[]=scanlation_group",
+    "finalUrl": "https://api.mangadex.org/manga/aa6c76f7-5f5f-46b6-a800-911145f81b9b/feed?limit=100&offset=0&translatedLanguage%5B%5D=en&order%5Bchapter%5D=desc&order%5Bvolume%5D=desc&includeExternalUrl=0&includeFutureUpdates=0&includeEmptyPages=0&includes%5B%5D=scanlation_group",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:52Z",
+    "sha256": "e35f9591ab23995f1914e1026572cdea904589db26b2b2db7da10fcda0677948"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "chapters",
+    "url": "https://api.mangadex.org/manga/77bee52c-d2d6-44ad-a33a-1734c1fe696a/feed?limit=100&offset=0&translatedLanguage[]=en&order[chapter]=desc&order[volume]=desc&includeExternalUrl=0&includeFutureUpdates=0&includeEmptyPages=0&includes[]=scanlation_group",
+    "finalUrl": "https://api.mangadex.org/manga/77bee52c-d2d6-44ad-a33a-1734c1fe696a/feed?limit=100&offset=0&translatedLanguage%5B%5D=en&order%5Bchapter%5D=desc&order%5Bvolume%5D=desc&includeExternalUrl=0&includeFutureUpdates=0&includeEmptyPages=0&includes%5B%5D=scanlation_group",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:53Z",
+    "sha256": "a31eaaba34deee4597d8d4019d3487e00e87ee2b268a0a4b6ca4f86e95c74b2c"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "details",
+    "url": "https://api.mangadex.org/manga/77bee52c-d2d6-44ad-a33a-1734c1fe696a?includes[]=cover_art&includes[]=author&includes[]=artist",
+    "finalUrl": "https://api.mangadex.org/manga/77bee52c-d2d6-44ad-a33a-1734c1fe696a?includes%5B%5D=cover_art&includes%5B%5D=author&includes%5B%5D=artist",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:53Z",
+    "sha256": "cfc188a3e158408c0b13eb74e52a71f5d9d720d2096c6d0fa1e8ca1f246d4403"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "reader",
+    "url": "https://api.mangadex.org/at-home/server/3c652754-fbf7-4465-be54-f61e50eadc5a",
+    "finalUrl": "https://api.mangadex.org/at-home/server/3c652754-fbf7-4465-be54-f61e50eadc5a",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:54Z",
+    "sha256": "72687e0efdb1368b38f57e9efb35ffbe5e7f6814f5c2620fb79fbebcc56015de",
+    "sampleImage": {
+      "url": "https://cmdxd98sb0x3yprd.mangadex.network/data/cfdcdc22b8556e8adb22744ed24c05e7/x1-99066c859da11f13dad0402c3fce96fcd3d2f37474ba526dae3b290a411b44a2.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 376828
+    }
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "search",
+    "url": "https://api.mangadex.org/manga?limit=20&offset=0&title=One%20Piece&includes[]=cover_art&availableTranslatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive",
+    "finalUrl": "https://api.mangadex.org/manga?limit=20&offset=0&title=One%20Piece&includes%5B%5D=cover_art&availableTranslatedLanguage%5B%5D=en&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:55Z",
+    "sha256": "34aa346e1d732a155ba850d9dad912fa4b1ba33e0c47e764f368e87d4f3d4ca4"
+  },
+  {
+    "sourceId": "mangadex",
+    "operation": "latest",
+    "url": "https://api.mangadex.org/manga?limit=20&offset=0&order[latestUploadedChapter]=desc&includes[]=cover_art&availableTranslatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive",
+    "finalUrl": "https://api.mangadex.org/manga?limit=20&offset=0&order%5BlatestUploadedChapter%5D=desc&includes%5B%5D=cover_art&availableTranslatedLanguage%5B%5D=en&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+    "status": 200,
+    "contentType": "application/json",
+    "checkedAt": "2026-11-28T00:15:56Z",
+    "sha256": "57493620c2c98779f812516747e829073e29c22b9b5acc30b1697876802cbbe3"
+  }
+]

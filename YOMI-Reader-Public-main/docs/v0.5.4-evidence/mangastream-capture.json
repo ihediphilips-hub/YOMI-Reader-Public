@@ -1,0 +1,409 @@
+{
+ "profiles": [
+  {
+   "sourceId": "hentai20",
+   "type": "mangastream",
+   "popular": "https://hentai20.io/manga/?order=update",
+   "latest": null,
+   "search": "https://hentai20.io/manga/?s={query}",
+   "hosts": [
+    "hentai20.io",
+    "img.hentai1.io"
+   ],
+   "chapterAjax": false,
+   "research": "wave2 mangastream theme / live probe + recorded fixtures; Android unverified"
+  },
+  {
+   "sourceId": "mihentai",
+   "type": "mangastream",
+   "popular": "https://mihentai.net/manga/?order=update",
+   "latest": null,
+   "search": "https://mihentai.net/manga/?s={query}",
+   "hosts": [
+    "mihentai.net",
+    "i2.wp.com"
+   ],
+   "chapterAjax": false,
+   "research": "wave2 mangastream theme / live probe + recorded fixtures; Android unverified"
+  },
+  {
+   "sourceId": "rackusreads",
+   "type": "mangastream",
+   "popular": "https://rackusreads.com/manga/",
+   "latest": null,
+   "search": "https://rackusreads.com/manga/?s={query}",
+   "hosts": [
+    "rackusreads.com"
+   ],
+   "chapterAjax": false,
+   "research": "wave2 mangastream theme / live probe + recorded fixtures; Android unverified"
+  },
+  {
+   "sourceId": "rizzfables",
+   "type": "mangastream",
+   "popular": "https://rizzfables.com/series/",
+   "latest": null,
+   "search": null,
+   "hosts": [
+    "rizzfables.com",
+    "cdn.55779955.xyz"
+   ],
+   "chapterAjax": false,
+   "research": "wave2 mangastream theme / live probe + recorded fixtures; Android unverified"
+  },
+  {
+   "sourceId": "rokaricomics",
+   "type": "mangastream",
+   "popular": "https://rokaricomics.com/manga/?order=update",
+   "latest": null,
+   "search": "https://rokaricomics.com/manga/?s={query}",
+   "hosts": [
+    "rokaricomics.com"
+   ],
+   "chapterAjax": false,
+   "research": "wave2 mangastream theme / live probe + recorded fixtures; Android unverified"
+  }
+ ],
+ "manifest": [
+  {
+   "sourceId": "evascans",
+   "operation": "catalogue",
+   "url": "https://evascans.net/series/",
+   "finalUrl": "https://evascans.net/series/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:47Z",
+   "sha256": "1110898075cfa1e6291eaac3f494d863e07c059c0df5ad95b2e8ae5c423f5e31"
+  },
+  {
+   "sourceId": "evascans",
+   "operation": "details",
+   "url": "https://evascans.net/series/7th-time-loop-the-villainess-enjoys-a-carefree-life-married-to-her-worst-enemy/",
+   "finalUrl": "https://evascans.net/series/7th-time-loop-the-villainess-enjoys-a-carefree-life-married-to-her-worst-enemy/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:47Z",
+   "sha256": "77522085498a798025186198e94ce1533259aca1e76113a8df28315fb0b78b4f"
+  },
+  {
+   "sourceId": "evascans",
+   "operation": "reader",
+   "url": "https://evascans.net/7th-time-loop-the-villainess-enjoys-a-carefree-life-married-to-her-worst-enemy-chapter-43-2/",
+   "finalUrl": "https://evascans.net/7th-time-loop-the-villainess-enjoys-a-carefree-life-married-to-her-worst-enemy-chapter-43-2/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:49Z",
+   "sha256": "3688469431bf96cae1a0abca337174f6c914f72f59f8289bb1e0fcb689e64452"
+  },
+  {
+   "sourceId": "hentai20",
+   "operation": "catalogue",
+   "url": "https://hentai20.io/manga/?order=update",
+   "finalUrl": "https://hentai20.io/manga/?order=update",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:50Z",
+   "sha256": "5c1753b9956bec2a61b517621b703de60a1d3476854c057b5d4f9619689ea479"
+  },
+  {
+   "sourceId": "hentai20",
+   "operation": "details",
+   "url": "https://hentai20.io/manga/the-saintess-s-petals-are-drenched-uncensored/",
+   "finalUrl": "https://hentai20.io/manga/the-saintess-s-petals-are-drenched-uncensored/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:50Z",
+   "sha256": "a6d5aaffb51ac6161902622a431eb78c0acc22426b315c53fe72cb9a8d4611e1"
+  },
+  {
+   "sourceId": "hentai20",
+   "operation": "reader",
+   "url": "https://hentai20.io/the-saintess-s-petals-are-drenched-uncensored-chapter-30/",
+   "finalUrl": "https://hentai20.io/the-saintess-s-petals-are-drenched-uncensored-chapter-30/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:50Z",
+   "sha256": "fbd1242f545940858bdeae1875686c6d31af5d4578fb7e721348272182584c56"
+  },
+  {
+   "sourceId": "hentai20",
+   "operation": "expectations",
+   "expectedTitle": "The Saintess\u2019s Petals Are Drenched (Uncensored)",
+   "expectedChapters": 30,
+   "expectedPages": 25,
+   "firstChapter": "https://hentai20.io/the-saintess-s-petals-are-drenched-uncensored-chapter-30/",
+   "sampleImage": {
+    "url": "https://img.hentai1.io/the-saintesss-petals-are-drenched-uncensored/chapter-30/001-dfe6ce3dda80.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 579190
+   }
+  },
+  {
+   "sourceId": "lagoonscans",
+   "operation": "catalogue",
+   "url": "https://lagoonscans.com/manga/?order=latest",
+   "finalUrl": "https://lagoonscans.com/manga/?order=latest",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:52Z",
+   "sha256": "18cf54ae524d449fca07155acbdc284469c0c483c5a388d4b754b2bad45df637"
+  },
+  {
+   "sourceId": "lagoonscans",
+   "operation": "details",
+   "url": "https://lagoonscans.com/manga/waiting-in-the-wheat-field/",
+   "finalUrl": "https://lagoonscans.com/manga/waiting-in-the-wheat-field/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:53Z",
+   "sha256": "d221471f4f69ac90f5ce30e3e4825b058dec688ec62e56e4b65daeb43258ad14"
+  },
+  {
+   "sourceId": "lagoonscans",
+   "operation": "reader",
+   "url": "https://lagoonscans.com/waiting-in-the-wheat-field-chapter-39/",
+   "finalUrl": "https://lagoonscans.com/waiting-in-the-wheat-field-chapter-39/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:53Z",
+   "sha256": "3c08d22471b305d48d168f4e78b76a15a8d5ec521ee8e1556ef052d89cf3db69"
+  },
+  {
+   "sourceId": "leemiau",
+   "operation": "catalogue",
+   "url": "https://leer.lectovela.com/manga/",
+   "finalUrl": "https://leer.lectovela.com/manga/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:54Z",
+   "sha256": "193d21d83d20548ea0484c00241bdd2dfc39410af780bdcadfbbd23c2ee3e317"
+  },
+  {
+   "sourceId": "leemiau",
+   "operation": "details",
+   "url": "https://leer.lectovela.com/manga/quiero-comerme-tus-guisantes/",
+   "finalUrl": "https://leer.lectovela.com/manga/quiero-comerme-tus-guisantes/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:54Z",
+   "sha256": "aa649aa9fa90c20243c0d970af20cbed6cbaf27a3354775fe49668931e992dd3"
+  },
+  {
+   "sourceId": "leemiau",
+   "operation": "reader",
+   "url": "https://leer.lectovela.com/quiero-comerme-tus-guisantes-capitulo-16/",
+   "finalUrl": "https://leer.lectovela.com/quiero-comerme-tus-guisantes-capitulo-16/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:54Z",
+   "sha256": "972ead18a4ad2995dad4d6ebfd2dda129624c0a8004fe44a5b50f7b03a29147b"
+  },
+  {
+   "sourceId": "madarascans",
+   "operation": "catalogue",
+   "url": "https://madarascans.net/series/",
+   "finalUrl": "https://madarascans.net/series/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:55Z",
+   "sha256": "70196b937a695b1797b4717ffb5b3db154809a813382c401da3ebf78b341bc22"
+  },
+  {
+   "sourceId": "madarascans",
+   "operation": "details",
+   "url": "https://madarascans.net/series/0th-correctional-officer/",
+   "finalUrl": "https://madarascans.net/series/0th-correctional-officer/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:56Z",
+   "sha256": "c605b0ea8056a61838dfe7c938b34997d65f24c32dc6ea2692b765836a36bb17"
+  },
+  {
+   "sourceId": "madarascans",
+   "operation": "reader",
+   "url": "https://madarascans.net/0th-correctional-officer-chapter-38/",
+   "finalUrl": "https://madarascans.net/0th-correctional-officer-chapter-38/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:56Z",
+   "sha256": "45f1772f8b524298ff7b0f0f8214fecbf99da2df5307e74389faa640664be41d"
+  },
+  {
+   "sourceId": "manga18fx",
+   "operation": "catalogue",
+   "url": "https://manga18fx.com/manga/falling-dog",
+   "finalUrl": "https://manga18fx.com/manga/falling-dog",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:57Z",
+   "sha256": "c950f715d265edee76ac3de6ab12c13e8812b2734e9be9fcd2112dc45ba81833"
+  },
+  {
+   "sourceId": "manhwax",
+   "operation": "catalogue",
+   "url": "https://manhwax.top/manga/",
+   "finalUrl": "https://manhwax.top/manga/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:58Z",
+   "sha256": "6d25d209215e0e01c4e1f915103f4882ebf2bfafcff4cc8b46979aef81f16829"
+  },
+  {
+   "sourceId": "manhwax",
+   "operation": "details",
+   "url": "https://manhwax.top/manga/315671/",
+   "finalUrl": "https://manhwax.top/manga/315671/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:58Z",
+   "sha256": "118dd2d3a6870cf44b16d21186279172347432990c2463df6501fb4137d4853d"
+  },
+  {
+   "sourceId": "mihentai",
+   "operation": "catalogue",
+   "url": "https://mihentai.net/manga/?order=update",
+   "finalUrl": "https://mihentai.net/manga/?order=update",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:21:59Z",
+   "sha256": "469eb52f9292754865a66f3c7dd987bb4076cffa33cfad73489823b62ce487cd"
+  },
+  {
+   "sourceId": "mihentai",
+   "operation": "details",
+   "url": "https://mihentai.net/manga/kyonyuu-yome-istri-yang-bertubuh-seksi/",
+   "finalUrl": "https://mihentai.net/manga/kyonyuu-yome-istri-yang-bertubuh-seksi/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:00Z",
+   "sha256": "6a193f2523518d1f4a4faf5884a1a0b1270edae52e9dbcae06635a40aa79d3b6"
+  },
+  {
+   "sourceId": "mihentai",
+   "operation": "reader",
+   "url": "https://mihentai.net/kyonyuu-yome-istri-yang-bertubuh-seksi-chapter-1/",
+   "finalUrl": "https://mihentai.net/kyonyuu-yome-istri-yang-bertubuh-seksi-chapter-1/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:01Z",
+   "sha256": "7821bf378e0733cab419efcd77bd1fe89c868a167fbee5ab89b5ff250fc506d5"
+  },
+  {
+   "sourceId": "mihentai",
+   "operation": "expectations",
+   "expectedTitle": "Kyonyuu Yome \u2013 Istri Yang Bertubuh Seksi",
+   "expectedChapters": 1,
+   "expectedPages": 31,
+   "firstChapter": "https://mihentai.net/kyonyuu-yome-istri-yang-bertubuh-seksi-chapter-1/",
+   "sampleImage": {
+    "url": "https://i2.wp.com/komik.me/F3/Kyonyuu-Yome-Istri-Yang-Bertubuh-Seksi/01.webp",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 157539
+   }
+  },
+  {
+   "sourceId": "rackusreads",
+   "operation": "catalogue",
+   "url": "https://rackusreads.com/manga/",
+   "finalUrl": "https://rackusreads.com/manga/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:03Z",
+   "sha256": "a671777bf075ad696f3fa24c0a726b0e2cac40f0006c5a98e3b0b8a3e3ba540c"
+  },
+  {
+   "sourceId": "rackusreads",
+   "operation": "details",
+   "url": "https://rackusreads.com/manga/a-streamer-in-the-past/",
+   "finalUrl": "https://rackusreads.com/manga/a-streamer-in-the-past/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:04Z",
+   "sha256": "f55bc26e937cc889215e76ab215f2875c52a4cf31526c2d2030efdb2d29eafb5"
+  },
+  {
+   "sourceId": "rackusreads",
+   "operation": "reader",
+   "url": "https://rackusreads.com/a-streamer-in-the-past-chapter-89-final-chapter/",
+   "finalUrl": "https://rackusreads.com/a-streamer-in-the-past-chapter-89-final-chapter/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:06Z",
+   "sha256": "b914979208a2fb163a19ee35ba7eebc2df5292f65d3a6a6a2089933b0b9825c8"
+  },
+  {
+   "sourceId": "rackusreads",
+   "operation": "expectations",
+   "expectedTitle": "A Streamer in the Past",
+   "expectedChapters": 90,
+   "expectedPages": 9,
+   "firstChapter": "https://rackusreads.com/a-streamer-in-the-past-chapter-89-final-chapter/",
+   "sampleImage": {
+    "url": "https://rackusreads.com/wp-content/uploads/2025/08/00-JS-creds-3.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 151380
+   }
+  },
+  {
+   "sourceId": "rizzfables",
+   "operation": "catalogue",
+   "url": "https://rizzfables.com/series/",
+   "finalUrl": "https://rizzfables.com/series/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:10Z",
+   "sha256": "6f342e2c94731067d41b4ca73c1bd77462049934ad8dc449274fe43d59e711a0"
+  },
+  {
+   "sourceId": "rizzfables",
+   "operation": "details",
+   "url": "https://rizzfables.com/series/r2311170-a-bad-person",
+   "finalUrl": "https://rizzfables.com/series/r2311170-a-bad-person",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:11Z",
+   "sha256": "1c31d4e7ea00bbd3fdcb1418dc79e7ff3db85909c763d066ba18e8ca7d4eaa83"
+  },
+  {
+   "sourceId": "rizzfables",
+   "operation": "reader",
+   "url": "https://rizzfables.com/chapter/r2311170-a-bad-person-chapter-127",
+   "finalUrl": "https://rizzfables.com/chapter/r2311170-a-bad-person-chapter-127",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:12Z",
+   "sha256": "656758b577b4475d91f7de31c6186815aaa4bb29f03fc5c8dc84f4ae557b05d8"
+  },
+  {
+   "sourceId": "rizzfables",
+   "operation": "expectations",
+   "expectedTitle": "A Bad Person",
+   "expectedChapters": 127,
+   "expectedPages": 21,
+   "firstChapter": "https://rizzfables.com/chapter/r2311170-a-bad-person-chapter-127",
+   "sampleImage": {
+    "url": "https://cdn.55779955.xyz/file/roraor/wp-content/uploads/2024/ABadPerson/127/01.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 613108
+   }
+  },
+  {
+   "sourceId": "rokaricomics",
+   "operation": "catalogue",
+   "url": "https://rokaricomics.com/manga/?order=update",
+   "finalUrl": "https://rokaricomics.com/manga/?order=update",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:14Z",
+   "sha256": "35007c13c4a4254fc46996295aa1aba3c00362f79d4ba81d2daa0d8cdb8e55fc"
+  },
+  {
+   "sourceId": "rokaricomics",
+   "operation": "details",
+   "url": "https://rokaricomics.com/manga/i-will-become-the-ex-wife-of-the-beast/",
+   "finalUrl": "https://rokaricomics.com/manga/i-will-become-the-ex-wife-of-the-beast/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:14Z",
+   "sha256": "b83e3f205c2a31113cb624061e063d2fa2b2e1c073be18ae5e9c4d8c0a8cd824"
+  },
+  {
+   "sourceId": "rokaricomics",
+   "operation": "reader",
+   "url": "https://rokaricomics.com/i-will-become-the-ex-wife-of-the-beast-chapter-25/",
+   "finalUrl": "https://rokaricomics.com/i-will-become-the-ex-wife-of-the-beast-chapter-25/",
+   "status": 200,
+   "checkedAt": "2026-11-28T06:22:15Z",
+   "sha256": "1196dd31648a44d6db48a4c7bfd85ff217155d6cf3e093dbede8e0b9ee5f6a46"
+  },
+  {
+   "sourceId": "rokaricomics",
+   "operation": "expectations",
+   "expectedTitle": "I Will Become the Ex-Wife of the Beast",
+   "expectedChapters": 25,
+   "expectedPages": 17,
+   "firstChapter": "https://rokaricomics.com/i-will-become-the-ex-wife-of-the-beast-chapter-25/",
+   "sampleImage": {
+    "url": "https://rokaricomics.com/wp-content/uploads/manga/c8c33b9bf0a9e5641459b948297fb3f7/23dace352a1efc0f4e86f945baf57aaf.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 1239815
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Observed script URL: https://manhwatop.com/wp-content/plugins/madara-core/assets/js/script.js
+Contains ajax/chapters/: true

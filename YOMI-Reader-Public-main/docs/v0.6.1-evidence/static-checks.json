@@ -1,0 +1,23 @@
+{
+  "kotatsuBoxDp": [
+    72,
+    72
+  ],
+  "sourceBoxDp": [
+    72,
+    72
+  ],
+  "headerInsideList": true,
+  "searchInsideList": true,
+  "filtersInsideList": true,
+  "logoScaleType": "CENTER_CROP",
+  "logoPaddingDp": 0,
+  "roundedClipping": true,
+  "existingRuntimeFilesChanged": [
+    "app/src/main/java/com/kage/reader/ui/BrowseScreen.java"
+  ],
+  "parserAndStorageSourceUnchanged": true,
+  "signerMatchedPrevious": false,
+  "certificateSha256": "1c7db87c00f89dd9c3a07736d97d6945cfe81038b2b2df4003e6f6f0042bc499",
+  "deviceTestRun": false
+}

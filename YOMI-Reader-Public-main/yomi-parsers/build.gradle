@@ -1,0 +1,20 @@
+plugins {
+ id 'java-library'
+ id 'org.jetbrains.kotlin.jvm'
+ id 'com.google.devtools.ksp'
+}
+kotlin { jvmToolchain(17) }
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+ compilerOptions {
+  freeCompilerArgs.addAll('-opt-in=kotlin.RequiresOptIn', '-opt-in=kotlin.contracts.ExperimentalContracts', '-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi', '-opt-in=com.kage.reader.yomi.parsers.InternalParsersApi')
+ }
+}
+dependencies {
+ implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
+ api 'com.squareup.okhttp3:okhttp:5.1.0'
+ implementation 'com.squareup.okio:okio:3.16.0'
+ implementation 'org.json:json:20240303'
+ implementation 'androidx.collection:collection:1.5.0'
+ api 'org.jsoup:jsoup:1.21.2'
+ ksp project(':yomi-parser-processor')
+}

@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.kage.reader'
+    compileSdk 35
+    useLibrary 'android.test.runner'
+    useLibrary 'android.test.base'
+
+    if (System.getenv('YOMI_SIGNING_STORE_FILE')) {
+        signingConfigs {
+            yomiStable {
+                storeFile file(System.getenv('YOMI_SIGNING_STORE_FILE'))
+                storePassword System.getenv('YOMI_SIGNING_STORE_PASSWORD')
+                keyAlias System.getenv('YOMI_SIGNING_KEY_ALIAS')
+                keyPassword System.getenv('YOMI_SIGNING_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (System.getenv('YOMI_SIGNING_STORE_FILE')) {
+                signingConfig signingConfigs.yomiStable
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.kage.reader'
+        minSdk 23
+        targetSdk 35
+        versionCode 20
+        versionName '0.7.0'
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    implementation project(':source-engine')
+    implementation project(':yomi-engine')
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation project(':database')
+}

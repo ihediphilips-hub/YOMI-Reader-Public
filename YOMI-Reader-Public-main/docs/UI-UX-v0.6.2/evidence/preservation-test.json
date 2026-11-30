@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "assertions": 3935,
+  "byte_identical_protected_files": 1951,
+  "meaning": "Source preservation, not runtime/device verification"
+}

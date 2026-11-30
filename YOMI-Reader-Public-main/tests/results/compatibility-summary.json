@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-27",
+  "versionName": "0.4.1",
+  "versionCode": 6,
+  "sources": 300,
+  "fixtureProfiles": 27,
+  "experimentalProfiles": 1,
+  "missingConnectors": 272,
+  "allVerifiedFalse": true,
+  "researchStatuses": {
+    "UNAVAILABLE": 87,
+    "BLOCKED": 76,
+    "RESEARCH_COMPLETED_IMPLEMENTATION_PENDING": 20,
+    "NOT_YET_RESEARCHED": 75,
+    "PARTIALLY_VERIFIED": 13,
+    "PARTIALLY_SUPPORTED": 27,
+    "ACCESS_RESTRICTED": 1,
+    "BROWSER_VERIFICATION_PENDING": 1
+  },
+  "nativeJvmSamplePasses": 26,
+  "nativeCoverSignaturePasses": 27,
+  "fixtureAssertions": 20224,
+  "correctionChecks": 38,
+  "browserSimulations": 25,
+  "transportRegistryChecks": 32,
+  "androidDeviceTests": "NOT RUN",
+  "remoteCI": "NOT RUN"
+}

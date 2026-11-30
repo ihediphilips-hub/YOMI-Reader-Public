@@ -1,0 +1,6 @@
+JDK: openjdk version "17.0.21.1" 2026-11-17
+Gradle: Gradle 8.9
+Android SDK: platforms;android-35, build-tools;35.0.0
+AGP: 8.7.3
+OS: Linux
+Network required for dependency download only; fixture/self tests use local fixtures and loopback.

@@ -1,0 +1,146 @@
+[
+  {
+    "sourceId": "allporncomic",
+    "type": "madara",
+    "popular": "https://allporncomic.com/porncomic/?m_orderby=views",
+    "latest": null,
+    "search": null,
+    "hosts": [
+      "allporncomic.com"
+    ],
+    "chapterAjax": false,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "apcomics",
+    "type": "madara",
+    "popular": "https://apcomics.org/?m_orderby=views",
+    "latest": "https://apcomics.org/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "apcomics.org"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "gedecomix",
+    "type": "madara",
+    "popular": "https://gedecomix.com/porn-comics/?m_orderby=views",
+    "latest": null,
+    "search": null,
+    "hosts": [
+      "gedecomix.com"
+    ],
+    "chapterAjax": false,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "hentaixcomic",
+    "type": "madara",
+    "popular": "https://hentaixcomic.com/?m_orderby=latest",
+    "latest": "https://hentaixcomic.com/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "hentaixcomic.com"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "hentaixyuri",
+    "type": "madara",
+    "popular": "https://hentaixyuri.com/?m_orderby=latest",
+    "latest": "https://hentaixyuri.com/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "hentaixyuri.com"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "lilymanga",
+    "type": "madara",
+    "popular": "https://lilymanga.net/gl-manga-recently-update/?m_orderby=latest",
+    "latest": "https://lilymanga.net/gl-manga-recently-update/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "lilymanga.net"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "mangaforfreecom",
+    "type": "madara",
+    "popular": "https://mangaforfree.com/manga/?m_orderby=views",
+    "latest": null,
+    "search": null,
+    "hosts": [
+      "mangaforfree.com"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "mangagg",
+    "type": "madara",
+    "popular": "https://mangagg.com/comic/?m_orderby=latest",
+    "latest": "https://mangagg.com/comic/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "mangagg.com"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "mangaowlio",
+    "type": "madara",
+    "popular": "https://mangaowl.io/manga-list/?m_orderby=latest",
+    "latest": "https://mangaowl.io/manga-list/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "mangaowl.io"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "mangawow",
+    "type": "madara",
+    "popular": "https://mangawow.org/manga/",
+    "latest": "https://mangawow.org/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "mangawow.org"
+    ],
+    "chapterAjax": false,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "topcomicporno",
+    "type": "madara",
+    "popular": "https://topcomicporno.com/manga/",
+    "latest": "https://topcomicporno.com/manga/?m_orderby=latest",
+    "search": "https://topcomicporno.com/?s={query}",
+    "hosts": [
+      "topcomicporno.com"
+    ],
+    "chapterAjax": true,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  },
+  {
+    "sourceId": "zinmanga",
+    "type": "madara",
+    "popular": "https://mangazin.org/manga/",
+    "latest": "https://mangazin.org/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "mangazin.org"
+    ],
+    "chapterAjax": false,
+    "research": "mass-expansion / live probe + recorded fixtures; Android unverified"
+  }
+]

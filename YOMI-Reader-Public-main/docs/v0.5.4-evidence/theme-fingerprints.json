@@ -1,0 +1,1506 @@
+[
+ {
+  "id": "adultwebtoon",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "alonescanlator",
+  "status": 401,
+  "marks": [],
+  "len": 543
+ },
+ {
+  "id": "amuy",
+  "status": 403,
+  "marks": [],
+  "len": 5549
+ },
+ {
+  "id": "anisascans",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "apollcomics",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 116777
+ },
+ {
+  "id": "aquamanga",
+  "status": 403,
+  "marks": [],
+  "len": 26988
+ },
+ {
+  "id": "arabtoons",
+  "status": 200,
+  "marks": [],
+  "len": 172281
+ },
+ {
+  "id": "araznovel",
+  "status": 200,
+  "marks": [],
+  "len": 7501
+ },
+ {
+  "id": "arcanescans",
+  "status": 200,
+  "marks": [],
+  "len": 24
+ },
+ {
+  "id": "arcrelight",
+  "status": 200,
+  "marks": [],
+  "len": 13567
+ },
+ {
+  "id": "armageddon",
+  "status": 200,
+  "marks": [],
+  "len": 285994
+ },
+ {
+  "id": "arthurscan",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga",
+   "wpmanga",
+   "chapter-list"
+  ],
+  "len": 1870389
+ },
+ {
+  "id": "artlapsa",
+  "status": 200,
+  "marks": [],
+  "len": 504382
+ },
+ {
+  "id": "arvencomics",
+  "status": 200,
+  "marks": [],
+  "len": 477
+ },
+ {
+  "id": "aryascans",
+  "status": 403,
+  "marks": [],
+  "len": 5419
+ },
+ {
+  "id": "asmotoon",
+  "status": 200,
+  "marks": [
+   "madara"
+  ],
+  "len": 600872
+ },
+ {
+  "id": "asura",
+  "status": 200,
+  "marks": [],
+  "len": 777246
+ },
+ {
+  "id": "atsumaru",
+  "status": 403,
+  "marks": [],
+  "len": 5537
+ },
+ {
+  "id": "azora",
+  "status": 200,
+  "marks": [
+   "chapter-list"
+  ],
+  "len": 769861
+ },
+ {
+  "id": "battleinfivesecondsaftermeeting",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga",
+   "chapter-list"
+  ],
+  "len": 287053
+ },
+ {
+  "id": "begatranslation",
+  "status": 403,
+  "marks": [],
+  "len": 5420
+ },
+ {
+  "id": "bibliopanda",
+  "status": 200,
+  "marks": [],
+  "len": 477
+ },
+ {
+  "id": "bokugentranslation",
+  "status": 403,
+  "marks": [],
+  "len": 5521
+ },
+ {
+  "id": "boratscans",
+  "status": 403,
+  "marks": [],
+  "len": 5415
+ },
+ {
+  "id": "brainrotcomics",
+  "status": 403,
+  "marks": [],
+  "len": 5419
+ },
+ {
+  "id": "catmanhwas",
+  "status": 200,
+  "marks": [],
+  "len": 39845
+ },
+ {
+  "id": "cbhentai",
+  "status": 200,
+  "marks": [],
+  "len": 2199
+ },
+ {
+  "id": "cocomic",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 403078
+ },
+ {
+  "id": "coffeemanga",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "coffeemangaink",
+  "status": 200,
+  "marks": [],
+  "len": 4730
+ },
+ {
+  "id": "culturedworks",
+  "status": 526,
+  "marks": [],
+  "len": 7725
+ },
+ {
+  "id": "darkscans",
+  "status": 200,
+  "marks": [],
+  "len": 349433
+ },
+ {
+  "id": "dragontea",
+  "status": 403,
+  "marks": [],
+  "len": 5529
+ },
+ {
+  "id": "dragontranslationorg",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 93798
+ },
+ {
+  "id": "elftoon",
+  "status": 200,
+  "marks": [],
+  "len": 885754
+ },
+ {
+  "id": "emperorscan",
+  "status": 200,
+  "marks": [
+   "chapter-list"
+  ],
+  "len": 361724
+ },
+ {
+  "id": "empirewebtoon",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 118443
+ },
+ {
+  "id": "erosscans",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "evascans",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd",
+   "chapter-list"
+  ],
+  "len": 270294
+ },
+ {
+  "id": "evilflowers",
+  "status": 500,
+  "marks": [],
+  "len": 48984
+ },
+ {
+  "id": "firescans",
+  "err": "SSLError"
+ },
+ {
+  "id": "firstkissmanhua",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "flamecomics",
+  "status": 200,
+  "marks": [],
+  "len": 458532
+ },
+ {
+  "id": "flowermangadotnet",
+  "status": 523,
+  "marks": [],
+  "len": 7191
+ },
+ {
+  "id": "freecomiconline",
+  "err": "SSLError"
+ },
+ {
+  "id": "freemanga",
+  "status": 200,
+  "marks": [],
+  "len": 422910
+ },
+ {
+  "id": "freemangatop",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 126280
+ },
+ {
+  "id": "galaxymanga",
+  "err": "SSLError"
+ },
+ {
+  "id": "garciamanga",
+  "status": 200,
+  "marks": [],
+  "len": 7624
+ },
+ {
+  "id": "ghostscan",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "gourmetscans",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga",
+   "wpmanga"
+  ],
+  "len": 407359
+ },
+ {
+  "id": "haremdekira",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "harimanga",
+  "status": 200,
+  "marks": [],
+  "len": 789
+ },
+ {
+  "id": "harmonyscan",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "hayalistic",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "hentai20",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd",
+   "wp-manga"
+  ],
+  "len": 254610
+ },
+ {
+  "id": "hentai4free",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga",
+   "chapter-list"
+  ],
+  "len": 1028650
+ },
+ {
+  "id": "hentaimanga",
+  "status": 200,
+  "marks": [],
+  "len": 32655
+ },
+ {
+  "id": "hentaiorigines",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "hentairead",
+  "status": 403,
+  "marks": [],
+  "len": 5415
+ },
+ {
+  "id": "hentaiteca",
+  "status": 403,
+  "marks": [],
+  "len": 5661
+ },
+ {
+  "id": "hentaivnplus",
+  "status": 530,
+  "marks": [],
+  "len": 8174
+ },
+ {
+  "id": "hentaiwebtoon",
+  "status": 200,
+  "marks": [],
+  "len": 21730
+ },
+ {
+  "id": "hipercool",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "hiperdex",
+  "status": 200,
+  "marks": [],
+  "len": 371483
+ },
+ {
+  "id": "histoiredhentai",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "hotcabaretscan",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 167168
+ },
+ {
+  "id": "imperioscans",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "isekaiscanmanga",
+  "err": "SSLError"
+ },
+ {
+  "id": "isekaiscantop",
+  "err": "ReadTimeout"
+ },
+ {
+  "id": "jeazscans",
+  "status": 200,
+  "marks": [],
+  "len": 184061
+ },
+ {
+  "id": "jimanga",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "kagane",
+  "status": 200,
+  "marks": [],
+  "len": 1193114
+ },
+ {
+  "id": "kappabeast",
+  "status": 200,
+  "marks": [],
+  "len": 2043
+ },
+ {
+  "id": "kedito",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "kirascans",
+  "status": 520,
+  "marks": [],
+  "len": 7333
+ },
+ {
+  "id": "kissmangain",
+  "status": 403,
+  "marks": [],
+  "len": 5413
+ },
+ {
+  "id": "klikmanga",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 285446
+ },
+ {
+  "id": "kunmanga",
+  "status": 200,
+  "marks": [],
+  "len": 105005
+ },
+ {
+  "id": "kuroimanga",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 209117
+ },
+ {
+  "id": "lagoonscans",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd"
+  ],
+  "len": 139185
+ },
+ {
+  "id": "laviniafansub",
+  "err": "SSLError"
+ },
+ {
+  "id": "lectormangalat",
+  "status": 200,
+  "marks": [],
+  "len": 1036
+ },
+ {
+  "id": "leemiau",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd"
+  ],
+  "len": 273296
+ },
+ {
+  "id": "likemanga",
+  "status": 200,
+  "marks": [
+   "madara"
+  ],
+  "len": 273175
+ },
+ {
+  "id": "likemangain",
+  "err": "SSLError"
+ },
+ {
+  "id": "littletyrant",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "lmtos",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "madaradex",
+  "status": 200,
+  "marks": [
+   "madara"
+  ],
+  "len": 296932
+ },
+ {
+  "id": "madarascans",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd",
+   "madara",
+   "chapter-list"
+  ],
+  "len": 250906
+ },
+ {
+  "id": "maidsecret",
+  "err": "SSLError"
+ },
+ {
+  "id": "manga18free",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 125623
+ },
+ {
+  "id": "manga18fx",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd"
+  ],
+  "len": 120472
+ },
+ {
+  "id": "manga18x",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 122855
+ },
+ {
+  "id": "manga3s",
+  "err": "SSLError"
+ },
+ {
+  "id": "mangabin",
+  "err": "SSLError"
+ },
+ {
+  "id": "mangaclash",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "mangacrab",
+  "status": 200,
+  "marks": [],
+  "len": 81415
+ },
+ {
+  "id": "mangadass",
+  "status": 200,
+  "marks": [],
+  "len": 147455
+ },
+ {
+  "id": "mangafire",
+  "status": 200,
+  "marks": [],
+  "len": 3222
+ },
+ {
+  "id": "mangaforfreefactorymultilanguage",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 160168
+ },
+ {
+  "id": "mangafox",
+  "status": 200,
+  "marks": [],
+  "len": 162621
+ },
+ {
+  "id": "mangafoxfull",
+  "status": 200,
+  "marks": [],
+  "len": 21
+ },
+ {
+  "id": "mangafreakonline",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "mangago",
+  "status": 200,
+  "marks": [],
+  "len": 320478
+ },
+ {
+  "id": "mangagojo",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "mangahentai",
+  "status": 200,
+  "marks": [],
+  "len": 61631
+ },
+ {
+  "id": "mangahub",
+  "status": 200,
+  "marks": [],
+  "len": 77110
+ },
+ {
+  "id": "mangakatana",
+  "status": 200,
+  "marks": [],
+  "len": 138667
+ },
+ {
+  "id": "mangalek",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 172269
+ },
+ {
+  "id": "mangaleveling",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "mangalink",
+  "status": 403,
+  "marks": [],
+  "len": 5522
+ },
+ {
+  "id": "manganato",
+  "status": 200,
+  "marks": [],
+  "len": 221954
+ },
+ {
+  "id": "mangaonlineteam",
+  "err": "SSLError"
+ },
+ {
+  "id": "mangaread",
+  "status": 521,
+  "marks": [],
+  "len": 6972
+ },
+ {
+  "id": "mangareader",
+  "err": "ReadTimeout"
+ },
+ {
+  "id": "mangaromance",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "mangasehri",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "mangasnosekai",
+  "status": 403,
+  "marks": [],
+  "len": 5418
+ },
+ {
+  "id": "mangataro",
+  "status": 200,
+  "marks": [],
+  "len": 75375
+ },
+ {
+  "id": "mangatone",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "mangatrnet",
+  "err": "SSLError"
+ },
+ {
+  "id": "mangatuk",
+  "status": 200,
+  "marks": [
+   "chapter-list"
+  ],
+  "len": 595020
+ },
+ {
+  "id": "mangatxunoriginal",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "mangatyrant",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "manhastro",
+  "status": 200,
+  "marks": [],
+  "len": 3490
+ },
+ {
+  "id": "manhatic",
+  "status": 200,
+  "marks": [],
+  "len": 245061
+ },
+ {
+  "id": "manhuaaz",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "manhuaes",
+  "err": "SSLError"
+ },
+ {
+  "id": "manhuafast",
+  "status": 403,
+  "marks": [],
+  "len": 5522
+ },
+ {
+  "id": "manhuafastnet",
+  "status": 403,
+  "marks": [],
+  "len": 5522
+ },
+ {
+  "id": "manhuaga",
+  "status": 200,
+  "marks": [],
+  "len": 475
+ },
+ {
+  "id": "manhuanext",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 258928
+ },
+ {
+  "id": "manhuarm",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "manhuascanus",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "manhuatop",
+  "status": 200,
+  "marks": [],
+  "len": 265645
+ },
+ {
+  "id": "manhuaus",
+  "status": 403,
+  "marks": [],
+  "len": 5499
+ },
+ {
+  "id": "manhuazonghe",
+  "status": 503,
+  "marks": [],
+  "len": 1413
+ },
+ {
+  "id": "manhwa18org",
+  "err": "SSLError"
+ },
+ {
+  "id": "manhwa68",
+  "status": 503,
+  "marks": [],
+  "len": 1453
+ },
+ {
+  "id": "manhwahentai",
+  "err": "SSLError"
+ },
+ {
+  "id": "manhwahentaime",
+  "status": 200,
+  "marks": [],
+  "len": 149462
+ },
+ {
+  "id": "manhwamanhua",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "manhwaread",
+  "status": 403,
+  "marks": [],
+  "len": 5415
+ },
+ {
+  "id": "manhwasmen",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "manhwatoon",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 201663
+ },
+ {
+  "id": "manhwax",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd",
+   "mangastream"
+  ],
+  "len": 105070
+ },
+ {
+  "id": "manycomic",
+  "status": 200,
+  "marks": [],
+  "len": 682927
+ },
+ {
+  "id": "manytoon",
+  "status": 200,
+  "marks": [],
+  "len": 429475
+ },
+ {
+  "id": "manytoonme",
+  "status": 200,
+  "marks": [],
+  "len": 6990
+ },
+ {
+  "id": "mihentai",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd",
+   "mangastream"
+  ],
+  "len": 255732
+ },
+ {
+  "id": "milftoon",
+  "status": 200,
+  "marks": [],
+  "len": 127177
+ },
+ {
+  "id": "millascan",
+  "status": 403,
+  "marks": [],
+  "len": 5418
+ },
+ {
+  "id": "montetai",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 186696
+ },
+ {
+  "id": "mryaoi",
+  "status": 200,
+  "marks": [],
+  "len": 5990
+ },
+ {
+  "id": "mugiwarasoficial",
+  "status": 403,
+  "marks": [],
+  "len": 5549
+ },
+ {
+  "id": "murimscan",
+  "status": 403,
+  "marks": [],
+  "len": 5726
+ },
+ {
+  "id": "nikatoons",
+  "err": "ReadTimeout"
+ },
+ {
+  "id": "ninjascan",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 144394
+ },
+ {
+  "id": "niverafansub",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 181660
+ },
+ {
+  "id": "noblessetranslations",
+  "status": 523,
+  "marks": [],
+  "len": 7215
+ },
+ {
+  "id": "nocturnesummer",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga",
+   "wpmanga"
+  ],
+  "len": 299346
+ },
+ {
+  "id": "noindexscan",
+  "status": 200,
+  "marks": [],
+  "len": 4045
+ },
+ {
+  "id": "novelcrow",
+  "status": 403,
+  "marks": [],
+  "len": 5946
+ },
+ {
+  "id": "novelmic",
+  "err": "SSLError"
+ },
+ {
+  "id": "noxenscans",
+  "err": "SSLError"
+ },
+ {
+  "id": "omegascans",
+  "status": 200,
+  "marks": [],
+  "len": 197512
+ },
+ {
+  "id": "pantheonscan",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 162554
+ },
+ {
+  "id": "paradisebl",
+  "status": 403,
+  "marks": [],
+  "len": 5416
+ },
+ {
+  "id": "paritehaber",
+  "status": 521,
+  "marks": [],
+  "len": 7010
+ },
+ {
+  "id": "pawmanga",
+  "status": 200,
+  "marks": [],
+  "len": 474
+ },
+ {
+  "id": "piedpiperfansubyy",
+  "status": 200,
+  "marks": [],
+  "len": 482
+ },
+ {
+  "id": "platinumcrown",
+  "status": 200,
+  "marks": [],
+  "len": 1107943
+ },
+ {
+  "id": "plutoscans",
+  "err": "SSLError"
+ },
+ {
+  "id": "pomanga",
+  "err": "SSLError"
+ },
+ {
+  "id": "rackusreads",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd",
+   "themesia"
+  ],
+  "len": 153153
+ },
+ {
+  "id": "ragnarokscanlation",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 109891
+ },
+ {
+  "id": "ravenscans",
+  "status": 403,
+  "marks": [],
+  "len": 5415
+ },
+ {
+  "id": "rawdex",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 160443
+ },
+ {
+  "id": "razure",
+  "status": 200,
+  "marks": [],
+  "len": 192277
+ },
+ {
+  "id": "rdscans",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 138735
+ },
+ {
+  "id": "readfreecomics",
+  "status": 200,
+  "marks": [],
+  "len": 33772
+ },
+ {
+  "id": "resetscans",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "restscans",
+  "status": 526,
+  "marks": [],
+  "len": 7701
+ },
+ {
+  "id": "retsu",
+  "err": "SSLError"
+ },
+ {
+  "id": "rizzcomic",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "rizzfables",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd"
+  ],
+  "len": 339333
+ },
+ {
+  "id": "rokaricomics",
+  "status": 200,
+  "marks": [
+   "bsx",
+   "listupd"
+  ],
+  "len": 117316
+ },
+ {
+  "id": "rosesquadscans",
+  "status": 200,
+  "marks": [],
+  "len": 7278
+ },
+ {
+  "id": "s2manga",
+  "status": 401,
+  "marks": [],
+  "len": 9
+ },
+ {
+  "id": "sectscans",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "seitacelestial",
+  "err": "SSLError"
+ },
+ {
+  "id": "seraphicdeviltryfactorymultilanguage",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 93012
+ },
+ {
+  "id": "setsuscans",
+  "status": 403,
+  "marks": [],
+  "len": 5415
+ },
+ {
+  "id": "shibamanga",
+  "status": 200,
+  "marks": [],
+  "len": 2556699
+ },
+ {
+  "id": "shootingstarscans",
+  "status": 521,
+  "marks": [],
+  "len": 0
+ },
+ {
+  "id": "sitemanga",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "skymanga",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "sleepytranslations",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 243285
+ },
+ {
+  "id": "spanishseraphicdeviltrycom",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 103167
+ },
+ {
+  "id": "spiderscans",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "spmanhwa",
+  "status": 200,
+  "marks": [],
+  "len": 6989
+ },
+ {
+  "id": "stonescape",
+  "status": 200,
+  "marks": [],
+  "len": 8989
+ },
+ {
+  "id": "summanga",
+  "err": "SSLError"
+ },
+ {
+  "id": "summertoon",
+  "err": "ReadTimeout"
+ },
+ {
+  "id": "tankouhentai",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 127373
+ },
+ {
+  "id": "tapas",
+  "status": 200,
+  "marks": [],
+  "len": 152780
+ },
+ {
+  "id": "tappytoonnet",
+  "status": 200,
+  "marks": [],
+  "len": 2113
+ },
+ {
+  "id": "tatakaescan",
+  "status": 200,
+  "marks": [],
+  "len": 578866
+ },
+ {
+  "id": "templescanesp",
+  "err": "SSLError"
+ },
+ {
+  "id": "tercoscans",
+  "status": 200,
+  "marks": [],
+  "len": 658
+ },
+ {
+  "id": "territoriolealtad",
+  "status": 200,
+  "marks": [],
+  "len": 40879
+ },
+ {
+  "id": "theblank",
+  "status": 403,
+  "marks": [],
+  "len": 5413
+ },
+ {
+  "id": "timenaight",
+  "err": "SSLError"
+ },
+ {
+  "id": "tonizutoon",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga",
+   "chapter-list"
+  ],
+  "len": 162245
+ },
+ {
+  "id": "toonchill",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "toonizy",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 154376
+ },
+ {
+  "id": "topmanhuanet",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 126745
+ },
+ {
+  "id": "topreadmanhwa",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "truyentranhdammy",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 183910
+ },
+ {
+  "id": "truyenvn",
+  "err": "ReadTimeout"
+ },
+ {
+  "id": "utoon",
+  "status": 200,
+  "marks": [],
+  "len": 182614
+ },
+ {
+  "id": "vermanhwas",
+  "status": 403,
+  "marks": [],
+  "len": 5414
+ },
+ {
+  "id": "voyceme",
+  "status": 200,
+  "marks": [],
+  "len": 16732
+ },
+ {
+  "id": "vyvymangaorg",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "wearehunger",
+  "err": "ConnectTimeout"
+ },
+ {
+  "id": "webdexscans",
+  "status": 200,
+  "marks": [
+   "chapter-list"
+  ],
+  "len": 114363
+ },
+ {
+  "id": "webniichan",
+  "status": 200,
+  "marks": [],
+  "len": 41045
+ },
+ {
+  "id": "webtoonhatti",
+  "status": 403,
+  "marks": [],
+  "len": 5418
+ },
+ {
+  "id": "webtoonscan",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "webtoontr",
+  "status": 200,
+  "marks": [
+   "madara",
+   "wp-manga"
+  ],
+  "len": 182441
+ },
+ {
+  "id": "webtoonxyz",
+  "status": 200,
+  "marks": [],
+  "len": 0
+ },
+ {
+  "id": "weebcentral",
+  "status": 200,
+  "marks": [],
+  "len": 164085
+ },
+ {
+  "id": "whalemanga",
+  "status": 200,
+  "marks": [],
+  "len": 1903
+ },
+ {
+  "id": "witchscans",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "woopread",
+  "status": 200,
+  "marks": [],
+  "len": 489338
+ },
+ {
+  "id": "wuxiaworld",
+  "status": 503,
+  "marks": [],
+  "len": 16574
+ },
+ {
+  "id": "xmanga",
+  "status": 403,
+  "marks": [],
+  "len": 5519
+ },
+ {
+  "id": "yakshascans",
+  "status": 403,
+  "marks": [],
+  "len": 5415
+ },
+ {
+  "id": "yaoibar",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "yaoihub",
+  "status": 523,
+  "marks": [],
+  "len": 7167
+ },
+ {
+  "id": "yaoiscan",
+  "status": 403,
+  "marks": [],
+  "len": 5413
+ },
+ {
+  "id": "yaoitoon",
+  "status": 200,
+  "marks": [],
+  "len": 138
+ },
+ {
+  "id": "zandynofansub",
+  "err": "ConnectionError"
+ },
+ {
+  "id": "zeroscans",
+  "status": 200,
+  "marks": [],
+  "len": 1456
+ },
+ {
+  "id": "zinchanmanga",
+  "err": "SSLError"
+ },
+ {
+  "id": "zinchanmangacom",
+  "err": "SSLError"
+ },
+ {
+  "id": "zinmangacom",
+  "status": 525,
+  "marks": [],
+  "len": 7731
+ }
+]

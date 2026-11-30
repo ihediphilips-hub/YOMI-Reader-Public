@@ -1,0 +1,532 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :yomi-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-parsers:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-parser-processor:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-engine:processResources NO-SOURCE
+> Task :yomi-engine:processTestResources NO-SOURCE
+> Task :database:preBuild UP-TO-DATE
+> Task :database:preDebugBuild UP-TO-DATE
+> Task :database:writeDebugAarMetadata
+> Task :database:generateDebugResValues
+> Task :database:generateDebugResources
+> Task :database:packageDebugResources
+> Task :database:extractDeepLinksDebug
+> Task :database:processDebugManifest
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :yomi-parser-processor:processResources
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :database:compileDebugLibraryResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :database:parseDebugLocalResources
+> Task :database:generateDebugRFile
+> Task :database:javaPreCompileDebug
+> Task :app:mergeDebugResources
+> Task :source-engine:compileJava
+> Task :source-engine:processResources
+> Task :source-engine:classes
+> Task :database:compileDebugJavaWithJavac
+> Task :database:bundleLibCompileToJarDebug
+> Task :database:mergeDebugShaders
+> Task :app:packageDebugResources
+> Task :database:compileDebugShaders NO-SOURCE
+> Task :database:generateDebugAssets UP-TO-DATE
+> Task :database:packageDebugAssets
+> Task :app:parseDebugLocalResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :database:bundleLibRuntimeToJarDebug
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+
+> Task :source-engine:compileTestJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:processDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :database:processDebugJavaRes NO-SOURCE
+> Task :database:mergeDebugJniLibFolders
+> Task :database:mergeDebugNativeLibs NO-SOURCE
+> Task :database:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugAssets
+> Task :yomi-parser-processor:compileKotlin
+> Task :yomi-parser-processor:compileJava NO-SOURCE
+> Task :yomi-parser-processor:classes
+> Task :yomi-parser-processor:jar
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :source-engine:processTestResources
+> Task :source-engine:testClasses
+
+> Task :source-engine:browserVerificationTest
+PASS HTTP200 challenge retries the original catalogue after interactive approval
+PASS one verification and one continuation GET
+PASS selected original URL retained
+PASS native request uses WebView session user agent
+PASS same session uses cached response
+PASS session generation partitions text cache
+PASS invalidated simulated session requests re-verification
+PASS denial remains restricted without loop
+PASS plain403 gets one interactive opportunity, not an infinite loop
+PASS plain rate limit does not launch verification
+PASS form POST never auto-replayed or verified by transport
+PASS explicit read-only AJAX gets one replay after verifying its parent page
+PASS verification probe never recursively launches browser
+PASS image fetch detects HTML challenge without launching browser
+PASS HTTP200 wrong MIME is not verified catalogue success
+PASS Set-Cookie response synchronized before subsequent requests
+PASS Set-Cookie on redirect applied to destination request
+PASS cross-host redirect does not forward session cookie
+PASS cf-mitigated challenge header recognized even without usual HTML markers
+PASS cancelled original request cannot continue
+PASS title-based human verification detection
+PASS normal CAPTCHA plugin mention is not a challenge
+PASS Cloudflare analytics/JSD script on normal page is not itself a challenge
+PASS cleared200 without manga structure is rejected
+PASS runtime manga structure gate accepts synthetic catalogue fixture
+25 verification checks, 0 failures (simulation only)
+
+> Task :source-engine:correctionTest
+PASS ToonGod uses its own archive route, not homepage or manga/
+PASS ToonGod explicit source profile
+PASS ToonGod source identity retained
+PASS synthetic title-container/cover-anchor variation extracted
+PASS synthetic chapter/title paths not rewritten
+PASS only source-provided sort/genre links discovered; foreign excluded
+PASS sort/genre semantics retained
+PASS arbitrary/unobserved option blocked before network
+PASS HTTP200 empty shell is not catalogue success
+PASS explicit no-results differs from parser failure
+PASS brand metadata preferred; manga cover metadata not mistaken for logo
+PASS explicit captured profile hentaixdickgirl
+PASS hentaixdickgirl recorded options domain-confined
+PASS explicit captured profile hm2d
+PASS hm2d recorded options domain-confined
+PASS explicit captured profile mangadistrict
+PASS mangadistrict recorded options domain-confined
+PASS explicit captured profile mangalc
+PASS mangalc recorded options domain-confined
+PASS explicit captured profile mangamaniacs
+PASS mangamaniacs recorded options domain-confined
+PASS explicit captured profile manhuahot
+PASS manhuahot recorded options domain-confined
+PASS explicit captured profile mundomanhwa
+PASS mundomanhwa recorded options domain-confined
+PASS explicit captured profile petrotechsociety
+PASS petrotechsociety recorded options domain-confined
+PASS explicit captured profile richtoscan
+PASS richtoscan recorded options domain-confined
+PASS explicit captured profile ruyamanga
+PASS ruyamanga recorded options domain-confined
+PASS explicit captured profile tiamanhwa
+PASS tiamanhwa recorded options domain-confined
+PASS explicit captured profile toonily
+PASS toonily recorded options domain-confined
+PASS Unicode image path encoded for native transport, not sent as raw HTTP characters
+PASS LiteSpeed browser verification is distinct from a normal HTTP200 page
+PASS HTTP-only image source not advertised as secure native reader
+38 correction checks, 0 failures (recorded fixtures and labeled synthetic cases)
+
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugAndroidTestBuild SKIPPED
+
+> Task :source-engine:expansionTest
+PASS recorded workflow manga3asq chapters=50 pages=17
+PASS recorded workflow mangacrazy chapters=116 pages=17
+PASS recorded workflow covenscan chapters=19 pages=7
+PASS recorded workflow euphoriascan chapters=52 pages=10
+PASS recorded workflow manhwaden chapters=50 pages=7
+PASS recorded workflow manhwatop chapters=3869 pages=12
+
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:generateDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestResources
+
+> Task :source-engine:expansionTest
+PASS recorded workflow topmanhua chapters=30 pages=78
+PASS recorded workflow tritiniascans chapters=212 pages=18
+PASS recorded workflow turkcemangaoku chapters=305 pages=20
+Expansion: 5600 checks, 0 failures (recorded fixtures and labeled synthetic negatives; no device claim)
+
+> Task :app:processDebugAndroidTestManifest
+> Task :app:processDebugAndroidTestResources
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+
+> Task :source-engine:fixtureTest
+20224 checks, 0 failures
+
+> Task :source-engine:mangaStreamTest
+PASS mangastream hentai20 chapters=30 pages=25
+PASS mangastream mihentai chapters=1 pages=31
+PASS mangastream rackusreads chapters=90 pages=9
+PASS mangastream rizzfables chapters=127 pages=21
+PASS mangastream rokaricomics chapters=25 pages=17
+MangaStream: 448 checks, 0 failures (recorded fixtures only)
+
+> Task :app:l8DexDesugarLibDebug
+
+> Task :source-engine:massTest
+PASS recorded workflow allporncomic chapters=17 pages=46 ajax=false
+PASS recorded workflow apcomics chapters=14 pages=175 ajax=true
+PASS recorded workflow gedecomix chapters=5 pages=19 ajax=false
+PASS recorded workflow hentaixcomic chapters=1 pages=12 ajax=true
+PASS recorded workflow hentaixyuri chapters=1 pages=34 ajax=true
+PASS recorded workflow lilymanga chapters=9 pages=31 ajax=true
+PASS recorded workflow mangaforfreecom chapters=352 pages=83 ajax=true
+PASS recorded workflow mangagg chapters=24 pages=55 ajax=true
+PASS recorded workflow mangaowlio chapters=15 pages=15 ajax=true
+PASS recorded workflow mangawow chapters=460 pages=14 ajax=false
+PASS recorded workflow topcomicporno chapters=30 pages=33 ajax=true
+PASS recorded workflow zinmanga chapters=22 pages=118 ajax=false
+Mass expansion: 1908 checks, 0 failures (recorded fixtures only)
+
+> Task :source-engine:newPlatformTest
+PASS mgeko chapters=41 pages=23
+PASS webtoon episodes=22 pages=143
+New platforms: 487 checks, 0 failures (recorded fixtures only)
+
+> Task :source-engine:selfTest
+PASS  200 returns body and sends custom headers
+PASS  POST sends an encoded form body and headers
+PASS  404 maps to NOT_FOUND
+PASS  404 is not retried
+PASS  503 twice then 200 succeeds after bounded retries
+PASS  persistent 500 maps to SITE_UNAVAILABLE
+PASS  persistent 500 stops after exactly 3 attempts, not forever
+PASS  captcha page maps to ACCESS_RESTRICTED (captcha)
+PASS  captcha is not retried or bypassed
+PASS  captcha message is explicit
+PASS  plain 403 maps to ACCESS_RESTRICTED without retry
+PASS  read timeout maps to TIMEOUT
+PASS  connection refused maps to NETWORK
+PASS  non-http(s) URL is rejected
+PASS  cancelled token stops before any request
+PASS  registry keeps 3 distinct sources
+PASS  declared source without connector is PLANNED
+PASS  unsupported flag yields UNSUPPORTED
+PASS  registered connector is WORKING
+PASS  only connectors are listed as working
+PASS  duplicate id is reported, not silently accepted
+PASS  unimplemented operation throws UNSUPPORTED
+PASS  default image headers carry Referer
+PASS  challenge detector recognises a bot-check page
+PASS  challenge detector ignores normal pages
+PASS  normal HTML mentioning captcha is not blocked
+PASS  JSON containing captcha is not a challenge
+PASS  incorrect MIME maps to FORMAT
+PASS  HTTP200 browser verification is restricted
+PASS  redirect final URL retained
+PASS  identical request uses bounded text cache
+PASS  captcha keyword alone does not classify a challenge
+
+32 checks, 0 failed
+
+> Task :source-engine:jar
+> Task :source-engine:test
+> Task :yomi-parsers:kspKotlin
+
+> Task :source-engine:yomiWaveTest
+PASS wave6 lianscans cards=40 chapters=1 pages=5
+PASS wave6 bymichiby cards=20 chapters=2 pages=18
+PASS wave6 tsundoku cards=50 chapters=115 pages=4
+PASS wave6 lelmanga cards=20 chapters=1 pages=13
+PASS wave6 sereinscan cards=20 chapters=96 pages=10
+PASS wave6 lamimanga cards=30 chapters=102 pages=170
+PASS wave6 toomtammanga cards=30 chapters=1 pages=23
+PASS wave6 mangasusuku cards=20 chapters=12 pages=33
+PASS wave6 doujin69 cards=21 chapters=1 pages=28
+PASS wave6 manhwabreakup cards=10 chapters=15 pages=21
+PASS wave6 mangaeclipse cards=12 chapters=61 pages=30
+PASS wave6 tortugaceviri cards=20 chapters=479 pages=19
+PASS wave6 doujinza cards=18 chapters=135 pages=82
+YomiWave: 1186 checks, 0 failures (recorded fixtures only, 4 JSON page lists)
+
+> Task :source-engine:check
+> Task :yomi-parsers:processResources NO-SOURCE
+> Task :yomi-parsers:compileKotlin
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/MangaParser.kt:9:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/MangaParser.kt:10:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/MangaParser.kt:28:38 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/MangaParser.kt:47:36 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/AbstractMangaParser.kt:14:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/AbstractMangaParser.kt:15:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/AbstractMangaParser.kt:28:53 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/AbstractMangaParser.kt:71:51 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexibleMangaParser.kt:33:11 'val searchQueryCapabilities: MangaSearchQueryCapabilities' is deprecated. Too complex. Use filterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexibleMangaParser.kt:68:10 'suspend fun getList(query: MangaSearchQuery): List<Manga>' is deprecated. Too complex. Use getList with filter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:7:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:8:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:15:2 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:17:5 'class FlexibleMangaParser : MangaParser' is deprecated. Too complex. Use AbstractMangaParser instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:25:29 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:25:44 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:28:20 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:43:49 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/FlexiblePagedMangaParser.kt:52:10 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/MangaParserWrapper.kt:11:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/MangaParserWrapper.kt:22:38 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/MangaParserWrapper.kt:24:4 'val searchQueryCapabilities: MangaSearchQueryCapabilities' is deprecated. Too complex. Use filterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/MangaParserWrapper.kt:26:12 'suspend fun getList(query: MangaSearchQuery): List<Manga>' is deprecated. Too complex. Use getList with filter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/core/PagedMangaParser.kt:16:2 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:19:37 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:29:35 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:36:29 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:42:35 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:51:23 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:52:11 'constructor(criteria: Set<QueryCriteria<*>>, order: SortOrder?, offset: Int, skipValidation: Boolean): MangaSearchQuery' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:55:49 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:55:73 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:57:19 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:57:46 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:57:66 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:68:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:73:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:88:21 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQuery.kt:88:40 'constructor(criteria: Set<QueryCriteria<*>>, order: SortOrder?, offset: Int, skipValidation: Boolean): MangaSearchQuery' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQueryCapabilities.kt:4:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQueryCapabilities.kt:10:31 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/MangaSearchQueryCapabilities.kt:15:31 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:13:20 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:31:30 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:33:6 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:52:30 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:54:6 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:74:30 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:77:6 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:98:30 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/QueryCriteria.kt:100:6 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/SearchCapability.kt:27:30 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/model/search/SearchCapability.kt:29:53 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/BatoToParser.kt:270:27 'suspend fun evaluateJs(script: String): String?' is deprecated. Provide a base url.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:13:8 'class FlexibleMangaParser : MangaParser' is deprecated. Too complex. Use AbstractMangaParser instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:16:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:17:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:18:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:19:8 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:20:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:21:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:37:62 'class FlexibleMangaParser : MangaParser' is deprecated. Too complex. Use AbstractMangaParser instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:71:15 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:71:40 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:72:11 'constructor(vararg capabilities: SearchCapability): MangaSearchQueryCapabilities' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:73:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:78:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:83:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:88:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:93:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:98:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:103:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:108:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:113:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:118:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:148:14 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:209:51 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:217:23 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/all/MangaDexParser.kt:217:38 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:8:8 'class FlexiblePagedMangaParser : FlexibleMangaParser' is deprecated. Too complex. Use PagedMangaParser instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:10:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:11:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:12:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:13:8 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:14:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:15:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:25:5 'class FlexiblePagedMangaParser : FlexibleMangaParser' is deprecated. Too complex. Use PagedMangaParser instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:39:15 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:39:40 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:40:11 'constructor(vararg capabilities: SearchCapability): MangaSearchQueryCapabilities' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:41:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:46:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:51:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:56:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:89:14 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:115:51 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/MangaboxParser.kt:123:42 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:9:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:10:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:11:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:12:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:13:8 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:14:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:41:40 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:42:11 'constructor(vararg capabilities: SearchCapability): MangaSearchQueryCapabilities' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:43:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:48:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:54:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangairo.kt:80:42 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:8:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:9:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:10:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:11:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:12:8 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:13:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:14:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:34:40 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:35:11 'constructor(vararg capabilities: SearchCapability): MangaSearchQueryCapabilities' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:36:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:41:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:47:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:57:14 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:87:51 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/Mangakakalot.kt:99:42 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:10:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:11:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:12:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:13:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:14:8 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:15:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:16:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:35:40 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:36:11 'constructor(vararg capabilities: SearchCapability): MangaSearchQueryCapabilities' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:37:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:42:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:48:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:55:14 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:80:51 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangabox/en/MangakakalotTv.kt:88:42 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/mangareader/MangaReaderParser.kt:402:21 'suspend fun evaluateJs(script: String): String?' is deprecated. Provide a base url.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/ru/ZenMangaParser.kt:243:52 Unchecked cast of 'Any?' to 'List<Map<*, *>>'.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/ru/ZenMangaParser.kt:244:52 Unchecked cast of 'Any?' to 'List<Map<*, *>>'.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/ru/ZenMangaParser.kt:248:34 Unchecked cast of 'Any?' to 'List<Map<*, *>>'.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/ru/ZenMangaParser.kt:256:40 Unchecked cast of 'Any?' to 'List<Map<*, *>>'.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/ru/ZenMangaParser.kt:266:50 Unchecked cast of 'Any?' to 'List<Map<*, *>>'.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/site/ru/ZenMangaParser.kt:328:40 Unchecked cast of 'Any?' to 'List<Map<*, *>>'.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:7:8 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:8:8 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:9:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:10:8 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:11:8 'data class SearchCapability : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:12:8 'enum class SearchableField : Enum<SearchableField>' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:23:101 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:24:9 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:34:14 'interface QueryCriteria<T> : Any' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:76:52 'data class MangaSearchQuery : Any' is deprecated. Too complex. Use MangaListFilter instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:89:14 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:100:76 'data class MangaSearchQueryCapabilities : Any' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:101:2 'constructor(capabilities: Set<SearchCapability>): MangaSearchQueryCapabilities' is deprecated. Too complex. Use MangaListFilterCapabilities instead.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:104:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:111:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:118:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:126:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:133:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:140:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:147:5 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:153:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:158:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:161:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:166:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+w: file://[project]/yomi-parsers/src/main/kotlin/com/kage/reader/yomi/parsers/util/SearchQueryConverter.kt:171:4 'constructor(field: SearchableField, criteriaTypes: Set<KClass<out QueryCriteria<*>>>, isMultiple: Boolean, isExclusive: Boolean = ...): SearchCapability' is deprecated. Too complex.
+
+> Task :yomi-parsers:compileJava NO-SOURCE
+> Task :yomi-parsers:classes UP-TO-DATE
+
+> Task :yomi-engine:compileKotlin
+w: file://[project]/yomi-engine/src/main/kotlin/com/kage/reader/yomi/bridge/YomiEngine.kt:62:26 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+
+> Task :yomi-engine:compileJava NO-SOURCE
+> Task :yomi-engine:classes UP-TO-DATE
+> Task :yomi-engine:jar
+> Task :yomi-engine:compileTestKotlin
+> Task :yomi-engine:compileTestJava NO-SOURCE
+> Task :yomi-engine:testClasses UP-TO-DATE
+> Task :yomi-parsers:jar
+
+> Task :yomi-engine:engineSelfTest
+REGISTRATION {upstreamCatalogue=1256, registered=1256, legacyRetained=0} elapsedMs=1495
+FIXTURE PASS lianscans chapters=1 pages=5
+
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+
+> Task :yomi-engine:engineSelfTest
+FIXTURE PASS bymichiby chapters=2 pages=18
+FIXTURE PASS tsundoku chapters=115 pages=4
+FIXTURE PASS lelmanga chapters=1 pages=13
+FIXTURE PASS sereinscan chapters=96 pages=10
+FIXTURE PASS lamimanga chapters=102 pages=170
+FIXTURE PASS toomtammanga chapters=1 pages=23
+FIXTURE PASS mangasusuku chapters=12 pages=33
+
+> Task :app:compileDebugKotlin
+
+> Task :yomi-engine:engineSelfTest
+FIXTURE PASS doujin69 chapters=1 pages=28
+FIXTURE PASS manhwabreakup chapters=15 pages=21
+FIXTURE PASS mangaeclipse chapters=61 pages=30
+FIXTURE PASS tortugaceviri chapters=479 pages=19
+FIXTURE PASS doujinza chapters=135 pages=82
+YomiEngine: 3862 checks; 13/13 captured workflows; Android not tested
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderDebug
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugAndroidTestKotlin NO-SOURCE
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:mergeLibDexDebug
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:processDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :yomi-engine:test
+> Task :yomi-engine:check
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 6s
+104 actionable tasks: 104 executed

@@ -1,0 +1,2 @@
+Kotatsu app/src/main/res/layout/item_explore_source_grid.xml
+FaviconView width 72dp; height 72dp; reference retrieved 2026-11-28.

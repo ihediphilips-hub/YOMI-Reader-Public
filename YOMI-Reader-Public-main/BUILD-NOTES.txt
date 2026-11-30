@@ -1,0 +1,16 @@
+Yomi 0.6.2 (versionCode 16), targeted UI-only refinement of the full 0.6.1 source.
+See docs/UI-UX-v0.6.2 for current audit, changes and test limitations.
+Use the existing Gradle wrapper, Java 17 and Android SDK 35.
+Run :source-engine:check :yomi-engine:check :app:assembleDebug :app:assembleDebugAndroidTest.
+Device validation: :app:connectedDebugAndroidTest (requires a device/emulator).
+Preserve the installed signing key; do not uninstall or clear data for signature errors.
+No keystore is included; CI debug builds are not signed with your installed key.
+
+Historical notes follow:
+
+Yomi 0.6.1 / versionCode 15 / com.kage.reader.
+72dp source-logo boxes; edge-to-edge images; Browse controls scroll with source rows.
+Build: ./gradlew :source-engine:check :yomi-engine:check :app:assembleDebug :app:assembleDebugAndroidTest
+Tests/build passed; device layout tests not run.
+IMPORTANT: Delivered 0.6.1 APK signer differs from 0.6.0. Rebuild using your installed key; do not uninstall.
+Read docs/Yomi-v0.6.1-browse-layout-notes.md. GPL-3.0.

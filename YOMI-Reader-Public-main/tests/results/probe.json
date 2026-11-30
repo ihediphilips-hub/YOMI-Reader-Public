@@ -1,0 +1,2615 @@
+[
+  {
+    "id": "allporncomic",
+    "baseUrl": "https://allporncomic.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://allporncomic.com/manga/?m_orderby=views",
+        "items": 24
+      }
+    }
+  },
+  {
+    "id": "arthurscan",
+    "baseUrl": "https://arthurscan.xyz",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://arthurscan.xyz/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Ascension to Godhood by Slaying Demons",
+        "url": "https://arthurscan.xyz/manga/ascension-to-godhood-by-slaying-demons/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 41
+      },
+      "chapters": {
+        "ok": true,
+        "count": 41
+      },
+      "pages": {
+        "ok": true,
+        "count": 22,
+        "sample": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABFEAAAZACAYAAACxDN2wAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAa6UlEQVR42uzBAQEAAACAkP6v7ggKAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "image": {
+        "ok": false,
+        "error": "InvalidSchema"
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "apcomics",
+    "baseUrl": "https://apcomics.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://apcomics.org/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "Sinful Lust",
+        "url": "https://apcomics.org/manga/sinful-lust-1-1-1-1-1-2-1/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 14
+      },
+      "chapters": {
+        "ok": true,
+        "count": 14
+      },
+      "pages": {
+        "ok": true,
+        "count": 175,
+        "sample": "https://apcomics.org/wp-content/uploads/WP-manga/data/manga_6715c1f43595c/384b2056f32c73e36913e76796734e73/001.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 92653,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "apollcomics",
+    "baseUrl": "https://apollcomics.es",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://apollcomics.es/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Deja que te ense\u00f1e",
+        "url": "https://apollcomics.es/manga/deja-que-te-ensene/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 81
+      },
+      "pages": {
+        "ok": true,
+        "count": 12,
+        "sample": "https://cdn1.apollcomics.com/mangas/manga_64f952e8b4b31/capitulo-81/1.png"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 186751,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "decadencescans",
+    "baseUrl": "https://reader.decadencescans.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://reader.decadencescans.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Koi to Yobu ni wa Kimochi Warui",
+        "url": "https://reader.decadencescans.com/manga/koikimo/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 64
+      },
+      "chapters": {
+        "ok": true,
+        "count": 64
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://reader.decadencescans.com/wp-content/uploads/WP-manga/data/manga_5e93545469344/8cded5be4035435572e1f5472be9412a/Koi_to_Yobu_Une_Fleur_p001-2.j"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1045212,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "battleinfivesecondsaftermeeting",
+    "baseUrl": "https://www.deatte5.com",
+    "checks": {}
+  },
+  {
+    "id": "dragontranslationorg",
+    "baseUrl": "https://dragontranslation.org",
+    "checks": {}
+  },
+  {
+    "id": "covenscan",
+    "baseUrl": "https://covendasbruxonas.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://covendasbruxonas.com/manga/?m_orderby=views",
+        "items": 14
+      },
+      "details": {
+        "ok": true,
+        "title": "Rebirth as the Villainous Duke",
+        "url": "https://covendasbruxonas.com/bruxonas/manga/rebirth-as-the-villainous-duke/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 19
+      },
+      "chapters": {
+        "ok": true,
+        "count": 19
+      },
+      "pages": {
+        "ok": true,
+        "count": 7,
+        "sample": "https://covendasbruxonas.com/wp-content/uploads/WP-manga/data/manga_68883f855fc5e/a26ae0d1530776513c0ce7becdfc63c5/01.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2634713,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "borutoexplorer",
+    "baseUrl": "https://leitor.borutoexplorer.com.br",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://leitor.borutoexplorer.com.br/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Boruto: Naruto Next Generations",
+        "url": "https://leitor.borutoexplorer.com.br/manga/boruto-naruto-next-generations/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 80
+      },
+      "pages": {
+        "ok": true,
+        "count": 42,
+        "sample": "https://leitor.borutoexplorer.com.br/wp-content/uploads/WP-manga/data/manga_6032b3c50fdb2/03843184ff5e8402fa0693a35287e34d/0.png"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 491321,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "euphoriascan",
+    "baseUrl": "https://euphoriascan.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://euphoriascan.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "A Sedu\u00e7\u00e3o da Serpente Sagrada",
+        "url": "https://euphoriascan.com/manga/a-seducao-da-serpente-sagrada/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 52
+      },
+      "chapters": {
+        "ok": true,
+        "count": 52
+      },
+      "pages": {
+        "ok": true,
+        "count": 10,
+        "sample": "https://euphoriascan.com/wp-content/uploads/WP-manga/data/manga_66b21454d7e92/850c3894b34b5afd185307e065d518da/0.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 60166,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "gedecomix",
+    "baseUrl": "https://gedecomix.com",
+    "checks": {}
+  },
+  {
+    "id": "empirewebtoon",
+    "baseUrl": "https://webtoonempire-bl.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://webtoonempire-bl.com/webtoon/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Jinx",
+        "url": "https://webtoonempire-bl.com/webtoon/jiinx/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 110
+      },
+      "pages": {
+        "ok": true,
+        "count": 23,
+        "sample": "https://tempe.webtoonempire-bl.com/manga/empire3/data/manga_6382194041573/d51a875cfa3e5407124e250d088b92ab/Untitled13394.png"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 896040,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "galaxydegenscans",
+    "baseUrl": "https://gdscans.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://gdscans.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Reincarnated \u2022 The Hero Marries the Sage",
+        "url": "https://gdscans.com/manga/rhxs/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 44
+      },
+      "chapters": {
+        "ok": true,
+        "count": 44
+      },
+      "pages": {
+        "ok": true,
+        "count": 34,
+        "sample": "https://gdscans.com/wp-content/uploads/WP-manga/data/manga_6402c2a2e68ee/d81d3ff1ffb18106fa6823d6fd60c035/000.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 89070,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "freemangatop",
+    "baseUrl": "https://freemangatop.com",
+    "checks": {
+      "catalogue": {
+        "ok": false,
+        "error": "TooManyRedirects"
+      }
+    }
+  },
+  {
+    "id": "gourmetscans",
+    "baseUrl": "https://gourmetsupremacy.com",
+    "checks": {}
+  },
+  {
+    "id": "hentaixcomic",
+    "baseUrl": "https://hentaixcomic.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://hentaixcomic.com/manga/?m_orderby=views",
+        "items": 16
+      },
+      "details": {
+        "ok": true,
+        "title": "Boruto Erotic Adventure (Boruto)",
+        "url": "https://hentaixcomic.com/manga/boruto-erotic-adventure-boruto/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 5
+      },
+      "chapters": {
+        "ok": true,
+        "count": 5
+      },
+      "pages": {
+        "ok": true,
+        "count": 16,
+        "sample": "https://hentaixcomic.com/wp-content/uploads/WP-manga/data/manga_5edd1a19eed9b/0949697ab7c883e5599442630cb20211/Pg_48_i4OtH6B4.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 75404,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "hentaixdickgirl",
+    "baseUrl": "https://hentaixdickgirl.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://hentaixdickgirl.com/manga/?m_orderby=views",
+        "items": 16
+      },
+      "details": {
+        "ok": true,
+        "title": "Anya to Yor (Spy x Family)",
+        "url": "https://hentaixdickgirl.com/manga/anya-to-yor-spy-x-family/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 1
+      },
+      "pages": {
+        "ok": true,
+        "count": 7,
+        "sample": "https://hentaixdickgirl.com/wp-content/uploads/WP-manga/data/manga_62bb3e42c2317/2c5bb931357213b8ec94b6dbc1e0ff3e/Pg_1.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 91798,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "hm2d",
+    "baseUrl": "https://doujindistrict.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://doujindistrict.com/manga/?m_orderby=views",
+        "items": 30
+      }
+    }
+  },
+  {
+    "id": "hentai4free",
+    "baseUrl": "https://hentai4free.net",
+    "checks": {}
+  },
+  {
+    "id": "hentaixyuri",
+    "baseUrl": "https://hentaixyuri.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://hentaixyuri.com/manga/?m_orderby=views",
+        "items": 16
+      },
+      "details": {
+        "ok": true,
+        "title": "3P Yuri Ecchi Anthology",
+        "url": "https://hentaixyuri.com/manga/3p-yuri-ecchi-anthology/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 9
+      },
+      "chapters": {
+        "ok": true,
+        "count": 9
+      },
+      "pages": {
+        "ok": true,
+        "count": 54,
+        "sample": "https://hentaixyuri.com/wp-content/uploads/WP-manga/data/manga_649c6f04adde9/3e6f707035f9832c2a21f0e3baceed17/PG_3yuriansoro_195.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 219576,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "grabberzone",
+    "baseUrl": "https://grabber.zone",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://grabber.zone/comics/?m_orderby=views",
+        "items": 28
+      },
+      "details": {
+        "ok": true,
+        "title": "IDW Sonic The Hedgehog (#1-91)",
+        "url": "https://grabber.zone/comics/sonic-idw/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 182
+      },
+      "pages": {
+        "ok": true,
+        "count": 28,
+        "sample": "https://grabber.zone/wp-content/uploads/WP-manga/data/manga_6388809b6d8bc/55eb1066c8fdd9f05be9de57a397f1fb/Sonic-the-Hedgehog-091-0000.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2686860,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "hotcabaretscan",
+    "baseUrl": "https://hotcabaretscan.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://hotcabaretscan.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Just Give Me a Child",
+        "url": "https://hotcabaretscan.com/manga/just-give-me-a-child/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 38
+      },
+      "pages": {
+        "ok": true,
+        "count": 40,
+        "sample": "http://hotcabaretscan.com/wp-content/uploads/WP-manga/data/manga_6416082947afd/833244cba6ff2f69b25fca9b23e8d14c/00.png-(5).jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 43178,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "inventariooculto",
+    "baseUrl": "https://inventariooculto.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://inventariooculto.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Jujutsu Kaisen M\u00f3dulo",
+        "url": "https://inventariooculto.com/manga/modulo/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 29
+      },
+      "chapters": {
+        "ok": true,
+        "count": 29
+      },
+      "pages": {
+        "ok": true,
+        "count": 4,
+        "sample": "https://inventariooculto.com/wp-content/uploads/WP-manga/data/manga_68bbe0b2a4dbe/9811892571dead329011b8252dd9c695/1.png"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 1613277,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "kamisamaexplorer",
+    "baseUrl": "https://leitor.kamisama.com.br",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://leitor.kamisama.com.br/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Dragon Ball Super",
+        "url": "https://leitor.kamisama.com.br/manga/dragon-ball-super/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 106
+      },
+      "chapters": {
+        "ok": true,
+        "count": 106
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://leitor.kamisama.com.br/wp-content/uploads/WP-manga/data/manga_6179875e3a7ca/5453ccc990116b1723e1f3a29f7d3a66/00031_W2xEX_2x_3n_jpeg.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1085321,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "ksgroupscans",
+    "baseUrl": "https://ksgroupscans.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://ksgroupscans.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Hell Mode: Yarikomi Suki no Gamer wa Hai Settei no Isekai de Musou Suru",
+        "url": "https://ksgroupscans.com/manga/hell-mode-yarikomi-suki-no-gamer-wa-hai-settei-no-isekai-de-musou-suru/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 135
+      },
+      "chapters": {
+        "ok": true,
+        "count": 135
+      },
+      "pages": {
+        "ok": true,
+        "count": 14,
+        "sample": "https://ksgroupscans.com/wp-content/uploads/WP-manga/data/manga_63f3b3e12375d/b3f371062d243ead5d79f5e76f102d28/00.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 671233,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "klikmanga",
+    "baseUrl": "https://klikmanga.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://klikmanga.org/manga/?m_orderby=views",
+        "items": 36
+      },
+      "details": {
+        "ok": true,
+        "title": "Kimetsu no Yaiba",
+        "url": "https://klikmanga.org/manga/kimetsu-no-yaiba/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 237
+      },
+      "chapters": {
+        "ok": true,
+        "count": 237
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://img.bakacdn.com/data-manga/manga_5b1cfe4a45005/chapter-205-5/001.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 222393,
+        "ok": true
+      },
+      "search": {
+        "ok": false,
+        "status": 403
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "cocomic",
+    "baseUrl": "https://cocomic.co",
+    "checks": {
+      "catalogue": {
+        "ok": false,
+        "error": "ReadTimeout"
+      }
+    }
+  },
+  {
+    "id": "lilymanga",
+    "baseUrl": "https://lilymanga.net",
+    "checks": {}
+  },
+  {
+    "id": "madaradex",
+    "baseUrl": "https://madaradex.org",
+    "checks": {}
+  },
+  {
+    "id": "lhtranslation",
+    "baseUrl": "https://lhtranslation.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://lhtranslation.net/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Maou ni Natta node, Dungeon Tsukutte Jingai Musume to Honobono suru",
+        "url": "https://lhtranslation.net/manga/maou-ni-natta-node-dungeon-tsukutte-jingai-musume-to-honobono-suru/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 280
+      },
+      "chapters": {
+        "ok": true,
+        "count": 280
+      },
+      "pages": {
+        "ok": true,
+        "count": 13,
+        "sample": "https://lhtranslation.net/wp-content/uploads/WP-manga/data/manga_61227c4232f30/2f4cb04ec101b8ce66121fb974f4aefd/00.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1114981,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "kuroimanga",
+    "baseUrl": "https://www.kuroimanga.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://www.kuroimanga.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Don\u2019t Say You Love Me",
+        "url": "https://www.kuroimanga.com/manga/dont-say-you-love-me/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 244
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://www.kuroimanga.com/wp-content/uploads/2025/01/foto.jpg"
+      },
+      "image": {
+        "status": 404,
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 87784,
+        "ok": false
+      },
+      "search": {
+        "ok": false,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "manga18free",
+    "baseUrl": "https://manga18free.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manga18free.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "18+ Stop Smoking",
+        "url": "https://manga18free.com/manga/stop-smoking/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 0
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangadass",
+    "baseUrl": "https://mangadass.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangadass.com/manga?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "The Hero Is the Secretary Under the Desk Raw",
+        "url": "https://mangadass.com/manga/the-hero-is-the-secretary-under-the-desk-raw"
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangadistrict",
+    "baseUrl": "https://mangadistrict.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangadistrict.com/manga/?m_orderby=views",
+        "items": 30
+      },
+      "details": {
+        "ok": true,
+        "title": "Teach Me first! (Uncensored)",
+        "url": "https://mangadistrict.com/series/teach-me-first-uncensored/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 21
+      },
+      "pages": {
+        "ok": true,
+        "count": 30,
+        "sample": "https://cdn.mangadistrict.com/assets/publication/media/image/000001.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 752572,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "manga18x",
+    "baseUrl": "https://manga18x.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manga18x.net/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "What\u2019s wrong with this family?",
+        "url": "https://manga18x.net/manga/whats-wrong-with-this-family/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 110
+      },
+      "chapters": {
+        "ok": true,
+        "count": 110
+      },
+      "pages": {
+        "ok": true,
+        "count": 107,
+        "sample": "http://manhwaclub.net/wp-content/uploads/WP-manga/data/manga_66d1a7b28426b/3fded407fd098784f5c771e663fc2da1/01.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 128044,
+        "ok": false
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "manga3asq",
+    "baseUrl": "https://3asq.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://3asq.online/manga/?m_orderby=views",
+        "items": 21
+      },
+      "details": {
+        "ok": true,
+        "title": "One Piece",
+        "url": "https://3asq.online/manga/one-piece/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 50
+      },
+      "chapters": {
+        "ok": true,
+        "count": 50
+      },
+      "pages": {
+        "ok": true,
+        "count": 17,
+        "sample": "https://3asq.online/wp-content/uploads/WP-manga/data/manga_5ca2daf920c76/2a10ea4e46dc957a274173a2602677ef/01.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1826568,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangacrazy",
+    "baseUrl": "https://mangacrazy.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangacrazy.net/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "Naughty or Nice? Charmed by the Seductive Pink Santa (Uncensored)",
+        "url": "https://mangacrazy.net/manga/naughty-or-nice-charmed-by-the-seductive-pink-santa-uncensored/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 16
+      },
+      "chapters": {
+        "ok": true,
+        "count": 16
+      },
+      "pages": {
+        "ok": true,
+        "count": 25,
+        "sample": "https://cdn.mangadistrict.com/assets/publication/media/image/000001.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 752572,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "mangaforfreecom",
+    "baseUrl": "https://mangaforfree.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangaforfree.com/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "Risky Deals And The Girl Next Door",
+        "url": "https://mangaforfree.com/manga/risky-deals-and-the-girl-next-door-01/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 154
+      },
+      "chapters": {
+        "ok": true,
+        "count": 154
+      },
+      "pages": {
+        "ok": true,
+        "count": 56,
+        "sample": "https://mangaforfree.com/wp-content/uploads/WP-manga/data/manga_6b068b89b2f22/fd17f21a134c56278ab9a998a20eab73/000.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 189436,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangalek",
+    "baseUrl": "https://lekmanga.net",
+    "checks": {}
+  },
+  {
+    "id": "mangagg",
+    "baseUrl": "https://mangagg.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangagg.com/manga/?m_orderby=views",
+        "items": 0
+      },
+      "details": {
+        "ok": false,
+        "title": "",
+        "url": "https://mangagg.com/manga/analysis-of-free-manga-reading-websites-on-mangagg-translation-manhua-manhwa/"
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangalc",
+    "baseUrl": "https://manga-lc.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manga-lc.net/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "Lookism",
+        "url": "https://manga-lc.net/manga/lookism/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 609
+      },
+      "pages": {
+        "ok": true,
+        "count": 2,
+        "sample": "https://manga-lc.net/wp-content/uploads/2024/02/Purple-Colorful-Cartoon-Illustrative-Anime-Presentation.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 213067,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "mangaforfreefactorymultilanguage",
+    "baseUrl": "https://mangaforfree.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangaforfree.net/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "18+ HOT Secret Class",
+        "url": "https://mangaforfree.net/manga/secret-class-a18/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 0
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangaowlio",
+    "baseUrl": "https://mangaowl.io",
+    "checks": {}
+  },
+  {
+    "id": "mangamaniacs",
+    "baseUrl": "https://mangamaniacs.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangamaniacs.org/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "A Man of Virtue",
+        "url": "https://mangamaniacs.org/manga/a-man-of-virtue/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 61
+      },
+      "pages": {
+        "ok": true,
+        "count": 33,
+        "sample": "https://images.mangamaniacs.org/manga_614df5128a71f/ca12290109088e7ae596756cba9d028f/A-Man-of-Virtue-Yaoi-BL-Chapter-61-Smut-Manhwa-English-mangamania"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 386184,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangareadorg",
+    "baseUrl": "https://www.mangaread.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://www.mangaread.org/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Martial Peak",
+        "url": "https://www.mangaread.org/manga/martial-peak/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 3864
+      },
+      "pages": {
+        "ok": true,
+        "count": 13,
+        "sample": "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5de40b5f9df66/761c58df325ee4882ab8733b6e5bdd0b/0.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 720858,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "mangasushi",
+    "baseUrl": "https://mangasushi.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangasushi.org/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Lonely Attack on the Different World",
+        "url": "https://mangasushi.org/manga/lonely-attack-on-the-different-world/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 342
+      },
+      "chapters": {
+        "ok": true,
+        "count": 342
+      },
+      "pages": {
+        "ok": true,
+        "count": 14,
+        "sample": "https://mangasushi.org/wp-content/uploads/WP-manga/data/manga_61e3cd69761e1/2ffd70195cea9048209e626b093fcb80/00.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 771440,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "manhuanext",
+    "baseUrl": "https://manhuanext.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manhuanext.com/manga/?m_orderby=views",
+        "items": 16
+      },
+      "details": {
+        "ok": true,
+        "title": "The Yellow-Haired Villain in the Female Main Character\u2019s Novel Wants Happiness",
+        "url": "https://manhuanext.com/manga/the-yellow-haired-villain-in-the-female-main-characters-novel-wants-happiness/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 96
+      },
+      "chapters": {
+        "ok": true,
+        "count": 96
+      }
+    },
+    "error": "MissingSchema"
+  },
+  {
+    "id": "mangawow",
+    "baseUrl": "https://mangawow.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangawow.org/manga/?m_orderby=views",
+        "items": 18
+      },
+      "details": {
+        "ok": true,
+        "title": "G\u00f6r\u00fcn\u00fc\u015f\u00e7\u00fcl\u00fck",
+        "url": "https://mangawow.org/manga/gorunus/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 486
+      },
+      "pages": {
+        "ok": false,
+        "count": 0,
+        "sample": ""
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "manhuahot",
+    "baseUrl": "https://manhuahot.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manhuahot.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Deliverance of the Counterattack",
+        "url": "https://manhuahot.com/manga/deliverance-of-the-counterattack06/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 445
+      },
+      "pages": {
+        "ok": true,
+        "count": 8,
+        "sample": "https://cdn.manhuahot.com/manga_60d84a6e6ccfe/765ad2723719a76ac4272cd9c69887e4/0.jpeg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 547451,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "manhwaden",
+    "baseUrl": "https://www.manhwaden.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://www.manhwaden.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "A Bunch of Fools",
+        "url": "https://www.manhwaden.com/manga/a-bunch-of-fools/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 13
+      },
+      "chapters": {
+        "ok": true,
+        "count": 13
+      },
+      "pages": {
+        "ok": true,
+        "count": 9,
+        "sample": "https://remanhwa.cc/images/A-bunch-of-fools-Chapter-12-001.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 68850,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "manhuaplus",
+    "baseUrl": "https://manhuaplus.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manhuaplus.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Martial Peak",
+        "url": "https://manhuaplus.com/manga/martial-peak/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 3364
+      },
+      "pages": {
+        "ok": true,
+        "count": 12,
+        "sample": "https://cdn.manhuaplus.com/2025/12/22/RFBlEg.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1605651,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "mundomanhwa",
+    "baseUrl": "https://mundomanhwa.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mundomanhwa.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Mi tia",
+        "url": "https://mundomanhwa.com/manga/mi-tiaa/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 141
+      },
+      "pages": {
+        "ok": true,
+        "count": 81,
+        "sample": "https://cdn3.vermanhwa.com/woomics/manga_621741c9d9370/capitulo-140-fin/765.jpg"
+      },
+      "image": {
+        "ok": false,
+        "error": "ConnectionError"
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "manhwatop",
+    "baseUrl": "https://manhwatop.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://manhwatop.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Martial Peak",
+        "url": "https://manhwatop.com/manga/martial-peak-series/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 3869
+      },
+      "chapters": {
+        "ok": true,
+        "count": 3869
+      },
+      "pages": {
+        "ok": true,
+        "count": 12,
+        "sample": "https://c4.manhwatop.com/manga_3e3aa687770f55c704ca997c3be81634/chapter_3868/ch_3868_1.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 586220,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "nocturnesummer",
+    "baseUrl": "https://nocfsb.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://nocfsb.com/manga/?m_orderby=views",
+        "items": 18
+      },
+      "details": {
+        "ok": true,
+        "title": "Casei com meu sogro?!",
+        "url": "https://nocfsb.com/manga/casei-com-meu-sogro/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 195
+      },
+      "pages": {
+        "ok": false,
+        "count": 0,
+        "sample": ""
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "ninjascan",
+    "baseUrl": "https://ninjacomics.xyz",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://ninjacomics.xyz/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "FINALIZADA Princ\u00edpe Drag\u00e3o Sagrado",
+        "url": "https://ninjacomics.xyz/manga/principe-dragao-sagrado/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 1305
+      },
+      "chapters": {
+        "ok": true,
+        "count": 1305
+      },
+      "pages": {
+        "ok": true,
+        "count": 14,
+        "sample": "https://ninjacomics.xyz/wp-content/uploads/WP-manga/data/manga_664e57f6f25cf/58ea6856bdb3a8f1588a31ca13659630/00.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 75945,
+        "ok": true
+      },
+      "search": {
+        "ok": false,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "manhwatoon",
+    "baseUrl": "https://www.manhwatoon.me",
+    "checks": {}
+  },
+  {
+    "id": "pantheonscan",
+    "baseUrl": "https://pantheon-scan.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://pantheon-scan.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Solo Leveling",
+        "url": "https://pantheon-scan.com/manga/solo-leveling/"
+      },
+      "chapterAjax": {
+        "status": 503,
+        "count": 0
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "rdscans",
+    "baseUrl": "https://rdscans.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://rdscans.com/manga/?m_orderby=views",
+        "items": 7
+      },
+      "details": {
+        "ok": true,
+        "title": "A Quirky Girl is Inviting Me to Bed",
+        "url": "https://rdscans.com/manga/a-quirky-girl-is-inviting-me-to-bed/"
+      },
+      "chapterAjax": {
+        "status": 405,
+        "count": 0
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "petrotechsociety",
+    "baseUrl": "https://www.petrotechsociety.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://www.petrotechsociety.org/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Daehyun Laundry ~I Will Wash Anything~",
+        "url": "https://www.petrotechsociety.org/manga/daehyun-laundry-i-will-wash-anything/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 11
+      },
+      "pages": {
+        "ok": true,
+        "count": 10,
+        "sample": "https://space.petrotechsociety.org/data/manga_616325129605d/b1bca199fb5d9d3f0562204e5f85f6a7/Daehyun-Laundry-~I-Will-Wash-Anything~-Yaoi-BL-Uncensored"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 577403,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "ragnarokscanlation",
+    "baseUrl": "https://ragnarokscanlation.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://ragnarokscanlation.org/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Blue Lock",
+        "url": "https://ragnarokscanlation.org/series/bluelock/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 82
+      },
+      "chapters": {
+        "ok": true,
+        "count": 82
+      },
+      "pages": {
+        "ok": false,
+        "count": 0,
+        "sample": ""
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "rawdex",
+    "baseUrl": "https://rawdex.net",
+    "checks": {}
+  },
+  {
+    "id": "seraphicdeviltryfactorymultilanguage",
+    "baseUrl": "https://seraphic-deviltry.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://seraphic-deviltry.com/manga/?m_orderby=views",
+        "items": 6
+      },
+      "details": {
+        "ok": true,
+        "title": "Heartless",
+        "url": "https://seraphic-deviltry.com/manga/heartless/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 6
+      },
+      "chapters": {
+        "ok": true,
+        "count": 6
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://seraphic-deviltry.com/wp-content/uploads/WP-manga/data/manga_630a94e9d1408/20dbd47bc13b9baf6e86df4964d232f3/%5BSDS%5D-Heartless---Chapter-6---"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 65403,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "richtoscan",
+    "baseUrl": "https://r1.richtoon.top",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://r1.richtoon.top/manga/?m_orderby=views",
+        "items": 32
+      },
+      "details": {
+        "ok": true,
+        "title": "DEL COMBATE A LA OFICINA",
+        "url": "https://r1.richtoon.top/manga/del-combate-a-la-oficina/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 5
+      },
+      "pages": {
+        "ok": true,
+        "count": 25,
+        "sample": "https://r1.richtoon.top/wp-content/uploads/WP-manga/data/manga_6a13a7524c3b9/0563b136a6aa4d0941a4a5ba3e2225bd/0.1.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 1048724,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "ruyamanga",
+    "baseUrl": "https://www.ruyamanga2.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://www.ruyamanga2.com/manga/?m_orderby=views",
+        "items": 10
+      },
+      "details": {
+        "ok": true,
+        "title": "Solo Leveling",
+        "url": "https://www.ruyamanga2.com/manga/solo-leveling/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 193
+      },
+      "pages": {
+        "ok": true,
+        "count": 17,
+        "sample": "https://cdn1.cdnformanga.xyz/uploads/manga/2647/79039/7cb4f75489754da7a886558b879acb11_1.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 17296,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "tankouhentai",
+    "baseUrl": "https://tankouhentai.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://tankouhentai.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Rankou de Wakarou!",
+        "url": "https://tankouhentai.com/manga/rankou-de-wakarou/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 6
+      },
+      "chapters": {
+        "ok": true,
+        "count": 6
+      },
+      "pages": {
+        "ok": true,
+        "count": 25,
+        "sample": "https://tankouhentai.com/wp-content/uploads/WP-manga/data/manga_63f657475a14f/cfbe22d4a5564bb0ab846d03ea0ddcd5/Pg_168.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 159468,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "niverafansub",
+    "baseUrl": "https://niverafansub.org",
+    "checks": {
+      "catalogue": {
+        "ok": false,
+        "error": "TooManyRedirects"
+      }
+    }
+  },
+  {
+    "id": "spanishseraphicdeviltrycom",
+    "baseUrl": "https://spanish.seraphic-deviltry.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://spanish.seraphic-deviltry.com/manga/?m_orderby=views",
+        "items": 6
+      },
+      "details": {
+        "ok": true,
+        "title": "In These Words",
+        "url": "https://spanish.seraphic-deviltry.com/manga/in-these-words/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 11
+      },
+      "chapters": {
+        "ok": true,
+        "count": 11
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://spanish.seraphic-deviltry.com/wp-content/uploads/WP-manga/data/manga_6719484b1ded4/5138074fd96b64b0264c10fef8219b5e/%5BSDS%5D-ITW-09-00-Cover."
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 615136,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "toonily",
+    "baseUrl": "https://toonily.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://toonily.com/serie/",
+        "items": 18
+      }
+    }
+  },
+  {
+    "id": "tiamanhwa",
+    "baseUrl": "https://tiamanhwa.com",
+    "checks": {}
+  },
+  {
+    "id": "sleepytranslations",
+    "baseUrl": "https://sleepytranslations.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://sleepytranslations.com/series/?m_orderby=views",
+        "items": 16
+      },
+      "details": {
+        "ok": true,
+        "title": "After I Married the Disabled War God As My Concubine",
+        "url": "https://sleepytranslations.com/series/after-i-married-the-disabled-war-god-as-my-concubine/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 256
+      },
+      "chapters": {
+        "ok": true,
+        "count": 256
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://i0.wp.com/sleepytranslations.com/wp-content/uploads/2020/09/Patreon.png?resize=300%2C70&ssl=1"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 3214,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "tonizutoon",
+    "baseUrl": "https://tonizu.top",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://tonizu.top/manga/?m_orderby=views",
+        "items": 11
+      },
+      "details": {
+        "ok": true,
+        "title": "Tamamland\u0131 Kay\u0131p Hareket",
+        "url": "https://tonizu.top/manga/kayip-hareket/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 55
+      },
+      "chapters": {
+        "ok": true,
+        "count": 55
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "http://tonizu.top/wp-content/uploads/2025/07/kapatirmisin.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 36615,
+        "ok": true
+      },
+      "search": {
+        "ok": false,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "topmanhua",
+    "baseUrl": "https://mangatop.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangatop.org/manga/?m_orderby=views",
+        "items": 18
+      },
+      "details": {
+        "ok": true,
+        "title": "The Emperor, A Thousand Years Younger Than Me, Is Obsessed",
+        "url": "https://mangatop.org/series/the-emperor-a-thousand-years-younger-than-me-is-obsessed/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 35
+      },
+      "chapters": {
+        "ok": true,
+        "count": 35
+      },
+      "pages": {
+        "ok": true,
+        "count": 99,
+        "sample": "https://s3.manhuatop.org/manga_32adcf94edeade46687c1b3740cdba69/v2/chapter-88/ch-88-img-1.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 451402,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "topmanhuanet",
+    "baseUrl": "https://topmanhua.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://topmanhua.net/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "The Return of the Crazy Demon",
+        "url": "https://topmanhua.net/manga/the-return-of-the-crazy-demon/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 193
+      },
+      "chapters": {
+        "ok": true,
+        "count": 193
+      },
+      "pages": {
+        "ok": true,
+        "count": 1,
+        "sample": "https://cdn.topmanhua.net/storage/media/423107/conversions/01KJPJ7233C4XP1WQVE99DSXG0-optimized.webp"
+      },
+      "image": {
+        "status": 526,
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 7721,
+        "ok": false
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": true,
+        "status": 200
+      }
+    }
+  },
+  {
+    "id": "tritiniascans",
+    "baseUrl": "https://tritinia.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://tritinia.org/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Back from the Grave",
+        "url": "https://tritinia.org/manga/2cead637-a3b9-46c1-97e8-25e72d22dcfd/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 212
+      },
+      "chapters": {
+        "ok": true,
+        "count": 212
+      },
+      "pages": {
+        "ok": true,
+        "count": 18,
+        "sample": "https://tritinia.org/wp-content/uploads/WP-manga/data/manga_60190571e0c11/69f81b138844d840191428d062601c20/00.png"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 334918,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "topcomicporno",
+    "baseUrl": "https://topcomicporno.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://topcomicporno.com/manga/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": true,
+        "title": "Clase Secreta Sin Censura",
+        "url": "https://topcomicporno.com/manga/clase-secreta-sin-censura-00/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 171
+      },
+      "chapters": {
+        "ok": true,
+        "count": 171
+      },
+      "pages": {
+        "ok": true,
+        "count": 41,
+        "sample": "https://TopComicPorno2.b-cdn.net/manga_6061ae5fe232a/e3d61b57b685b30a2f8b0c03e061e85b/www.TopComicPorno.com_Page_001.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 283404,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "webtoontr",
+    "baseUrl": "https://webtoontr.net",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://webtoontr.net/manga/?m_orderby=views",
+        "items": 16
+      },
+      "details": {
+        "ok": true,
+        "title": "Revelation Of Youth",
+        "url": "https://webtoontr.net/webtoon/revelation-of-youth/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 115
+      },
+      "pages": {
+        "ok": false,
+        "count": 0,
+        "sample": ""
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "status": 404
+      }
+    }
+  },
+  {
+    "id": "turkcemangaoku",
+    "baseUrl": "https://trmangaoku.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://trmangaoku.com/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "Isshou Senkin",
+        "url": "https://trmangaoku.com/manga/isshou-senkin/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 23
+      },
+      "chapters": {
+        "ok": true,
+        "count": 23
+      },
+      "pages": {
+        "ok": true,
+        "count": 16,
+        "sample": "https://trmangaoku.com/wp-content/uploads/WP-manga/data/manga_670a4b1c21526/621723964e2bc07152b7480f2c6b668b/01.webp"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 411258,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "truyentranhdammy",
+    "baseUrl": "https://truyentranhdammyy.site",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://truyentranhdammyy.site/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "NGH\u1ecaCH T\u1eacP CHI H\u1ea2O D\u1ef0NG NH\u00c2N SINH",
+        "url": "https://truyentranhdammyy.site/manga/nghich-tap-chi-hao-dung-nhan-sinh/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 0
+      },
+      "chapters": {
+        "ok": false,
+        "count": 0
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "yakshacomics",
+    "baseUrl": "https://yakshacomics.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://yakshacomics.com/manga/?m_orderby=views",
+        "items": 20
+      },
+      "details": {
+        "ok": true,
+        "title": "Infinite Evolution Starting From Zero",
+        "url": "https://yakshacomics.com/manga/infinite-evolution-starting-from-zero/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 146
+      },
+      "pages": {
+        "ok": true,
+        "count": 6,
+        "sample": "https://yakshacomics.com/wp-content/uploads/WP-manga/data/manga_68b9e78f85303/e61c33a3a9a7d67c0eda7f4c284c6831/00.5.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 323330,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "toonizy",
+    "baseUrl": "https://toonizy.com",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://toonizy.com/?m_orderby=views",
+        "items": 24
+      },
+      "details": {
+        "ok": false,
+        "title": "",
+        "url": "https://toonizy.com/webtoon/my-stepmom/"
+      },
+      "chapterAjax": {
+        "status": 200,
+        "count": 52
+      },
+      "chapters": {
+        "ok": true,
+        "count": 52
+      },
+      "pages": {
+        "ok": true,
+        "count": 43,
+        "sample": "https://toonizy.com/wp-content/uploads/WP-manga/data/manga_63590fc85976a/c810c8de487a88817b277a01b68e0482/001.jpg"
+      },
+      "image": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 219003,
+        "ok": true
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  },
+  {
+    "id": "zinmanga",
+    "baseUrl": "https://mangazin.org",
+    "checks": {
+      "catalogue": {
+        "ok": true,
+        "url": "https://mangazin.org/manga/?m_orderby=views",
+        "items": 12
+      },
+      "details": {
+        "ok": true,
+        "title": "CEO Above, Me Below",
+        "url": "https://mangazin.org/manga/ceo-above-me-below/"
+      },
+      "chapters": {
+        "ok": true,
+        "count": 661
+      },
+      "pages": {
+        "ok": true,
+        "count": 18,
+        "sample": "https://cdn-1.mangazin.org/manga_01b7ebbc8e1990be2acfee93902b2675/chapter_660/ch_660_1.jpg"
+      },
+      "image": {
+        "status": 404,
+        "contentType": "text/html; charset=iso-8859-1",
+        "bytes": 236,
+        "ok": false
+      },
+      "search": {
+        "ok": true,
+        "status": 200
+      },
+      "pagination": {
+        "ok": false,
+        "note": "no next link"
+      }
+    }
+  }
+]

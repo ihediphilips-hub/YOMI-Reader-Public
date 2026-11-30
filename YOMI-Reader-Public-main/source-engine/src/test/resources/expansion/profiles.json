@@ -1,0 +1,136 @@
+[
+  {
+    "sourceId": "manga3asq",
+    "type": "madara",
+    "popular": "https://3asq.online/manga/?m_orderby=views",
+    "latest": null,
+    "search": null,
+    "hosts": [
+      "3asq.org",
+      "3asq.online"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "mangacrazy",
+    "type": "madara",
+    "popular": "https://mangacrazy.net/manga/?m_orderby=views",
+    "latest": "https://mangacrazy.net/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "mangacrazy.net"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "covenscan",
+    "type": "madara",
+    "popular": "https://covendasbruxonas.com/manga/?m_orderby=views",
+    "latest": null,
+    "search": null,
+    "hosts": [
+      "covendasbruxonas.com"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "euphoriascan",
+    "type": "madara",
+    "popular": "https://euphoriascan.com/manga/?m_orderby=views",
+    "latest": null,
+    "search": null,
+    "hosts": [
+      "euphoriascan.com"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "manhwaden",
+    "type": "madara",
+    "popular": "https://www.manhwaden.com/manga/?m_orderby=views",
+    "latest": "https://www.manhwaden.com/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "www.manhwaden.com"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "manhwatop",
+    "type": "madara",
+    "popular": "https://manhwatop.com/manga/?m_orderby=views",
+    "latest": "https://manhwatop.com/manga-tag/hot-comic-update-series/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "manhwatop.com"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "topmanhua",
+    "type": "madara",
+    "popular": "https://mangatop.org/manga/?m_orderby=views",
+    "latest": "https://mangatop.org/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "mangatop.org"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "tritiniascans",
+    "type": "madara",
+    "popular": "https://tritinia.org/manga/?m_orderby=views",
+    "latest": "https://tritinia.org/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "tritinia.org"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "turkcemangaoku",
+    "type": "madara",
+    "popular": "https://trmangaoku.com/manga/?m_orderby=views",
+    "latest": "https://trmangaoku.com/manga/?m_orderby=latest",
+    "search": null,
+    "hosts": [
+      "trmangaoku.com"
+    ],
+    "chapterAjax": true,
+    "research": "expansion-03 / recorded fixtures + Python public HTTP; Android unverified"
+  },
+  {
+    "sourceId": "dynasty",
+    "type": "dynasty",
+    "popular": "https://dynasty-scans.com/series?view=cover",
+    "latest": null,
+    "search": "https://dynasty-scans.com/search?q={query}",
+    "hosts": [
+      "dynasty-scans.com"
+    ],
+    "chapterAjax": false,
+    "research": "expansion-03 / recorded pages; directory is alphabetical, not popularity-ranked"
+  },
+  {
+    "sourceId": "mangadex",
+    "type": "mangadex",
+    "popular": "https://api.mangadex.org/manga",
+    "latest": "https://api.mangadex.org/manga",
+    "search": "https://api.mangadex.org/manga",
+    "hosts": [
+      "mangadex.org",
+      "api.mangadex.org"
+    ],
+    "chapterAjax": false,
+    "research": "expansion-03 / public JSON API; English, safe/suggestive, hosted credited chapters only"
+  }
+]

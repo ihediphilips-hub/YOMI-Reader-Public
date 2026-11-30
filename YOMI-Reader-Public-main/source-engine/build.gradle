@@ -1,0 +1,129 @@
+// Pure Java module: source connector contract, models, registry and HTTP layer.
+// It has no Android dependency, so it can be compiled and tested on any JVM.
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // HTML parsing for the generic Madara connector
+    api 'org.jsoup:jsoup:1.17.2'
+    api 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Dependency-free self test (loopback HTTP server only, no internet needed).
+// Run with: gradle :source-engine:selfTest
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs the source-engine self test.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.SourceEngineSelfTest'
+}
+
+tasks.register('expansionTest', JavaExec) {
+    group = 'verification'
+    description = 'Recorded responses for the expansion batch; no network.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.ExpansionSelfTest'
+}
+tasks.named('check') { dependsOn 'expansionTest' }
+
+tasks.register('fixtureTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs recorded-site parser regressions without network.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.FixtureTest'
+}
+tasks.named('check') { dependsOn 'selfTest', 'fixtureTest' }
+
+tasks.register('browserVerificationTest', JavaExec) {
+    group = 'verification'
+    description = 'Tests session transport and browser continuation protocol on loopback, not production challenges.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.BrowserVerificationSelfTest'
+}
+tasks.named('check') { dependsOn 'browserVerificationTest' }
+
+ tasks.register('correctionTest', JavaExec) {
+    group = 'verification'
+    description = 'Tests source-specific routing and catalogue-option provenance.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.CorrectionSelfTest'
+}
+tasks.named('check') { dependsOn 'correctionTest' }
+
+tasks.register('liveWorkflowCheck', JavaExec) {
+    group = 'verification'
+    description = 'Opt-in public-site HTTP smoke test (not part of check, no device claim).'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.LiveWorkflowCheck'
+    args = [project.findProperty('output') ?: 'build/live-workflow.json']
+}
+
+tasks.register('expansionLiveCheck', JavaExec) {
+    group = 'verification'
+    description = 'Opt-in live smoke for the expansion batch; not part of check.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.ExpansionLiveCheck'
+    args = [project.findProperty('output') ?: 'build/expansion-live.json']
+}
+
+tasks.register('massTest', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.MassExpansionTest'
+}
+tasks.register('newPlatformTest', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.NewPlatformTest'
+}
+tasks.named('check') { dependsOn 'massTest', 'newPlatformTest' }
+
+tasks.register('newPlatformLiveCheck', JavaExec) {
+    group = 'verification'
+    description = 'Opt-in live HTTP run for Mgeko and WEBTOON; not part of check.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.NewPlatformLiveCheck'
+    args = [project.findProperty('output') ?: 'build/new-platform-live.json']
+}
+
+tasks.register('mangaStreamTest', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.MangaStreamTest'
+}
+tasks.named('check') { dependsOn 'mangaStreamTest' }
+
+tasks.register('yomiWaveTest', JavaExec) {
+    group = 'verification'
+    description = 'Kotatsu-catalogue parity wave: recorded responses, no network.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.YomiWaveTest'
+}
+tasks.named('check') { dependsOn 'yomiWaveTest' }
+
+tasks.register('yomiWaveLive', JavaExec) {
+    group = 'verification'
+    description = 'Opt-in live public smoke for wave 6; not part of check.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.YomiWaveLiveCheck'
+    args = ['src/test/resources/mass/wave6/index.json', project.findProperty('output') ?: 'build/yomi-wave-live.json']
+}
+
+tasks.register('repositoryTest', JavaExec) {
+    group = 'verification'
+    description = 'Source repository index, address, storage and concurrent-search tests; no network.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.RepositoryTest'
+}
+tasks.named('check') { dependsOn 'repositoryTest' }
