@@ -179,22 +179,16 @@ The first CI-generated crosswalk was downloaded and inspected. It confirms:
 - 1,255 runtime parser IDs.
 - 1,332 merged declared/runtime IDs.
 - 1,256 static catalogue IDs.
-- 1,343 total rows are needed for a complete crosswalk when static-only catalogue IDs are retained as well.
+- 1,337 unique rows are present in the expanded complete crosswalk when catalogue-only IDs are retained (see the expanded CI addendum below).
 - 237 declared IDs map to runtime parsers; 77 declared IDs do not.
 - 65 of the 73 Java profile IDs also occur in the parser source map; eight do not.
 - 28 declared source records have a declared base URL host different from the generated parser domain. This is a review queue, not proof of an error: some entries may be legitimate migrations, subdomains, aliases, or stale declarations.
 
 ### Static catalogue versus generated parser identity
 
-The seven parser IDs present in the static catalogue but absent from the current generated parser map are:
+The expanded CI crosswalk shows that only `MAIDSECRET` is static-only at the parser-ID level; there are no runtime-only parser IDs. Several entries previously counted as parser-ID mismatches are actually source-ID remappings. The ten runtime-only and eleven static-only figures below refer to source IDs, not parser IDs.
 
-`MAIDSECRET`, `MANHWAHENTAI`, `MANGALEK`, `MANGAREAD`, `MANHWADEN`, `WEBTOONHATTI`, and `ZINMANGA`.
-
-The six parser IDs in the current generated map but absent from the static catalogue are:
-
-`MANGARBIC`, `MANGAREADCO`, `MANGAZIN`, `MANHWAHENTAITO`, `ROMANTIKMANGA`, and `XMANHWA`.
-
-Four parser IDs occur in both snapshots but use different source IDs:
+Examples of parser IDs that occur in both snapshots but use different source IDs (the expanded crosswalk reports additional remappings):
 
 | Parser ID | Static source ID | Current runtime source ID | Parser domain |
 |---|---|---|---|
