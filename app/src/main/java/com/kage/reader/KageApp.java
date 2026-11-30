@@ -135,7 +135,7 @@ public class KageApp extends Application {
     /** Working, enabled connectors that implement the given capability. */
     public List<MangaSource> sourcesWith(Capability capability) {
         List<MangaSource> out = new ArrayList<>();
-        for (MangaSource s : registry.getWorking()) {
+        for (MangaSource s : registry.getAvailableWorking()) {
             if (isEnabled(s.getInfo().id) && s.getInfo().supports(capability)) out.add(s);
         }
         return out;
