@@ -1,7 +1,23 @@
 package com.kage.reader.yomi.bridge
 
+import com.kage.reader.sources.CancellationToken
+import com.kage.reader.sources.SourceInfo
+import com.kage.reader.sources.SourceRegistry
+import com.kage.reader.yomi.parsers.bitmap.Bitmap
+import com.kage.reader.yomi.parsers.bitmap.Rect
+import com.kage.reader.yomi.parsers.config.ConfigKey
+import com.kage.reader.yomi.parsers.config.MangaSourceConfig
 import com.kage.reader.yomi.parsers.model.MangaListFilter
+import com.kage.reader.yomi.parsers.model.MangaSource as ParserSource
 import com.kage.reader.yomi.parsers.model.SortOrder
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import java.awt.Color
+import java.awt.image.BufferedImage
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import javax.imageio.ImageIO
 import kotlinx.coroutines.runBlocking
 import okhttp3.Protocol
 import okhttp3.Response
@@ -22,7 +38,8 @@ object AsuraParserSelfTest {
 
         val root = File(args.firstOrNull() ?: "build/asura-selftest")
         root.deleteRecursively()
-        val engine = YomiEngine(root, YomiEngineSelfTest.platform)
+        val platform = TileTestPlatform()
+        val engine = YomiEngine(root, platform)
         val apiCalls = AtomicInteger()
         val searchSeen = AtomicInteger()
         engine.context.httpClient = engine.context.httpClient.newBuilder().addInterceptor { chain ->
@@ -45,6 +62,7 @@ object AsuraParserSelfTest {
                     <div props='{"pages":[{"url":"https://cdn.asurascans.com/chapter-1.webp","tiles":[1,0,3,2],"tile_cols":2,"tile_rows":2}]}'></div>
                     </body></html>
                 """.trimIndent()
+                request.url.host == "cdn.asurascans.com" && path == "/chapter-1.webp" -> pngFixture()
                 else -> throw java.io.IOException("Unexpected Asura fixture request: ${request.url}")
             }
             Response.Builder()
@@ -57,6 +75,10 @@ object AsuraParserSelfTest {
                 .build()
         }.build()
 
+        val registry = SourceRegistry()
+        registry.addInfo(SourceInfo.Builder("asura", "Asura Scans").baseUrl("https://asurascans.com").build())
+        engine.register(registry)
+        verify(registry.getConnector("asura") is YomiSource, "Asura parser is attached to the declared source ID")
         val parser = engine.parser("ASURASCANS")
         val listing = runBlocking { parser.getList(0, SortOrder.POPULARITY, MangaListFilter.EMPTY) }
         verify(listing.size == 1 && listing.single().title == "Asura Fixture", "JSON API catalogue maps a manga entry")
@@ -82,6 +104,62 @@ object AsuraParserSelfTest {
         verify(parseAsuraTileLayout("https://cdn.asurascans.com/plain.webp") == null,
             "ordinary image URLs are not transformed")
 
+        val restored = ImageIO.read(ByteArrayInputStream(engine.imageBytes("asura", pageUrl, CancellationToken())))
+        verify(restored.width == 4 && restored.height == 4, "reader image tile transform returns a valid bitmap")
+        verify(restored.getRGB(1, 1) == Color.GREEN.rgb, "source tile 1 is restored to destination tile 0")
+        verify(restored.getRGB(3, 1) == Color.RED.rgb, "source tile 0 is restored to destination tile 1")
+        verify(restored.getRGB(1, 3) == Color.YELLOW.rgb, "source tile 3 is restored to destination tile 2")
+        verify(restored.getRGB(3, 3) == Color.BLUE.rgb, "source tile 2 is restored to destination tile 3")
+
         println("AsuraParserSelfTest: $checks checks, 0 failures")
+    }
+
+    private fun pngFixture(): String {
+        val image = BufferedImage(4, 4, BufferedImage.TYPE_INT_ARGB)
+        val colors = intArrayOf(Color.RED.rgb, Color.GREEN.rgb, Color.BLUE.rgb, Color.YELLOW.rgb)
+        for (y in 0 until 4) for (x in 0 until 4) {
+            image.setRGB(x, y, colors[(y / 2) * 2 + (x / 2)])
+        }
+        val output = ByteArrayOutputStream()
+        ImageIO.write(image, "png", output)
+        return java.util.Base64.getEncoder().encodeToString(output.toByteArray())
+    }
+
+    private class TileTestPlatform : YomiPlatform {
+        override suspend fun evaluateJs(baseUrl: String, script: String): String? =
+            YomiEngineSelfTest.platform.evaluateJs(baseUrl, script)
+
+        override fun config(source: ParserSource): MangaSourceConfig =
+            YomiEngineSelfTest.platform.config(source)
+
+        override fun bitmap(width: Int, height: Int): Bitmap =
+            TileBitmap(BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB))
+
+        override fun redraw(response: Response, redraw: (Bitmap) -> Bitmap): Response {
+            val bytes = response.body?.bytes() ?: throw java.io.IOException("Missing fixture image")
+            val source = ImageIO.read(ByteArrayInputStream(bytes)) ?: throw java.io.IOException("Invalid fixture image")
+            val output = redraw(TileBitmap(source)) as TileBitmap
+            val encoded = ByteArrayOutputStream()
+            ImageIO.write(output.image, "png", encoded)
+            return response.newBuilder()
+                .body(encoded.toByteArray().toResponseBody("image/png".toMediaType()))
+                .build()
+        }
+    }
+
+    private class TileBitmap(val image: BufferedImage) : Bitmap {
+        override val width: Int get() = image.width
+        override val height: Int get() = image.height
+
+        override fun drawBitmap(sourceBitmap: Bitmap, src: Rect, dst: Rect) {
+            val source = (sourceBitmap as TileBitmap).image
+            val graphics = image.createGraphics()
+            try {
+                graphics.drawImage(source, dst.left, dst.top, dst.right, dst.bottom,
+                    src.left, src.top, src.right, src.bottom, null)
+            } finally {
+                graphics.dispose()
+            }
+        }
     }
 }
