@@ -19,6 +19,19 @@ public final class BrowsePrefs {
         sp = c.getApplicationContext().getSharedPreferences("yomi_browse_prefs", Context.MODE_PRIVATE);
     }
 
+    /**
+     * Whether sources that ship inside the app are listed in Browse and used by global search.
+     * Off by default: Browse then lists only sources installed as plugins. Nothing is deleted.
+     */
+    public boolean showBuiltInSources() { return sp.getBoolean("show_builtin", false); }
+
+    public void setShowBuiltInSources(boolean v) { sp.edit().putBoolean("show_builtin", v).apply(); }
+
+    /** The repository bundled with the app (Yomi default sources). */
+    public boolean bundledRepositoryEnabled() { return sp.getBoolean("bundled_repo", true); }
+
+    public void setBundledRepositoryEnabled(boolean v) { sp.edit().putBoolean("bundled_repo", v).apply(); }
+
     /** How many sources global search queries at the same time (1-10, default 3). */
     public int concurrentSearches() {
         return Math.max(MIN_CONCURRENT, Math.min(MAX_CONCURRENT, sp.getInt("concurrent_searches", 3)));

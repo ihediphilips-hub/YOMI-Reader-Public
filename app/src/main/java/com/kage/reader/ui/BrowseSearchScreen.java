@@ -159,6 +159,7 @@ public final class BrowseSearchScreen extends Screen {
         List<MangaSource> pinned = new ArrayList<>();
         for (MangaSource s : app.registry().getWorking()) {
             if (!s.getInfo().supports(Capability.SEARCH)) continue;
+            if (!com.kage.reader.core.PluginManager.get().visible(s.getInfo().id)) continue;
             if (migrateFrom != null && s.getInfo().id.equals(migrateFrom.sourceId)) continue;
             String lang = s.getInfo().language == null ? "" : s.getInfo().language.toLowerCase(Locale.ROOT);
             if (!app.browsePrefs().languageEnabled(lang)) continue;

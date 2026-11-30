@@ -62,7 +62,15 @@ public class KageApp extends Application {
         yomiEngine = new com.kage.reader.yomi.bridge.YomiEngine(new java.io.File(getFilesDir(), "yomi-engine"), new com.kage.reader.core.YomiPlatformAndroid(this));
         yomiEngine.register(registry);
         // Sources installed from repositories join the registry before the browser sessions index hosts.
-        plugins = new PluginManager(new java.io.File(getFilesDir(), "yomi-repositories"), http, registry);
+        String bundledRepo = null;
+        try (java.io.InputStream in = getAssets().open("default-repository.json")) {
+            java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int n;
+            while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+            bundledRepo = new String(buf.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.IOException ignored) { /* reported by PluginManager as a missing bundled list */ }
+        plugins = new PluginManager(new java.io.File(getFilesDir(), "yomi-repositories"), http, registry, bundledRepo);
         plugins.loadInstalled();
         images.setSourceImages(new com.kage.reader.core.YomiImages(yomiEngine));
         browserSessions = new BrowserSessions(this, registry);

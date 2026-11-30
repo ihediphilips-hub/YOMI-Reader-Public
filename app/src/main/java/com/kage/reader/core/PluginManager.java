@@ -47,11 +47,32 @@ public final class PluginManager {
     private final Set<String> pluginIds = Collections.synchronizedSet(new HashSet<String>());
     private final Map<String, PluginEntry> installed = Collections.synchronizedMap(new LinkedHashMap<String, PluginEntry>());
     private final Map<String, RepoState> states = Collections.synchronizedMap(new LinkedHashMap<String, RepoState>());
+    /** Built-in connectors that an installed plugin replaced; put back when the plugin is uninstalled. */
+    private final Map<String, MangaSource> replaced = Collections.synchronizedMap(new HashMap<String, MangaSource>());
 
-    public PluginManager(File dir, HttpClient http, SourceRegistry registry) {
+    /** Address used for the repository that ships inside the app (never fetched from the network). */
+    public static final String BUNDLED_URL = "yomi://default-repository";
+
+    public PluginManager(File dir, HttpClient http, SourceRegistry registry, String bundledJson) {
         this.store = new RepositoryStore(dir);
         this.http = http;
         this.registry = registry;
+        RepoState b = new RepoState(BUNDLED_URL);
+        b.name = "Yomi default sources";
+        try {
+            if (bundledJson != null) b.index = RepositoryIndex.parse(bundledJson, BUNDLED_URL);
+            else b.error = "The bundled source list is missing.";
+        } catch (RepositoryException e) {
+            b.error = "The bundled source list is damaged: " + e.getMessage();
+        }
+        states.put(BUNDLED_URL, b);
+    }
+
+    public static boolean isBundled(String url) { return BUNDLED_URL.equalsIgnoreCase(url); }
+
+    /** True when a source should appear in Browse lists and global search. */
+    public boolean visible(String sourceId) {
+        return pluginIds.contains(sourceId) || KageApp.get().browsePrefs().showBuiltInSources();
     }
 
     public static PluginManager get() {
@@ -76,17 +97,26 @@ public final class PluginManager {
     }
 
     private void register(PluginEntry e) throws Exception {
-        if (registry.getConnector(e.id) != null && !pluginIds.contains(e.id)) {
-            throw new IllegalStateException(e.name + " is already built into Yomi.");
+        MangaSource existing = registry.getConnector(e.id);
+        if (existing != null && !pluginIds.contains(e.id)) {
+            // Only a built-in source of the same generic kind may be replaced; its library entries,
+            // history and pins keep working because the id stays the same.
+            if (!overridable(existing)) throw new IllegalStateException(e.name + " is already built into Yomi.");
+            replaced.put(e.id, existing);
+            registry.unregister(e.id);
         }
         SourceInfo info = e.toInfo();
-        MangaSource source;
+        MangaSource source = null;
         try {
             source = ConnectorFactory.create(info, http, e.toProfile());
         } catch (IllegalArgumentException ex) {
-            throw new IllegalStateException("Unsupported engine for " + e.name + ".");
+            // handled below
         }
-        if (source == null) throw new IllegalStateException("Yomi cannot run " + e.name + ".");
+        if (source == null) {
+            MangaSource old = replaced.remove(e.id);
+            if (old != null) registry.registerConnector(old);
+            throw new IllegalStateException("Yomi cannot run " + e.name + ".");
+        }
         registry.registerConnector(source);
         pluginIds.add(e.id);
     }
@@ -97,7 +127,14 @@ public final class PluginManager {
 
     /** True for a source that ships inside Yomi (cannot be uninstalled). */
     public boolean isBuiltIn(String sourceId) {
-        return registry.getConnector(sourceId) != null && !pluginIds.contains(sourceId);
+        MangaSource s = registry.getConnector(sourceId);
+        return s != null && !pluginIds.contains(sourceId) && !overridable(s);
+    }
+
+    /** Built-in sources made from a generic engine can be replaced by a repository plugin with the same id. */
+    private static boolean overridable(MangaSource s) {
+        String engine = s.getInfo().engine;
+        return RepositoryIndex.ENGINES.contains(engine == null ? "" : engine.toLowerCase());
     }
 
     public PluginEntry installedEntry(String id) { return installed.get(id); }
@@ -106,14 +143,24 @@ public final class PluginManager {
         synchronized (installed) { return new ArrayList<>(installed.values()); }
     }
 
-    public List<RepositoryStore.Repo> repositories() { return store.repos(); }
+    /** The bundled repository first, then the repositories the user added. */
+    public List<RepositoryStore.Repo> repositories() {
+        List<RepositoryStore.Repo> all = new ArrayList<>();
+        RepositoryStore.Repo b = new RepositoryStore.Repo();
+        b.url = BUNDLED_URL;
+        b.name = "Yomi default sources";
+        b.enabled = KageApp.get().browsePrefs().bundledRepositoryEnabled();
+        all.add(b);
+        all.addAll(store.repos());
+        return all;
+    }
 
     public RepoState state(String url) { return states.get(url.toLowerCase()); }
 
     /** Entries offered by enabled repositories that are not installed (highest version wins per id). */
     public List<PluginEntry> available() {
         Map<String, PluginEntry> best = new LinkedHashMap<>();
-        for (RepositoryStore.Repo r : store.repos()) {
+        for (RepositoryStore.Repo r : repositories()) {
             if (!r.enabled) continue;
             RepoState s = states.get(r.url.toLowerCase());
             if (s == null || s.index == null) continue;
@@ -146,6 +193,7 @@ public final class PluginManager {
     /** Reads saved copies of every repository index (no network). */
     public void loadCached() {
         for (RepositoryStore.Repo r : store.repos()) {
+            if (states.get(r.url.toLowerCase()) != null) continue;
             RepoState s = new RepoState(r.url);
             s.name = r.name;
             String cached = store.cachedIndex(r.url);
@@ -230,11 +278,13 @@ public final class PluginManager {
     }
 
     public void setRepositoryEnabled(String url, boolean enabled) {
+        if (isBundled(url)) { KageApp.get().browsePrefs().setBundledRepositoryEnabled(enabled); return; }
         try { store.setEnabled(url, enabled); } catch (Exception ignored) { }
     }
 
     /** Removes the repository from the list. Plugins already installed from it keep working. */
     public void removeRepository(String url) {
+        if (isBundled(url)) return;   // the bundled list can be switched off, not removed
         try { store.removeRepo(url); } catch (Exception ignored) { }
         states.remove(url.toLowerCase());
     }
@@ -245,7 +295,7 @@ public final class PluginManager {
     public void install(PluginEntry entry) throws Exception {
         PluginEntry previous = installed.get(entry.id);
         if (isBuiltIn(entry.id)) throw new IllegalStateException(entry.name + " is already built into Yomi.");
-        if (previous != null) registry.unregister(entry.id);
+        if (previous != null) registry.unregister(entry.id);   // a replaced built-in stays remembered in 'replaced'
         pluginIds.remove(entry.id);
         try {
             register(entry);
@@ -255,6 +305,9 @@ public final class PluginManager {
             pluginIds.remove(entry.id);
             if (previous != null) {          // roll back to the version that worked
                 try { register(previous); } catch (Exception ignored) { }
+            } else {
+                MangaSource original = replaced.remove(entry.id);   // put a replaced built-in back
+                if (original != null) registry.registerConnector(original);
             }
             throw e;
         }
@@ -268,7 +321,9 @@ public final class PluginManager {
         pluginIds.remove(id);
         installed.remove(id);
         store.deleteInstalled(id);
-        KageApp.get().setEnabled(id, false);
+        MangaSource original = replaced.remove(id);
+        if (original != null) registry.registerConnector(original);   // the built-in comes back (hidden in Browse by default)
+        else KageApp.get().setEnabled(id, false);
     }
 
     private void syncDatabase(PluginEntry e) {

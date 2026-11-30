@@ -62,11 +62,6 @@ public final class RepositoriesScreen extends Screen {
         list.removeAllViews();
         PluginManager pm = PluginManager.get();
         List<RepositoryStore.Repo> repos = pm.repositories();
-        if (repos.isEmpty()) {
-            list.addView(BrowseUi.message(activity, "No repositories yet. Tap Add and enter a repository address "
-                    + "(owner/repo on GitHub, or a link to its index.json)."));
-            return;
-        }
         for (RepositoryStore.Repo r : repos) list.addView(card(r));
     }
 
@@ -79,12 +74,13 @@ public final class RepositoriesScreen extends Screen {
         LinearLayout top = Ui.horizontal(activity);
         top.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout names = Ui.vertical(activity);
+        final boolean bundled = PluginManager.isBundled(r.url);
         String title = r.name == null || r.name.isEmpty() ? display(r.url) : r.name;
         TextView t = Ui.text(activity, title, 16, Ui.TEXT, true);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         names.addView(t);
-        TextView u = Ui.text(activity, display(r.url), 12, Ui.TEXT2, false);
+        TextView u = Ui.text(activity, bundled ? "Built into the app" : display(r.url), 12, Ui.TEXT2, false);
         u.setSingleLine(true);
         u.setEllipsize(android.text.TextUtils.TruncateAt.END);
         names.addView(u);
@@ -103,6 +99,12 @@ public final class RepositoriesScreen extends Screen {
         }));
         card.addView(top);
 
+        if (bundled) {
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            blp.bottomMargin = Ui.dp(activity, 10);
+            card.setLayoutParams(blp);
+            return card;   // the bundled list can be switched on or off, but not opened, copied or removed
+        }
         LinearLayout actions = Ui.horizontal(activity);
         actions.setGravity(Gravity.END);
         actions.addView(BrowseUi.textAction(activity, "Open", new View.OnClickListener() {

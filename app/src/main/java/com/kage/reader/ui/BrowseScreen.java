@@ -275,13 +275,17 @@ public final class BrowseScreen extends Screen {
         KageApp app = KageApp.get();
         BrowsePrefs prefs = app.browsePrefs();
         List<SourceInfo> working = new ArrayList<>();
-        for (MangaSource s : app.registry().getWorking()) working.add(s.getInfo());
+        PluginManager pm = PluginManager.get();
+        boolean hiddenBuiltIns = !prefs.showBuiltInSources();
+        for (MangaSource s : app.registry().getWorking()) {
+            if (pm.visible(s.getInfo().id)) working.add(s.getInfo());
+        }
 
         // Last used: the sources the user opened most recently, whatever their language.
         List<SourceInfo> last = new ArrayList<>();
         for (String id : SearchStore.recentSources()) {
             SourceInfo i = app.registry().getInfo(id);
-            if (i != null && app.registry().statusOf(id) == SourceStatus.WORKING && matches(i.name)) last.add(i);
+            if (i != null && pm.visible(id) && app.registry().statusOf(id) == SourceStatus.WORKING && matches(i.name)) last.add(i);
             if (last.size() >= LAST_USED_LIMIT) break;
         }
         if (!last.isEmpty()) {
@@ -304,7 +308,9 @@ public final class BrowseScreen extends Screen {
         }
         if (last.isEmpty() && groups.isEmpty()) {
             Row r = new Row(Row.NOTE);
-            r.text = working.isEmpty() ? "No sources are available."
+            r.text = working.isEmpty() && hiddenBuiltIns
+                    ? "No sources installed yet. Open the Plugins tab and tap the download icon next to a source to install it."
+                    : working.isEmpty() ? "No sources are available."
                     : filter.isEmpty()
                     ? "No sources in the languages you selected. Turn languages on in Browse Settings."
                     : "No sources match \"" + filter + "\".";
@@ -533,7 +539,7 @@ public final class BrowseScreen extends Screen {
         final List<MangaSource> candidates = new ArrayList<>();
         for (MangaSource candidate : KageApp.get().registry().getWorking()) {
             SourceInfo info = candidate.getInfo();
-            if (info.supports(Capability.POPULAR)
+            if (info.supports(Capability.POPULAR) && PluginManager.get().visible(info.id)
                     && !"UPSTREAM_BROKEN".equalsIgnoreCase(info.researchStatus)) {
                 candidates.add(candidate);
             }

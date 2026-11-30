@@ -171,6 +171,17 @@ public final class RepositoryTest {
         cancelling.cancel();
         Thread.sleep(400);
         check(late.get() <= 1, "cancel stops further results (" + late.get() + " late)");
+        // ---- the repository bundled with the app (skipped when run from an unusual directory)
+        File bundled = new File("../app/src/main/assets/default-repository.json");
+        if (bundled.isFile()) {
+            String json = new String(Files.readAllBytes(bundled.toPath()), "UTF-8");
+            RepositoryIndex def = RepositoryIndex.parse(json, "yomi://default-repository");
+            check(def.warnings.isEmpty(), "bundled repository has no skipped entries");
+            check(def.entries.size() == 14, "bundled repository lists 14 sources (got " + def.entries.size() + ")");
+            for (PluginEntry e : def.entries) {
+                check(e.toInfo().supports(Capability.POPULAR) && e.engine != null, "bundled entry usable: " + e.id);
+            }
+        }
         System.out.println("ALL REPOSITORY CHECKS PASSED");
     }
 }
