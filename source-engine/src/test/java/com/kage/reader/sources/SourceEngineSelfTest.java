@@ -258,12 +258,13 @@ public final class SourceEngineSelfTest {
         check(registry.getInfos().size() == 3, "registry keeps 3 distinct sources");
         check(registry.statusOf("planned") == SourceStatus.PLANNED, "declared source without connector is PLANNED");
         check(registry.statusOf("blocked") == SourceStatus.UNSUPPORTED, "unsupported flag yields UNSUPPORTED");
-        check(registry.statusOf("working") == SourceStatus.WORKING, "registered connector is WORKING");
+        check(registry.statusOf("working") == SourceStatus.UNVERIFIED, "registered but unverified connector is UNVERIFIED");
         check(registry.getWorking().size() == 1, "only connectors are listed as working");
         check(!registry.isAvailable("working"), "connector registration alone does not qualify as app-available");
         check(registry.getAvailableWorking().isEmpty(), "unverified connector is excluded from user-facing source lists");
         registry.registerConnector(new VerifiedSource("verified"));
         check(registry.isAvailable("verified"), "verified WORKING source with reader capabilities is app-available");
+        check(registry.statusOf("verified") == SourceStatus.WORKING, "only verified source reports WORKING");
         check(registry.getAvailableWorking().size() == 1, "only explicitly verified sources reach app workflows");
         check(registry.getAvailableInfos().size() == 1, "source catalogue contains only verified working sources");
         check(registry.getProblems().size() == 1, "duplicate id is reported, not silently accepted");
