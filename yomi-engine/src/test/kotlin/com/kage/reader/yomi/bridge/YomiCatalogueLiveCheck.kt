@@ -4,7 +4,6 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.kage.reader.sources.*
-import com.kage.reader.yomi.parsers.model.Capability
 import okhttp3.Request
 import java.io.File
 import java.net.URI
