@@ -42,6 +42,23 @@ public class KageApp extends Application {
     private PluginManager plugins;
     private RemovedSources removedSources;
     private final Map<String, Boolean> enabled = new ConcurrentHashMap<>();
+    private final java.util.concurrent.CountDownLatch initDone = new java.util.concurrent.CountDownLatch(1);
+    private Thread initThread;
+
+    /** Blocks until the source/plugin set-up has finished; a no-op on the set-up thread itself. */
+    private void awaitInit() {
+        if (initDone.getCount() == 0 || Thread.currentThread() == initThread) return;
+        boolean interrupted = false;
+        while (true) {
+            try {
+                initDone.await();
+                break;
+            } catch (InterruptedException e) {
+                interrupted = true;
+            }
+        }
+        if (interrupted) Thread.currentThread().interrupt();
+    }
 
     public static KageApp get() {
         return instance;
@@ -58,6 +75,23 @@ public class KageApp extends Application {
         browsePrefs = new BrowsePrefs(this);
         database = new KageDatabase(this);
 
+        // The opening animation needs only the settings above. The heavy source/plugin set-up runs on
+        // its own thread so the animation can draw on the very first frame; every accessor that
+        // depends on it waits until it has finished (see awaitInit).
+        initThread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    initHeavy();
+                } finally {
+                    initDone.countDown();
+                }
+            }
+        }, "yomi-init");
+        initThread.start();
+    }
+
+    private void initHeavy() {
         registry = new SourceRegistry();
         SourceConfig.load(this, registry);
         Connectors.registerAll(registry, http);
@@ -119,15 +153,15 @@ public class KageApp extends Application {
 
     public ExecutorService io() { return io; }
     public KageDatabase db() { return database; }
-    public RemovedSources removedSources() { return removedSources; }
-    public SourceRegistry registry() { return registry; }
-    public HttpClient http() { return http; }
-    public com.kage.reader.yomi.bridge.YomiEngine yomiEngine() { return yomiEngine; }
-    public BrowserSessions browserSessions() { return browserSessions; }
-    public ImageLoader images() { return images; }
+    public RemovedSources removedSources() { awaitInit(); return removedSources; }
+    public SourceRegistry registry() { awaitInit(); return registry; }
+    public HttpClient http() { awaitInit(); return http; }
+    public com.kage.reader.yomi.bridge.YomiEngine yomiEngine() { awaitInit(); return yomiEngine; }
+    public BrowserSessions browserSessions() { awaitInit(); return browserSessions; }
+    public ImageLoader images() { awaitInit(); return images; }
     public Prefs prefs() { return prefs; }
     public BrowsePrefs browsePrefs() { return browsePrefs; }
-    public PluginManager plugins() { return plugins; }
+    public PluginManager plugins() { awaitInit(); return plugins; }
 
     /** "Enabled" means pinned: included in global search and the feed. Off by default. */
     public boolean isEnabled(String sourceId) {
@@ -148,14 +182,14 @@ public class KageApp extends Application {
     /** Working, enabled connectors that implement the given capability. */
     public List<MangaSource> sourcesWith(Capability capability) {
         List<MangaSource> out = new ArrayList<>();
-        for (MangaSource s : registry.getWorking()) {
+        for (MangaSource s : registry().getWorking()) {
             if (isEnabled(s.getInfo().id) && s.getInfo().supports(capability)) out.add(s);
         }
         return out;
     }
 
     public Map<String, String> imageHeaders(String sourceId) {
-        MangaSource s = registry.getConnector(sourceId);
+        MangaSource s = registry().getConnector(sourceId);
         return s != null ? s.getImageHeaders() : Collections.<String, String>emptyMap();
     }
 }

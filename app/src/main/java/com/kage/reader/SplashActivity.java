@@ -6,14 +6,13 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.view.WindowManager;
 
 import com.kage.reader.ui.SplashView;
 import com.kage.reader.ui.Ui;
 
 /**
  * Opening animation: the logo is assembled from pixels, then settles and beats in the foreground.
- * The main screen is launched only after the animation has played and faded out.
+ * The main screen is launched after the animation has played and dissolves in over it.
  *
  * Colours come from {@link Ui}, so the animation follows the saved System / Light / Dark setting.
  */
@@ -40,7 +39,6 @@ public final class SplashActivity extends Activity {
         Ui.applyTheme(this);
         current = this;
         startedAt = System.currentTimeMillis();
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         // Same colour as the animation background, applied before the first frame is drawn.
         getWindow().setBackgroundDrawable(new ColorDrawable(Ui.BG));
 
@@ -62,17 +60,18 @@ public final class SplashActivity extends Activity {
             return;
         }
         leaving = true;
-        if (view != null) view.release(this::openMainActivity);
-        else openMainActivity();
+        // No fade-out to a bare background: the library is opened over the still-running animation
+        // and dissolves in (see openMainActivity).
+        openMainActivity();
     }
 
-    /** Enter the app only after the splash has completed its fade-out. */
+    /** Enter the app: the library fades in over the opening animation, which stays opaque beneath. */
     private void openMainActivity() {
         if (isFinishing()) return;
         startActivity(new android.content.Intent(this, MainActivity.class));
-        overridePendingTransition(0, 0);
+        overridePendingTransition(R.anim.yomi_splash_enter, R.anim.yomi_splash_exit);
         finish();
-        overridePendingTransition(0, 0);
+        overridePendingTransition(R.anim.yomi_splash_enter, R.anim.yomi_splash_exit);
     }
 
     @Override
