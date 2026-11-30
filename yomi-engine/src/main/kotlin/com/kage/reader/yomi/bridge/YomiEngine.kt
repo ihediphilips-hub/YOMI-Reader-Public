@@ -138,16 +138,78 @@ class YomiEngine(private val root: File, platform: YomiPlatform) {
             val client=context.httpClient.newBuilder().addInterceptor(p).build()
             val call=client.newCall(Request.Builder().url(url).headers(imageHeaders).cacheControl(CacheControl.Builder().noStore().build()).tag(CancellationToken::class.java,token).build())
             val hook=Runnable { call.cancel() };token.onCancel(hook)
-            try { call.execute().use { response ->
-                if(!response.isSuccessful) throw SourceException.http(response.code,false)
-                val body=response.body ?: throw SourceException.format("Empty image response")
-                if(body.contentLength()>25L*1024*1024)throw SourceException.format("Image too large")
-                val bytes=body.byteStream().use { input ->
-                    val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);var total=0
-                    while(true){token.throwIfCancelled();val n=input.read(buf);if(n<0)break;total+=n;if(total>25*1024*1024)throw SourceException.format("Image too large");out.write(buf,0,n)}
-                    out.toByteArray()
-                };bytes
-            } } finally { token.removeHook(hook) }
+            try {
+                val response = call.execute()
+                if (!response.isSuccessful) {
+                    val code = response.code
+                    response.close()
+                    throw SourceException.http(code, false)
+                }
+                val body = response.body ?: run {
+                    response.close()
+                    throw SourceException.format("Empty image response")
+                }
+                if (body.contentLength() > 25L * 1024 * 1024) {
+                    response.close()
+                    throw SourceException.format("Image too large")
+                }
+                val tileLayout = parseAsuraTileLayout(url)
+                val imageResponse = if (tileLayout != null) {
+                    try {
+                        context.redrawImageResponse(response) { source ->
+                            val tileWidth = source.width / tileLayout.columns
+                            val tileHeight = source.height / tileLayout.rows
+                            require(tileWidth > 0 && tileHeight > 0) { "Asura image is smaller than its tile grid" }
+                            val output = context.createBitmap(tileWidth * tileLayout.columns, tileHeight * tileLayout.rows)
+                            tileLayout.tiles.forEachIndexed { sourceIndex, destinationIndex ->
+                                val sourceColumn = sourceIndex % tileLayout.columns
+                                val sourceRow = sourceIndex / tileLayout.columns
+                                val destinationColumn = destinationIndex % tileLayout.columns
+                                val destinationRow = destinationIndex / tileLayout.columns
+                                output.drawBitmap(
+                                    source,
+                                    com.kage.reader.yomi.parsers.bitmap.Rect(
+                                        sourceColumn * tileWidth,
+                                        sourceRow * tileHeight,
+                                        (sourceColumn + 1) * tileWidth,
+                                        (sourceRow + 1) * tileHeight,
+                                    ),
+                                    com.kage.reader.yomi.parsers.bitmap.Rect(
+                                        destinationColumn * tileWidth,
+                                        destinationRow * tileHeight,
+                                        (destinationColumn + 1) * tileWidth,
+                                        (destinationRow + 1) * tileHeight,
+                                    ),
+                                )
+                            }
+                            output
+                        }
+                    } catch (e: Exception) {
+                        response.close()
+                        throw e
+                    }
+                } else response
+                if (imageResponse !== response) response.close()
+                imageResponse.use { ready ->
+                    val imageBody = ready.body ?: throw SourceException.format("Empty image response")
+                    if (imageBody.contentLength() > 25L * 1024 * 1024) throw SourceException.format("Image too large")
+                    val bytes = imageBody.byteStream().use { input ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buf = ByteArray(8192)
+                        var total = 0
+                        while (true) {
+                            token.throwIfCancelled()
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            total += n
+                            if (total > 25 * 1024 * 1024) throw SourceException.format("Image too large")
+                            out.write(buf, 0, n)
+                        }
+                        out.toByteArray()
+                    }
+                    bytes
+                }
+            } finally { token.removeHook(hook) }
         }
     }
     fun register(registry: SourceRegistry): Map<String, Int> {
@@ -172,13 +234,29 @@ class YomiEngine(private val root: File, platform: YomiPlatform) {
                 sourceKey(candidate.id) !in parserKeys && !adapters.containsKey(candidate.id)
             }
             val match=exactMatch ?: hostMatch
+            if (match?.unsupported == true) continue
+            // An explicitly registered native connector takes precedence over a
+            // generic upstream parser for the same declared source.
+            if (match != null && registry.getConnector(match.id) != null) {
+                mapping.add(mapOf("sourceId" to match.id,"parserId" to s.name,"domain" to p.domain,
+                    "broken" to s.isBroken.toString(),"registration" to "native-connector-preserved"))
+                continue
+            }
             val id=if(match!=null && !adapters.containsKey(match.id))match.id else "yomi_"+s.name.lowercase()
             val label=s.title+if(s.contentType==ContentType.HENTAI) " (18+)" else ""
-            val info=SourceInfo.Builder(id,label).baseUrl("https://"+p.domain).language(s.locale).contentType(s.contentType.name)
-                .logoAsset(match?.logoAsset).attribution(match?.attribution).note(match?.note).engine("yomi-parser").connectorVersion(2).verified(false)
-                .researchStatus(if(s.isBroken) "UPSTREAM_BROKEN" else "IMPLEMENTED_DEVICE_UNVERIFIED")
-                .researchNote("Full upstream parser implementation; registration is not a live availability claim.")
-                .chapterOrder(ChapterOrder.NEWEST_FIRST)
+            val info=SourceInfo.Builder(id,match?.name?.takeIf { it.isNotBlank() } ?: label)
+                .baseUrl(match?.baseUrl?.takeIf { it.isNotBlank() } ?: "https://"+p.domain)
+                .language(match?.language?.takeIf { it.isNotBlank() } ?: s.locale)
+                .contentType(match?.contentType?.takeIf { it.isNotBlank() } ?: s.contentType.name)
+                .logoAsset(match?.logoAsset).attribution(match?.attribution)
+                .unsupported(match?.unsupported ?: false).note(match?.note)
+                .engine("yomi-parser").connectorVersion(2)
+                .verified(match?.verified == true && !s.isBroken)
+                .researchStatus(if(s.isBroken) "UPSTREAM_BROKEN" else match?.researchStatus?.takeIf { it.isNotBlank() }
+                    ?: "IMPLEMENTED_DEVICE_UNVERIFIED")
+                .researchNote(match?.researchNote?.takeIf { it.isNotBlank() }
+                    ?: "Full upstream parser implementation; registration is not a live availability claim.")
+                .chapterOrder(match?.chapterOrder ?: ChapterOrder.NEWEST_FIRST)
                 .capability(Capability.POPULAR).capability(Capability.DETAILS).capability(Capability.CHAPTERS).capability(Capability.PAGES).capability(Capability.FILTERS)
                 .apply { if(p.filterCapabilities.isSearchSupported)capability(Capability.SEARCH);if(SortOrder.UPDATED in p.availableSortOrders)capability(Capability.LATEST) }.build()
             val adapter=YomiSource(info,s.name,this,File(root,"models"))
@@ -188,6 +266,25 @@ class YomiEngine(private val root: File, platform: YomiPlatform) {
         root.mkdirs();File(root,"source-map.json").writeText(Gson().toJson(mapping))
         return mapOf("upstreamCatalogue" to MangaParserSource.entries.size,"registered" to adapters.size,"legacyRetained" to registry.working.count { it !is YomiSource })
     }
+}
+
+internal data class AsuraTileLayout(val tiles: List<Int>, val columns: Int, val rows: Int)
+
+/** Decode and validate the optional Asura reader tile-map fragment without changing the HTTP URL. */
+internal fun parseAsuraTileLayout(url: String): AsuraTileLayout? {
+    val fragment = runCatching { URI(url).rawFragment }.getOrNull() ?: return null
+    if (!fragment.startsWith("yomi-tiles=")) return null
+    val decoded = java.net.URLDecoder.decode(fragment.substringAfter('='), Charsets.UTF_8.name())
+    val json = com.google.gson.JsonParser.parseString(decoded).asJsonObject
+    val columns = json.get("tileCols").asInt
+    val rows = json.get("tileRows").asInt
+    val tiles = json.getAsJsonArray("tiles").map { it.asInt }
+    require(columns in 1..32 && rows in 1..32) { "Invalid Asura tile dimensions" }
+    require(tiles.size == columns * rows) { "Asura tile map does not match its dimensions" }
+    require(tiles.toSet().size == tiles.size && tiles.all { it in tiles.indices }) {
+        "Asura tile map is not a complete permutation"
+    }
+    return AsuraTileLayout(tiles, columns, rows)
 }
 
 /** Extract ArazNovel's expiring, base64-wrapped reader image URLs after manual verification. */

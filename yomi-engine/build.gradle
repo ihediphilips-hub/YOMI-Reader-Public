@@ -22,3 +22,11 @@ tasks.register('sourceMetadataSelfTest', JavaExec) {
  args = [layout.buildDirectory.dir('metadata-selftest').get().asFile.absolutePath]
 }
 tasks.named('check') { dependsOn 'sourceMetadataSelfTest' }
+
+
+tasks.register('asuraParserSelfTest', JavaExec) {
+ classpath = sourceSets.test.runtimeClasspath
+ mainClass = 'com.kage.reader.yomi.bridge.AsuraParserSelfTest'
+ args = [layout.buildDirectory.dir('asura-selftest').get().asFile.absolutePath]
+}
+tasks.named('check') { dependsOn 'asuraParserSelfTest' }
