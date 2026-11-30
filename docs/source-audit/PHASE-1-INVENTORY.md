@@ -118,7 +118,7 @@ The Yomi parser network layer already has browser-session/cookie handoff and exp
 2. The checked-in 1,256-row catalogue is one row ahead of the current generated parser catalogue. Reconcile this before using the static file as the canonical count.
 3. All 73 Java profile records are structurally matched to source declarations; 65 profile IDs also appear in the current parser source map, while eight do not.
 4. The current CI validates all 1,255 parser registrations and 13 fixture workflows, but does not establish current live availability or Android end-to-end behaviour.
-5. The current status model conflates connector registration with working availability and can hide upstream-broken or previously researched states.
+5. The current `SourceStatus.WORKING` value means that a connector object is registered (as its enum comment states); it is not a live-availability result. The source list uses it to enable pinning/search, while `CatalogScreen` shows its unavailable/research explanation only when no connector exists. Since Yomi adapters are registered even when the upstream parser is marked broken, that marker and the original research evidence can be hidden in the normal catalogue experience. This is a status/provenance presentation gap, not proof that every upstream-broken site is offline; later work should expose implementation state, upstream maintenance flags, and live verification evidence separately.
 6. No source should be removed based on the current inventory alone.
 
 ## Recommended next phases
