@@ -239,3 +239,66 @@ These are useful leads for the next repair phase. They do not authorize automati
 - **ManhuaTop:** the parser is configured for `manhuatop.org`, and that domain currently serves a ManhuaTop catalogue. The declared `topmanhua` URL is `mangatop.org`, which did not load in the web check. No first-party redirect or migration notice connecting those two domains was established, so keep this as an unresolved mismatch. Evidence: https://manhuatop.org/ and https://wp.manhuatop.org/contact/
 
 The Asura and Azora cases are strong parser-domain repair candidates. RizzComic and ManhuaTop remain identity/compatibility review cases. None has been modified yet, and web-page availability is not equivalent to successful YOMI catalogue, chapter, page, or image parsing.
+
+## Phase 2 — Expanded CI crosswalk and persistence-safety addendum
+
+The expanded inventory generator was validated by GitHub Actions run
+https://github.com/ihediphilips-hub/YOMI-Reader-Public/actions/runs/46425186394
+(commit `03ea5856ce71817c585fee41f7ef13288a9debb2`). Both required validation and
+Android compilation jobs passed. The run's `Yomi-validation-46425186394-1`
+artifact contains the canonical generated CSV, JSON crosswalk, and summary.
+
+The generated summary resolves an earlier estimate in this report: the complete
+crosswalk contains **1,337 unique source-ID rows**, not 1,343. The 1,332 merged
+declared/runtime IDs are supplemented by five catalogue-only IDs. The arithmetic
+is based on the union of IDs, not the sum of collection sizes:
+
+- 314 declared source records.
+- 1,255 runtime parser source IDs.
+- 1,256 static catalogue source IDs.
+- 1,332 unique IDs across declared sources and runtime parsers.
+- 1,337 unique IDs after adding catalogue-only records.
+- 11 static catalogue IDs have no same-ID runtime parser; six of those still
+  exist in the declared-source collection, leaving five absent from both declared
+  sources and runtime parser IDs.
+- At the parser-ID level, 1,255 parser IDs are present in both static and runtime
+  snapshots; only `MAIDSECRET` is static-only, and there are no runtime-only
+  parser IDs. Several apparent parser/source mismatches are source-ID remaps,
+  not missing parser implementations.
+- 237 declared IDs map to runtime parsers; 77 do not.
+- 65 of 73 connector-profile IDs occur in the runtime parser map; eight do not.
+- 28 declared source records have a declared base URL host different from the
+  generated parser domain. This remains a review queue, not proof of an error.
+
+The generated artifact is authoritative for these counts. In particular, do not
+interpret the older lists of seven static-only parser IDs and six runtime-only
+parser IDs as current parser-ID counts; those were derived from an earlier,
+less complete comparison. The ten runtime source IDs absent from the static
+catalogue and eleven static catalogue source IDs absent from the runtime map
+remain valid source-ID-level review queues.
+
+### Reading-data key inspection
+
+The local database model confirms that a manga is uniquely stored by
+`(source_id, source_manga_id)`. Favourites, history, chapter progress,
+bookmarks, and downloads reference the manga row's local numeric primary key.
+Therefore:
+
+1. Merely changing a parser's generated source ID can cause the same manga to be
+   inserted as a second local manga record rather than reconnecting to the
+   existing one. Existing favourites and reading data would remain attached to
+   the old row and appear missing from the new source entry.
+2. Updating the existing manga row's `source_id` can preserve its dependent
+   records when there is no unique-key collision, because those records refer to
+   its local primary key.
+3. If the target `(source_id, source_manga_id)` already exists, migration needs
+   an explicit duplicate-row reconciliation plan before any update. It must
+   merge dependent records without losing bookmarks, progress, history,
+   favourites, or downloads.
+4. Source IDs are also persisted in the local `sources` table. Any migration
+   must account for that row and for installed/pinned source references as well.
+
+No database, source ID, parser domain, or user data was changed during this
+inspection. This confirms that ID aliases and reversible migration must be
+designed before attempting to consolidate Asura, Azora, RizzComic/RizzFables,
+TopManhua, or any other apparent duplicate/migrated source.
