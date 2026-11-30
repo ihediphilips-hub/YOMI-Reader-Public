@@ -50,6 +50,7 @@ public final class SourceConfig {
                         .note(o.optString("note", ""))
                         .engine(o.optString("engine", ""))
                         .verified(o.optBoolean("verified", false))
+                        .deviceVerified(o.optBoolean("deviceVerified", false))
                         .researchStatus(o.optString("researchStatus", "NOT_YET_RESEARCHED"))
                         .researchNote(o.optString("researchNote", ""));
                 if ("OLDEST_FIRST".equalsIgnoreCase(o.optString("chapterOrder", ""))) {
