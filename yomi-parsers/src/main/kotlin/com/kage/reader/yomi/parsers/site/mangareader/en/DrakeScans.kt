@@ -9,4 +9,4 @@ import com.kage.reader.yomi.parsers.Broken
 @Broken
 @MangaSourceParser("DRAKESCANS", "DrakeComic", "en")
 internal class DrakeScans(context: MangaLoaderContext) :
-	MangaReaderParser(context, MangaParserSource.DRAKESCANS, "drakecomic.org", 20, 10)
+	MangaReaderParser(context, MangaParserSource.DRAKESCANS, "drakecomic.net", 20, 10)

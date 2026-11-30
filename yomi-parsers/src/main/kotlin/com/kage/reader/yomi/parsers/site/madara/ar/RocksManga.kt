@@ -34,7 +34,7 @@ import java.util.EnumSet
 
 @MangaSourceParser("ROCKSMANGA", "RocksManga", "ar")
 internal class RocksManga(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.ROCKSMANGA, "rockscans.org") {
+	MadaraParser(context, MangaParserSource.ROCKSMANGA, "rocksmanga.com") {
 
 	override val withoutAjax = false
 	override val datePattern = "d MMMM yyyy"

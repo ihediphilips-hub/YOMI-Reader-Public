@@ -7,4 +7,4 @@ import com.kage.reader.yomi.parsers.site.keyoapp.KeyoappParser
 
 @MangaSourceParser("SURYASCANS", "GenzToon", "en")
 internal class SuryaScans(context: MangaLoaderContext) :
-	KeyoappParser(context, MangaParserSource.SURYASCANS, "genzupdates.com")
+	KeyoappParser(context, MangaParserSource.SURYASCANS, "genztoons.org")

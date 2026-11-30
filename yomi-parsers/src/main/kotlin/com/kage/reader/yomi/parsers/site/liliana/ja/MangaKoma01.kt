@@ -7,4 +7,4 @@ import com.kage.reader.yomi.parsers.site.liliana.LilianaParser
 
 @MangaSourceParser("MANGAKOMA01", "MangaKoma01", "ja")
 internal class MangaKoma01(context: MangaLoaderContext) :
-	LilianaParser(context, MangaParserSource.MANGAKOMA01, "mangakoma01.com")
+	LilianaParser(context, MangaParserSource.MANGAKOMA01, "mangakoma01.top")

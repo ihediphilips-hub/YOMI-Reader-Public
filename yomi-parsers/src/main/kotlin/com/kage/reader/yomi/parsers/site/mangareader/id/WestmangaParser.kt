@@ -11,7 +11,7 @@ import com.kage.reader.yomi.parsers.Broken
 @Broken("Not dead, changed template")
 @MangaSourceParser("WESTMANGA", "WestManga", "id")
 internal class WestmangaParser(context: MangaLoaderContext) :
-	MangaReaderParser(context, MangaParserSource.WESTMANGA, "westmanga.me", pageSize = 20, searchPageSize = 10) {
+	MangaReaderParser(context, MangaParserSource.WESTMANGA, "westmanga.site", pageSize = 20, searchPageSize = 10) {
 	override val sourceLocale: Locale = Locale.ENGLISH
 	override val filterCapabilities: MangaListFilterCapabilities
 		get() = super.filterCapabilities.copy(

@@ -1,18 +1,6 @@
 {
- "version": 3,
+ "version": 4,
  "sources": [
-  {
-   "id": "adultwebtoon",
-   "name": "adultwebtoon",
-   "baseUrl": "https://adultwebtoon.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "DOMAIN_UNAVAILABLE_CONFIRMED",
-   "researchNote": "The registered homepage returned HTTP 502 in the current audit; upstream extension issue/retirement records also report the site down. No replacement domain verified. Retain the source entry; recheck before any removal."
-  },
   {
    "id": "allporncomic",
    "name": "allporncomic",
@@ -61,18 +49,6 @@
    "unsupported": false
   },
   {
-   "id": "anisascans",
-   "name": "anisascans",
-   "baseUrl": "https://anisascans.in",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "DOMAIN_UNAVAILABLE_CONFIRMED",
-   "researchNote": "anisascans.in returned HTTP 502 in the current audit. Current Keiyoushi issue/extension-retirement record reports the source closed/down; no replacement domain verified. Retain the source entry; do not delete it."
-  },
-  {
    "id": "apcomics",
    "name": "apcomics",
    "baseUrl": "https://apcomics.org",
@@ -94,7 +70,7 @@
    "status": "working",
    "note": "Recorded public responses verified; Smartphone workflow still needs device testing."
   },
-    {
+  {
    "id": "apollcomics",
    "name": "apollcomics",
    "baseUrl": "https://apollcomics.es",
@@ -156,18 +132,6 @@
    "unsupported": false
   },
   {
-   "id": "arcanescans",
-   "name": "arcanescans",
-   "baseUrl": "https://arcanescans.org",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "SITE_CONFIGURATION_ERROR_RECHECK",
-   "researchNote": "Homepage currently responds with 'Product activation error' instead of catalogue content. This indicates a site/hosting activation problem; not enough evidence to delete the source or declare its domain permanently dead."
-  },
-  {
    "id": "arcrelight",
    "name": "arcrelight",
    "baseUrl": "https://arc-relight.com",
@@ -200,7 +164,14 @@
    "chapterOrder": "NEWEST_FIRST",
    "engine": "madara",
    "verified": false,
-   "capabilities": ["SEARCH", "POPULAR", "LATEST", "DETAILS", "CHAPTERS", "PAGES"],
+   "capabilities": [
+    "SEARCH",
+    "POPULAR",
+    "LATEST",
+    "DETAILS",
+    "CHAPTERS",
+    "PAGES"
+   ],
    "connectorVersion": 1,
    "researchStatus": "LIVE_MADARA_X_DEVICE_UNVERIFIED",
    "note": "Madara X profile registered; chapter AJAX and reader selectors are adapted, with device verification pending.",
@@ -346,19 +317,6 @@
    "unsupported": false
   },
   {
-   "id": "bibliopanda",
-   "name": "bibliopanda",
-   "baseUrl": "https://bibliopanda.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "BLOCKED",
-   "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
-   "unsupported": false
-  },
-  {
    "id": "bokugentranslation",
    "name": "bokugentranslation",
    "baseUrl": "https://bokugents.com",
@@ -419,18 +377,6 @@
    "unsupported": false
   },
   {
-   "id": "catmanhwas",
-   "name": "catmanhwas",
-   "baseUrl": "https://newcat1.xyz",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
    "id": "cbhentai",
    "name": "cbhentai",
    "baseUrl": "https://hentaicb.live",
@@ -454,30 +400,6 @@
    "researchStatus": "BLOCKED",
    "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
    "unsupported": false
-  },
-  {
-   "id": "coffeemanga",
-   "name": "coffeemanga",
-   "baseUrl": "https://coffeemanga.io",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
-   "id": "coffeemangaink",
-   "name": "coffeemangaink",
-   "baseUrl": "https://coffeemanga.ink",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "covenscan",
@@ -511,18 +433,6 @@
    "capabilities": [],
    "researchStatus": "UNAVAILABLE",
    "researchNote": "Homepage unavailable (526); no implementation invented"
-  },
-  {
-   "id": "darkscans",
-   "name": "darkscans",
-   "baseUrl": "https://darkscans.net",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
    "id": "decadencescans",
@@ -596,26 +506,14 @@
   {
    "id": "elftoon",
    "name": "ElfToon",
-   "baseUrl": "https://elftoon.com",
+   "baseUrl": "https://elftoon.net",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "emperorscan",
-   "name": "emperorscan",
-   "baseUrl": "https://emperorscan.mundoalterno.org",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage reachable; platform workflow not yet identified [domain updated 2026-12-01: https://elftoon.com -> https://elftoon.net]"
   },
   {
    "id": "empirewebtoon",
@@ -665,14 +563,14 @@
   {
    "id": "evascans",
    "name": "EvaScans",
-   "baseUrl": "https://evascans.org",
+   "baseUrl": "https://evascans.net",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage reachable; platform workflow not yet identified [domain updated 2026-12-01: https://evascans.org -> https://evascans.net]"
   },
   {
    "id": "evilflowers",
@@ -747,18 +645,6 @@
    "capabilities": [],
    "researchStatus": "UNAVAILABLE",
    "researchNote": "Homepage unavailable (SSLError); no implementation invented"
-  },
-  {
-   "id": "freemanga",
-   "name": "freemanga",
-   "baseUrl": "https://freemanga.me",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
    "id": "freemangatop",
@@ -840,18 +726,6 @@
    "note": "Recorded public responses verified; Smartphone workflow still needs device testing."
   },
   {
-   "id": "ghostscan",
-   "name": "ghostscan",
-   "baseUrl": "https://ghostscan.xyz",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "gourmetscans",
    "name": "gourmetscans",
    "baseUrl": "https://gourmetsupremacy.com",
@@ -886,18 +760,6 @@
    "logo": "grabberzone.png"
   },
   {
-   "id": "haremdekira",
-   "name": "haremdekira",
-   "baseUrl": "https://kiraproject.lat",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "harimanga",
    "name": "harimanga",
    "baseUrl": "https://harimanga.me",
@@ -908,18 +770,6 @@
    "capabilities": [],
    "researchStatus": "NOT_YET_RESEARCHED",
    "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "harmonyscan",
-   "name": "harmonyscan",
-   "baseUrl": "https://harmony-scan.fr",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "hayalistic",
@@ -1018,14 +868,14 @@
   {
    "id": "hentaivnplus",
    "name": "hentaivnplus",
-   "baseUrl": "https://hentaivn.party",
+   "baseUrl": "https://hentaivn.show",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (530); no implementation invented"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage unavailable (530); no implementation invented [domain updated 2026-12-01: https://hentaivn.party -> https://hentaivn.show]"
   },
   {
    "id": "hentaiwebtoon",
@@ -1106,18 +956,6 @@
    "note": "Recorded public responses verified; Smartphone workflow still needs device testing."
   },
   {
-   "id": "hipercool",
-   "name": "hipercool",
-   "baseUrl": "https://hiper.cool",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "hiperdex",
    "name": "hiperdex",
    "baseUrl": "https://hiperdex.com",
@@ -1129,18 +967,6 @@
    "researchStatus": "BLOCKED",
    "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
    "unsupported": false
-  },
-  {
-   "id": "histoiredhentai",
-   "name": "histoiredhentai",
-   "baseUrl": "https://hhentai.fr",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "hm2d",
@@ -1176,18 +1002,6 @@
    "unsupported": false,
    "status": "working",
    "note": "Recorded public responses verified; Smartphone workflow still needs device testing."
-  },
-  {
-   "id": "imperioscans",
-   "name": "imperioscans",
-   "baseUrl": "https://neroxus.com.br",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "inventariooculto",
@@ -1248,18 +1062,6 @@
    "unsupported": false
   },
   {
-   "id": "jimanga",
-   "name": "jimanga",
-   "baseUrl": "https://s2manga.io",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "kagane",
    "name": "kagane",
    "baseUrl": "https://kagane.org",
@@ -1304,18 +1106,6 @@
    "capabilities": [],
    "researchStatus": "NOT_YET_RESEARCHED",
    "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "kedito",
-   "name": "kedito",
-   "baseUrl": "https://kedi.to",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "kirascans",
@@ -1378,19 +1168,6 @@
    "logo": "ksgroupscans.png"
   },
   {
-   "id": "kunmanga",
-   "name": "kunmanga",
-   "baseUrl": "https://kunmanga.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "BLOCKED",
-   "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
-   "unsupported": false
-  },
-  {
    "id": "kuroimanga",
    "name": "kuroimanga",
    "baseUrl": "https://www.kuroimanga.com",
@@ -1429,30 +1206,6 @@
    "researchNote": "Homepage unavailable (SSLError); no implementation invented"
   },
   {
-   "id": "lectormangalat",
-   "name": "lectormangalat",
-   "baseUrl": "https://lectormangaa.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "leemiau",
-   "name": "LeeMiau",
-   "baseUrl": "https://leemiau.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
    "id": "lhtranslation",
    "name": "lhtranslation",
    "baseUrl": "https://lhtranslation.net",
@@ -1473,19 +1226,6 @@
    "researchNote": "Fixture-backed parser tests; Android end-to-end pending",
    "status": "working",
    "logo": "lhtranslation.png"
-  },
-  {
-   "id": "likemanga",
-   "name": "likemanga",
-   "baseUrl": "https://likemanga.ink",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "BLOCKED",
-   "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
-   "unsupported": false
   },
   {
    "id": "likemangain",
@@ -1540,30 +1280,6 @@
    "unsupported": false
   },
   {
-   "id": "littletyrant",
-   "name": "littletyrant",
-   "baseUrl": "https://tiraninha.baby",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
-   "id": "lmtos",
-   "name": "lmtos",
-   "baseUrl": "https://www.lmtos.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "madaradex",
    "name": "madaradex",
    "baseUrl": "https://madaradex.org",
@@ -1579,14 +1295,14 @@
   {
    "id": "madarascans",
    "name": "madarascans",
-   "baseUrl": "https://madarascans.com",
+   "baseUrl": "https://madarascans.net",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage reachable; platform workflow not yet identified [domain updated 2026-12-01: https://madarascans.com -> https://madarascans.net]"
   },
   {
    "id": "maidsecret",
@@ -1659,18 +1375,6 @@
    "note": "Recorded public responses verified; Android workflow still needs device testing."
   },
   {
-   "id": "manga3s",
-   "name": "manga3s",
-   "baseUrl": "https://manga3s.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (SSLError); no implementation invented"
-  },
-  {
    "id": "mangabin",
    "name": "mangabin",
    "baseUrl": "https://mangabin.com",
@@ -1681,18 +1385,6 @@
    "capabilities": [],
    "researchStatus": "UNAVAILABLE",
    "researchNote": "Homepage unavailable (SSLError); no implementation invented"
-  },
-  {
-   "id": "mangaclash",
-   "name": "mangaclash",
-   "baseUrl": "https://toonclash.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "mangacrab",
@@ -1763,7 +1455,7 @@
    "unsupported": false,
    "status": "working",
    "note": "English hosted chapters only; safe/suggestive catalogue. External, unavailable, empty and unattributed chapters are excluded. No ads or paid access permitted by MangaDex API policy.",
-   "attribution": "MangaDex • https://mangadex.org • scanlation groups credited in chapter names"
+   "attribution": "MangaDex \u2022 https://mangadex.org \u2022 scanlation groups credited in chapter names"
   },
   {
    "id": "mangadistrict",
@@ -1843,30 +1535,6 @@
    "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
-   "id": "mangafoxfull",
-   "name": "mangafoxfull",
-   "baseUrl": "https://mangafoxfull.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "mangafreakonline",
-   "name": "mangafreakonline",
-   "baseUrl": "https://mangafreak.online",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "mangagg",
    "name": "mangagg",
    "baseUrl": "https://mangagg.com",
@@ -1899,18 +1567,6 @@
    "capabilities": [],
    "researchStatus": "NOT_YET_RESEARCHED",
    "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "mangagojo",
-   "name": "MangaGojo",
-   "baseUrl": "https://mangagojo.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "mangahentai",
@@ -1967,18 +1623,6 @@
    "researchStatus": "PARTIALLY_SUPPORTED",
    "researchNote": "Recorded workflow parser testing; no Android certification",
    "logo": "mangalc.png"
-  },
-  {
-   "id": "mangalek",
-   "name": "mangalek",
-   "baseUrl": "https://lekmanga.net",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
    "id": "mangaleveling",
@@ -2150,18 +1794,6 @@
    "researchNote": "Homepage unavailable (ConnectTimeout); no implementation invented"
   },
   {
-   "id": "mangasehri",
-   "name": "mangasehri",
-   "baseUrl": "https://manga-sehri.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "mangasnosekai",
    "name": "mangasnosekai",
    "baseUrl": "https://mangasnosekai.com",
@@ -2209,18 +1841,6 @@
    "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
-   "id": "mangatone",
-   "name": "mangatone",
-   "baseUrl": "https://mangatone.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "mangatrnet",
    "name": "mangatrnet",
    "baseUrl": "https://mangatr.app",
@@ -2236,18 +1856,6 @@
    "id": "mangatuk",
    "name": "mangatuk",
    "baseUrl": "https://mangatuk.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "mangatxunoriginal",
-   "name": "mangatxunoriginal",
-   "baseUrl": "https://mangaempress.com",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
@@ -2302,18 +1910,6 @@
    "researchStatus": "BLOCKED",
    "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
    "unsupported": false
-  },
-  {
-   "id": "manhatic",
-   "name": "manhatic",
-   "baseUrl": "https://manhatic.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
    "id": "manhuaaz",
@@ -2433,30 +2029,6 @@
    "logo": "manhuaplus.png"
   },
   {
-   "id": "manhuarm",
-   "name": "manhuarm",
-   "baseUrl": "https://manhuarmmtl.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
-   "id": "manhuascanus",
-   "name": "ManhuaScanUS",
-   "baseUrl": "https://manhuascan.us",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "manhuatop",
    "name": "manhuatop",
    "baseUrl": "https://manhuatop.org",
@@ -2543,18 +2115,6 @@
    "note": "Recorded public responses verified; Android workflow still needs device testing."
   },
   {
-   "id": "manhwahentai",
-   "name": "manhwahentai",
-   "baseUrl": "https://manhwahentai.to",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (SSLError); no implementation invented"
-  },
-  {
    "id": "manhwahentaime",
    "name": "manhwahentaime",
    "baseUrl": "https://manhwahentai.me",
@@ -2592,28 +2152,16 @@
    "unsupported": false
   },
   {
-   "id": "manhwasmen",
-   "name": "manhwasmen",
-   "baseUrl": "https://manhwas.men",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectTimeout); no implementation invented"
-  },
-  {
    "id": "manhwatoon",
    "name": "manhwatoon",
-   "baseUrl": "https://www.manhwatoon.me",
+   "baseUrl": "https://www.manhwatoon.com",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage reachable; platform workflow not yet identified [domain updated 2026-12-01: https://www.manhwatoon.me -> https://www.manhwatoon.com]"
   },
   {
    "id": "manhwatop",
@@ -2653,18 +2201,6 @@
    "id": "manycomic",
    "name": "manycomic",
    "baseUrl": "https://manycomic.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "manytoon",
-   "name": "manytoon",
-   "baseUrl": "https://manytoon.com",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
@@ -2785,19 +2321,6 @@
    "researchStatus": "PARTIALLY_SUPPORTED",
    "researchNote": "Recorded workflow parser testing; no Android certification",
    "logo": "mundomanhwa.png"
-  },
-  {
-   "id": "murimscan",
-   "name": "murimscan",
-   "baseUrl": "https://inkreads.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "BLOCKED",
-   "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
-   "unsupported": false
   },
   {
    "id": "nikatoons",
@@ -2990,30 +2513,6 @@
    "logo": "petrotechsociety.png"
   },
   {
-   "id": "piedpiperfansubyy",
-   "name": "piedpiperfansubyy",
-   "baseUrl": "https://piedpiperfansubyy.me",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ReadTimeout); no implementation invented"
-  },
-  {
-   "id": "platinumcrown",
-   "name": "platinumcrown",
-   "baseUrl": "https://platinumscans.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
    "id": "plutoscans",
    "name": "plutoscans",
    "baseUrl": "https://flamescans.lol",
@@ -3117,30 +2616,6 @@
    "capabilities": [],
    "researchStatus": "PARTIALLY_VERIFIED",
    "researchNote": "Madara workflow failed at: chapters, pages, image; pending adapter"
-  },
-  {
-   "id": "readfreecomics",
-   "name": "readfreecomics",
-   "baseUrl": "https://readfreecomics.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "resetscans",
-   "name": "resetscans",
-   "baseUrl": "https://reset-scans.org",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "restscans",
@@ -3319,31 +2794,6 @@
    "researchNote": "HTTP workflow probe succeeded; connector fixture and Android tests pending"
   },
   {
-   "id": "setsuscans",
-   "name": "setsuscans",
-   "baseUrl": "https://setsuscans.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "BLOCKED",
-   "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
-   "unsupported": false
-  },
-  {
-   "id": "shibamanga",
-   "name": "shibamanga",
-   "baseUrl": "https://shibamanga.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
    "id": "shootingstarscans",
    "name": "shootingstarscans",
    "baseUrl": "https://shootingstarscans.com",
@@ -3366,18 +2816,6 @@
    "capabilities": [],
    "researchStatus": "UNAVAILABLE",
    "researchNote": "Homepage unavailable (ConnectTimeout); no implementation invented"
-  },
-  {
-   "id": "skymanga",
-   "name": "SkyManga",
-   "baseUrl": "https://skymanga.work",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "sleepytranslations",
@@ -3454,14 +2892,14 @@
   {
    "id": "summertoon",
    "name": "summertoon",
-   "baseUrl": "https://summertoons.com",
+   "baseUrl": "https://summertoons.net",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ReadTimeout); no implementation invented"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage unavailable (ReadTimeout); no implementation invented [domain updated 2026-12-01: https://summertoons.com -> https://summertoons.net]"
   },
   {
    "id": "tankouhentai",
@@ -3500,18 +2938,6 @@
    "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
-   "id": "tatakaescan",
-   "name": "tatakaescan",
-   "baseUrl": "https://tatakaescan.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "tcbscans",
    "name": "tcbscans",
    "baseUrl": "https://tcbonepiecechapters.com",
@@ -3541,18 +2967,6 @@
    "capabilities": [],
    "researchStatus": "UNAVAILABLE",
    "researchNote": "Homepage unavailable (SSLError); no implementation invented"
-  },
-  {
-   "id": "tercoscans",
-   "name": "TercoScans",
-   "baseUrl": "https://tecnoxmoon.xyz",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
    "id": "territoriolealtad",
@@ -3800,14 +3214,14 @@
   {
    "id": "truyenvn",
    "name": "truyenvn",
-   "baseUrl": "https://truyenvn.shop",
+   "baseUrl": "https://truyenvn.sbs",
    "language": "",
    "chapterOrder": "NEWEST_FIRST",
    "engine": "",
    "verified": false,
    "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ReadTimeout); no implementation invented"
+   "researchStatus": "UPSTREAM_DOMAIN_UPDATED_DEVICE_UNVERIFIED",
+   "researchNote": "Homepage unavailable (ReadTimeout); no implementation invented [domain updated 2026-12-01: https://truyenvn.shop -> https://truyenvn.sbs]"
   },
   {
    "id": "turkcemangaoku",
@@ -3869,18 +3283,6 @@
    "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
-   "id": "vyvymangaorg",
-   "name": "vyvymangaorg",
-   "baseUrl": "https://vyvymanga.org",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "wearehunger",
    "name": "wearehunger",
    "baseUrl": "https://www.wearehunger.site",
@@ -3906,19 +3308,6 @@
    "unsupported": false
   },
   {
-   "id": "webniichan",
-   "name": "webniichan",
-   "baseUrl": "https://webniichan.online",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "BLOCKED",
-   "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
-   "unsupported": false
-  },
-  {
    "id": "webtoonhatti",
    "name": "webtoonhatti",
    "baseUrl": "https://webtoonhatti.club",
@@ -3932,18 +3321,6 @@
    "unsupported": false
   },
   {
-   "id": "webtoonscan",
-   "name": "webtoonscan",
-   "baseUrl": "https://webtoonscan.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "webtoontr",
    "name": "webtoontr",
    "baseUrl": "https://webtoontr.net",
@@ -3954,18 +3331,6 @@
    "capabilities": [],
    "researchStatus": "PARTIALLY_VERIFIED",
    "researchNote": "Madara workflow failed at: pages, image; pending adapter"
-  },
-  {
-   "id": "webtoonxyz",
-   "name": "WebtoonXYZ",
-   "baseUrl": "https://webtoonxyz.co",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
   },
   {
    "id": "weebcentral",
@@ -3992,18 +3357,6 @@
    "researchStatus": "BLOCKED",
    "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
    "unsupported": false
-  },
-  {
-   "id": "witchscans",
-   "name": "WitchScans",
-   "baseUrl": "https://witchscans.com",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "woopread",
@@ -4079,18 +3432,6 @@
    "unsupported": false
   },
   {
-   "id": "yaoibar",
-   "name": "yaoibar",
-   "baseUrl": "https://yaoibar.gay",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
-  },
-  {
    "id": "yaoihub",
    "name": "yaoihub",
    "baseUrl": "https://yaoihub.net",
@@ -4114,30 +3455,6 @@
    "researchStatus": "BLOCKED",
    "researchNote": "Access restricted (browser verification or HTTP denial); not bypassed",
    "unsupported": false
-  },
-  {
-   "id": "yaoitoon",
-   "name": "yaoitoon",
-   "baseUrl": "https://yaoitoon.net",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "NOT_YET_RESEARCHED",
-   "researchNote": "Homepage reachable; platform workflow not yet identified"
-  },
-  {
-   "id": "zandynofansub",
-   "name": "zandynofansub",
-   "baseUrl": "https://zandynofansub.aishiteru.org",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "",
-   "verified": false,
-   "capabilities": [],
-   "researchStatus": "UNAVAILABLE",
-   "researchNote": "Homepage unavailable (ConnectionError); no implementation invented"
   },
   {
    "id": "zeroscans",
@@ -4174,28 +3491,6 @@
    "capabilities": [],
    "researchStatus": "UNAVAILABLE",
    "researchNote": "Homepage unavailable (SSLError); no implementation invented"
-  },
-  {
-   "id": "zinmanga",
-   "name": "zinmanga",
-   "baseUrl": "https://mangazin.org",
-   "language": "",
-   "chapterOrder": "NEWEST_FIRST",
-   "engine": "madara",
-   "verified": false,
-   "capabilities": [
-    "CHAPTERS",
-    "DETAILS",
-    "LATEST",
-    "PAGES",
-    "POPULAR"
-   ],
-   "researchStatus": "FIXTURE_BACKED_DEVICE_UNVERIFIED",
-   "researchNote": "mass-expansion / live probe + recorded fixtures; Android unverified",
-   "unsupported": false,
-   "connectorVersion": 1,
-   "status": "working",
-   "note": "Recorded public responses verified; Smartphone workflow still needs device testing."
   },
   {
    "id": "zinmangacom",

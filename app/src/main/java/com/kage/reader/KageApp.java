@@ -39,6 +39,7 @@ public class KageApp extends Application {
     private Prefs prefs;
     private BrowsePrefs browsePrefs;
     private PluginManager plugins;
+    private RemovedSources removedSources;
     private final Map<String, Boolean> enabled = new ConcurrentHashMap<>();
 
     public static KageApp get() {
@@ -61,6 +62,10 @@ public class KageApp extends Application {
         Connectors.registerAll(registry, http);
         yomiEngine = new com.kage.reader.yomi.bridge.YomiEngine(new java.io.File(getFilesDir(), "yomi-engine"), new com.kage.reader.core.YomiPlatformAndroid(this));
         yomiEngine.register(registry);
+        // Sources that failed the availability audit never reach a screen: the registry is the only
+        // place a source can be discovered from, so they are unregistered before anything reads it.
+        removedSources = RemovedSources.load(this);
+        removedSources.prune(registry);
         // Sources installed from repositories join the registry before the browser sessions index hosts.
         String bundledRepo = null;
         try (java.io.InputStream in = getAssets().open("default-repository.json")) {
@@ -82,6 +87,12 @@ public class KageApp extends Application {
             @Override
             public void run() {
                 try {
+                    // Drop rows of sources that were removed, so they cannot linger in the list UI.
+                    try {
+                        database.pruneSources(removedSources.ids());
+                    } catch (RuntimeException ignored) {
+                        // a stale row is harmless; the registry is already clean
+                    }
                     List<SourceRow> rows = new ArrayList<>();
                     for (SourceInfo i : registry.getInfos()) {
                         rows.add(new SourceRow(i.id, i.name, i.baseUrl, i.language,
@@ -107,6 +118,7 @@ public class KageApp extends Application {
 
     public ExecutorService io() { return io; }
     public KageDatabase db() { return database; }
+    public RemovedSources removedSources() { return removedSources; }
     public SourceRegistry registry() { return registry; }
     public HttpClient http() { return http; }
     public com.kage.reader.yomi.bridge.YomiEngine yomiEngine() { return yomiEngine; }

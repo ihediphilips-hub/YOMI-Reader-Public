@@ -21,7 +21,6 @@ import com.kage.reader.ui.GearIconView;
 import com.kage.reader.ui.HistoryScreen;
 import com.kage.reader.ui.IconView;
 import com.kage.reader.ui.SettingsHomeScreen;
-import com.kage.reader.ui.OnboardingScreen;
 import com.kage.reader.ui.Screen;
 import com.kage.reader.ui.SettingsScreen;
 import com.kage.reader.ui.Ui;
@@ -88,11 +87,9 @@ public class MainActivity extends Activity {
         Ui.styleSystemBars(this);
         installInsets(root);
 
-        if (!KageApp.get().prefs().onboardingDone()) {
-            reopenSettings = false;
-            stack.add(new OnboardingScreen(this));
-            render();
-        } else if (reopenSettings) {
+        // The first-run pages were removed on request: the app opens straight on the start tab.
+        KageApp.get().prefs().setOnboardingDone(true);
+        if (reopenSettings) {
             reopenSettings = false;
             showTab(4);
             push(new AppearanceScreen(this));
@@ -149,20 +146,6 @@ public class MainActivity extends Activity {
     public void applyThemeChange() {
         reopenSettings = true;
         recreate();
-    }
-
-    /** Rebuilds the onboarding page (used when it moves to its next step). */
-    public void replaceOnboardingView() {
-        for (Screen sc : stack) sc.onDestroy();
-        stack.clear();
-        stack.add(new OnboardingScreen(this));
-        render();
-    }
-
-    /** Called when the first-run setup is finished. */
-    public void finishOnboarding() {
-        KageApp.get().prefs().setOnboardingDone(true);
-        showTab(0);
     }
 
     @Override
@@ -244,6 +227,8 @@ public class MainActivity extends Activity {
         refreshUpdatesDot();
         timer.removeCallbacks(periodicCheck);
         timer.post(periodicCheck);
+        // The opening animation steps aside as soon as this screen is really on screen.
+        SplashActivity.shellReady();
     }
 
     @Override

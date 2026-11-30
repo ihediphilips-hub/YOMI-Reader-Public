@@ -9,7 +9,7 @@ import com.kage.reader.yomi.parsers.site.mangareader.MangaReaderParser
 
 @MangaSourceParser("MANGA168", "Manga168", "th", ContentType.HENTAI)
 internal class Manga168(context: MangaLoaderContext) :
-	MangaReaderParser(context, MangaParserSource.MANGA168, "manga168.net", pageSize = 40, searchPageSize = 30) {
+	MangaReaderParser(context, MangaParserSource.MANGA168, "manga168x.com", pageSize = 40, searchPageSize = 30) {
 	override val filterCapabilities: MangaListFilterCapabilities
 		get() = super.filterCapabilities.copy(
 			isTagsExclusionSupported = false,

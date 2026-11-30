@@ -380,6 +380,21 @@ public final class KageDatabase extends SQLiteOpenHelper {
         }
     }
 
+    /**
+     * Deletes rows for sources that are no longer part of the catalogue. Only ids that were removed
+     * on purpose are passed in, so a temporarily missing plugin never loses the reader's settings.
+     */
+    public void pruneSources(java.util.Collection<String> ids) {
+        if (ids == null || ids.isEmpty()) return;
+        StringBuilder in = new StringBuilder();
+        for (int i = 0; i < ids.size(); i++) {
+            if (i > 0) in.append(',');
+            in.append('?');
+        }
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete(DatabaseContract.TABLE_SOURCES, "id IN (" + in + ")", ids.toArray(new String[0]));
+    }
+
     public Map<String, Boolean> getSourceEnabledMap() {
         Cursor c = getReadableDatabase().query(DatabaseContract.TABLE_SOURCES, new String[]{"id", "enabled"},
                 null, null, null, null, null);

@@ -9,6 +9,6 @@ import com.kage.reader.yomi.parsers.Broken
 @Broken
 @MangaSourceParser("RAGNARSCANS", "Ragnarscans", "tr")
 internal class Ragnarscans(context: MangaLoaderContext) :
-    MadaraParser(context, MangaParserSource.RAGNARSCANS, "ragnarscans.com", pageSize = 10) {
+    MadaraParser(context, MangaParserSource.RAGNARSCANS, "ragnarscans2.com", pageSize = 10) {
 	  override val datePattern = "d MMMM yyyy"
 }

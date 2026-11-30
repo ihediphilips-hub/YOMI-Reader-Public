@@ -1,3 +1,13 @@
+## 0.7.0 — 2026-12-01
+
+- Source audit: every registerable source was inventoried (1,570 records), its domain resolved and fetched twice, and 437 sources that are definitively gone were removed from the catalogue — DNS-dead domains, expired/parked or resold domains, 404/410 homepages and placeholder pages. Removed ids are unregistered at start-up and their database rows are deleted, so they no longer occupy space in the app.
+- 44 sources whose site moved to a new domain keep working: the parser domain (and connector base URL where declared) now points at the address the site redirects to.
+- Cloudflare/403/429/503, 5xx and inconclusive timeouts were deliberately kept (110 sources listed for review in the audit asset), because those are handled by the verification sheet rather than being dead.
+- First-run pages (welcome, storage, permissions, look) removed: the app opens straight on the start tab.
+- New opening animation: the Yomi mark is assembled from pixels, settles with a slight overshoot and beats until the shell is drawn. It is drawn natively (no WebView), starts on the first frame and follows the saved System/Light/Dark setting and accent-independent background.
+- Launcher now starts the animation activity, which starts the shell underneath so nothing is waited for twice.
+- Not compiled or device-tested in this environment (no Android SDK/device); static review only.
+
 ## Unreleased — verification sheet
 
 - Cloudflare verification is presented as a Kotatsu-style translucent bottom sheet over the calling screen (site host, close X, live "Solving captcha automatically…" status) instead of a full-screen black activity.

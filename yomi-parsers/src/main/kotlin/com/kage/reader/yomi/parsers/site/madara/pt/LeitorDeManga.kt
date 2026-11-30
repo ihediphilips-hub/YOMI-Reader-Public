@@ -7,7 +7,7 @@ import com.kage.reader.yomi.parsers.site.madara.MadaraParser
 
 @MangaSourceParser("LEITORDEMANGA", "LeitorDeManga", "pt")
 internal class LeitorDeManga(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.LEITORDEMANGA, "leitordemanga.com", 10) {
+	MadaraParser(context, MangaParserSource.LEITORDEMANGA, "leitordemangas.com", 10) {
 	override val datePattern = "dd/MM/yyyy"
 	override val listUrl = "ler-manga/"
 }

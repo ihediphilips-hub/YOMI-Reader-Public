@@ -11,7 +11,7 @@ internal class TanukiManga(context: MangaLoaderContext) :
 	MangaReaderParser(
 		context,
 		MangaParserSource.TANUKIMANGA,
-		"www.tanuki-manga.com",
+		"www.tanuki-manga.net",
 		pageSize = 40,
 		searchPageSize = 10,
 	) {
