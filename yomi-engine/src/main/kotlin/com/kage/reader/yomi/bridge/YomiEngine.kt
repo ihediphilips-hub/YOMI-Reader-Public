@@ -172,7 +172,17 @@ class YomiEngine(private val root: File, platform: YomiPlatform) {
                 sourceKey(candidate.id) !in parserKeys && !adapters.containsKey(candidate.id)
             }
             val match=exactMatch ?: hostMatch
-            val id=if(match!=null && !adapters.containsKey(match.id))match.id else "yomi_"+s.name.lowercase()
+            // Never replace a source that already has a fully verified legacy connector
+            // with a newly imported parser whose Android/live workflow is not yet verified.
+            // Keep the upstream parser available internally under its own ID for repair work.
+            val existing=match?.let { registry.getConnector(it.id) }
+            val existingInfo=existing?.getInfo()
+            val retainVerifiedConnector=existingInfo!=null && !existingInfo.unsupported &&
+                existingInfo.verified && existingInfo.researchStatus.equals("WORKING",ignoreCase=true) &&
+                existingInfo.supports(Capability.POPULAR) && existingInfo.supports(Capability.DETAILS) &&
+                existingInfo.supports(Capability.CHAPTERS) && existingInfo.supports(Capability.PAGES)
+            val id=if(retainVerifiedConnector) "yomi_"+s.name.lowercase()
+                else if(match!=null && !adapters.containsKey(match.id))match.id else "yomi_"+s.name.lowercase()
             val label=s.title+if(s.contentType==ContentType.HENTAI) " (18+)" else ""
             // Keep the declared source's research evidence when an upstream parser
             // replaces its connector. Parser registration is implementation metadata, not
