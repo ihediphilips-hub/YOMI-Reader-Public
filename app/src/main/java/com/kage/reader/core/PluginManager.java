@@ -70,31 +70,9 @@ public final class PluginManager {
 
     public static boolean isBundled(String url) { return BUNDLED_URL.equalsIgnoreCase(url); }
 
-    /** True when a source should appear in Browse lists and global search. */
+    /** True when a source should appear in Browse lists and global search. Built-in sources always do. */
     public boolean visible(String sourceId) {
-        BrowsePrefs prefs = KageApp.get().browsePrefs();
-        return pluginIds.contains(sourceId) || prefs.showBuiltInSources() || prefs.isBuiltInInstalled(sourceId);
-    }
-
-    /**
-     * True when a plugin is already in the user's Sources, so the Plugins tab must not list it again:
-     * a repository plugin they installed, or a built-in source they installed (or all built-ins are shown).
-     */
-    public boolean inSources(String id) {
-        if (installed.containsKey(id)) return true;
-        BrowsePrefs prefs = KageApp.get().browsePrefs();
-        return isBuiltIn(id) && (prefs.showBuiltInSources() || prefs.isBuiltInInstalled(id));
-    }
-
-    /** True for a built-in source the user installed from the Plugins tab (it can be removed again). */
-    public boolean isInstalledBuiltIn(String id) {
-        return isBuiltIn(id) && KageApp.get().browsePrefs().isBuiltInInstalled(id);
-    }
-
-    /** Takes an installed built-in source out of Sources; it shows up in the Plugins tab again. */
-    public void uninstallBuiltIn(String id) {
-        KageApp.get().browsePrefs().setBuiltInInstalled(id, false);
-        KageApp.get().setEnabled(id, false);
+        return true;
     }
 
     public static PluginManager get() {
@@ -183,7 +161,7 @@ public final class PluginManager {
     public List<PluginEntry> available() {
         Map<String, PluginEntry> best = new LinkedHashMap<>();
         for (RepositoryStore.Repo r : repositories()) {
-            if (!r.enabled) continue;
+            if (!r.enabled || isBundled(r.url)) continue;   // the bundled list is already in Sources
             RepoState s = states.get(r.url.toLowerCase());
             if (s == null || s.index == null) continue;
             for (PluginEntry e : s.index.entries) {
@@ -316,12 +294,7 @@ public final class PluginManager {
     /** Installs or updates a plugin. Throws a user-readable IllegalStateException on failure. */
     public void install(PluginEntry entry) throws Exception {
         PluginEntry previous = installed.get(entry.id);
-        if (isBuiltIn(entry.id)) {
-            // Nothing to download: the source already ships inside Yomi. Installing it just moves it
-            // into Sources (and out of the Plugins tab).
-            KageApp.get().browsePrefs().setBuiltInInstalled(entry.id, true);
-            return;
-        }
+        if (isBuiltIn(entry.id)) throw new IllegalStateException(entry.name + " is already built into Yomi.");
         if (previous != null) registry.unregister(entry.id);   // a replaced built-in stays remembered in 'replaced'
         pluginIds.remove(entry.id);
         try {

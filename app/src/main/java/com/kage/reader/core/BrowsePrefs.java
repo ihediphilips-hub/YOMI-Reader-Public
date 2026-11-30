@@ -27,20 +27,6 @@ public final class BrowsePrefs {
 
     public void setShowBuiltInSources(boolean v) { sp.edit().putBoolean("show_builtin", v).apply(); }
 
-    /** Built-in sources the user installed from the Plugins tab. They then live in Sources only. */
-    public Set<String> installedBuiltIns() {
-        Set<String> saved = sp.getStringSet("installed_builtins", null);
-        return saved == null ? new HashSet<String>() : new HashSet<>(saved);
-    }
-
-    public boolean isBuiltInInstalled(String id) { return installedBuiltIns().contains(id); }
-
-    public void setBuiltInInstalled(String id, boolean installed) {
-        Set<String> now = installedBuiltIns();
-        if (installed) now.add(id); else now.remove(id);
-        sp.edit().putStringSet("installed_builtins", now).apply();
-    }
-
     /** The repository bundled with the app (Yomi default sources). */
     public boolean bundledRepositoryEnabled() { return sp.getBoolean("bundled_repo", true); }
 

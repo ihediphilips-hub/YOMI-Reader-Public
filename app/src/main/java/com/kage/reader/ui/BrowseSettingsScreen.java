@@ -41,23 +41,6 @@ public final class BrowseSettingsScreen extends Screen {
         LinearLayout body = Ui.vertical(activity);
         body.setPadding(0, 0, 0, Ui.dp(activity, 24));
 
-        body.addView(BrowseUi.sectionHeader(activity, "Sources"));
-        LinearLayout builtIn = Ui.horizontal(activity);
-        builtIn.setGravity(Gravity.CENTER_VERTICAL);
-        builtIn.setMinimumHeight(Ui.dp(activity, 64));
-        builtIn.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 6), Ui.dp(activity, 16), Ui.dp(activity, 6));
-        LinearLayout builtInText = Ui.vertical(activity);
-        builtInText.addView(Ui.text(activity, "Show built-in sources", 16, Ui.TEXT, false));
-        builtInText.addView(Ui.text(activity, "Off: Browse and global search list only sources you installed as plugins. "
-                + "Nothing is deleted; Library, history and pins are unaffected.", 12, Ui.TEXT2, false));
-        builtIn.addView(builtInText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        builtIn.addView(Ui.toggle(activity, prefs.showBuiltInSources(), new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton b, boolean on) {
-                KageApp.get().browsePrefs().setShowBuiltInSources(on);
-            }
-        }));
-        body.addView(builtIn);
-
         body.addView(BrowseUi.sectionHeader(activity, "Global search"));
         LinearLayout concurrent = Ui.vertical(activity);
         concurrent.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 10), Ui.dp(activity, 16), Ui.dp(activity, 10));

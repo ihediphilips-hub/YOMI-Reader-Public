@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
@@ -94,43 +95,32 @@ public final class BrowseScreen extends Screen {
         LinearLayout page = Ui.vertical(activity);
         page.setBackgroundColor(Ui.BG);
 
-        // search bar: field, global search, overflow
+        // search bar: same pill as Library/History (search icon first, three dots last); opens the search page
         LinearLayout bar = Ui.horizontal(activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(Ui.round(activity, Ui.PANEL, 32));
-        bar.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 4), 0);
-        EditText input = new EditText(activity);
-        input.setHint("Search sources and plugins");
-        input.setHintTextColor(Ui.TEXT2);
-        input.setTextColor(Ui.TEXT);
-        input.setTextSize(16);
-        input.setSingleLine(true);
-        input.setBackground(null);
-        input.setPadding(0, 0, Ui.dp(activity, 8), 0);
-        input.setContentDescription("Search sources and plugins");
-        input.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
-            @Override public void afterTextChanged(Editable s) {
-                filter = s.toString().trim().toLowerCase(Locale.ROOT);
-                rebuild();
-            }
+        bar.setBackground(Ui.interactive(activity, Ui.PANEL, 32));
+        bar.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 6), 0);
+        bar.setContentDescription("Search manga");
+        bar.addView(new IconView(activity, IconView.Kind.SEARCH, Ui.TEXT2),
+                new LinearLayout.LayoutParams(Ui.dp(activity, 22), Ui.dp(activity, 22)));
+        TextView hint = Ui.text(activity, "Search manga", 16, Ui.TEXT2, false);
+        hint.setSingleLine(true);
+        hint.setPadding(Ui.dp(activity, 18), 0, 0, 0);
+        bar.addView(hint, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        bar.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { activity.openSearch(SearchScreen.Mode.BROWSE); }
         });
-        bar.addView(input, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
-        final IconView global = BrowseUi.iconAction(activity, IconView.Kind.SEARCH, "Global search", null);
-        global.setKind(IconView.Kind.SEARCH);
-        global.setColor(Ui.ACCENT);
-        global.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { activity.push(new BrowseSearchScreen(activity, filter)); }
-        });
-        bar.addView(global);
-        final IconView more = BrowseUi.iconAction(activity, IconView.Kind.MORE, "More options", null);
+        final FrameLayout more = new FrameLayout(activity);
+        more.setBackground(Ui.interactive(activity, 0x00000000, 24));
+        more.setContentDescription("More options");
+        more.addView(new IconView(activity, IconView.Kind.MORE, Ui.TEXT2),
+                new FrameLayout.LayoutParams(Ui.dp(activity, 24), Ui.dp(activity, 24), Gravity.CENTER));
         more.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showMenu(more); }
         });
-        bar.addView(more);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 56));
-        blp.setMargins(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 8));
+        bar.addView(more, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 64));
+        blp.setMargins(Ui.dp(activity, 18), Ui.dp(activity, 12), Ui.dp(activity, 18), Ui.dp(activity, 8));
         page.addView(bar, blp);
 
         // tab strip
@@ -309,7 +299,7 @@ public final class BrowseScreen extends Screen {
         if (last.isEmpty() && groups.isEmpty()) {
             Row r = new Row(Row.NOTE);
             r.text = working.isEmpty() && hiddenBuiltIns
-                    ? "No sources installed yet. Open the Plugins tab and tap the download icon next to a source to install it."
+                    ? "No sources are available."
                     : working.isEmpty() ? "No sources are available."
                     : filter.isEmpty()
                     ? "No sources in the languages you selected. Turn languages on in Browse Settings."
@@ -352,6 +342,8 @@ public final class BrowseScreen extends Screen {
         Collections.sort(installed, new Comparator<PluginEntry>() {
             @Override public int compare(PluginEntry a, PluginEntry b) { return a.name.compareToIgnoreCase(b.name); }
         });
+        boolean hasUserRepo = false;
+        for (RepositoryStore.Repo ur : repos) if (!PluginManager.isBundled(ur.url)) hasUserRepo = true;
         boolean any = false;
         List<Row> updateRows = new ArrayList<>();
         for (PluginEntry e : installed) {
@@ -370,7 +362,7 @@ public final class BrowseScreen extends Screen {
 
         Map<String, List<PluginEntry>> groups = new TreeMap<>(new LanguageOrder());
         for (PluginEntry e : pm.available()) {
-            if (pm.inSources(e.id)) continue;
+            if (pm.installedEntry(e.id) != null) continue;
             String lang = e.lang == null ? "" : e.lang;
             if (!prefs.languageEnabled(lang) || !matches(e.name)) continue;
             List<PluginEntry> g = groups.get(lang);
@@ -385,14 +377,14 @@ public final class BrowseScreen extends Screen {
             for (PluginEntry e : g.getValue()) {
                 Row r = new Row(Row.AVAILABLE);
                 r.entry = e;
-                r.builtIn = PluginManager.isBundled(e.repoUrl);
+                r.builtIn = false;
                 rows.add(r);
             }
             any = true;
         }
         if (!any && !refreshing) {
             Row r = new Row(Row.NOTE);
-            if (repos.isEmpty()) r.text = "No repositories yet. Open the menu, choose Repositories and tap Add to add one.";
+            if (!hasUserRepo) r.text = "No repositories yet. Open the menu, choose Repositories and tap Add to add one.";
             else if (!filter.isEmpty()) r.text = "No plugins match \"" + filter + "\".";
             else r.text = "Nothing to show. The repositories you added offer no plugins in your selected languages, "
                     + "or they are switched off. Check Repositories and Browse Settings.";
@@ -437,51 +429,19 @@ public final class BrowseScreen extends Screen {
     }
 
     private View sourceRow(final SourceInfo info) {
-        final KageApp app = KageApp.get();
-        final IconView pin = new IconView(activity, app.isEnabled(info.id) ? IconView.Kind.CHECK : IconView.Kind.PLUS, Ui.TEXT);
-        int pad = Ui.dp(activity, 12);
-        pin.setPadding(pad, pad, pad, pad);
-        pin.setBackground(Ui.interactive(activity, 0x00000000, 24));
-        pin.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
-        pin.setContentDescription(app.isEnabled(info.id)
-                ? "Remove " + info.name + " from search and updates" : "Add " + info.name + " to search and updates");
-        pin.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                boolean now = !app.isEnabled(info.id);
-                app.setEnabled(info.id, now);
-                Toast.makeText(activity, now ? info.name + " added to search and updates"
-                        : info.name + " removed from search and updates", Toast.LENGTH_SHORT).show();
-                rebuild();
-            }
-        });
         String sub = BrowseUi.languageName(info.language == null ? "" : info.language.toLowerCase(Locale.ROOT));
-        TextView open = BrowseUi.textAction(activity, "Browse", new View.OnClickListener() {
-            @Override public void onClick(View v) { openSource(info); }
-        });
         LinearLayout row = BrowseUi.row(activity,
-                BrowseUi.logo(activity, info.id, info.name, info.logoAsset, info.baseUrl, 48), info.name, sub, open, pin);
+                BrowseUi.logo(activity, info.id, info.name, info.logoAsset, info.baseUrl, 48), info.name, sub);
         row.setContentDescription(info.name);
         row.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openSource(info); }
         });
         final PluginManager pm = PluginManager.get();
-        if (pm.isPlugin(info.id) || pm.isInstalledBuiltIn(info.id)) {
-            // Hold a source you installed to see its details or uninstall it.
+        if (pm.isPlugin(info.id)) {
+            // Hold a plugin you installed from a repository to see its details or uninstall it.
             row.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override public boolean onLongClick(View v) {
-                    if (pm.isPlugin(info.id)) {
-                        activity.push(new PluginDetailsScreen(activity, info.id));
-                    } else {
-                        Ui.confirm(activity, "Uninstall " + info.name,
-                                "Remove " + info.name + " from your sources? You can install it again from the Plugins tab.",
-                                "Uninstall", new Runnable() {
-                                    @Override public void run() {
-                                        pm.uninstallBuiltIn(info.id);
-                                        Toast.makeText(activity, info.name + " uninstalled", Toast.LENGTH_SHORT).show();
-                                        if (usable()) rebuild();
-                                    }
-                                });
-                    }
+                    activity.push(new PluginDetailsScreen(activity, info.id));
                     return true;
                 }
             });
@@ -519,12 +479,9 @@ public final class BrowseScreen extends Screen {
     private View availableRow(final Row r) {
         final PluginEntry e = r.entry;
         List<View> trailing = new ArrayList<>();
-        if (!r.builtIn) {
-            // Plugins that come from a repository the user added also get the website (globe) icon.
-            trailing.add(BrowseUi.iconAction(activity, IconView.Kind.GLOBE, "Open the website of " + e.name, new View.OnClickListener() {
-                @Override public void onClick(View v) { BrowseUi.openWebsite(activity, e.site); }
-            }));
-        }
+        trailing.add(BrowseUi.iconAction(activity, IconView.Kind.GLOBE, "Open the website of " + e.name, new View.OnClickListener() {
+            @Override public void onClick(View v) { BrowseUi.openWebsite(activity, e.site); }
+        }));
         trailing.add(BrowseUi.iconAction(activity, IconView.Kind.DOWNLOAD, "Install " + e.name, new View.OnClickListener() {
             @Override public void onClick(View v) { install(e, false); }
         }));
