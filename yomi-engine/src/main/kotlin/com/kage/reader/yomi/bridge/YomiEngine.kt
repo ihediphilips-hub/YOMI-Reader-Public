@@ -174,10 +174,21 @@ class YomiEngine(private val root: File, platform: YomiPlatform) {
             val match=exactMatch ?: hostMatch
             val id=if(match!=null && !adapters.containsKey(match.id))match.id else "yomi_"+s.name.lowercase()
             val label=s.title+if(s.contentType==ContentType.HENTAI) " (18+)" else ""
+            // Keep the declared source's research evidence when an upstream parser
+            // replaces its connector. Parser registration is implementation metadata, not
+            // proof that the live site works, and must not erase prior verification notes.
+            val parserEvidence = if(s.isBroken)
+                "Upstream parser is marked broken; this is not a live-site availability result."
+            else
+                "Upstream parser is registered; Android live verification remains pending."
+            val researchNote = listOf(match?.researchNote?.trim().orEmpty(), parserEvidence)
+                .filter { it.isNotEmpty() }.joinToString(" ")
+            val researchStatus = match?.researchStatus?.takeIf { it.isNotBlank() }
+                ?: if(s.isBroken) "UPSTREAM_BROKEN" else "IMPLEMENTED_DEVICE_UNVERIFIED"
             val info=SourceInfo.Builder(id,label).baseUrl("https://"+p.domain).language(s.locale).contentType(s.contentType.name)
                 .logoAsset(match?.logoAsset).attribution(match?.attribution).note(match?.note).engine("yomi-parser").connectorVersion(2).verified(false)
-                .researchStatus(if(s.isBroken) "UPSTREAM_BROKEN" else "IMPLEMENTED_DEVICE_UNVERIFIED")
-                .researchNote("Full upstream parser implementation; registration is not a live availability claim.")
+                .researchStatus(researchStatus)
+                .researchNote(researchNote)
                 .chapterOrder(ChapterOrder.NEWEST_FIRST)
                 .capability(Capability.POPULAR).capability(Capability.DETAILS).capability(Capability.CHAPTERS).capability(Capability.PAGES).capability(Capability.FILTERS)
                 .apply { if(p.filterCapabilities.isSearchSupported)capability(Capability.SEARCH);if(SortOrder.UPDATED in p.availableSortOrders)capability(Capability.LATEST) }.build()
