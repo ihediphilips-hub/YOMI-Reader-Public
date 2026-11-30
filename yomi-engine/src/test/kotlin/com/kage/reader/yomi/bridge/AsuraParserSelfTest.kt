@@ -6,9 +6,13 @@ import com.kage.reader.sources.SourceRegistry
 import com.kage.reader.yomi.parsers.bitmap.Bitmap
 import com.kage.reader.yomi.parsers.bitmap.Rect
 import com.kage.reader.yomi.parsers.config.MangaSourceConfig
+import com.kage.reader.yomi.parsers.model.ContentType
 import com.kage.reader.yomi.parsers.model.MangaListFilter
 import com.kage.reader.yomi.parsers.model.MangaSource as ParserSource
+import com.kage.reader.yomi.parsers.model.MangaState
+import com.kage.reader.yomi.parsers.model.MangaTag
 import com.kage.reader.yomi.parsers.model.SortOrder
+import okhttp3.HttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -21,6 +25,7 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.Protocol
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 /** Offline regression for Asura's current JSON catalogue, Astro details/chapters and tiled reader pages. */
 object AsuraParserSelfTest {
@@ -38,12 +43,14 @@ object AsuraParserSelfTest {
         val engine = YomiEngine(root, platform)
         val apiCalls = AtomicInteger()
         val searchSeen = AtomicInteger()
+        val lastListUrl = AtomicReference<HttpUrl>()
         engine.context.httpClient = engine.context.httpClient.newBuilder().addInterceptor { chain ->
             val request = chain.request()
             val path = request.url.encodedPath
             val (body, contentType) = when {
                 request.url.host == "api.asurascans.com" && path == "/api/series" -> {
                     apiCalls.incrementAndGet()
+                    lastListUrl.set(request.url)
                     if (request.url.queryParameter("search") != null) searchSeen.incrementAndGet()
                     """{"data":[{"public_url":"/comics/fixture-random","slug":"fixture","title":"Asura Fixture","coverUrl":"https://cdn.asurascans.com/cover.webp"}],"meta":{"has_more":false}}""" to "application/json"
                 }
@@ -83,6 +90,26 @@ object AsuraParserSelfTest {
         verify(listing.single().url == "/comics/fixture-random", "public_url is retained as the series route")
         runBlocking { parser.getList(0, SortOrder.POPULARITY, MangaListFilter(query = "Asura")) }
         verify(apiCalls.get() == 2 && searchSeen.get() == 1, "search query is sent to the API")
+        verify(parser.availableSortOrders.containsAll(setOf(
+            SortOrder.POPULARITY_ASC, SortOrder.UPDATED_ASC, SortOrder.RATING,
+            SortOrder.RATING_ASC, SortOrder.NEWEST, SortOrder.NEWEST_ASC,
+            SortOrder.ALPHABETICAL_DESC,
+        )), "all supported API sort orders are advertised")
+        val filter = MangaListFilter(
+            tags = setOf(MangaTag("Action", "action", ParserSource.ASURASCANS)),
+            states = setOf(MangaState.FINISHED),
+            types = setOf(ContentType.MANHWA),
+            author = "Fixture Author",
+        )
+        runBlocking { parser.getList(0, SortOrder.RATING_ASC, filter) }
+        val filterUrl = lastListUrl.get()
+        verify(filterUrl.queryParameter("sort") == "rating" && filterUrl.queryParameter("order") == "asc",
+            "rating ascending sort uses the site's exact API parameters")
+        verify(filterUrl.queryParameter("genres") == "action" &&
+            filterUrl.queryParameter("status") == "completed" &&
+            filterUrl.queryParameter("type") == "manhwa" &&
+            filterUrl.queryParameter("author") == "Fixture Author",
+            "genre, status, type and author filters map to the site's API parameters")
 
         val details = runBlocking { parser.getDetails(listing.single()) }
         verify(details.title == "Asura Fixture", "Astro details title extracted")

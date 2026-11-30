@@ -48,6 +48,8 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
         SortOrder.UPDATED_ASC,
         SortOrder.RATING,
         SortOrder.RATING_ASC,
+        SortOrder.NEWEST,
+        SortOrder.NEWEST_ASC,
         SortOrder.ALPHABETICAL,
         SortOrder.ALPHABETICAL_DESC,
     )
@@ -81,6 +83,7 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
         val sort = when (order) {
             SortOrder.POPULARITY, SortOrder.POPULARITY_ASC -> "popular"
             SortOrder.RATING, SortOrder.RATING_ASC -> "rating"
+            SortOrder.NEWEST, SortOrder.NEWEST_ASC -> "update"
             SortOrder.ALPHABETICAL, SortOrder.ALPHABETICAL_DESC -> "title"
             else -> "latest"
         }
@@ -88,6 +91,7 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
                 SortOrder.POPULARITY_ASC,
                 SortOrder.UPDATED_ASC,
                 SortOrder.RATING_ASC,
+                SortOrder.NEWEST_ASC,
                 SortOrder.ALPHABETICAL,
             )
         ) "asc" else "desc"
@@ -112,13 +116,14 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
                 }
                 if (value.isNotEmpty()) append("&status=").append(value)
             }
-            filter.types.takeIf { it.isNotEmpty() }?.joinToString(",") {
-                when (it) {
+            filter.types.firstOrNull()?.let {
+                val value = when (it) {
                     ContentType.MANHWA -> "manhwa"
                     ContentType.MANHUA -> "manhua"
                     else -> "manga"
                 }
-            }?.let { append("&type=").append(URLEncoder.encode(it, "UTF-8")) }
+                append("&type=").append(URLEncoder.encode(value, "UTF-8"))
+            }
             filter.author?.takeIf { it.isNotBlank() }?.let {
                 append("&author=").append(URLEncoder.encode(it, "UTF-8"))
             }
