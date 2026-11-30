@@ -2,7 +2,7 @@ package com.kage.reader.sources;
 
 /** Honest implementation state of a source shown in the app. */
 public enum SourceStatus {
-    /** A connector exists in the app. */
+    /** A connector passed the explicit verification and core-capability gate. */
     WORKING,
     /** A connector exists, but it has not passed the app's full availability gate. */
     UNVERIFIED,
