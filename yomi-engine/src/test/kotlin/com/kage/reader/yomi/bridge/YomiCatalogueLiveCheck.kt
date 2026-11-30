@@ -227,7 +227,7 @@ object YomiCatalogueLiveCheck {
 
             if (source.getInfo().supports(Capability.FILTERS)) {
                 stage = "filters"
-                source.getCatalogueOptions()
+                source.getCatalogueOptions(token)
                 steps[stage] = "PASS"
             }
 
