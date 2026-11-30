@@ -378,7 +378,7 @@ public final class VerificationActivity extends Activity {
                         try {
                             if (raw != null && raw.length() > 2 && raw.startsWith("\""))
                                 html = new JSONObject("{\"h\":" + raw + "}").optString("h", "");
-                        } catch (RuntimeException ignored) { /* malformed payload: close anyway */ }
+                        } catch (org.json.JSONException | RuntimeException ignored) { /* malformed payload: close anyway */ }
                         if (html != null && html.length() > 200 && request != null)
                             sessions.putBrowserHtml(request.url, browser == null ? null : browser.getUrl(), html);
                         // Keep the confirmation visible long enough to read; a hidden load closes at once.
