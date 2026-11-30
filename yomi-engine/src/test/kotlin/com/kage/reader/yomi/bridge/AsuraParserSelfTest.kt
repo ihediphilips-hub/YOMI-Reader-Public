@@ -36,7 +36,7 @@ object AsuraParserSelfTest {
                 }
                 request.url.host == "asurascans.com" && path == "/comics/fixture-random" -> """
                     <html><body>
-                    <div props='{"title":"Asura Fixture","description":"A fixture description","coverUrl":"https://cdn.asurascans.com/cover.webp","author":"Fixture Author","artist":"Fixture Artist","alternativeTitles":"Alt One • Alt Two","genres":[{"name":"Action","slug":"action"}],"status":"ongoing"}'></div>
+                    <div props='{"title":"Asura Fixture","description":"A fixture description","coverUrl":"https://cdn.asurascans.com/cover.webp","rating":8.9,"author":"Fixture Author","artist":"Fixture Artist","alternativeTitles":"Alt One • Alt Two","genres":[{"name":"Action","slug":"action"}],"status":"ongoing"}'></div>
                     <div props='{"chapters":[{"number":1,"title":"First Chapter","created_at":"2026-11-29T00:00:00Z","is_premium":false},{"number":2,"title":"Locked Chapter","is_premium":true}]}'></div>
                     </body></html>
                 """.trimIndent()
@@ -67,6 +67,7 @@ object AsuraParserSelfTest {
         val details = runBlocking { parser.getDetails(listing.single()) }
         verify(details.title == "Asura Fixture", "Astro details title extracted")
         verify(details.description == "A fixture description", "HTML description is normalized to text")
+        verify(kotlin.math.abs(details.rating - 0.89f) < 0.001f, "site rating is normalized to the parser's 0..1 scale")
         verify(details.chapters?.size == 1, "premium chapter is excluded from public chapter list")
         val chapter = details.chapters!!.single()
         verify(chapter.url == "/comics/fixture-random/chapter/1", "chapter route uses the current comics reader path")

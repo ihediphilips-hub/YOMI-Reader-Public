@@ -53,11 +53,29 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
     )
 
     override val filterCapabilities = MangaListFilterCapabilities(
+        isMultipleTagsSupported = true,
         isSearchSupported = true,
         isSearchWithFiltersSupported = true,
+        isAuthorSearchSupported = true,
     )
 
-    override suspend fun getFilterOptions() = MangaListFilterOptions()
+    override suspend fun getFilterOptions(): MangaListFilterOptions {
+        val tags = runCatching {
+            val doc = webClient.httpGet("https://$domain/browse").parseHtml()
+            val values = astroProps(doc, "availableGenres").optJSONArray("availableGenres") ?: JSONArray()
+            (0 until values.length()).mapNotNull { index ->
+                val genre = values.optJSONObject(index) ?: return@mapNotNull null
+                val name = genre.string("name") ?: return@mapNotNull null
+                val key = genre.string("slug") ?: name.lowercase(Locale.ROOT).replace(' ', '-')
+                MangaTag(title = name, key = key, source = source)
+            }.toSet()
+        }.getOrDefault(emptySet())
+        return MangaListFilterOptions(
+            availableTags = tags,
+            availableStates = EnumSet.of(MangaState.ONGOING, MangaState.FINISHED, MangaState.PAUSED, MangaState.ABANDONED),
+            availableContentTypes = EnumSet.of(ContentType.MANGA, ContentType.MANHWA, ContentType.MANHUA),
+        )
+    }
 
     override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
         val sort = when (order) {
@@ -81,6 +99,29 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
             filter.query?.takeIf { it.isNotBlank() }?.let {
                 append("&search=").append(URLEncoder.encode(it, "UTF-8"))
             }
+            filter.tags.takeIf { it.isNotEmpty() }?.joinToString(",") { it.key }?.let {
+                append("&genres=").append(URLEncoder.encode(it, "UTF-8"))
+            }
+            filter.states.firstOrNull()?.let { state ->
+                val value = when (state) {
+                    MangaState.ONGOING -> "ongoing"
+                    MangaState.FINISHED -> "completed"
+                    MangaState.PAUSED -> "hiatus"
+                    MangaState.ABANDONED -> "dropped"
+                    else -> ""
+                }
+                if (value.isNotEmpty()) append("&status=").append(value)
+            }
+            filter.types.takeIf { it.isNotEmpty() }?.joinToString(",") {
+                when (it) {
+                    ContentType.MANHWA -> "manhwa"
+                    ContentType.MANHUA -> "manhua"
+                    else -> "manga"
+                }
+            }?.let { append("&type=").append(URLEncoder.encode(it, "UTF-8")) }
+            filter.author?.takeIf { it.isNotBlank() }?.let {
+                append("&author=").append(URLEncoder.encode(it, "UTF-8"))
+            }
         }
 
         val response = webClient.httpGet(query).parseJson()
@@ -92,7 +133,9 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
             val path = relativePath(rawUrl, slug)
             val title = item.optString("title").trim()
             if (title.isEmpty()) return@mapNotNull null
-            val cover = absolute(item.optString("coverUrl").ifBlank { item.optString("cover_url") })
+            val cover = absolute(item.optString("coverUrl").ifBlank {
+                item.optString("cover").ifBlank { item.optString("cover_url") }
+            })
             Manga(
                 id = generateUid(path),
                 title = title,
@@ -132,9 +175,13 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
             genres.add(MangaTag(title = name, key = key, source = source))
         }
         val chapters = parseChapters(chapterData, manga.url)
+        val ratingValue = details.optDouble("rating", Double.NaN)
+        val rating = if (ratingValue.isNaN()) RATING_UNKNOWN
+            else (if (ratingValue > 1.0) ratingValue / 10.0 else ratingValue).toFloat().coerceIn(0f, 1f)
 
         return manga.copy(
             title = title,
+            rating = rating,
             altTitles = altTitles,
             coverUrl = cover,
             description = description,
@@ -203,7 +250,7 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
     }
 
     private fun isLocked(item: JSONObject): Boolean {
-        if (item.optBoolean("is_premium", item.optBoolean("is_locked", false))) return true
+        if (item.optBoolean("is_premium", false) || item.optBoolean("is_locked", false)) return true
         val earlyAccess = item.string("early_access_until") ?: return false
         return runCatching { Instant.parse(earlyAccess).toEpochMilli() > System.currentTimeMillis() }
             .getOrDefault(false)
@@ -230,7 +277,8 @@ internal class AsuraScansParser(context: MangaLoaderContext) :
 
     private fun relativePath(raw: String?, slug: String): String {
         val path = raw?.let { runCatching { URI(it).path }.getOrNull() ?: it }
-        return path?.takeIf { it.startsWith("/") } ?: "/comics/$slug"
+        val publicSlug = path?.trimEnd('/')?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: slug
+        return "/comics/$publicSlug"
     }
 
     private fun validateTiles(tiles: List<Int>, columns: Int, rows: Int) {
