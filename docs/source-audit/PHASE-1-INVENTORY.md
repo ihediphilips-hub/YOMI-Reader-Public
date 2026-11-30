@@ -121,6 +121,10 @@ The Yomi parser network layer already has browser-session/cookie handoff and exp
 5. The current `SourceStatus.WORKING` value means that a connector object is registered (as its enum comment states); it is not a live-availability result. The source list uses it to enable pinning/search, while `CatalogScreen` shows its unavailable/research explanation only when no connector exists. Since Yomi adapters are registered even when the upstream parser is marked broken, that marker and the original research evidence can be hidden in the normal catalogue experience. This is a status/provenance presentation gap, not proof that every upstream-broken site is offline; later work should expose implementation state, upstream maintenance flags, and live verification evidence separately.
 6. No source should be removed based on the current inventory alone.
 
+## Device verification gate (implementation update)
+
+The app availability gate now requires all of the following: a registered connector, `verified=true`, `deviceVerified=true`, `researchStatus=WORKING`, and POPULAR, DETAILS, CHAPTERS, and PAGES capabilities. `deviceVerified` defaults to false when absent from `sources.json`; fixture-backed or desktop/browser evidence cannot silently promote a source into the user-facing app. The seven metadata candidates listed above still explicitly state that Android device verification is pending, so they remain hidden until their complete on-device workflows are verified and the field is deliberately set true. This is a conservative safety gate, not a claim that those sites are broken.
+
 ## Recommended next phases
 
 ### Phase 2 — Reconcile identity and audit metadata
