@@ -95,9 +95,10 @@ public final class SourceRegistry {
     }
 
     public synchronized SourceStatus statusOf(String id) {
-        if (connectors.containsKey(id)) return SourceStatus.WORKING;
+        if (isAvailable(id)) return SourceStatus.WORKING;
         SourceInfo info = infos.get(id);
         if (info != null && info.unsupported) return SourceStatus.UNSUPPORTED;
+        if (connectors.containsKey(id)) return SourceStatus.UNVERIFIED;
         return SourceStatus.PLANNED;
     }
 
