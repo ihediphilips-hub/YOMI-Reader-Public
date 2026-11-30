@@ -14,4 +14,19 @@ public interface WebsiteSession {
     default void registerSourceHost(String sourceId, String url) { }
     /** Called on a worker, never the UI thread. False means cancelled/unsupported/denied. */
     boolean verify(String url, Map<String,String> headers, CancellationToken token) throws SourceException;
+    /**
+     * HTML of this exact page as the verification browser legitimately received it after the reader
+     * cleared the site's own challenge, or null when there is none. Some sites bind their clearance
+     * to the browser's TLS/HTTP2 fingerprint, so the page the reader already saw can still be blocked
+     * for the app's own socket. Serving that page is not a challenge bypass: it is the same document,
+     * fetched after the reader completed the check, and it is only used when the native request is
+     * still challenged.
+     */
+    default String browserHtml(String url) { return null; }
+    /**
+     * The source answered with a challenge again after a browser verification: forget the
+     * "already verified" state so the next attempt may ask the reader to verify again instead of
+     * failing permanently.
+     */
+    default void clearanceRejected(String url) { }
 }

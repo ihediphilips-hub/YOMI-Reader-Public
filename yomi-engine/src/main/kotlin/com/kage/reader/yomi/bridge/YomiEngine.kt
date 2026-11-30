@@ -9,6 +9,8 @@ import com.kage.reader.yomi.parsers.model.*
 import kotlinx.coroutines.*
 import okhttp3.*
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import java.io.File
 import java.net.URI
@@ -85,7 +87,27 @@ class YomiContext(private val root: File, private val platform: YomiPlatform) : 
                                 (retryType.contains("html",ignoreCase=true) && HttpClient.looksLikeChallenge(retry.peekBody(32768).string()))
                             if(!stillChallenge)return@addInterceptor retry
                             retry.close()
-                            if(recoveryRetries>=3)throw YomiBrowserRequired(req.url.toString())
+                            if(recoveryRetries>=3){
+                                // The reader did clear the site's own challenge, yet this socket is
+                                // still challenged (such sites bind clearance to the browser's
+                                // TLS/HTTP2 fingerprint). Reuse the very page the browser received
+                                // instead of ending on an unrecoverable "CAPTCHA required".
+                                val page=session?.browserHtml(req.url.toString())
+                                if(page!=null && !HttpClient.looksLikeChallenge(page)){
+                                    return@addInterceptor Response.Builder()
+                                        .request(req)
+                                        .protocol(Protocol.HTTP_1_1)
+                                        .code(200)
+                                        .message("OK")
+                                        .header("Content-Type","text/html; charset=utf-8")
+                                        .body(page.toResponseBody("text/html; charset=utf-8".toMediaType()))
+                                        .build()
+                                }
+                                // Nothing to reuse: forget the stale "verified" state so the next
+                                // reader action may open the sheet again rather than failing forever.
+                                session?.clearanceRejected(req.url.toString())
+                                throw YomiBrowserRequired(req.url.toString())
+                            }
                             recoveryRetries++
                             try { Thread.sleep(350L * recoveryRetries) }
                             catch(e:InterruptedException){

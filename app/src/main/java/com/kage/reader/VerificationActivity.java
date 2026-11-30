@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.*;
 import android.widget.*;
+import org.json.JSONObject;
 import com.kage.reader.core.BrowserSessions;
 import com.kage.reader.sources.*;
 import com.kage.reader.ui.IconView;
@@ -315,7 +316,31 @@ public final class VerificationActivity extends Activity {
         String name = request.source == null ? "the source" : request.source.name;
         if (statusText != null) statusText.setText("Verification successful. Returning to " + name + "\u2026");
         try { sessions.flush(); } catch (RuntimeException ignored) { }
-        main.postDelayed(() -> end(true), 420);
+
+        // Keep the page the reader just cleared. Some sites accept the browser's clearance but keep
+        // challenging the app's own socket (it cannot reproduce the browser's TLS fingerprint); in
+        // that case the caller parses this page instead of showing "CAPTCHA required".
+        final Runnable close = () -> end(true);
+        final long startedAt = System.currentTimeMillis();
+        main.postDelayed(close, 1600); // safety net: never hold the reader on the WebView
+        try {
+            browser.evaluateJavascript(
+                    "(function(){try{return document.documentElement.outerHTML||null}catch(e){return null}})()",
+                    raw -> {
+                        if (finished) return;
+                        String html = null;
+                        try {
+                            if (raw != null && raw.length() > 2 && raw.startsWith("\""))
+                                html = new JSONObject("{\"h\":" + raw + "}").optString("h", "");
+                        } catch (RuntimeException ignored) { /* malformed payload: close anyway */ }
+                        if (html != null && html.length() > 200 && request != null)
+                            sessions.putBrowserHtml(request.url, browser == null ? null : browser.getUrl(), html);
+                        // Keep the confirmation visible long enough to read.
+                        main.postDelayed(close, Math.max(0L, 700L - (System.currentTimeMillis() - startedAt)));
+                    });
+        } catch (RuntimeException e) {
+            end(true);
+        }
     }
 
     private static boolean isImage(byte[] b) {

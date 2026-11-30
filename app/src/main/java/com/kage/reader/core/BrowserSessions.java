@@ -23,7 +23,17 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
     private final String agent;
     private final Map<String,SourceInfo> owners=new HashMap<>();
     private final Map<String,SourceInfo> sourcesById=new HashMap<>();
-    private final Set<String> verifiedSources=Collections.newSetFromMap(new ConcurrentHashMap<String,Boolean>());
+    /** Source id -> time of the last successful browser verification (short grace window only). */
+    private final Map<String,Long> verifiedAt=new ConcurrentHashMap<>();
+    /** Pages the verification browser legitimately received, keyed by requested URL. */
+    private final Map<String,Page> browserPages=new ConcurrentHashMap<>();
+    private static final long VERIFIED_GRACE_MS=12_000L;
+    private static final long PAGE_TTL_MS=180_000L;
+    private static final int PAGE_MAX_CHARS=3*1024*1024;
+    private static final class Page {
+        final String finalUrl, html; final long at;
+        Page(String finalUrl,String html,long at){this.finalUrl=finalUrl;this.html=html;this.at=at;}
+    }
     private final Set<String> startupClearedSources=Collections.newSetFromMap(new ConcurrentHashMap<String,Boolean>());
     private final Map<String,Set<String>> sourceHosts=new HashMap<>();
     private final Map<String,AtomicLong> versions=new ConcurrentHashMap<>();
@@ -128,6 +138,61 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
         clearPersistedClearanceForSource(source.id);
         return jar.getCookie(url);
     }
+    /** Host + path, so a redirected homepage can never be served for a details URL. */
+    private static String pageKey(String url) {
+        if(url==null)return "";
+        try {
+            URI u=URI.create(url);
+            String path=u.getPath();if(path==null||path.isEmpty())path="/";
+            while(path.length()>1 && path.endsWith("/"))path=path.substring(0,path.length()-1);
+            return (u.getHost()==null?"":u.getHost().toLowerCase(Locale.ROOT))+path;
+        } catch (RuntimeException e) {
+            return url;
+        }
+    }
+    /** Keeps the page the verification browser legitimately rendered for this exact URL. */
+    public void putBrowserHtml(String requestedUrl, String finalUrl, String html) {
+        if(html==null || html.length()<200 || html.length()>PAGE_MAX_CHARS)return;
+        if(HttpClient.looksLikeChallenge(html))return; // the reader never got the real page
+        String requested=pageKey(requestedUrl);
+        if(requested.isEmpty())return;
+        if(!requested.equals(pageKey(finalUrl==null?requestedUrl:finalUrl)))return;
+        browserPages.put(requested,new Page(finalUrl,html,System.currentTimeMillis()));
+        if(browserPages.size()>8) {
+            long now=System.currentTimeMillis();
+            for(Map.Entry<String,Page> e:browserPages.entrySet())
+                if(now-e.getValue().at>PAGE_TTL_MS)browserPages.remove(e.getKey());
+            while(browserPages.size()>8) {
+                String oldest=null;long at=Long.MAX_VALUE;
+                for(Map.Entry<String,Page> e:browserPages.entrySet())
+                    if(e.getValue().at<at){at=e.getValue().at;oldest=e.getKey();}
+                if(oldest==null)break;
+                browserPages.remove(oldest);
+            }
+        }
+    }
+    /**
+     * HTML the browser received for this page after the reader cleared the site's own challenge.
+     * Only used when the app's own request is still challenged; null otherwise. Never persisted.
+     */
+    @Override public String browserHtml(String url) {
+        String key=pageKey(url);
+        if(key.isEmpty())return null;
+        Page page=browserPages.get(key);
+        if(page==null)return null;
+        if(System.currentTimeMillis()-page.at>PAGE_TTL_MS){browserPages.remove(key);return null;}
+        if(HttpClient.looksLikeChallenge(page.html)){browserPages.remove(key);return null;}
+        return page.html;
+    }
+    /** The site still challenges this source after verification: allow the sheet to open again. */
+    @Override public void clearanceRejected(String url) {
+        String h=host(url);if(h==null)return;
+        SourceInfo source;
+        synchronized(this){source=owners.get(h);}
+        if(source==null)return;
+        verifiedAt.remove(source.id);
+        deniedUntil.remove(source.id);
+    }
     public String cachePartition(String url) {
         String h=host(url);if(h==null)return "public";
         String cookie=cookies(url);String fingerprint="none";
@@ -156,17 +221,22 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
     public synchronized void complete(long id,boolean success) {
         Pending p=pending(id);if(p==null)return;
         p.success=success;changed(p);
-        if(success)verifiedSources.add(p.source.id);
-        else deniedUntil.put(p.source.id,System.currentTimeMillis()+30_000);
+        if(success)verifiedAt.put(p.source.id,System.currentTimeMillis());
+        else {verifiedAt.remove(p.source.id);deniedUntil.put(p.source.id,System.currentTimeMillis()+8_000);}
         p.done.countDown();p.browserToken.cancel();active=null;notifyAll();
     }
     public boolean verify(String url,Map<String,String> headers,CancellationToken token)throws SourceException {
         if(Looper.myLooper()==Looper.getMainLooper())throw SourceException.unsupported("verification on UI thread");
         String h=host(url);if(h==null)return false;SourceInfo source;synchronized(this){source=owners.get(h);}if(source==null)return false;
         clearPersistedClearanceForSource(source.id);
-        // A source receives at most one browser challenge per app process. If its
-        // clearance later expires, report the failed retry instead of reopening WebView.
-        if(verifiedSources.contains(source.id))return true;
+        // The browser already handed us this exact page after the reader cleared the check.
+        if(browserHtml(url)!=null)return true;
+        // A clearance that was issued seconds ago is still propagating to the edge: answer the
+        // immediate retries without reopening the browser. Anything older is not trusted, otherwise
+        // a clearance the site later stops accepting would lock the reader out for the whole process.
+        Long verified=verifiedAt.get(source.id);
+        if(verified!=null && System.currentTimeMillis()-verified<VERIFIED_GRACE_MS)return true;
+        verifiedAt.remove(source.id);
         Long cooldown=deniedUntil.get(source.id);if(cooldown!=null && cooldown>System.currentTimeMillis())return false;
         long deadline=System.currentTimeMillis()+180_000;Pending p;
         try {

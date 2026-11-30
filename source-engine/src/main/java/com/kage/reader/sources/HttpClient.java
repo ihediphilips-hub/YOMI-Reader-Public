@@ -179,6 +179,23 @@ public final class HttpClient {
                     attempt--;
                     continue;
                 }
+                // Still challenged after the reader cleared the page in the browser. Some sites bind
+                // the clearance to the browser's TLS/HTTP2 fingerprint, which a plain socket cannot
+                // reproduce; in that case serve the very page the browser already received instead of
+                // ending on an unrecoverable "CAPTCHA required" screen.
+                if (allowRecovery && postBody == null && bridge != null &&
+                    e.kind == SourceException.Kind.ACCESS_RESTRICTED && (e.captcha || e.httpCode == 403)) {
+                    String page = bridge.browserHtml(url);
+                    if (page != null && !looksLikeChallenge(page)) {
+                        byte[] body = page.getBytes(StandardCharsets.UTF_8);
+                        if (body.length <= maxBytes) {
+                            return new Response(body, "text/html; charset=utf-8", url);
+                        }
+                    }
+                    // Nothing usable and this request already verified once: let the next reader
+                    // action verify again rather than staying "verified" while every request fails.
+                    if (verifiedOnce) bridge.clearanceRejected(url);
+                }
                 if (postBody != null || !e.isRetryable() || attempt == maxAttempts) throw e;
                 sleep(retryDelayMs * attempt, token);
             }

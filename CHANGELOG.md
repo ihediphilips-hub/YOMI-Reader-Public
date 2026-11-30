@@ -4,6 +4,8 @@
 - The sheet dismisses itself as soon as the challenge is cleared and the calling catalogue/manhwa page continues loading; an inconclusive session probe can no longer strand the reader on the website.
 - Applies to every source that answers with a challenge; no source-specific handling.
 - Unchanged: user-operated challenge only, source-host navigation lock, `FLAG_SECURE`, first-party cookies, one challenge per source per process.
+- Verification no longer locks a source permanently: a clearance that the site stops accepting is forgotten, so the sheet can open again instead of showing a dead "CAPTCHA required" screen.
+- The sheet keeps the page the reader just cleared and the app parses it when the site keeps challenging the app's own socket (asurascans `/comics/...` answers `403 cf-mitigated: challenge` while `/browse` is served from cache).
 - Not compiled or device-tested in this environment (no Android SDK/device); static review only.
 
 ## 0.6.2 — 2026-11-28

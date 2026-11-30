@@ -84,3 +84,78 @@ polling stops and the sheet simply stays interactive with an explicit hint, inst
   `BROWSER_VERIFICATION_ACCEPTANCE.md` must still be executed with a user-operated challenge.
 - To confirm on device: open a challenged source, watch the sheet appear over the catalogue, complete the challenge,
   and check that the sheet closes itself and the catalogue (or manhwa details) loads without pressing Back.
+
+---
+
+# Round 2 — the manhwa page opened but still said "CAPTCHA required"
+
+## What was measured
+
+Two read-only probes against the live site (no challenge solved, no automation):
+
+| URL | Result |
+|---|---|
+| `https://asurascans.com/browse?page=1` | `200`, `cf-cache-status: HIT` — served from Cloudflare's cache, never challenged |
+| `'https://asurascans.com/browse?page=7&order=update`' | `200`, `cf-cache-status: MISS` — still not challenged |
+| `https://asurascans.com/comics/eleceed-0d2e6d17` | `403`, `Cf-Mitigated: challenge`, `<title>Just a moment...` |
+| `https://www.asurascans.com/comics/...` | `301` → `https://asurascans.com/comics/...` (the challenged host) |
+
+So the catalogue list loads with no session at all, while **every series page is a real challenge**. That is why
+the grid looked fine and the manhwa screen failed: the details request is the first request that actually needs
+the clearance.
+
+## Why it stayed broken after a successful check
+
+1. `BrowserSessions` kept a permanent `verifiedSources` set. After one successful round, `verify()` returned
+   `true` for that source **for the rest of the process**, so a later challenge could never reopen the sheet. The
+   caller retried three times, failed, and the screen showed `CAPTCHA required` — with a Retry button that could
+   never succeed, because every retry short-circuited again. A one-time success therefore became a permanent
+   dead end.
+2. The app's own socket and the browser are different clients. Cloudflare can accept the page in the WebView and
+   keep answering `403 challenge` to OkHttp/`HttpURLConnection` for the same cookies, because the clearance is
+   scored together with the client's TLS/HTTP2 fingerprint, which a plain socket cannot reproduce. The sheet's
+   own probe then reported "inconclusive", which was treated as success, so nothing corrected the state.
+
+## What changed
+
+### 1. "Verified" is now a short grace window, never a permanent lock
+
+- `verifiedAt: Map<sourceId, timestamp>` replaces the permanent set. It only suppresses a re-prompt for **12 s**
+  (the propagation window used by the existing retry loop).
+- New `WebsiteSession.clearanceRejected(url)` (default no-op) is called by both HTTP stacks when a request is
+  still challenged after verification. It drops the stamp and the cooldown, so the next reader action can open
+  the sheet again instead of failing forever.
+- A failed verification cools down for 8 s instead of 30 s, so Retry is responsive; an explicit close still does
+  not nag.
+
+### 2. The sheet keeps the page the reader just cleared
+
+When the challenge is passed, the sheet reads `document.documentElement.outerHTML` from the WebView — the page the
+reader is looking at — and stores it in `BrowserSessions` (host+path key, 180 s TTL, 3 MB cap, never persisted).
+
+- `WebsiteSession.browserHtml(url)` exposes it; both `HttpClient` (connectors) and the OkHttp interceptor
+  (`YomiEngine`) use it **only** after the native request is still challenged following a verification, i.e. when
+  the alternative is a dead screen.
+- The stored page is rejected if it still looks like a challenge (including a redirect to another path), so a
+  half-solved challenge can never be served as content.
+- Because the details page carries the chapter list in its own markup, one captured page fixes both the details
+  block and the chapter block.
+- This is not a challenge bypass: the document was fetched by the same user-operated WebView after the reader
+  completed the site's own check. No token is invented, no TLS check is weakened, no proxy is used.
+
+## Files touched in this round
+
+| File | Change |
+|---|---|
+| `app/src/main/java/com/kage/reader/core/BrowserSessions.java` | `verifiedAt` grace, `clearanceRejected`, page handoff store, 8 s cooldown |
+| `source-engine/src/main/java/com/kage/reader/sources/WebsiteSession.java` | `browserHtml(url)` and `clearanceRejected(url)` default methods |
+| `source-engine/src/main/java/com/kage/reader/sources/HttpClient.java` | Uses the handed-over page before reporting a challenge |
+| `yomi-engine/src/main/kotlin/com/kage/reader/yomi/bridge/YomiEngine.kt` | Same fallback in the OkHttp interceptor |
+| `app/src/main/java/com/kage/reader/VerificationActivity.java` | Captures the page HTML on success before dismissing |
+
+## Verification status
+
+Still static: no Android SDK, no Kotlin/Java compiler and no device in this environment, so nothing was built or
+run. The two website probes above are the only live evidence. On device, the expected sequence for a series page
+is: sheet → complete the check → sheet closes → details description and chapter list appear without pressing
+Retry.
