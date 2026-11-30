@@ -30,3 +30,13 @@ tasks.register('asuraParserSelfTest', JavaExec) {
  args = [layout.buildDirectory.dir('asura-selftest').get().asFile.absolutePath]
 }
 tasks.named('check') { dependsOn 'asuraParserSelfTest' }
+
+
+tasks.register('catalogueLiveCheck', JavaExec) {
+ classpath = sourceSets.test.runtimeClasspath
+ mainClass = 'com.kage.reader.yomi.bridge.YomiCatalogueLiveCheck'
+ args = [
+  rootProject.file('app/src/main/assets/sources.json').absolutePath,
+  layout.buildDirectory.file('live-catalogue-audit.json').get().asFile.absolutePath
+ ]
+}
