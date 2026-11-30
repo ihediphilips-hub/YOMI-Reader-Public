@@ -315,7 +315,7 @@ public final class VerificationActivity extends Activity {
         if (statusCheck != null) statusCheck.setVisibility(View.VISIBLE);
         String name = request.source == null ? "the source" : request.source.name;
         if (statusText != null) statusText.setText("Verification successful. Returning to " + name + "\u2026");
-        try { sessions.flush(); } catch (RuntimeException ignored) { }
+        try { sessions.flush(); } catch (org.json.JSONException | RuntimeException ignored) { }
 
         // Keep the page the reader just cleared. Some sites accept the browser's clearance but keep
         // challenging the app's own socket (it cannot reproduce the browser's TLS fingerprint); in
@@ -332,7 +332,7 @@ public final class VerificationActivity extends Activity {
                         try {
                             if (raw != null && raw.length() > 2 && raw.startsWith("\""))
                                 html = new JSONObject("{\"h\":" + raw + "}").optString("h", "");
-                        } catch (RuntimeException ignored) { /* malformed payload: close anyway */ }
+                        } catch (org.json.JSONException | RuntimeException ignored) { /* malformed payload: close anyway */ }
                         if (html != null && html.length() > 200 && request != null)
                             sessions.putBrowserHtml(request.url, browser == null ? null : browser.getUrl(), html);
                         // Keep the confirmation visible long enough to read.
