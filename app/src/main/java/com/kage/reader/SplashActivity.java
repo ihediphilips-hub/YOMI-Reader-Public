@@ -12,16 +12,14 @@ import com.kage.reader.ui.SplashView;
 import com.kage.reader.ui.Ui;
 
 /**
- * Opening animation: the logo is assembled from pixels, then settles and beats until the shell is
- * ready. The main screen is started immediately underneath so nothing is waited for twice.
+ * Opening animation: the logo is assembled from pixels, then settles and beats in the foreground.
+ * The main screen is launched only after the animation has played and faded out.
  *
  * Colours come from {@link Ui}, so the animation follows the saved System / Light / Dark setting.
  */
 public final class SplashActivity extends Activity {
-    /** Shortest time the animation is shown, so it never flashes away. */
-    private static final long MIN_MS = 1600L;
-    /** Hard cap: the shell has this long before the splash steps aside regardless. */
-    private static final long MAX_MS = 3600L;
+    /** Keep the complete opening animation visible before entering the app. */
+    private static final long MIN_MS = 2200L;
 
     private static SplashActivity current;
 
@@ -51,11 +49,9 @@ public final class SplashActivity extends Activity {
         setContentView(view);
         Ui.styleSystemBars(this);
 
-        // The real screen loads behind the animation instead of after it.
-        startActivity(new android.content.Intent(this, MainActivity.class));
-        overridePendingTransition(0, 0);
-
-        main.postDelayed(this::finishWhenPossible, MAX_MS);
+        // Keep this activity in the foreground while the opening animation plays.
+        // MainActivity is launched after the animation fades, so it cannot cover the splash.
+        main.postDelayed(this::finishWhenPossible, MIN_MS);
     }
 
     private void finishWhenPossible() {
@@ -66,11 +62,17 @@ public final class SplashActivity extends Activity {
             return;
         }
         leaving = true;
-        if (view != null) view.release(() -> {
-            finish();
-            overridePendingTransition(0, 0);
-        });
-        else finish();
+        if (view != null) view.release(this::openMainActivity);
+        else openMainActivity();
+    }
+
+    /** Enter the app only after the splash has completed its fade-out. */
+    private void openMainActivity() {
+        if (isFinishing()) return;
+        startActivity(new android.content.Intent(this, MainActivity.class));
+        overridePendingTransition(0, 0);
+        finish();
+        overridePendingTransition(0, 0);
     }
 
     @Override
