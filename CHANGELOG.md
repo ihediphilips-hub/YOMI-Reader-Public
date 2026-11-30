@@ -1,3 +1,11 @@
+## Unreleased — verification sheet
+
+- Cloudflare verification is presented as a Kotatsu-style translucent bottom sheet over the calling screen (site host, close X, live "Solving captcha automatically…" status) instead of a full-screen black activity.
+- The sheet dismisses itself as soon as the challenge is cleared and the calling catalogue/manhwa page continues loading; an inconclusive session probe can no longer strand the reader on the website.
+- Applies to every source that answers with a challenge; no source-specific handling.
+- Unchanged: user-operated challenge only, source-host navigation lock, `FLAG_SECURE`, first-party cookies, one challenge per source per process.
+- Not compiled or device-tested in this environment (no Android SDK/device); static review only.
+
 ## 0.6.2 — 2026-11-28
 
 - Respect padding in existing Canvas vector icons; theme-aware feedback and consistent control targets.

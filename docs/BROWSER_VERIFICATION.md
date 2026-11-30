@@ -14,7 +14,7 @@ The older unsupported explanation for ToonGod ('a phone app cannot do that') was
 
 ### 1. Visible Android WebView, in YOMI's existing task
 
-`VerificationActivity` is a non-exported, user-operated WebView screen. It loads the actual source URL, enables the website's own JavaScript and DOM storage, and retains the normal YOMI navigation stack underneath it. There is no CAPTCHA solver, challenge automation, external cookie import, headless browser, injected script, native JavaScript bridge, TLS bypass or fabricated clearance token.
+`VerificationActivity` is a non-exported, user-operated WebView presented as a translucent bottom sheet over the screen that asked for verification (Kotatsu-style: rounded sheet, site host, close X, live `Solving captcha automatically…` status). It loads the actual source URL, enables the website's own JavaScript and DOM storage, and keeps the calling catalogue/details/reader screen visible and intact behind it. See `VERIFICATION-SHEET-UX.md`. There is no CAPTCHA solver, challenge automation, external cookie import, headless browser, injected script, native JavaScript bridge, TLS bypass or fabricated clearance token.
 
 This browser is chosen instead of Custom Tabs because YOMI can access its own WebView `CookieManager` store. Chrome/Custom Tabs are a different browser profile and do not automatically share cookies with YOMI's HTTP client. An optional external-browser button explicitly warns about that limitation; it is browsing fallback, not a session-transfer mechanism.
 
@@ -35,9 +35,11 @@ A response is restricted when the `cf-mitigated` header says `challenge`, regard
 
 For a challenged catalogue/details/reader **GET**, the worker request pauses and asks the foreground activity to open the verification screen. It waits on a cancellable, bounded request coordinator; requests for the same source join the active verification instead of spawning browsers. Different sources are serialized. The original source, URL, operation stack and cancellation token remain in memory.
 
-The user completes the legitimate challenge. On browser page-finish, and at bounded intervals (approximately 10 seconds after a failed probe, at most 18 attempts within the coordinator's 3-minute window), a separate native client checks the original page with the same cookies/UA. It cannot recursively launch verification. The probe requires recognized manga-site structure on an allowed source host, not merely a 200 status or a cookie named `cf_clearance`.
+The user completes the legitimate challenge. A read-only page-state check must report a stable, non-empty page twice in a row, after which a separate native client confirms the original page with the same cookies/UA. It cannot recursively launch verification. The confirmation requires recognized manga-site structure on an allowed source host, not merely a 200 status or a cookie named `cf_clearance`.
 
-On probe success the screen closes automatically, the waiting GET retries exactly once with the current session, and the original connector parses the response. That parser is the final authority for actual titles, entries, chapters or reading pages. A failed parser is still a real error, not a successful empty catalogue. A failed second HTTP request remains restricted; there is no endless verification/retry loop.
+Confirmation is three-way and bounded: **OK** closes the sheet immediately with success; **still challenged** re-checks with a visible hint (at most five confirmations); **inconclusive** (timeout, DNS/TLS error, redirect to an unregistered host) trusts the stable WebView page and hands the request back. Polling stops after roughly 2.5 minutes and the sheet stays interactive with an explicit hint. A failed probe can therefore never strand the reader on the website.
+
+On success the sheet dismisses itself (cookies flushed first), the waiting GET retries exactly once with the current session, and the original connector parses the response. That parser is the final authority for actual titles, entries, chapters or reading pages. A failed parser is still a real error, not a successful empty catalogue. A failed second HTTP request remains restricted; there is no endless verification/retry loop.
 
 Only foreground source page requests launch the browser. Logo/cover/image fetches detect HTML challenges but do not open verification screens automatically, avoiding unsolicited prompts from loading a grid. Their errors remain visible through the existing loader flow.
 

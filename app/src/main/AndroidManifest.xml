@@ -27,6 +27,7 @@
         </activity>
 
         <activity android:name=".VerificationActivity" android:exported="false"
+            android:theme="@style/YomiVerification"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|locale|layoutDirection" />
 
         <activity

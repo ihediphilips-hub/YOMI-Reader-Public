@@ -19,10 +19,10 @@ Use the user's described Kotatsu behavior as the functional reference. Attach ac
 | Step | Expected behavior | Actual result |
 |---|---|---|
 | 1. Explore → ToonGod | Existing layout retained; experimental source opens | NOT RUN |
-| 2. Initial catalogue GET is challenged | Actual website appears in verification WebView; no fake/empty success | NOT RUN |
-| 3. User completes website challenge | Challenge is operated visibly by the user, not automation | NOT RUN |
+| 2. Initial catalogue GET is challenged | A translucent bottom sheet (site host, close X, `Solving captcha automatically…`) rises over the catalogue with the actual website inside; no fake/empty success | NOT RUN |
+| 3. User completes website challenge | Challenge is operated visibly by the user, not automation; status text stays readable | NOT RUN |
 | 4. Browser/native session check | Same WebView UA and origin cookies are used; no recursive browser | NOT RUN |
-| 5. Automatic return | Browser closes; original ToonGod catalogue resumes without manual Back | NOT RUN |
+| 5. Automatic return | Sheet dismisses itself showing `Verification successful. Returning to …`; original ToonGod catalogue resumes without manual Back and is not left on the website | NOT RUN |
 | 6. Catalogue | Actual titles/covers match the website; record sample non-sensitive title/count | NOT RUN |
 | 7. Open manga | Actual details retrieved; source-local ID preserved | NOT RUN |
 | 8. Chapters | Actual chapter count/order/labels; AJAX only if observed | NOT RUN |
