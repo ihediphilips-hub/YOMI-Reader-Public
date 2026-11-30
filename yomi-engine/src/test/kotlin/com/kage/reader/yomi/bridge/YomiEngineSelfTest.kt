@@ -118,7 +118,7 @@ object YomiEngineSelfTest {
             .baseUrl("https://mangaeclipse.com").verified(true).researchStatus("WORKING")
             .capability(Capability.POPULAR).capability(Capability.DETAILS)
             .capability(Capability.CHAPTERS).capability(Capability.PAGES).build()
-        val legacy=object:AppSource { override fun getInfo()=legacyInfo }
+        val legacy=object:MangaSource { override fun getInfo()=legacyInfo }
         val protectedRegistry=SourceRegistry()
         protectedRegistry.registerConnector(legacy)
         val protectedEngine=YomiEngine(File(root,"verified-legacy"),platform)
