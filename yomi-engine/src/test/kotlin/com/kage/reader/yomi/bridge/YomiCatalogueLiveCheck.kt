@@ -241,7 +241,7 @@ object YomiCatalogueLiveCheck {
             val classification = classify(t)
             steps[stage] = classification
             val wrapped = if (t is SourceException) t else SourceException.wrap(t)
-            return result(record, steps, classification, wrapped.userMessage ?: wrapped.message)
+            return result(record, steps, classification, wrapped.userMessage() ?: wrapped.message)
         } finally {
             token.cancel()
         }
