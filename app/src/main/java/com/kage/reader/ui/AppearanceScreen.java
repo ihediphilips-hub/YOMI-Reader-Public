@@ -75,7 +75,7 @@ public final class AppearanceScreen extends Screen {
             }
         }));
         colour.addView(divider());
-        colour.addView(switchRow("Pure black", "Dark theme only. True black saves power on AMOLED screens.",
+        colour.addView(switchRow("Pure black", "Dark theme panels only. The page background is always black.",
                 prefs.pureBlack(), new CompoundButton.OnCheckedChangeListener() {
                     @Override
                     public void onCheckedChanged(CompoundButton b, boolean checked) {

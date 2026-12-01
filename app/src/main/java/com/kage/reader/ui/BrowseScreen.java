@@ -325,8 +325,8 @@ public final class BrowseScreen extends Screen {
                     ? "No sources are available."
                     : working.isEmpty() ? "No sources are available."
                     : filter.isEmpty()
-                    ? "No sources in the languages you selected. Turn languages on in Browse Settings."
-                    : "No sources match \"" + filter + "\".";
+                    ? "No sources for your languages. Check Browse Settings."
+                    : "No matching sources.";
             rows.add(r);
         }
     }
@@ -407,10 +407,9 @@ public final class BrowseScreen extends Screen {
         }
         if (!any && !refreshing) {
             Row r = new Row(Row.NOTE);
-            if (!hasUserRepo) r.text = "No repositories yet. Open the menu, choose Repositories and tap Add to add one.";
-            else if (!filter.isEmpty()) r.text = "No plugins match \"" + filter + "\".";
-            else r.text = "Nothing to show. The repositories you added offer no plugins in your selected languages, "
-                    + "or they are switched off. Check Repositories and Browse Settings.";
+            if (!hasUserRepo) r.text = "No repositories yet. Add one from the menu.";
+            else if (!filter.isEmpty()) r.text = "No matching plugins.";
+            else r.text = "No plugins for your languages.";
             rows.add(r);
         }
     }
@@ -446,7 +445,11 @@ public final class BrowseScreen extends Screen {
                     l.addView(t);
                     return l;
                 }
-                default: return BrowseUi.message(activity, r.text);
+                default: {
+                    View state = Ui.emptyChibi(activity, r.text);
+                    state.setMinimumHeight(Math.max(Ui.dp(activity, 220), parent.getHeight() - parent.getPaddingTop() - parent.getPaddingBottom()));
+                    return state;
+                }
             }
         }
     }

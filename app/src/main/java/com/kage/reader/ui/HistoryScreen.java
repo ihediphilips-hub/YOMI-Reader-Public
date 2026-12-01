@@ -71,7 +71,7 @@ public final class HistoryScreen extends Screen {
         frame.addView(list, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        empty = Ui.emptyFace(activity, Faces.history(), "Nothing read recently.");
+        empty = Ui.emptyFace(activity, Faces.history(), "No reading history yet.");
         frame.addView(empty, Ui.center());
         empty.setVisibility(View.GONE);
 

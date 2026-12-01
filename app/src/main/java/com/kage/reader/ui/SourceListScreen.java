@@ -56,7 +56,7 @@ public final class SourceListScreen extends Screen {
 
     private BaseAdapter adapter;
     private LinearLayout filterRow;
-    private TextView emptyView;
+    private View emptyView;
     private TextView titleView;
     private EditText searchInput;
     private LinearLayout bar;
@@ -139,8 +139,7 @@ public final class SourceListScreen extends Screen {
         list.setAdapter(adapter);
         body.addView(list, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        emptyView = Ui.text(activity, "No sources found.", 15, Ui.TEXT2, false);
-        emptyView.setGravity(Gravity.CENTER);
+        emptyView = Ui.emptyChibi(activity, "No sources found.");
         body.addView(emptyView, Ui.center());
         emptyView.setVisibility(View.GONE);
         page.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));

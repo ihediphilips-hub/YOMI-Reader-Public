@@ -143,9 +143,18 @@ public final class Prefs {
     public int readerOrientation() { return Math.max(0, Math.min(2, sp.getInt("r_orientation", 0))); }
     public void setReaderOrientation(int v) { sp.edit().putInt("r_orientation", v).apply(); }
 
-    /** Page background: 0 black, 1 dark grey, 2 white. */
-    public int readerBackground() { return Math.max(0, Math.min(2, sp.getInt("r_background", 0))); }
-    public void setReaderBackground(int v) { sp.edit().putInt("r_background", v).apply(); }
+    /** 0 black, 1 dark grey, 2 white, 3 follow the app's Light / Dark / System theme.
+     * Older installs adopt Follow app theme once, without deleting their saved background value.
+     * An explicit choice in Reader settings continues to work as a manual override.
+     */
+    public int readerBackground() {
+        if (!sp.getBoolean("r_background_theme_choice", false)) return 3;
+        return Math.max(0, Math.min(3, sp.getInt("r_background", 3)));
+    }
+    public void setReaderBackground(int v) {
+        sp.edit().putInt("r_background", Math.max(0, Math.min(3, v)))
+                .putBoolean("r_background_theme_choice", true).apply();
+    }
 
     public boolean pageBadge() { return sp.getBoolean("r_badge", true); }
     public void setPageBadge(boolean v) { sp.edit().putBoolean("r_badge", v).apply(); }

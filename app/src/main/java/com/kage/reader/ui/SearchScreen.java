@@ -973,7 +973,7 @@ public final class SearchScreen extends Screen {
             results.addView(localRow(r, q));
             shown++;
         }
-        if (shown == 0) results.addView(status("No matches in " + where() + ".", Ui.TEXT2));
+        if (shown == 0) results.addView(Ui.emptyChibi(activity, "No matching titles."));
     }
 
     private View localRow(final MangaRecord r, final String q) {
@@ -1121,7 +1121,7 @@ public final class SearchScreen extends Screen {
     private void afterSource() {
         if (pending > 0) { adjustSpinner(); return; }
         spinnerHolder.setVisibility(View.GONE);
-        if (hitCount == 0 && errorCount == 0) results.addView(status("No results", Ui.TEXT2));
+        if (hitCount == 0 && errorCount == 0) results.addView(Ui.emptyChibi(activity, "No results found."));
     }
 
     private View sourceHeader(final MangaSource source, final String q) {

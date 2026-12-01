@@ -127,7 +127,7 @@ public final class BrowseSearchScreen extends Screen {
         problems.removeAllViews();
         summary.setVisibility(View.GONE);
         results.addView(Ui.emptyFace(activity, "_φ(.. )",
-                migrateFrom == null ? "Search a manga in all sources" : "Search for this title in another source"));
+                migrateFrom == null ? "Search for a manga." : "Find this title in another source."));
     }
 
     @Override
@@ -169,8 +169,7 @@ public final class BrowseSearchScreen extends Screen {
         final List<MangaSource> chosen = pinned.isEmpty() ? eligible : pinned;
         if (chosen.isEmpty()) {
             summary.setVisibility(View.GONE);
-            results.addView(BrowseUi.message(activity, "No searchable sources are available in your selected languages. "
-                    + "Install plugins or turn on more languages in Browse Settings."));
+            results.addView(Ui.emptyChibi(activity, "No searchable sources. Check Browse Settings."));
             return;
         }
         total = chosen.size();
@@ -218,10 +217,8 @@ public final class BrowseSearchScreen extends Screen {
                         if (!usable() || gen != generation) return;
                         updateSummary(scope);
                         if (hits == 0) {
-                            String text = failed == total
-                                    ? "Every source failed. Check your connection and try again."
-                                    : "No results from " + (total - failed) + " source" + (total - failed == 1 ? "" : "s") + ".";
-                            results.addView(BrowseUi.message(activity, text));
+                            results.addView(Ui.emptyChibi(activity, failed == total
+                                    ? "Search failed. Check your connection." : "No results found."));
                         }
                     }
                 });

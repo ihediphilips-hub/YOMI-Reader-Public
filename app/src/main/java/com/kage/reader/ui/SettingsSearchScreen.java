@@ -104,10 +104,7 @@ public final class SettingsSearchScreen extends Screen {
             shown++;
         }
         if (shown == 0) {
-            TextView none = Ui.text(activity, "No settings match \u201C" + query + "\u201D.", 15, Ui.TEXT2, false);
-            none.setGravity(Gravity.CENTER);
-            none.setPadding(Ui.dp(activity, 32), Ui.dp(activity, 48), Ui.dp(activity, 32), 0);
-            results.addView(none);
+            results.addView(Ui.emptyChibi(activity, "No matching settings."));
         }
     }
 

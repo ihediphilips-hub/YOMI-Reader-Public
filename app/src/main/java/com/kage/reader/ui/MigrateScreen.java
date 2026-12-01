@@ -73,7 +73,7 @@ public final class MigrateScreen extends Screen {
         if (selected == null) {
             title.setText("Select Source");
             if (bySource.isEmpty()) {
-                body.addView(BrowseUi.message(activity, "Your Library is empty, so there is nothing to migrate yet."));
+                body.addView(Ui.emptyChibi(activity, "Nothing to migrate yet."));
                 return;
             }
             TextView h = Ui.text(activity, "SELECT A SOURCE TO MIGRATE FROM", 12, Ui.TEXT2, false);

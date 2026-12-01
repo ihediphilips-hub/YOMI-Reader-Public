@@ -23,10 +23,10 @@ import android.widget.TextView;
 /** Design tokens and small view factories. Light / dark themes with a rose, ocean or dynamic accent. */
 public final class Ui {
     // Theme tokens. Set by applyTheme() before any screen is built; default is dark rose.
-    public static int BG = 0xFF101014;
+    public static int BG = 0xFF000000;
     public static int PANEL = 0xFF1B1B22;
     public static int PANEL_HI = 0xFF26262F;
-    public static int NAV = 0xFF16161C;
+    public static int NAV = 0xFF000000;
     public static int ACCENT = 0xFFD84B70;
     public static int ON_ACCENT = 0xFFFFFFFF;
     public static int PILL = 0xFF4A2430;
@@ -53,7 +53,7 @@ public final class Ui {
         applyTheme(c, false);
     }
 
-    /** The reader always uses the dark palette (its pages sit on black), whatever the app theme is. */
+    /** Optional dark override for callers that explicitly request it. The reader follows the app. */
     public static void applyTheme(Context c, boolean forceDark) {
         int mode = KageApp.get().prefs().themeMode();
         int accent = KageApp.get().prefs().accent();
@@ -82,6 +82,9 @@ public final class Ui {
             }
             presetAccent(accent);
         }
+        // Canvas and navigation always follow Light / Dark / System, including dynamic accents.
+        BG = dark ? 0xFF000000 : 0xFFFFFFFF;
+        NAV = BG;
         if (dark && KageApp.get().prefs().pureBlack()) {
             BG = 0xFF000000; NAV = 0xFF000000; PANEL = 0xFF0D0D10; PANEL_HI = 0xFF1A1A1F; DIVIDER = 0xFF202026;
         }
@@ -248,18 +251,34 @@ public final class Ui {
     }
 
     public static LinearLayout emptyState(Context c, IconView.Kind icon, String title, String message) {
+        // Keep full source/verification diagnostics available without a wall of empty-state text.
+        if ("No results".equals(title)) return emptyChibi(c, "No results found.");
+        if ("No bookmarks".equals(title)) return emptyChibi(c, "No bookmarks yet.");
+        if ("No sources to search".equals(title)) return emptyChibi(c, "No searchable sources. Check Browse Settings.");
+        if ("Search this source".equals(title) || title.startsWith("Search "))
+            return emptyChibi(c, "Search for a title.");
+        if ("Offline downloads".equals(title)) return emptyChibi(c, "Offline downloads aren't available yet.");
+        String text = message == null || message.trim().isEmpty() ? title : message.trim();
+        if (text.length() <= 90) return emptyChibi(c, text);
+        LinearLayout box = emptyChibi(c, "This source is unavailable.");
+        box.addView(button(c, "Details", false, v -> message(c, title, message)));
+        return box;
+    }
+
+    /** A compact, background-free character and a short, wrapping caption. */
+    public static LinearLayout emptyChibi(Context c, String message) {
         LinearLayout box = vertical(c);
         box.setGravity(Gravity.CENTER);
-        box.setPadding(dp(c, 32), dp(c, 24), dp(c, 32), dp(c, 24));
-        IconView i = new IconView(c, icon, ACCENT);
-        box.addView(i, new LinearLayout.LayoutParams(dp(c, 56), dp(c, 56)));
-        TextView t = text(c, title, 18, TEXT, true);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(0, dp(c, 14), 0, dp(c, 6));
-        box.addView(t);
-        TextView m = text(c, message, 14, TEXT2, false);
-        m.setGravity(Gravity.CENTER);
-        box.addView(m);
+        box.setPadding(dp(c, 24), dp(c, 24), dp(c, 24), dp(c, 24));
+        box.setClipChildren(false);
+        box.setClipToPadding(false);
+        int size = Math.min(dp(c, 88), Math.max(1, (int) (screenWidth(c) * 0.23f)));
+        box.addView(new ChibiView(c), new LinearLayout.LayoutParams(size, size));
+        TextView caption = text(c, message, 15, TEXT2, false);
+        caption.setGravity(Gravity.CENTER);
+        caption.setPadding(0, dp(c, 12), 0, 0);
+        box.addView(caption, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return box;
     }
 
@@ -267,9 +286,13 @@ public final class Ui {
         LinearLayout box = vertical(c);
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(c, 32), dp(c, 24), dp(c, 32), dp(c, 24));
-        TextView m = text(c, message, 15, ERROR, false);
+        box.addView(new ChibiView(c), new LinearLayout.LayoutParams(dp(c, 88), dp(c, 88)));
+        box.addView(spacer(c, 12));
+        boolean hasDetails = message != null && message.length() > 90;
+        TextView m = text(c, hasDetails ? "Couldn't load this page." : message, 15, ERROR, false);
         m.setGravity(Gravity.CENTER);
         box.addView(m);
+        if (hasDetails) box.addView(button(c, "Details", false, v -> message(c, "Loading details", message)));
         if (retry != null) {
             box.addView(spacer(c, 14));
             box.addView(button(c, "Retry", false, new View.OnClickListener() {
@@ -345,19 +368,9 @@ public final class Ui {
         void on(int value);
     }
 
-    /** Large friendly empty state: a kaomoji face and one line of text, like the reference app. */
+    /** Compatibility entry point: existing visibility/data logic stays unchanged. */
     public static LinearLayout emptyFace(Context c, String face, String message) {
-        LinearLayout box = vertical(c);
-        box.setGravity(Gravity.CENTER);
-        box.setPadding(dp(c, 32), dp(c, 24), dp(c, 32), dp(c, 24));
-        TextView f = text(c, face, 44, TEXT2, false);
-        f.setGravity(Gravity.CENTER);
-        box.addView(f);
-        TextView m = text(c, message, 15, TEXT2, false);
-        m.setGravity(Gravity.CENTER);
-        m.setPadding(0, dp(c, 12), 0, 0);
-        box.addView(m);
-        return box;
+        return emptyChibi(c, message);
     }
 
     /** Header of a tab screen: big title on the left, icon actions on the right. */

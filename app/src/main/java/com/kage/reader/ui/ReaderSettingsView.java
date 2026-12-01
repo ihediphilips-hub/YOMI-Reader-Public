@@ -117,8 +117,8 @@ public final class ReaderSettingsView {
                     @Override public void set(int v) { prefs.setReaderOrientation(v); changed(onChange); }
                 }));
         screen.addView(divider(c));
-        screen.addView(menuRow(c, "Page background", null,
-                new String[]{"Black", "Dark grey", "White"},
+        screen.addView(menuRow(c, "Page background", "Follow app theme uses white in Light mode and black in Dark mode",
+                new String[]{"Black", "Dark grey", "White", "Follow app theme"},
                 new Choice() {
                     @Override public int get() { return prefs.readerBackground(); }
                     @Override public void set(int v) { prefs.setReaderBackground(v); changed(onChange); }

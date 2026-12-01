@@ -116,12 +116,16 @@ public class ReaderActivity extends Activity {
     private boolean announceChapter;
     private int lastRenderSig = -1;
     private boolean autoScrolling;
+    private String readerMessage;
+    private boolean readerRetry;
+    private boolean readerLoading = true;
+    private boolean readerDark;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Ui.applyTheme(this, true);
+        Ui.applyTheme(this);
         app = KageApp.get();
         sourceId = getIntent().getStringExtra(EXTRA_SOURCE_ID);
         mangaKey = getIntent().getStringExtra(EXTRA_MANGA_ID);
@@ -149,15 +153,16 @@ public class ReaderActivity extends Activity {
     // ------------------------------------------------------------------ UI
 
     private void buildUi() {
+        readerDark = Ui.isDark();
         root = new FrameLayout(this);
-        root.setBackgroundColor(0xFF000000);
+        root.setBackgroundColor(Ui.BG);
         holder = new FrameLayout(this);
         root.addView(holder, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         topBar = Ui.horizontal(this);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
-        topBar.setBackgroundColor(0xE6101014);
+        topBar.setBackgroundColor(Ui.BG);
         IconView back = Ui.barIcon(this, IconView.Kind.BACK, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -187,7 +192,7 @@ public class ReaderActivity extends Activity {
 
         bottomBar = Ui.vertical(this);
         bottomBar.setGravity(Gravity.CENTER_HORIZONTAL);
-        bottomBar.setBackground(Ui.round(this, 0xF0141419, 28));
+        bottomBar.setBackground(Ui.round(this, Ui.BG, 28));
         bottomBar.setPadding(Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 4));
         prevChapter = Ui.barIcon(this, IconView.Kind.PREV, new View.OnClickListener() {
             @Override
@@ -206,7 +211,7 @@ public class ReaderActivity extends Activity {
         counter = Ui.text(this, "", 13, Ui.TEXT, true);
         counter.setGravity(Gravity.CENTER);
         counter.setPadding(Ui.dp(this, 14), Ui.dp(this, 5), Ui.dp(this, 14), Ui.dp(this, 5));
-        counter.setBackground(Ui.round(this, 0xFF2A2A33, 14));
+        counter.setBackground(Ui.round(this, Ui.PANEL_HI, 14));
         bottomBar.addView(counter, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout controlRow = Ui.horizontal(this);
@@ -252,7 +257,7 @@ public class ReaderActivity extends Activity {
 
         badge = Ui.text(this, "", 12, Ui.TEXT, true);
         badge.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
-        badge.setBackground(Ui.round(this, 0xB3000000, 12));
+        badge.setBackground(Ui.round(this, Ui.PANEL, 12));
         badge.setVisibility(View.GONE);
         FrameLayout.LayoutParams bdl = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -291,6 +296,9 @@ public class ReaderActivity extends Activity {
     }
 
     private void showMessage(String message, boolean retry) {
+        readerMessage = message;
+        readerRetry = retry;
+        readerLoading = false;
         holder.removeAllViews();
         verticalList = null;
         pageImage = null;
@@ -305,6 +313,8 @@ public class ReaderActivity extends Activity {
     }
 
     private void showLoading() {
+        readerMessage = null;
+        readerLoading = true;
         pageSeek.setEnabled(false);
         counter.setText("Loading pages…");
         chapterTitleView.setText("Loading chapter…");
@@ -338,7 +348,8 @@ public class ReaderActivity extends Activity {
             getWindow().getDecorView().setSystemUiVisibility(hide
                     ? (View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                     | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
-                    : View.SYSTEM_UI_FLAG_VISIBLE);
+                    : ((Ui.isDark() ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR)
+                    | (!Ui.isDark() && Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0)));
         }
     }
 
@@ -467,12 +478,17 @@ public class ReaderActivity extends Activity {
     // ------------------------------------------------------------- rendering
 
     private void render() {
+        readerMessage = null;
+        readerLoading = false;
         holder.removeAllViews();
         verticalList = null;
         pageImage = null;
         lastRenderSig = renderSignature();
         holder.setBackgroundColor(backgroundColor());
-        if (pages.isEmpty()) return;
+        if (pages.isEmpty()) {
+            holder.addView(Ui.emptyChibi(this, "No pages in this chapter."), Ui.center());
+            return;
+        }
         if (effectiveMode() == 2) renderVertical();
         else renderHorizontal();
         updateCounter();
@@ -772,7 +788,7 @@ public class ReaderActivity extends Activity {
     }
 
     private int backgroundColor() {
-        int[] colours = {0xFF000000, 0xFF1E1E22, 0xFFFFFFFF};
+        int[] colours = {0xFF000000, 0xFF1E1E22, 0xFFFFFFFF, Ui.BG};
         return colours[app.prefs().readerBackground()];
     }
 
@@ -787,6 +803,7 @@ public class ReaderActivity extends Activity {
         setRequestedOrientation(orientations[choice]);
         root.setBackgroundColor(backgroundColor());
         holder.setBackgroundColor(backgroundColor());
+        Ui.styleSystemBars(this);
         applyImmersive(!controlsVisible && prefs.readerFullscreen());
         updateBadge();
         if (!pages.isEmpty() && lastRenderSig != renderSignature()) render();
@@ -1063,6 +1080,27 @@ public class ReaderActivity extends Activity {
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        boolean wasDark = readerDark;
+        Ui.applyTheme(this);
+        if (wasDark != Ui.isDark()) {
+            // Rebuild only presentation; keep chapter, page index, source session and loaded URLs.
+            stopAutoScroll();
+            overlay = null;
+            buildUi();
+            setContentView(root);
+            applyReaderPrefs();
+            setControlsVisible(controlsVisible);
+            titleView.setText(title);
+            if (chapters != null && chapterIndex >= 0 && chapterIndex < chapters.size()) {
+                String name = chapters.get(chapterIndex).name;
+                chapterTitleView.setText(name.isEmpty() ? "Chapter" : name);
+            }
+            if (pages.isEmpty()) {
+                if (readerMessage != null) showMessage(readerMessage, readerRetry);
+                else if (readerLoading) showLoading();
+                else render();
+            }
+        }
         if (!pages.isEmpty()) render();
     }
 

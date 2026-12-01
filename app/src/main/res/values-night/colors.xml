@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Dark palette preview window, so the animation never opens on a white flash. -->
-    <color name="splash_bg">#101014</color>
+    <color name="splash_bg">#000000</color>
+    <color name="kage_ink">#000000</color>
 </resources>

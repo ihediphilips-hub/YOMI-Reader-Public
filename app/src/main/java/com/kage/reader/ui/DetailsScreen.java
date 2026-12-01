@@ -183,7 +183,7 @@ public final class DetailsScreen extends Screen {
     // bookmarks pane
     private LinearLayout bookmarksPane;
     private ListView bookmarkList;
-    private TextView bookmarkEmpty;
+    private View bookmarkEmpty;
     private BaseAdapter bookmarkAdapter;
     private final List<BookmarkRecord> bookmarks = new ArrayList<>();
 
@@ -953,7 +953,7 @@ public final class DetailsScreen extends Screen {
         chaptersPane.addView(chapterSearch, searchLp);
 
         chapterStatus = Ui.vertical(activity);
-        chaptersPane.addView(chapterStatus);
+        FrameLayout chapterBody = new FrameLayout(activity);
 
         chapterList = new ListView(activity);
         chapterList.setDivider(null);
@@ -972,7 +972,9 @@ public final class DetailsScreen extends Screen {
                 return true;
             }
         });
-        chaptersPane.addView(chapterList, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        chapterBody.addView(chapterList, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        chapterBody.addView(chapterStatus, Ui.center());
+        chaptersPane.addView(chapterBody, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
     }
 
     private void toggleChapterSearch() {
@@ -1009,6 +1011,10 @@ public final class DetailsScreen extends Screen {
         if (!unreadOnly) d.setStroke(dp(1), Ui.DIVIDER);
         unreadChip.setBackground(d);
         chapterAdapter.notifyDataSetChanged();
+        if (chaptersLoaded && !chapters.isEmpty()) {
+            chapterStatus.removeAllViews();
+            if (shown.isEmpty()) chapterStatus.addView(Ui.emptyChibi(activity, "No matching chapters."));
+        }
         updateChapterCount();
     }
 
@@ -1039,7 +1045,7 @@ public final class DetailsScreen extends Screen {
         pagesPane.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
 
         pagesStatus = Ui.vertical(activity);
-        pagesPane.addView(pagesStatus);
+        FrameLayout pagesBody = new FrameLayout(activity);
 
         pagesGrid = new GridView(activity);
         pagesGrid.setNumColumns(3);
@@ -1056,7 +1062,9 @@ public final class DetailsScreen extends Screen {
                 if (pagesChapterId != null) openChapter(pagesChapterId, position);
             }
         });
-        pagesPane.addView(pagesGrid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        pagesBody.addView(pagesGrid, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        pagesBody.addView(pagesStatus, Ui.center());
+        pagesPane.addView(pagesBody, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
     }
 
     private void ensurePagesLoaded() {
@@ -1068,10 +1076,7 @@ public final class DetailsScreen extends Screen {
         if (pagesChapterId == null) {
             pagesChapterLabel.setText("Pages");
             pagesStatus.removeAllViews();
-            pagesStatus.addView(Ui.text(activity, chaptersLoaded
-                    ? "No chapters to show pages for."
-                    : "Pages appear once the chapter list has loaded.", 14, Ui.TEXT2, false));
-            pagesStatus.getChildAt(0).setPadding(dp(20), dp(8), dp(20), dp(8));
+            pagesStatus.addView(chaptersLoaded ? Ui.emptyChibi(activity, "No chapters yet.") : Ui.spinner(activity));
             return;
         }
         if (pageUrls.isEmpty() && (pagesToken == null || pagesToken.isCancelled())) loadPages(pagesChapterId);
@@ -1080,9 +1085,7 @@ public final class DetailsScreen extends Screen {
     private void loadPages(final String chapterId) {
         if (source == null || !source.getInfo().supports(Capability.PAGES)) {
             pagesStatus.removeAllViews();
-            TextView t = Ui.text(activity, "This source does not provide chapter pages.", 14, Ui.TEXT2, false);
-            t.setPadding(dp(20), dp(8), dp(20), dp(8));
-            pagesStatus.addView(t);
+            pagesStatus.addView(Ui.emptyChibi(activity, "Pages aren't available from this source."));
             return;
         }
         if (pagesToken != null) pagesToken.cancel();
@@ -1118,9 +1121,7 @@ public final class DetailsScreen extends Screen {
                 pageUrls.clear();
                 if (result != null) pageUrls.addAll(result);
                 if (pageUrls.isEmpty()) {
-                    TextView t = Ui.text(activity, "The source returned no pages for this chapter.", 14, Ui.TEXT2, false);
-                    t.setPadding(dp(20), dp(8), dp(20), dp(8));
-                    pagesStatus.addView(t);
+                    pagesStatus.addView(Ui.emptyChibi(activity, "No pages in this chapter."));
                 }
                 pagesAdapter.notifyDataSetChanged();
             }
@@ -1149,9 +1150,8 @@ public final class DetailsScreen extends Screen {
         head.setGravity(Gravity.CENTER_VERTICAL);
         bookmarksPane.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
 
-        bookmarkEmpty = Ui.text(activity, "No bookmarks for this manga yet. Add one from the reader.", 14, Ui.TEXT2, false);
-        bookmarkEmpty.setPadding(dp(20), dp(8), dp(20), dp(8));
-        bookmarksPane.addView(bookmarkEmpty);
+        bookmarkEmpty = Ui.emptyChibi(activity, "No bookmarks yet.");
+        FrameLayout bookmarkBody = new FrameLayout(activity);
 
         bookmarkList = new ListView(activity);
         bookmarkList.setDivider(null);
@@ -1173,7 +1173,9 @@ public final class DetailsScreen extends Screen {
                 return true;
             }
         });
-        bookmarksPane.addView(bookmarkList, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        bookmarkBody.addView(bookmarkList, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        bookmarkBody.addView(bookmarkEmpty, Ui.center());
+        bookmarksPane.addView(bookmarkBody, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
     }
 
     private void loadBookmarks() {
@@ -1520,7 +1522,9 @@ public final class DetailsScreen extends Screen {
 
     private void showChapterMessage(String message, boolean retry) {
         chapterStatus.removeAllViews();
-        chapterStatus.addView(Ui.errorState(activity, message, retry ? new Runnable() {
+        chapterStatus.addView("The source returned no chapters.".equals(message)
+                ? Ui.emptyChibi(activity, "No chapters yet.")
+                : Ui.errorState(activity, message, retry ? new Runnable() {
             @Override
             public void run() {
                 loadChapters();

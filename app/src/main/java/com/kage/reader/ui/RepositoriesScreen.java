@@ -62,6 +62,7 @@ public final class RepositoriesScreen extends Screen {
         list.removeAllViews();
         PluginManager pm = PluginManager.get();
         List<RepositoryStore.Repo> repos = pm.repositories();
+        if (repos.isEmpty()) list.addView(Ui.emptyChibi(activity, "No repositories yet. Tap Add."));
         for (RepositoryStore.Repo r : repos) list.addView(card(r));
     }
 

@@ -41,7 +41,7 @@ public final class BookmarksScreen extends Screen {
         }));
         FrameLayout frame = new FrameLayout(activity);
         empty = Ui.emptyState(activity, IconView.Kind.BOOKMARK, "No bookmarks",
-                "Tap the bookmark icon in the reader to save a page.");
+                "No bookmarks yet.");
         frame.addView(empty, Ui.center());
         list = new ListView(activity);
         list.setDivider(null);

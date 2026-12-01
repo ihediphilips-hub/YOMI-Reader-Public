@@ -24,8 +24,7 @@ public final class DownloadsScreen extends Screen {
         }));
         FrameLayout f = new FrameLayout(activity);
         f.addView(Ui.emptyState(activity, IconView.Kind.DOWNLOAD, "Offline downloads",
-                "Offline downloads are not implemented yet. The storage tables exist, but this version "
-                        + "does not download chapters."), Ui.center());
+                "Offline downloads aren't available yet."), Ui.center());
         page.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         return page;
     }
