@@ -14,4 +14,6 @@ public final class MangaDetails {
     public String artist;
     public final List<String> genres = new ArrayList<>();
     public MangaStatus status = MangaStatus.UNKNOWN;
+    /** The source's own rating, normalised to 0..1; negative when the source does not publish one. */
+    public float rating = -1f;
 }

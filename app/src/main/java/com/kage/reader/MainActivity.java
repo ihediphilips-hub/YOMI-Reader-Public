@@ -85,6 +85,7 @@ public class MainActivity extends Activity {
         setContentView(root);
         // Install the window decor before touching its system-bar controller.
         Ui.styleSystemBars(this);
+        Ui.enableEdgeToEdge(this);
         installInsets(root);
 
         // The first-run pages were removed on request: the app opens straight on the start tab.
@@ -132,10 +133,17 @@ public class MainActivity extends Activity {
 
     private void refreshInsets() {
         if (rootView == null || nav == null) return;
+        Screen current = stack.isEmpty() ? null : top();
+        boolean behind = current != null && !current.isTab() && current.drawsBehindSystemBars();
         if (nav.getVisibility() == View.VISIBLE) {
             // nav bar absorbs the gesture-bar inset; only extra space (keyboard) pads the root
             rootView.setPadding(insetL, insetT, insetR, Math.max(0, insetB - navBarB));
             nav.setPadding(0, 0, 0, Math.min(navBarB, insetB));
+        } else if (behind) {
+            // the page paints under the status bar and runs to the bottom edge; only the keyboard pads the root
+            rootView.setPadding(insetL, 0, insetR, Math.max(0, insetB - navBarB));
+            nav.setPadding(0, 0, 0, 0);
+            current.onSystemInsets(insetT, Math.min(navBarB, insetB));
         } else {
             rootView.setPadding(insetL, insetT, insetR, insetB);
             nav.setPadding(0, 0, 0, 0);

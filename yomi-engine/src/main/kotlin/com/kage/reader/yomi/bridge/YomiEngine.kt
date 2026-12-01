@@ -298,7 +298,7 @@ class YomiSource(private val info: SourceInfo, val parserName: String, private v
     override fun getLatest(page:Int,token:CancellationToken)=block(token){if(SortOrder.UPDATED !in parser.availableSortOrders)throw SourceException.unsupported("latest");listing(page,SortOrder.UPDATED,MangaListFilter.EMPTY)}
     override fun search(query:String,page:Int,token:CancellationToken)=block(token){if(!parser.filterCapabilities.isSearchSupported)throw SourceException.unsupported("search");listing(page,if(SortOrder.RELEVANCE in parser.availableSortOrders)SortOrder.RELEVANCE else popularOrder(),MangaListFilter(query=query))}
     override fun getDetails(id:String,token:CancellationToken)=block(token){
-        val m=details(id);MangaDetails().apply{title=m.title;coverUrl=m.largeCoverUrl?:m.coverUrl;description=m.description;alternateTitles.addAll(m.altTitles);author=m.authors.joinToString(", ");genres.addAll(m.tags.map{it.title});status=when(m.state){MangaState.ONGOING->MangaStatus.ONGOING;MangaState.FINISHED->MangaStatus.COMPLETED;else->MangaStatus.UNKNOWN}}
+        val m=details(id);MangaDetails().apply{title=m.title;coverUrl=m.largeCoverUrl?:m.coverUrl;description=m.description;alternateTitles.addAll(m.altTitles);author=m.authors.joinToString(", ");genres.addAll(m.tags.map{it.title});status=when(m.state){MangaState.ONGOING->MangaStatus.ONGOING;MangaState.FINISHED->MangaStatus.COMPLETED;else->MangaStatus.UNKNOWN};rating=if(m.rating>0f&&m.rating<=1f)m.rating else -1f}
     }
     override fun getChapters(id:String,token:CancellationToken)=block(token){
         val cs=details(id).chapters.orEmpty().asReversed()

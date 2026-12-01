@@ -585,6 +585,22 @@ public final class Ui {
         }
     }
 
+    /**
+     * Lets the window extend under the status bar so a page can paint behind it. The shell still pads every
+     * ordinary screen by the bar sizes, so only pages that opt in (details) actually draw there.
+     */
+    public static void enableEdgeToEdge(android.app.Activity a) {
+        android.view.Window w = a.getWindow();
+        w.setStatusBarColor(0x00000000);
+        if (Build.VERSION.SDK_INT >= 30) {
+            w.setDecorFitsSystemWindows(false);
+        } else {
+            View decor = w.getDecorView();
+            decor.setSystemUiVisibility(decor.getSystemUiVisibility()
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        }
+    }
+
     /** Pads the view by the system bar (and keyboard) insets so content is never under them. */
     public static void applySystemInsets(View root) {
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {

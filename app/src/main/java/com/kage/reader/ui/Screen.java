@@ -31,6 +31,17 @@ public abstract class Screen {
         return null;
     }
 
+    /**
+     * True for pages that paint behind the status and navigation bars (the details page). The shell then
+     * leaves the system-bar padding to the page, which receives the sizes through onSystemInsets.
+     */
+    public boolean drawsBehindSystemBars() {
+        return false;
+    }
+
+    /** Status bar height (top) and gesture/navigation bar height (bottom) in pixels. */
+    public void onSystemInsets(int top, int bottom) {}
+
     /** Called whenever the screen becomes visible again (including after the reader closes). */
     public void onResume() {}
 

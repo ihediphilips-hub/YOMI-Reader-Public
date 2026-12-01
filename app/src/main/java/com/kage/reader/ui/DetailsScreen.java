@@ -79,6 +79,9 @@ public final class DetailsScreen extends Screen {
     private static final int TAB_BOOKMARKS = 2;
     private static final long NEW_WINDOW_MS = 7L * 24L * 60L * 60L * 1000L;
     private static final int TOP_BAR_DP = 52;
+    private static final int HANDLE_DP = 24;
+    private static final int TOOLBAR_DP = 44;
+    private static final int SHEET_BOTTOM_DP = 10;
 
     private final MangaEntry entry;
     private MangaSource source;
@@ -110,19 +113,24 @@ public final class DetailsScreen extends Screen {
     // header
     private ImageView cover;
     private TextView titleView;
-    private TextView sourceLine;
     private LinearLayout favMain;
     private IconView favIcon;
     private TextView favLabel;
     private LinearLayout favRow;
-    private IconView ratingChipIcon;
+    private LinearLayout ratingChip;
     private TextView ratingChipText;
+    private View noteChip;
+    private LinearLayout headerBox;
+    private View backdropScrim;
+    private int insetTop = 0;
+    private int insetBottom = 0;
     private TextView detailsNote;
     private final List<IconView> starViews = new ArrayList<>();
 
     // info card
     private LinearLayout infoCard;
-    private Row rowAlt, rowAuthor, rowArtist, rowRelease, rowLanguage, rowState, rowChapters, rowUpdated, rowLastRead;
+    private Row rowAlt, rowAuthor, rowArtist, rowRelease, rowLanguage, rowState, rowChapters, rowUpdated, rowLastRead, rowMine;
+    private LinearLayout ratingRow;
     private ImageView sourceLogo;
     private TextView sourceValue;
     private LinearLayout progressRow;
@@ -140,6 +148,8 @@ public final class DetailsScreen extends Screen {
 
     // sheet
     private LinearLayout sheet;
+    private GradientDrawable sheetBg;
+    private FrameLayout handleRow;
     private int sheetState = SHEET_PEEK;
     private ValueAnimator sheetAnimator;
     private int tab = TAB_CHAPTERS;
@@ -196,6 +206,7 @@ public final class DetailsScreen extends Screen {
         buildBody();
         buildTopBar();
         buildSheet();
+        applyInsets();
 
         root.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
@@ -209,6 +220,39 @@ public final class DetailsScreen extends Screen {
         loadLocalState();
         loadRemote();
         return root;
+    }
+
+    @Override
+    public boolean drawsBehindSystemBars() {
+        return true;
+    }
+
+    @Override
+    public void onSystemInsets(int top, int bottom) {
+        if (top == insetTop && bottom == insetBottom) return;
+        insetTop = top;
+        insetBottom = bottom;
+        if (root != null) applyInsets();
+    }
+
+    /** Re-applies the status/gesture bar sizes to every piece of chrome that has to clear them. */
+    private void applyInsets() {
+        int backdropH = dp(360) + insetTop;
+        resize(backdrop, backdropH);
+        resize(backdropScrim, backdropH);
+        resize(topBar, dp(TOP_BAR_DP) + insetTop);
+        topBar.setPadding(dp(4), insetTop, dp(4), 0);
+        headerBox.setPadding(dp(16), insetTop + dp(TOP_BAR_DP + 6), dp(16), dp(HANDLE_DP + TOOLBAR_DP + SHEET_BOTTOM_DP + 40) + insetBottom);
+        sheet.setPadding(0, 0, 0, insetBottom);
+        setSheetHeight(heightForState(sheetState));
+    }
+
+    private static void resize(View v, int height) {
+        ViewGroup.LayoutParams lp = v.getLayoutParams();
+        if (lp != null && lp.height != height) {
+            lp.height = height;
+            v.setLayoutParams(lp);
+        }
     }
 
     @Override
@@ -237,14 +281,15 @@ public final class DetailsScreen extends Screen {
     private void buildBackdrop() {
         backdrop = new ImageView(activity);
         backdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        backdrop.setAlpha(0.85f);
-        root.addView(backdrop, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(380), Gravity.TOP));
+        backdrop.setAlpha(0.9f);
+        root.addView(backdrop, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(360), Gravity.TOP));
 
-        View scrim = new View(activity);
+        // The tint runs from the very top of the screen (behind the status bar) down into the page colour.
+        backdropScrim = new View(activity);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{withAlpha(Ui.BG, 0x55), withAlpha(Ui.BG, 0xCC), Ui.BG});
-        scrim.setBackground(g);
-        root.addView(scrim, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(380), Gravity.TOP));
+                new int[]{withAlpha(Ui.BG, 0x40), withAlpha(Ui.BG, 0xB8), Ui.BG});
+        backdropScrim.setBackground(g);
+        root.addView(backdropScrim, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(360), Gravity.TOP));
     }
 
     /** A tiny copy of the cover, stretched to fill the header, reads as a soft blur on every Android version. */
@@ -268,7 +313,7 @@ public final class DetailsScreen extends Screen {
     private void buildTopBar() {
         topBar = Ui.horizontal(activity);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
-        topBar.setPadding(dp(4), 0, dp(4), 0);
+        topBar.setPadding(dp(4), insetTop, dp(4), 0);
         topBar.setBackgroundColor(withAlpha(Ui.BG, 0));
 
         topBar.addView(barIcon(IconView.Kind.BACK, "Back", v -> activity.pop()));
@@ -283,16 +328,16 @@ public final class DetailsScreen extends Screen {
         final IconView more = barIcon(IconView.Kind.MORE, "More options", null);
         more.setOnClickListener(v -> showOverflowMenu(more));
         topBar.addView(more);
-        root.addView(topBar, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(TOP_BAR_DP), Gravity.TOP));
+        root.addView(topBar, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(TOP_BAR_DP) + insetTop, Gravity.TOP));
     }
 
     private IconView barIcon(IconView.Kind kind, String description, View.OnClickListener l) {
         IconView icon = new IconView(activity, kind, Ui.TEXT);
-        icon.setPadding(dp(14), dp(14), dp(14), dp(14));
-        icon.setBackground(Ui.interactive(activity, 0x00000000, 26));
+        icon.setPadding(dp(12), dp(12), dp(12), dp(12));
+        icon.setBackground(Ui.interactive(activity, 0x00000000, 24));
         icon.setContentDescription(description);
         if (l != null) icon.setOnClickListener(l);
-        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(52), dp(52)));
+        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
         return icon;
     }
 
@@ -303,7 +348,8 @@ public final class DetailsScreen extends Screen {
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         LinearLayout box = Ui.vertical(activity);
-        box.setPadding(dp(16), dp(TOP_BAR_DP + 8), dp(16), dp(150));
+        headerBox = box;
+        box.setPadding(dp(16), insetTop + dp(TOP_BAR_DP + 6), dp(16), dp(150));
 
         // --- cover + title column
         LinearLayout top = Ui.horizontal(activity);
@@ -312,21 +358,21 @@ public final class DetailsScreen extends Screen {
         cover.setBackground(Ui.round(activity, Ui.PANEL, Ui.COVER_RADIUS_DP + 4));
         cover.setClipToOutline(true);
         cover.setContentDescription("Cover: " + entry.title);
-        cover.setElevation(dp(6));
-        top.addView(cover, new LinearLayout.LayoutParams(dp(112), dp(168)));
+        cover.setElevation(dp(4));
+        top.addView(cover, new LinearLayout.LayoutParams(dp(108), dp(152)));
 
         LinearLayout info = Ui.vertical(activity);
-        info.setPadding(dp(16), dp(2), 0, 0);
-        titleView = Ui.text(activity, entry.title, 22, Ui.TEXT, true);
-        titleView.setMaxLines(4);
+        info.setPadding(dp(16), dp(4), 0, 0);
+        titleView = Ui.text(activity, entry.title, 20, Ui.TEXT, true);
+        titleView.setMaxLines(3);
         titleView.setEllipsize(TextUtils.TruncateAt.END);
         info.addView(titleView);
 
-        sourceLine = Ui.text(activity, sourceName(), 13, Ui.ACCENT, true);
-        sourceLine.setPadding(0, dp(4), 0, dp(10));
-        info.addView(sourceLine);
-
-        info.addView(buildFavouriteControl());
+        View fav = buildFavouriteControl();
+        LinearLayout.LayoutParams favLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
+        favLp.topMargin = dp(12);
+        info.addView(fav, favLp);
 
         LinearLayout chips = Ui.horizontal(activity);
         chips.setGravity(Gravity.CENTER_VERTICAL);
@@ -334,7 +380,7 @@ public final class DetailsScreen extends Screen {
         chips.addView(buildNoteChip());
         LinearLayout.LayoutParams chipsLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        chipsLp.topMargin = dp(10);
+        chipsLp.topMargin = dp(8);
         info.addView(chips, chipsLp);
         top.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         box.addView(top);
@@ -346,11 +392,11 @@ public final class DetailsScreen extends Screen {
 
         // --- info card
         infoCard = Ui.vertical(activity);
-        infoCard.setBackground(Ui.round(activity, Ui.PANEL, 18));
-        infoCard.setPadding(dp(16), dp(10), dp(16), dp(10));
+        infoCard.setBackground(Ui.round(activity, Ui.PANEL, 20));
+        infoCard.setPadding(dp(18), dp(10), dp(18), dp(10));
         LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardLp.topMargin = dp(18);
+        cardLp.topMargin = dp(20);
         box.addView(infoCard, cardLp);
         buildInfoCard();
 
@@ -381,12 +427,13 @@ public final class DetailsScreen extends Screen {
         descHeader.addView(moreView);
         LinearLayout.LayoutParams descHeadLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        descHeadLp.topMargin = dp(14);
+        descHeadLp.topMargin = dp(18);
         box.addView(descHeader, descHeadLp);
 
         descExpanded = !KageApp.get().prefs().collapseDescription();
         descView = Ui.text(activity, "", 14, Ui.TEXT, false);
-        descView.setLineSpacing(0f, 1.12f);
+        descView.setLineSpacing(0f, 1.15f);
+        descView.setTextColor(Ui.TEXT);
         descView.setEllipsize(TextUtils.TruncateAt.END);
         descView.setOnClickListener(v -> toggleDescription());
         box.addView(descView);
@@ -395,7 +442,7 @@ public final class DetailsScreen extends Screen {
         genreFlow = new FlowLayout(activity, dp(8), dp(8));
         LinearLayout.LayoutParams flowLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        flowLp.topMargin = dp(14);
+        flowLp.topMargin = dp(16);
         box.addView(genreFlow, flowLp);
 
         scroll.addView(box, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -421,64 +468,63 @@ public final class DetailsScreen extends Screen {
     private View buildFavouriteControl() {
         favRow = Ui.horizontal(activity);
         favRow.setGravity(Gravity.CENTER_VERTICAL);
-        favRow.setMinimumHeight(dp(48));
 
         favMain = Ui.horizontal(activity);
         favMain.setGravity(Gravity.CENTER_VERTICAL);
-        favMain.setPadding(dp(14), 0, dp(8), 0);
-        favMain.setMinimumHeight(dp(48));
+        favMain.setPadding(dp(14), 0, dp(6), 0);
         favIcon = new IconView(activity, IconView.Kind.HEART, Ui.ACCENT);
-        favMain.addView(favIcon, new LinearLayout.LayoutParams(dp(22), dp(22)));
-        favLabel = Ui.text(activity, "Favourite", 14, Ui.ACCENT, true);
+        favMain.addView(favIcon, new LinearLayout.LayoutParams(dp(18), dp(18)));
+        favLabel = Ui.text(activity, "Favourite", 13.5f, Ui.ACCENT, true);
         favLabel.setPadding(dp(8), 0, 0, 0);
         favMain.addView(favLabel);
         favMain.setContentDescription("Toggle manga in favourites");
         favMain.setOnClickListener(v -> toggleFavourite());
         favRow.addView(favMain, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         LinearLayout arrowBox = Ui.horizontal(activity);
         arrowBox.setGravity(Gravity.CENTER);
-        arrowBox.setPadding(dp(6), 0, dp(10), 0);
-        arrowBox.setMinimumHeight(dp(48));
+        arrowBox.setPadding(dp(4), 0, dp(10), 0);
         IconView arrow = new IconView(activity, IconView.Kind.CHEVRON_DOWN, Ui.ACCENT);
-        arrowBox.addView(arrow, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        arrowBox.addView(arrow, new LinearLayout.LayoutParams(dp(18), dp(18)));
         arrowBox.setContentDescription("Lists and read later");
         arrowBox.setOnClickListener(v -> showListsDialog());
         favRow.addView(arrowBox, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return favRow;
     }
 
+    /** The source's own rating (for example 4.4); hidden when the source does not publish one. */
     private View buildRatingChip() {
-        LinearLayout chip = Ui.horizontal(activity);
-        chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setPadding(dp(14), dp(8), dp(16), dp(8));
-        chip.setMinimumHeight(dp(40));
-        chip.setBackground(Ui.interactive(activity, Ui.PILL, 20));
-        ratingChipIcon = new IconView(activity, IconView.Kind.STAR, Ui.PILL_TEXT);
-        chip.addView(ratingChipIcon, new LinearLayout.LayoutParams(dp(18), dp(18)));
-        ratingChipText = Ui.text(activity, "Rate", 14, Ui.PILL_TEXT, true);
-        ratingChipText.setPadding(dp(8), 0, 0, 0);
-        chip.addView(ratingChipText);
-        chip.setContentDescription("Your rating");
-        chip.setOnClickListener(v -> showRatingDialog());
+        ratingChip = Ui.horizontal(activity);
+        ratingChip.setGravity(Gravity.CENTER_VERTICAL);
+        ratingChip.setPadding(dp(11), 0, dp(14), 0);
+        ratingChip.setBackground(Ui.interactive(activity, Ui.PILL, 16));
+        IconView star = new IconView(activity, IconView.Kind.STAR_FILLED, Ui.PILL_TEXT);
+        ratingChip.addView(star, new LinearLayout.LayoutParams(dp(15), dp(15)));
+        ratingChipText = Ui.text(activity, "", 13, Ui.PILL_TEXT, true);
+        ratingChipText.setPadding(dp(6), 0, 0, 0);
+        ratingChip.addView(ratingChipText);
+        ratingChip.setOnClickListener(v -> Ui.message(activity, "Rating",
+                ratingChipText.getText() + " out of 5, as published by " + sourceName() + "."));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(32));
         lp.rightMargin = dp(8);
-        chip.setLayoutParams(lp);
-        return chip;
+        ratingChip.setLayoutParams(lp);
+        ratingChip.setVisibility(View.GONE);
+        return ratingChip;
     }
 
     private View buildNoteChip() {
         FrameLayout chip = new FrameLayout(activity);
-        chip.setBackground(Ui.interactive(activity, Ui.PANEL_HI, 20));
+        chip.setBackground(Ui.interactive(activity, Ui.PANEL_HI, 16));
         IconView icon = new IconView(activity, IconView.Kind.EDIT, Ui.TEXT);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER);
         chip.addView(icon, lp);
         chip.setContentDescription("Add a private note");
         chip.setOnClickListener(v -> showNoteDialog());
-        chip.setLayoutParams(new LinearLayout.LayoutParams(dp(40), dp(40)));
+        chip.setLayoutParams(new LinearLayout.LayoutParams(dp(32), dp(32)));
+        noteChip = chip;
         return chip;
     }
 
@@ -501,9 +547,9 @@ public final class DetailsScreen extends Screen {
 
     private Row makeRow(String label) {
         LinearLayout row = Ui.horizontal(activity);
-        row.setPadding(0, dp(7), 0, dp(7));
+        row.setPadding(0, dp(8), 0, dp(8));
         TextView l = Ui.text(activity, label, 14, Ui.TEXT, true);
-        row.addView(l, new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(l, new LinearLayout.LayoutParams(dp(100), ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView v = Ui.text(activity, "", 14, Ui.TEXT, false);
         row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         infoCard.addView(row);
@@ -515,14 +561,14 @@ public final class DetailsScreen extends Screen {
         // Source (with the source's own logo when it has one)
         LinearLayout srcRow = Ui.horizontal(activity);
         srcRow.setGravity(Gravity.CENTER_VERTICAL);
-        srcRow.setPadding(0, dp(7), 0, dp(7));
+        srcRow.setPadding(0, dp(8), 0, dp(8));
         srcRow.addView(Ui.text(activity, "Source", 14, Ui.TEXT, true),
-                new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+                new LinearLayout.LayoutParams(dp(100), ViewGroup.LayoutParams.WRAP_CONTENT));
         sourceLogo = new ImageView(activity);
         sourceLogo.setScaleType(ImageView.ScaleType.CENTER_CROP);
         sourceLogo.setBackground(Ui.round(activity, Ui.PANEL_HI, 10));
         sourceLogo.setClipToOutline(true);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(22), dp(22));
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(20), dp(20));
         logoLp.rightMargin = dp(8);
         srcRow.addView(sourceLogo, logoLp);
         sourceValue = Ui.text(activity, sourceName(), 14, Ui.TEXT, false);
@@ -545,24 +591,23 @@ public final class DetailsScreen extends Screen {
         rowArtist = makeRow("Artist");
         rowRelease = makeRow("Release");
 
-        // My rating: five tappable stars
-        LinearLayout ratingRow = Ui.horizontal(activity);
+        // Rating published by the source: five read-only stars
+        ratingRow = Ui.horizontal(activity);
         ratingRow.setGravity(Gravity.CENTER_VERTICAL);
-        ratingRow.addView(Ui.text(activity, "My rating", 14, Ui.TEXT, true),
-                new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+        ratingRow.setPadding(0, dp(6), 0, dp(6));
+        ratingRow.addView(Ui.text(activity, "Rating", 14, Ui.TEXT, true),
+                new LinearLayout.LayoutParams(dp(100), ViewGroup.LayoutParams.WRAP_CONTENT));
         for (int i = 1; i <= 5; i++) {
-            final int star = i;
-            IconView s = new IconView(activity, IconView.Kind.STAR, Ui.TEXT2);
-            s.setPadding(dp(5), dp(5), dp(5), dp(5));
-            s.setContentDescription("Rate " + i + " of 5");
-            s.setOnClickListener(v -> {
-                extras.setRating(extrasKey, extras.rating(extrasKey) == star ? 0 : star);
-                updateRating();
-            });
-            starViews.add(s);
-            ratingRow.addView(s, new LinearLayout.LayoutParams(dp(34), dp(34)));
+            IconView st = new IconView(activity, IconView.Kind.STAR, Ui.TEXT2);
+            st.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            starViews.add(st);
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(dp(20), dp(20));
+            slp.rightMargin = dp(3);
+            ratingRow.addView(st, slp);
         }
         infoCard.addView(ratingRow);
+        ratingRow.setVisibility(View.GONE);
+        rowMine = makeRow("My rating");
 
         rowState = makeRow("State");
         rowChapters = makeRow("Chapters");
@@ -572,16 +617,16 @@ public final class DetailsScreen extends Screen {
         // Progress bar
         progressRow = Ui.horizontal(activity);
         progressRow.setGravity(Gravity.CENTER_VERTICAL);
-        progressRow.setPadding(0, dp(9), 0, dp(7));
+        progressRow.setPadding(0, dp(10), 0, dp(8));
         progressRow.addView(Ui.text(activity, "Progress", 14, Ui.TEXT, true),
-                new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+                new LinearLayout.LayoutParams(dp(100), ViewGroup.LayoutParams.WRAP_CONTENT));
         progressTrack = Ui.horizontal(activity);
         progressTrack.setWeightSum(100f);
         progressTrack.setBackground(Ui.round(activity, Ui.DIVIDER, 4));
         progressFill = new View(activity);
         progressFill.setBackground(Ui.round(activity, Ui.ACCENT, 4));
         progressTrack.addView(progressFill, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 0f));
-        progressRow.addView(progressTrack, new LinearLayout.LayoutParams(0, dp(8), 1));
+        progressRow.addView(progressTrack, new LinearLayout.LayoutParams(0, dp(6), 1));
         progressText = Ui.text(activity, "0%", 13, Ui.TEXT2, true);
         progressText.setGravity(Gravity.END);
         progressText.setPadding(dp(10), 0, 0, 0);
@@ -594,69 +639,71 @@ public final class DetailsScreen extends Screen {
 
     private void buildSheet() {
         sheet = Ui.vertical(activity);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Ui.PANEL);
+        sheetBg = new GradientDrawable();
+        sheetBg.setColor(Ui.PANEL);
         float r = dp(28);
-        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-        sheet.setBackground(bg);
+        sheetBg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        sheet.setBackground(sheetBg);
         sheet.setElevation(dp(12));
         sheet.setTag("details-actions");
 
-        // drag handle
-        FrameLayout handleRow = new FrameLayout(activity);
+        // drag handle (grows by the status bar height as the sheet reaches the top of the screen)
+        handleRow = new FrameLayout(activity);
         View handle = new View(activity);
         handle.setBackground(Ui.round(activity, Ui.TEXT2, 3));
-        handle.setAlpha(0.6f);
-        handleRow.addView(handle, new FrameLayout.LayoutParams(dp(40), dp(5), Gravity.CENTER));
+        handle.setAlpha(0.55f);
+        FrameLayout.LayoutParams hlp = new FrameLayout.LayoutParams(dp(36), dp(4), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        hlp.topMargin = dp(10);
+        handleRow.addView(handle, hlp);
         handleRow.setContentDescription("Drag to show chapters");
         installSheetDrag(handleRow);
-        sheet.addView(handleRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(28)));
+        sheet.addView(handleRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(HANDLE_DP)));
 
         // toolbar: tabs + read button
         LinearLayout toolbar = Ui.horizontal(activity);
         toolbar.setGravity(Gravity.CENTER_VERTICAL);
-        toolbar.setPadding(dp(12), 0, dp(12), dp(8));
+        toolbar.setPadding(dp(14), 0, dp(14), dp(SHEET_BOTTOM_DP));
         IconView.Kind[] kinds = {IconView.Kind.LIST, IconView.Kind.GRID, IconView.Kind.BOOKMARK};
         String[] names = {"Chapters", "Pages", "Bookmarks"};
         for (int i = 0; i < 3; i++) {
             final int index = i;
             FrameLayout box = new FrameLayout(activity);
             IconView icon = new IconView(activity, kinds[i], Ui.TEXT);
-            box.addView(icon, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
+            box.addView(icon, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
             box.setContentDescription(names[i]);
             box.setOnClickListener(v -> selectTab(index, true));
             tabIcons[i] = icon;
             tabBoxes[i] = box;
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(48), dp(48));
-            lp.rightMargin = dp(4);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(TOOLBAR_DP), dp(TOOLBAR_DP));
+            lp.rightMargin = dp(6);
             toolbar.addView(box, lp);
         }
         toolbar.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1));
 
-        readButton = Ui.text(activity, "Read", 15, Ui.ON_ACCENT, true);
+        readButton = Ui.text(activity, "Read", 14, Ui.ON_ACCENT, true);
         readButton.setGravity(Gravity.CENTER);
         readButton.setSingleLine(true);
-        readButton.setMinHeight(dp(56));
-        readButton.setPadding(dp(22), dp(8), dp(20), dp(8));
+        readButton.setMinHeight(dp(TOOLBAR_DP));
+        readButton.setPadding(dp(20), 0, dp(16), 0);
         readButton.setTag("details-read");
-        float big = dp(28), small = dp(6);
+        float big = dp(TOOLBAR_DP / 2f), small = dp(5);
         readButton.setBackground(shapeRipple(Ui.ACCENT, new float[]{big, big, small, small, small, small, big, big}));
         readButton.setOnClickListener(v -> readOrContinue());
-        toolbar.addView(readButton, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(56)));
+        toolbar.addView(readButton, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(TOOLBAR_DP)));
 
         readArrowBox = Ui.horizontal(activity);
         readArrowBox.setGravity(Gravity.CENTER);
         readArrowBox.setBackground(shapeRipple(Ui.ACCENT, new float[]{small, small, big, big, big, big, small, small}));
         readArrow = new IconView(activity, IconView.Kind.CHEVRON_UP, Ui.ON_ACCENT);
-        readArrowBox.addView(readArrow, new LinearLayout.LayoutParams(dp(24), dp(24)));
+        readArrowBox.addView(readArrow, new LinearLayout.LayoutParams(dp(20), dp(20)));
         readArrowBox.setContentDescription("More reading actions");
         readArrowBox.setOnClickListener(v -> showReadMenu());
-        LinearLayout.LayoutParams arrowLp = new LinearLayout.LayoutParams(dp(52), dp(56));
+        LinearLayout.LayoutParams arrowLp = new LinearLayout.LayoutParams(dp(44), dp(TOOLBAR_DP));
         arrowLp.leftMargin = dp(2);
         toolbar.addView(readArrowBox, arrowLp);
         sheet.addView(toolbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // panes
+        // panes (hidden while the sheet is collapsed, so nothing peeks out under the buttons)
         paneHost = new FrameLayout(activity);
         buildChaptersPane();
         buildPagesPane();
@@ -664,11 +711,11 @@ public final class DetailsScreen extends Screen {
         paneHost.addView(chaptersPane);
         paneHost.addView(pagesPane);
         paneHost.addView(bookmarksPane);
+        paneHost.setVisibility(View.GONE);
         sheet.addView(paneHost, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(300), Gravity.BOTTOM);
-        lp.topMargin = dp(TOP_BAR_DP);
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(HANDLE_DP + TOOLBAR_DP + SHEET_BOTTOM_DP), Gravity.BOTTOM);
         root.addView(sheet, lp);
         selectTab(TAB_CHAPTERS, false);
         // First layout pass: put the sheet at its resting height once the root has a size.
@@ -693,14 +740,16 @@ public final class DetailsScreen extends Screen {
     // ------------------------------------------------------------ sheet size
 
     private int heightForState(int state) {
-        int full = Math.max(dp(160), root.getHeight() - dp(TOP_BAR_DP));
+        int rootH = root.getHeight();
+        int peek = dp(HANDLE_DP + TOOLBAR_DP + SHEET_BOTTOM_DP) + insetBottom;
+        if (rootH <= 0) return peek;
         switch (state) {
             case SHEET_PEEK:
-                return Math.min(full, dp(112));
+                return Math.min(rootH, peek);
             case SHEET_HALF:
-                return Math.min(full, Math.max(dp(220), Math.round(root.getHeight() * 0.52f)));
+                return Math.min(rootH, Math.max(dp(280) + insetBottom, Math.round(rootH * 0.55f)));
             default:
-                return full;
+                return rootH;
         }
     }
 
@@ -709,6 +758,25 @@ public final class DetailsScreen extends Screen {
         if (lp.height != height) {
             lp.height = height;
             sheet.setLayoutParams(lp);
+        }
+        updateSheetChrome(height);
+    }
+
+    /** Collapsed: only the handle and buttons. Near the top: square corners and room for the status bar. */
+    private void updateSheetChrome(int height) {
+        int peek = heightForState(SHEET_PEEK);
+        int half = heightForState(SHEET_HALF);
+        int full = heightForState(SHEET_FULL);
+        paneHost.setVisibility(height > peek + dp(16) ? View.VISIBLE : View.GONE);
+        float f = full > half ? Math.max(0f, Math.min(1f, (height - half) / (float) (full - half))) : 0f;
+        float r = dp(28) * (1f - f);
+        sheetBg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        int pad = Math.round(insetTop * f);
+        if (handleRow.getPaddingTop() != pad) {
+            handleRow.setPadding(0, pad, 0, 0);
+            ViewGroup.LayoutParams hlp = handleRow.getLayoutParams();
+            hlp.height = dp(HANDLE_DP) + pad;
+            handleRow.setLayoutParams(hlp);
         }
     }
 
@@ -810,7 +878,7 @@ public final class DetailsScreen extends Screen {
         tab = index;
         for (int i = 0; i < 3; i++) {
             boolean on = i == index;
-            tabBoxes[i].setBackground(Ui.interactive(activity, on ? Ui.PILL : 0x00000000, 24));
+            tabBoxes[i].setBackground(Ui.interactive(activity, on ? Ui.PILL : 0x00000000, 16));
             tabIcons[i].setColor(on ? Ui.PILL_TEXT : Ui.TEXT2);
         }
         chaptersPane.setVisibility(index == TAB_CHAPTERS ? View.VISIBLE : View.GONE);
@@ -1217,9 +1285,7 @@ public final class DetailsScreen extends Screen {
         if (details != null) {
             for (final String g : details.genres) {
                 if (g == null || g.trim().isEmpty()) continue;
-                TextView chip = Ui.chip(activity, g.trim(), false, v -> findRelated(g.trim()));
-                chip.setContentDescription("Find more: " + g.trim());
-                genreFlow.addView(chip);
+                genreFlow.addView(genreChip(g.trim()));
             }
         }
         genreFlow.setVisibility(genreFlow.getChildCount() == 0 ? View.GONE : View.VISIBLE);
@@ -1228,8 +1294,20 @@ public final class DetailsScreen extends Screen {
         noteText.setText(note);
         noteCard.setVisibility(note.isEmpty() ? View.GONE : View.VISIBLE);
 
-        sourceLine.setText(sourceName());
         updateChapterStats();
+    }
+
+    private View genreChip(final String label) {
+        TextView t = Ui.text(activity, label, 13, Ui.TEXT, false);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(dp(32));
+        t.setPadding(dp(14), dp(5), dp(14), dp(5));
+        GradientDrawable d = Ui.round(activity, 0x00000000, 10);
+        d.setStroke(dp(1), Ui.TEXT2);
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(Ui.ACCENT, 36)), d, Ui.round(activity, 0xFFFFFFFF, 10)));
+        t.setOnClickListener(v -> findRelated(label));
+        t.setContentDescription("Find more: " + label);
+        return t;
     }
 
     private static String languageName(String code) {
@@ -1288,28 +1366,39 @@ public final class DetailsScreen extends Screen {
     }
 
     private void updateRating() {
-        int rating = extras.rating(extrasKey);
-        for (int i = 0; i < starViews.size(); i++) {
-            boolean on = i < rating;
-            starViews.get(i).setKind(on ? IconView.Kind.STAR_FILLED : IconView.Kind.STAR);
-            starViews.get(i).setColor(on ? Ui.ACCENT : Ui.TEXT2);
+        float source = details != null ? details.rating : -1f;
+        boolean has = source > 0f && source <= 1f;
+        float outOfFive = has ? source * 5f : 0f;
+        ratingChip.setVisibility(has ? View.VISIBLE : View.GONE);
+        ratingRow.setVisibility(has ? View.VISIBLE : View.GONE);
+        if (has) {
+            ratingChipText.setText(String.format(Locale.US, "%.1f", outOfFive));
+            int filled = Math.round(outOfFive);
+            for (int i = 0; i < starViews.size(); i++) {
+                boolean on = i < filled;
+                starViews.get(i).setKind(on ? IconView.Kind.STAR_FILLED : IconView.Kind.STAR);
+                starViews.get(i).setColor(on ? Ui.ACCENT : Ui.TEXT2);
+            }
         }
-        ratingChipIcon.setKind(rating > 0 ? IconView.Kind.STAR_FILLED : IconView.Kind.STAR);
-        ratingChipText.setText(rating > 0 ? rating + " / 5" : "Rate");
+        int mine = extras.rating(extrasKey);
+        rowMine.set(mine > 0 ? mine + " / 5" : "");
     }
 
     private void updateFavouriteControl() {
         GradientDrawable d = new GradientDrawable();
-        d.setCornerRadius(dp(16));
+        d.setCornerRadius(dp(18));
         if (favourite) {
             d.setColor(Ui.PILL);
             d.setStroke(dp(1), Ui.PILL);
         } else {
             d.setColor(0x00000000);
-            d.setStroke(dp(2), Ui.ACCENT);
+            d.setStroke(dp(1), Ui.ACCENT);
         }
-        favRow.setBackground(d);
-        favLabel.setText(favourite ? "In favourites" : "Favourite");
+        GradientDrawable mask = new GradientDrawable();
+        mask.setColor(0xFFFFFFFF);
+        mask.setCornerRadius(dp(18));
+        favRow.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(Ui.ACCENT, 36)), d, mask));
+        favLabel.setText(favourite ? "In favourites" : "Favourite this");
         int color = favourite ? Ui.PILL_TEXT : Ui.ACCENT;
         favLabel.setTextColor(color);
         favIcon.setColor(color);
@@ -1389,6 +1478,7 @@ public final class DetailsScreen extends Screen {
                 details = result;
                 detailsNote.setVisibility(View.GONE);
                 updateHeader();
+                updateRating();
             }
         });
     }
@@ -1672,6 +1762,7 @@ public final class DetailsScreen extends Screen {
                 hasGenre ? details.genres.get(0) : displayTitle())));
         items.add(new Item("Alternatives", IconView.Kind.REFRESH, true, () -> findRelated(displayTitle())));
         items.add(new Item("Open source website", IconView.Kind.GLOBE, true, this::openSourceWebsite));
+        items.add(new Item("My rating", IconView.Kind.STAR, true, this::showRatingDialog));
         items.add(new Item("My note", IconView.Kind.BOOKMARK, true, this::showNoteDialog));
         showMenu(anchor, false, items);
     }
