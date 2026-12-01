@@ -57,6 +57,8 @@ public final class BrowseScreen extends Screen {
     private String filter = "";
     private boolean refreshing;
     private boolean refreshedOnce;
+    /** False until the source/plugin set-up has finished on its background thread. */
+    private boolean ready;
 
     private final List<Row> rows = new ArrayList<>();
     private BaseAdapter adapter;
@@ -146,8 +148,21 @@ public final class BrowseScreen extends Screen {
         list.setAdapter(adapter);
         page.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
-        PluginManager.get().loadCached();
+        // The source and plugin set-up runs on its own thread at app start. Touching the registry or the
+        // plugin manager here would block the main thread until it finishes (the "Yomi isn't responding"
+        // freeze), so the page opens at once with a loading row and fills in when the set-up is done.
         selectTab(tab);
+        Async.run(new Async.Work<Boolean>() {
+            @Override public Boolean run() {
+                PluginManager.get().loadCached();   // waits for the set-up here, off the main thread
+                return true;
+            }
+        }, new Async.Done<Boolean>() {
+            @Override public void done(Boolean ok, Exception error) {
+                ready = true;
+                if (usable()) rebuild();
+            }
+        });
         return page;
     }
 
@@ -178,7 +193,7 @@ public final class BrowseScreen extends Screen {
         indicatorSources.setBackgroundColor(which == TAB_SOURCES ? Ui.ACCENT : 0x00000000);
         indicatorPlugins.setBackgroundColor(which == TAB_PLUGINS ? Ui.ACCENT : 0x00000000);
         rebuild();
-        if (which == TAB_PLUGINS && !refreshedOnce) refreshPlugins();
+        if (which == TAB_PLUGINS && !refreshedOnce && ready) refreshPlugins();
     }
 
     @Override
@@ -241,6 +256,13 @@ public final class BrowseScreen extends Screen {
 
     private void rebuild() {
         rows.clear();
+        if (!ready) {
+            Row loading = new Row(Row.LOADING);
+            loading.text = "Loading sources...";
+            rows.add(loading);
+            adapter.notifyDataSetChanged();
+            return;
+        }
         if (tab == TAB_SOURCES) buildSourceRows(); else buildPluginRows();
         adapter.notifyDataSetChanged();
     }
@@ -266,6 +288,7 @@ public final class BrowseScreen extends Screen {
         BrowsePrefs prefs = app.browsePrefs();
         List<SourceInfo> working = new ArrayList<>();
         PluginManager pm = PluginManager.get();
+        java.util.Set<String> enabledLanguages = prefs.languages();   // read once, not once per source
         boolean hiddenBuiltIns = !prefs.showBuiltInSources();
         for (MangaSource s : app.registry().getWorking()) {
             if (pm.visible(s.getInfo().id)) working.add(s.getInfo());
@@ -286,7 +309,7 @@ public final class BrowseScreen extends Screen {
         Map<String, List<SourceInfo>> groups = new TreeMap<>(new LanguageOrder());
         for (SourceInfo i : working) {
             String lang = i.language == null ? "" : i.language.toLowerCase(Locale.ROOT);
-            if (!prefs.languageEnabled(lang) || !matches(i.name)) continue;
+            if (!enabledLanguages.contains(lang) || !matches(i.name)) continue;
             List<SourceInfo> g = groups.get(lang);
             if (g == null) { g = new ArrayList<>(); groups.put(lang, g); }
             g.add(i);
@@ -418,7 +441,7 @@ public final class BrowseScreen extends Screen {
                     l.setGravity(Gravity.CENTER_VERTICAL);
                     l.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 4));
                     l.addView(Ui.spinner(activity), new LinearLayout.LayoutParams(Ui.dp(activity, 20), Ui.dp(activity, 20)));
-                    TextView t = Ui.text(activity, "Checking repositories...", 13, Ui.TEXT2, false);
+                    TextView t = Ui.text(activity, r.text != null ? r.text : "Checking repositories...", 13, Ui.TEXT2, false);
                     t.setPadding(Ui.dp(activity, 12), 0, 0, 0);
                     l.addView(t);
                     return l;
@@ -513,6 +536,10 @@ public final class BrowseScreen extends Screen {
     // ----------------------------------------------------------------- random
 
     private void openRandom() {
+        if (!ready) {
+            Toast.makeText(activity, "Sources are still loading. Try again in a moment.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         // Random discovery must not depend on the user's pinned search/feed sources.
         final List<MangaSource> candidates = new ArrayList<>();
         for (MangaSource candidate : KageApp.get().registry().getWorking()) {
