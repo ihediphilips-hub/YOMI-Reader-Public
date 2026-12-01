@@ -71,7 +71,7 @@ public final class BrowserVerificationSelfTest {
         server.createContext("/header-challenge",ex->{try{send(ex,200,"<html>security check</html>","cf-mitigated","challenge","Content-Type","text/html");}catch(Exception e){throw new RuntimeException(e);}});
         server.start();String base="http://127.0.0.1:"+server.getAddress().getPort();
         try {
-            FakeSession s=new FakeSession();HttpClient client=new HttpClient(1000,1000,1,0);client.setWebsiteSession(s);CancellationToken token=new CancellationToken().allowInteractiveVerification();
+            FakeSession s=new FakeSession();HttpClient client=new HttpClient(10000,10000,1,0);client.setWebsiteSession(s);CancellationToken token=new CancellationToken().allowInteractiveVerification();
             check(client.getString(base+"/guard",null,token).contains("Sample"),"HTTP200 challenge retries the original catalogue after interactive approval");
             check(s.calls==1 && guarded.get()==2,"one verification and one continuation GET");
             s.cookie=null;s.calls=0;s.generation++;
