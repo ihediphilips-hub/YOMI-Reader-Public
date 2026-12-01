@@ -282,9 +282,7 @@ public final class SourceListScreen extends Screen {
     // -------------------------------------------------------------------- rows
 
     private static final class Holder {
-        TextView letter, name, sub;
-        ImageView logo;
-        GradientDrawable box;
+        TextView name, sub;
         FrameLayout plusBox;
         IconView plus;
     }
@@ -306,20 +304,9 @@ public final class SourceListScreen extends Screen {
                 row.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 6), 0, Ui.dp(activity, 6));
                 row.setBackground(Ui.interactive(activity, 0x00000000, 0));
 
-                FrameLayout icon = new FrameLayout(activity);
-                h.box = Ui.round(activity, Ui.PANEL_HI, 10);
-                h.box.setStroke(Ui.dp(activity, 1), Ui.TEXT2);
-                icon.setBackground(h.box);
-                h.letter = Ui.text(activity, "", 24, Ui.ACCENT, true);
-                h.letter.setGravity(Gravity.CENTER);
-                icon.addView(h.letter, new FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                h.logo = new ImageView(activity);
-                h.logo.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-                h.logo.setPadding(Ui.dp(activity, 5), Ui.dp(activity, 5), Ui.dp(activity, 5), Ui.dp(activity, 5));
-                icon.addView(h.logo, new FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                row.addView(icon, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
+                // Bound below with the same shared logo tile as Browse and Search.
+                row.addView(new FrameLayout(activity), new LinearLayout.LayoutParams(
+                        Ui.dp(activity, 48), Ui.dp(activity, 48)));
 
                 LinearLayout text = Ui.vertical(activity);
                 text.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 8), 0);
@@ -352,24 +339,8 @@ public final class SourceListScreen extends Screen {
 
             final SourceInfo info = filtered.get(position);
             final KageApp app = KageApp.get();
-            String first = info.name.isEmpty() ? "?" : info.name.substring(0, 1).toUpperCase(Locale.ROOT);
-            float hue = (info.name.hashCode() & 0x7fffffff) % 360;
-            h.letter.setText(first);
-            h.letter.setTextColor(Color.HSVToColor(new float[]{hue, 0.65f, 0.75f}));
-            h.logo.setImageDrawable(null);
-            boolean localLogoLoaded = false;
-            if (info.logoAsset != null && !info.logoAsset.isEmpty()) {
-                try (InputStream logoStream = activity.getAssets().open("logos/" + info.logoAsset)) {
-                    android.graphics.Bitmap logoBitmap = BitmapFactory.decodeStream(logoStream);
-                    if (logoBitmap != null) {
-                        h.logo.setImageBitmap(logoBitmap);
-                        localLogoLoaded = true;
-                    }
-                } catch (Exception ignored) { }
-            }
-            if (!localLogoLoaded && info.baseUrl != null && !info.baseUrl.isEmpty()) {
-                app.images().loadLogo(h.logo, info.id, info.baseUrl);
-            }
+            row.removeViewAt(0);
+            row.addView(BrowseUi.logo(activity, info.id, info.name, info.logoAsset, info.baseUrl, 48), 0);
             h.name.setText(info.name);
             String type = info.contentType.isEmpty() ? "" : typeName(info.contentType);
             String lang = info.language.isEmpty() ? "" : languageName(info.language);

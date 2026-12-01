@@ -55,8 +55,15 @@ final class BrowseUi {
                 bundled = BitmapFactory.decodeStream(in);
             } catch (Exception ignored) { }
         }
+        Bitmap cached = null;
+        if (bundled == null && baseUrl != null && !baseUrl.isEmpty()) {
+            cached = KageApp.get().images().cachedLogo(sourceId, baseUrl);
+        }
         if (bundled != null) {
             iv.setImageBitmap(bundled);
+            letter.setVisibility(View.GONE);
+        } else if (cached != null) {
+            iv.setImageBitmap(cached);
             letter.setVisibility(View.GONE);
         } else if (baseUrl != null && !baseUrl.isEmpty()) {
             KageApp.get().images().loadLogo(iv, sourceId, baseUrl, new Runnable() {

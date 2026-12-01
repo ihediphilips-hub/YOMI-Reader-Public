@@ -25,7 +25,7 @@ import java.util.Random;
  */
 public final class SplashView extends View {
     private static final float STAGE_W = 390f, STAGE_H = 844f;
-    private static final float LOGO_L = 105f, LOGO_T = 302f, LOGO_W = 180f, LOGO_H = 240f;
+    private static final float LOGO_L = 139f, LOGO_T = 347f, LOGO_W = 112f, LOGO_H = 150f;
 
     private static final float T_LOGO = 0.95f;      // artwork starts settling
     private static final float T_LOGO_FADE = 0.40f; // artwork fade duration
@@ -192,7 +192,7 @@ public final class SplashView extends View {
             float a = q - (float) Math.floor(q);
             float phase = a / 0.75f;
             if (phase < 1f) {
-                float radius = easeOutCubic(phase) * 210f;
+                float radius = easeOutCubic(phase) * 148f;
                 ringPaint.setStyle(Paint.Style.STROKE);
                 ringPaint.setStrokeWidth(3f * (1f - phase) + 1f);
                 ringPaint.setColor(RING_COLOR);

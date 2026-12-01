@@ -183,6 +183,31 @@ public final class Ui {
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 
+    private static int blendSurface(int color, int alpha, int background) {
+        int inv = 255 - alpha;
+        int red = (((color >> 16) & 255) * alpha + ((background >> 16) & 255) * inv) / 255;
+        int green = (((color >> 8) & 255) * alpha + ((background >> 8) & 255) * inv) / 255;
+        int blue = ((color & 255) * alpha + (background & 255) * inv) / 255;
+        return 0xFF000000 | (red << 16) | (green << 8) | blue;
+    }
+
+    /** Search bar surface: accent tint plus hairline outline, so it never looks washed out. */
+    public static android.graphics.drawable.Drawable searchField(Context c) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(dark ? blendSurface(ACCENT, 36, 0xFF151519) : blendSurface(ACCENT, 26, 0xFFFFFFFF));
+        d.setCornerRadius(dp(c, 28));
+        d.setStroke(Math.max(1, dp(c, 1)), dark ? 0x33FFFFFF : 0x22000000);
+        return new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(withAlpha(ACCENT, 40)), d, null);
+    }
+
+    /** Hairline that separates the bottom navigation from page content. */
+    public static View navDivider(Context c) {
+        View v = new View(c);
+        v.setBackgroundColor(DIVIDER);
+        return v;
+    }
+
     /** Theme-aware feedback; existing rose/ocean/dynamic tokens are unchanged. */
     public static android.graphics.drawable.RippleDrawable interactive(Context c, int color, float radiusDp) {
         return new android.graphics.drawable.RippleDrawable(

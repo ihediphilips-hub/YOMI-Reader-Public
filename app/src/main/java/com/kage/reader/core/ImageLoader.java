@@ -39,6 +39,8 @@ public final class ImageLoader {
     private final LruCache<String,Bitmap> cache;
     private final ExecutorService pool=Executors.newFixedThreadPool(3);
     private final ExecutorService logoPool=Executors.newFixedThreadPool(4);
+    /** Low-priority single thread: warms missing logos without competing with visible rows. */
+    private final ExecutorService warmPool=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"yomi-logos");t.setPriority(Thread.MIN_PRIORITY);t.setDaemon(true);return t;});
     private final ConcurrentHashMap<String,Object> logoLocks=new ConcurrentHashMap<>();
     private final java.util.concurrent.ScheduledExecutorService deadlines=Executors.newSingleThreadScheduledExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -79,53 +81,89 @@ public final class ImageLoader {
         });
     }
     public void loadLogo(ImageView view,String sourceId,String baseUrl){loadLogo(view,sourceId,baseUrl,null);}
+
     public void loadLogo(ImageView view,String sourceId,String baseUrl,Runnable onReady){
         String tag="logo:"+sourceId;CancellationToken t=bind(view,tag);
         // Logos are public branding: cookie changes must not invalidate their cache.
         String k=publicKey(sourceId+"\n"+baseUrl);Bitmap mem=cache.get("logo:"+k);
         if(mem!=null){view.setImageBitmap(mem);if(onReady!=null)onReady.run();return;}
         logoPool.execute(()->{
-            Bitmap result=null;
-            java.util.concurrent.ScheduledFuture<?> deadline=null;
-            try{
-                synchronized(logoLocks.computeIfAbsent(k,x->new Object())){
-                    t.throwIfCancelled();
-                    result=cache.get("logo:"+k);
-                    File file=new File(logoDir,"v3-"+k+".png");
-                    File failed=new File(logoDir,"v3-"+k+".miss");
-                    if(result==null && file.length()>0)result=BitmapFactory.decodeFile(file.getPath());
-                    if(result==null && !(failed.exists() && System.currentTimeMillis()-failed.lastModified()<24L*60*60*1000)){
-                        deadline=deadlines.schedule(t::cancel,10,TimeUnit.SECONDS);
-                        SourceImages bridge=sourceImages;
-                        java.util.List<String> candidates;
-                        if(bridge!=null && bridge.supports(sourceId))candidates=bridge.logos(sourceId,64,t);
-                        else {
-                            String html="",finalUrl=baseUrl;
-                            try{HttpClient.TextResponse r=logoHttp.getText(baseUrl,null,t);html=r.text;finalUrl=r.finalUrl;}
-                            catch(SourceException e){if(e.kind==SourceException.Kind.CANCELLED)throw e;}
-                            candidates=LogoResolver.candidates(html,finalUrl);
-                        }
-                        int attempts=0;
-                        for(String candidate:candidates){
-                            if(++attempts>3)break;t.throwIfCancelled();
-                            try{
-                                byte[] bytes=bridge!=null && bridge.supports(sourceId)?bridge.logo(sourceId,candidate,t):logoHttp.getBytes(candidate,null,t);
-                                Bitmap raw=decode(bytes,64);
-                                if(raw.getWidth()>=16 && raw.getHeight()>=16){result=raw;break;}
-                            }catch(Exception e){if(t.isCancelled())break;}
-                        }
-                        logoDir.mkdirs();
-                        if(result!=null){
-                            ByteArrayOutputStream b=new ByteArrayOutputStream();result.compress(Bitmap.CompressFormat.PNG,100,b);write(file,b.toByteArray());failed.delete();trim(logoDir,16L*1024*1024);
-                        }else if(!t.isCancelled()){write(failed,new byte[]{1});}
-                    }
-                }
-                if(result!=null)cache.put("logo:"+k,result);
-            }catch(Exception ignored){}finally{if(deadline!=null)deadline.cancel(false);}
-            Bitmap bitmap=result;
+            Bitmap bitmap=fetchLogo(sourceId,baseUrl,t);
             main.post(()->{if(!t.isCancelled() && tag.equals(view.getTag()) && bitmap!=null){view.setImageBitmap(bitmap);if(onReady!=null)onReady.run();}});
         });
     }
+
+    /** Already-cached logo for a source, decoded synchronously so rows paint it on the first frame. */
+    public Bitmap cachedLogo(String sourceId,String baseUrl){
+        if(sourceId==null || baseUrl==null || baseUrl.isEmpty())return null;
+        String k=publicKey(sourceId+"\n"+baseUrl);Bitmap mem=cache.get("logo:"+k);if(mem!=null)return mem;
+        try{File file=new File(logoDir,"v3-"+k+".png");
+            if(file.length()>0){Bitmap b=BitmapFactory.decodeFile(file.getPath());if(b!=null){cache.put("logo:"+k,b);return b;}}
+        }catch(Exception ignored){}
+        return null;
+    }
+
+    /** Warm every registered source separately from manga requests; never queue thousands of tasks. */
+    public void prefetchLogos(java.util.List<com.kage.reader.sources.SourceInfo> infos){
+        if(infos==null || infos.isEmpty())return;
+        final java.util.List<com.kage.reader.sources.SourceInfo> sources = new java.util.ArrayList<>(infos);
+        warmPool.execute(()->{
+            for(com.kage.reader.sources.SourceInfo i:sources){
+                try{
+                    if(i.baseUrl==null || i.baseUrl.isEmpty() || (i.logoAsset!=null && !i.logoAsset.isEmpty()))continue;
+                    String k=publicKey(i.id+"\n"+i.baseUrl);
+                    if(new File(logoDir,"v3-"+k+".png").length()>0 || cache.get("logo:"+k)!=null)continue;
+                    File miss=new File(logoDir,"v3-"+k+".miss");
+                    if(miss.exists() && System.currentTimeMillis()-miss.lastModified()<24L*60*60*1000)continue;
+                    fetchLogo(i.id,i.baseUrl,new CancellationToken());
+                    Thread.sleep(150);
+                }catch(InterruptedException e){return;}catch(Exception ignored){}
+            }
+        });
+    }
+
+    /** Shared logo resolution: tries bundled source bridge, then the site's own icons, and caches to disk. */
+    private Bitmap fetchLogo(String sourceId,String baseUrl,CancellationToken t){
+        String k=publicKey(sourceId+"\n"+baseUrl);Bitmap result=null;
+        java.util.concurrent.ScheduledFuture<?> deadline=null;
+        try{
+            synchronized(logoLocks.computeIfAbsent(k,x->new Object())){
+                t.throwIfCancelled();
+                result=cache.get("logo:"+k);
+                File file=new File(logoDir,"v3-"+k+".png");
+                File failed=new File(logoDir,"v3-"+k+".miss");
+                if(result==null && file.length()>0)result=BitmapFactory.decodeFile(file.getPath());
+                if(result==null && !(failed.exists() && System.currentTimeMillis()-failed.lastModified()<24L*60*60*1000)){
+                    deadline=deadlines.schedule(t::cancel,10,TimeUnit.SECONDS);
+                    SourceImages bridge=sourceImages;
+                    java.util.List<String> candidates;
+                    if(bridge!=null && bridge.supports(sourceId))candidates=bridge.logos(sourceId,64,t);
+                    else {
+                        String html="",finalUrl=baseUrl;
+                        try{HttpClient.TextResponse r=logoHttp.getText(baseUrl,null,t);html=r.text;finalUrl=r.finalUrl;}
+                        catch(SourceException e){if(e.kind==SourceException.Kind.CANCELLED)throw e;}
+                        candidates=LogoResolver.candidates(html,finalUrl);
+                    }
+                    int attempts=0;
+                    for(String candidate:candidates){
+                        if(++attempts>3)break;t.throwIfCancelled();
+                        try{
+                            byte[] bytes=bridge!=null && bridge.supports(sourceId)?bridge.logo(sourceId,candidate,t):logoHttp.getBytes(candidate,null,t);
+                            Bitmap raw=decode(bytes,64);
+                            if(raw.getWidth()>=16 && raw.getHeight()>=16){result=raw;break;}
+                        }catch(Exception e){if(t.isCancelled())break;}
+                    }
+                    logoDir.mkdirs();
+                    if(result!=null){
+                        ByteArrayOutputStream b=new ByteArrayOutputStream();result.compress(Bitmap.CompressFormat.PNG,100,b);write(file,b.toByteArray());failed.delete();trim(logoDir,16L*1024*1024);
+                    }else if(!t.isCancelled()){write(failed,new byte[]{1});}
+                }
+            }
+            if(result!=null)cache.put("logo:"+k,result);
+        }catch(Exception ignored){}finally{if(deadline!=null)deadline.cancel(false);}
+        return result;
+    }
+
     private static String publicKey(String value){
         try{byte[] bytes=MessageDigest.getInstance("SHA-256").digest(value.getBytes("UTF-8"));StringBuilder s=new StringBuilder();for(byte b:bytes)s.append(String.format(Locale.ROOT,"%02x",b));return s.toString();}catch(Exception e){throw new IllegalStateException(e);}
     }

@@ -149,8 +149,8 @@ public final class SearchScreen extends Screen {
         input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         input.setSelectAllOnFocus(false);
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
-        input.setBackground(null);
-        input.setPadding(Ui.dp(activity, 8), 0, Ui.dp(activity, 8), 0);
+        input.setBackground(Ui.searchField(activity));
+        input.setPadding(Ui.dp(activity, 18), 0, Ui.dp(activity, 18), 0);
         input.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
@@ -557,38 +557,8 @@ public final class SearchScreen extends Screen {
         row.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 6), Ui.dp(activity, 16), Ui.dp(activity, 6));
         row.setBackground(Ui.interactive(activity, on ? Ui.PILL : 0x00000000, 0));
 
-        FrameLayout icon = new FrameLayout(activity);
-        android.graphics.drawable.GradientDrawable box = Ui.round(activity, Ui.PANEL_HI, 10);
-        box.setStroke(Ui.dp(activity, 1), Ui.TEXT2);
-        icon.setBackground(box);
-        TextView letter = Ui.text(activity, info.name.isEmpty() ? "?" : info.name.substring(0, 1).toUpperCase(Locale.ROOT),
-                24, Ui.ACCENT, true);
-        float hue = (info.name.hashCode() & 0x7fffffff) % 360;
-        letter.setTextColor(Color.HSVToColor(new float[]{hue, 0.65f, 0.75f}));
-        letter.setGravity(Gravity.CENTER);
-        icon.addView(letter, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        ImageView logo = new ImageView(activity);
-        logo.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        logo.setPadding(Ui.dp(activity, 5), Ui.dp(activity, 5), Ui.dp(activity, 5), Ui.dp(activity, 5));
-        icon.addView(logo, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        boolean localLogo = false;
-        if (info.logoAsset != null && !info.logoAsset.isEmpty()) {
-            try (InputStream in = activity.getAssets().open("logos/" + info.logoAsset)) {
-                android.graphics.Bitmap bmp = BitmapFactory.decodeStream(in);
-                if (bmp != null) {
-                    logo.setImageBitmap(bmp);
-                    localLogo = true;
-                }
-            } catch (Exception ignored) {
-                // fall back to the downloaded logo or the letter
-            }
-        }
-        if (!localLogo && info.baseUrl != null && !info.baseUrl.isEmpty()) {
-            app.images().loadLogo(logo, info.id, info.baseUrl);
-        }
-        row.addView(icon, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
+        FrameLayout icon = BrowseUi.logo(activity, info.id, info.name, info.logoAsset, info.baseUrl, 48);
+        row.addView(icon);
 
         LinearLayout text = Ui.vertical(activity);
         text.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 8), 0);

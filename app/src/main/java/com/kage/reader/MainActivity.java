@@ -61,6 +61,7 @@ public class MainActivity extends Activity {
         }
     };
     private int insetL, insetT, insetR, insetB, navBarB;
+    private View navDivider;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +80,10 @@ public class MainActivity extends Activity {
         nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
         nav.setBackgroundColor(Ui.NAV);
+        nav.setElevation(Ui.dp(this, 8));
+        navDivider = Ui.navDivider(this);
+        root.addView(navDivider, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Ui.dp(this, 1))));
         root.addView(nav, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -282,10 +287,12 @@ public class MainActivity extends Activity {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             buildNav();
             nav.setVisibility(View.VISIBLE);
+            navDivider.setVisibility(View.VISIBLE);
         } else {
             content.addView(body, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             nav.setVisibility(View.GONE);
+            navDivider.setVisibility(View.GONE);
         }
         refreshInsets();
     }
@@ -293,6 +300,8 @@ public class MainActivity extends Activity {
     private void buildNav() {
         nav.removeAllViews();
         nav.setBackgroundColor(Ui.NAV);
+        nav.setElevation(Ui.dp(this, 8));
+        if (navDivider != null) navDivider.setBackgroundColor(Ui.DIVIDER);
         for (int i = 0; i < TAB_NAMES.length; i++) {
             final int index = i;
             boolean selected = i == currentTab;

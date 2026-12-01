@@ -44,6 +44,9 @@ public final class HistoryScreen extends Screen {
     private ListView list;
     private LinearLayout empty;
     private View continueButton;
+    private View loading;
+    private boolean loadedOnce;
+    private boolean reloadPending;
     private BaseAdapter adapter;
 
     public HistoryScreen(MainActivity activity) {
@@ -75,6 +78,11 @@ public final class HistoryScreen extends Screen {
         frame.addView(empty, Ui.center());
         empty.setVisibility(View.GONE);
 
+        // History is often the first tab after a cold start: show progress, never block.
+        loading = Ui.spinner(activity);
+        frame.addView(loading, new FrameLayout.LayoutParams(
+                Ui.dp(activity, 36), Ui.dp(activity, 36), Gravity.CENTER));
+
         continueButton = continueButton();
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(activity, 56),
@@ -91,7 +99,7 @@ public final class HistoryScreen extends Screen {
     private View searchBar() {
         LinearLayout bar = Ui.horizontal(activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(Ui.interactive(activity, Ui.PANEL, 32));
+        bar.setBackground(Ui.searchField(activity));
         bar.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 6), 0);
         bar.setContentDescription("Search manga");
         bar.addView(new IconView(activity, IconView.Kind.SEARCH, Ui.TEXT2),
@@ -167,6 +175,9 @@ public final class HistoryScreen extends Screen {
     }
 
     private void reload() {
+        if (reloadPending) return;
+        reloadPending = true;
+        if (!loadedOnce && loading != null) loading.setVisibility(View.VISIBLE);
         Async.run(new Async.Work<List<HistoryRecord>>() {
             @Override
             public List<HistoryRecord> run() {
@@ -175,11 +186,20 @@ public final class HistoryScreen extends Screen {
         }, new Async.Done<List<HistoryRecord>>() {
             @Override
             public void done(List<HistoryRecord> result, Exception error) {
-                if (!usable() || result == null) return;
+                reloadPending = false;
+                if (!usable()) return;
+                if (loading != null) loading.setVisibility(View.GONE);
+                if (result == null) {
+                    android.widget.Toast.makeText(activity, "Could not load history. Try reopening History.",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 records.clear();
                 records.addAll(result);
                 group();
                 adapter.notifyDataSetChanged();
+                loadedOnce = true;
+                if (loading != null) loading.setVisibility(View.GONE);
                 boolean any = !records.isEmpty();
                 empty.setVisibility(any ? View.GONE : View.VISIBLE);
                 continueButton.setVisibility(any ? View.VISIBLE : View.GONE);
@@ -337,8 +357,9 @@ public final class HistoryScreen extends Screen {
                 cell.setContentDescription(h.manga.title);
                 cover.setContentDescription("Cover: " + h.manga.title);
                 title.setText(h.manga.title);
+                // Headers are optional for cover art: never wait for source init in a list row.
                 app.images().load(cover, h.manga.coverUrl, cellWidth,
-                        app.imageHeaders(h.manga.sourceId), null);
+                        app.imageHeadersIfReady(h.manga.sourceId), null);
                 cell.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {

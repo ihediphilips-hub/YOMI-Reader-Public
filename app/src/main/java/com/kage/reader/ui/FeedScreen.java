@@ -92,7 +92,7 @@ public final class FeedScreen extends Screen implements UpdateChecker.Listener {
     private View searchBar() {
         LinearLayout bar = Ui.horizontal(activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(Ui.interactive(activity, Ui.PANEL, 32));
+        bar.setBackground(Ui.searchField(activity));
         bar.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 20), 0);
         bar.setContentDescription("Search manga");
         bar.addView(new IconView(activity, IconView.Kind.SEARCH, Ui.TEXT2),

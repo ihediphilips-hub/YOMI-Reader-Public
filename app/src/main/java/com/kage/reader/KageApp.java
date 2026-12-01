@@ -117,6 +117,8 @@ public class KageApp extends Application {
         http.setWebsiteSession(browserSessions);
         yomiEngine.getContext().setSession(browserSessions);
         images.setWebsiteSession(browserSessions);
+        // Warm the logo cache in the background so source tiles show artwork on first scroll.
+        images.prefetchLogos(registry.getInfos());
 
         Async.io(new Runnable() {
             @Override
@@ -155,10 +157,10 @@ public class KageApp extends Application {
     public KageDatabase db() { return database; }
     public RemovedSources removedSources() { awaitInit(); return removedSources; }
     public SourceRegistry registry() { awaitInit(); return registry; }
-    public HttpClient http() { awaitInit(); return http; }
+    public HttpClient http() { return http; }
     public com.kage.reader.yomi.bridge.YomiEngine yomiEngine() { awaitInit(); return yomiEngine; }
     public BrowserSessions browserSessions() { awaitInit(); return browserSessions; }
-    public ImageLoader images() { awaitInit(); return images; }
+    public ImageLoader images() { return images; }
     public Prefs prefs() { return prefs; }
     public BrowsePrefs browsePrefs() { return browsePrefs; }
     public PluginManager plugins() { awaitInit(); return plugins; }
@@ -186,6 +188,15 @@ public class KageApp extends Application {
             if (isEnabled(s.getInfo().id) && s.getInfo().supports(capability)) out.add(s);
         }
         return out;
+    }
+
+    /** True once initialisation finished; screens may render before this. */
+    public boolean isReady() { return initDone.getCount() == 0; }
+
+    /** Non-blocking header lookup for list rows. */
+    public Map<String, String> imageHeadersIfReady(String sourceId) {
+        if (!isReady()) return java.util.Collections.emptyMap();
+        return imageHeaders(sourceId);
     }
 
     public Map<String, String> imageHeaders(String sourceId) {

@@ -100,7 +100,7 @@ public final class BrowseScreen extends Screen {
         // search bar: same pill as Library/History (search icon first, three dots last); opens the search page
         LinearLayout bar = Ui.horizontal(activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(Ui.interactive(activity, Ui.PANEL, 32));
+        bar.setBackground(Ui.searchField(activity));
         bar.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 6), 0);
         bar.setContentDescription("Search manga");
         bar.addView(new IconView(activity, IconView.Kind.SEARCH, Ui.TEXT2),
