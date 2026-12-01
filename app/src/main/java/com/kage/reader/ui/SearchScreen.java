@@ -748,16 +748,95 @@ public final class SearchScreen extends Screen {
                 && !"UPSTREAM_BROKEN".equalsIgnoreCase(info.researchStatus);
     }
 
+    /** Shows the strip at once from what is already known; fetches more in the background if needed. */
     private void loadStrip() {
         stripHolder.removeAllViews();
-        List<MangaEntry> have;
+        List<MangaEntry> have = poolSnapshot();
+        if (!have.isEmpty()) showStrip(have);
+        if (have.size() >= 12) return;
+        final boolean alreadyShown = !have.isEmpty();
+        fetchStrip(new Runnable() {
+            @Override
+            public void run() {
+                if (alreadyShown || !usable()) return;
+                List<MangaEntry> now = poolSnapshot();
+                if (!now.isEmpty()) showStrip(now);
+            }
+        });
+    }
+
+    /**
+     * Starts fetching the random covers in the background, so they are ready before the first
+     * search screen is opened. Called once while the opening animation plays.
+     */
+    public static void warmUp() {
         synchronized (POOL) {
-            have = new ArrayList<>(POOL);
+            if (warmed) return;
+            warmed = true;
         }
-        if (have.size() >= 12) {
-            showStrip(have);
-            return;
+        fetchStrip(null);
+    }
+
+    private static boolean warmed = false;
+    private static boolean fetching = false;                       // main thread only
+    private static final List<Runnable> WAITING = new ArrayList<>(); // main thread only
+
+    private static final String CACHE_PREFS = "yomi_search_strip";
+    private static final String CACHE_KEY = "entries";
+
+    private static List<MangaEntry> poolSnapshot() {
+        synchronized (POOL) {
+            if (POOL.isEmpty()) POOL.addAll(readCache());
+            return new ArrayList<>(POOL);
         }
+    }
+
+    /** Covers saved by the last run, so the strip can appear instantly on the first search after launch. */
+    private static List<MangaEntry> readCache() {
+        List<MangaEntry> out = new ArrayList<>();
+        try {
+            String raw = KageApp.get().getSharedPreferences(CACHE_PREFS, Context.MODE_PRIVATE)
+                    .getString(CACHE_KEY, null);
+            if (raw == null) return out;
+            org.json.JSONArray a = new org.json.JSONArray(raw);
+            for (int i = 0; i < a.length(); i++) {
+                org.json.JSONObject o = a.getJSONObject(i);
+                String sourceId = o.optString("s", "");
+                String cover = o.optString("c", "");
+                if (sourceId.isEmpty() || cover.isEmpty()) continue;
+                // a source that has since been removed must not leave a card behind
+                if (KageApp.get().registry().getConnector(sourceId) == null) continue;
+                out.add(new MangaEntry(sourceId, o.optString("i", ""), o.optString("t", ""), cover));
+            }
+        } catch (Exception ignored) {
+            // an unreadable cache is simply ignored; the strip is fetched instead
+        }
+        return out;
+    }
+
+    private static void writeCache(List<MangaEntry> entries) {
+        try {
+            org.json.JSONArray a = new org.json.JSONArray();
+            for (MangaEntry e : entries) {
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("s", e.sourceId);
+                o.put("i", e.id);
+                o.put("t", e.title);
+                o.put("c", e.coverUrl);
+                a.put(o);
+            }
+            KageApp.get().getSharedPreferences(CACHE_PREFS, Context.MODE_PRIVATE)
+                    .edit().putString(CACHE_KEY, a.toString()).apply();
+        } catch (Exception ignored) {
+            // the cache is only a speed-up
+        }
+    }
+
+    /** One fetch at a time; every caller is told on the main thread when it has finished. */
+    private static void fetchStrip(Runnable whenDone) {
+        if (whenDone != null) WAITING.add(whenDone);
+        if (fetching) return;
+        fetching = true;
         Async.run(new Async.Work<List<MangaEntry>>() {
             @Override
             public List<MangaEntry> run() {
@@ -791,12 +870,23 @@ public final class SearchScreen extends Screen {
         }, new Async.Done<List<MangaEntry>>() {
             @Override
             public void done(List<MangaEntry> result, Exception error) {
-                if (result == null || result.isEmpty()) return;
-                synchronized (POOL) {
-                    POOL.addAll(result);
-                    while (POOL.size() > 60) POOL.remove(0);
+                fetching = false;
+                if (result != null && !result.isEmpty()) {
+                    List<MangaEntry> toSave;
+                    synchronized (POOL) {
+                        Set<String> known = new HashSet<>();
+                        for (MangaEntry e : POOL) known.add(e.sourceId + "\n" + e.id);
+                        for (MangaEntry e : result) {
+                            if (known.add(e.sourceId + "\n" + e.id)) POOL.add(e);
+                        }
+                        while (POOL.size() > 60) POOL.remove(0);
+                        toSave = new ArrayList<>(POOL);
+                    }
+                    writeCache(toSave);
                 }
-                if (usable()) showStrip(result);
+                List<Runnable> waiting = new ArrayList<>(WAITING);
+                WAITING.clear();
+                for (Runnable r : waiting) r.run();
             }
         });
     }

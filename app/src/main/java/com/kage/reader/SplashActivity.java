@@ -50,6 +50,9 @@ public final class SplashActivity extends Activity {
         // Keep this activity in the foreground while the opening animation plays.
         // MainActivity is launched after the animation fades, so it cannot cover the splash.
         main.postDelayed(this::finishWhenPossible, MIN_MS);
+
+        // Fetch the search screen's recommendation covers now, while the animation plays.
+        com.kage.reader.ui.SearchScreen.warmUp();
     }
 
     private void finishWhenPossible() {
