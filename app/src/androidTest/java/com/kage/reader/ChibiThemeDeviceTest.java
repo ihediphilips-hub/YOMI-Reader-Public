@@ -67,17 +67,17 @@ public final class ChibiThemeDeviceTest extends ActivityInstrumentationTestCase2
             content.addView(state, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
             try {
-                assertEquals(2, state.getChildCount());
+                assertEquals(1, state.getChildCount());
                 assertTrue(state.getChildAt(0) instanceof ChibiView);
                 ChibiView art = (ChibiView) state.getChildAt(0);
                 assertNotNull("Art loaded when attached", art.getDrawable());
                 assertTrue(art.getLayoutParams().width <= Ui.dp(activity, 88));
                 assertEquals(art.getLayoutParams().width, art.getLayoutParams().height);
-                TextView caption = (TextView) state.getChildAt(1);
-                assertEquals("No bookmarks yet.", caption.getText().toString());
+                assertEquals(com.kage.reader.ui.ChibiMotion.Page.WELCOME, art.getPageKind());
+                assertTrue(com.kage.reader.ui.ChibiMotion.allowed(art.getPageKind(), art.getEmotionIndex()));
                 state.setVisibility(View.GONE);
                 assertFalse(art.isShown());
-                assertFalse(caption.isShown());
+                assertFalse(art.isMotionRunning());
                 assertEquals(0f, art.getTranslationY());
                 assertEquals(1f, art.getAlpha());
                 state.setVisibility(View.VISIBLE);

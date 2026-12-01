@@ -265,42 +265,24 @@ public final class Ui {
         return box;
     }
 
-    /** A compact, background-free character and a short, wrapping caption. */
-    public static LinearLayout emptyChibi(Context c, String message) {
+    /** Context is used for page-appropriate motion, never rendered as a caption. */
+    public static LinearLayout emptyChibi(Context c, String context) {
         LinearLayout box = vertical(c);
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(c, 24), dp(c, 24), dp(c, 24), dp(c, 24));
-        box.setClipChildren(false);
-        box.setClipToPadding(false);
         int size = Math.min(dp(c, 88), Math.max(1, (int) (screenWidth(c) * 0.23f)));
-        box.addView(new ChibiView(c), new LinearLayout.LayoutParams(size, size));
-        TextView caption = text(c, message, 15, TEXT2, false);
-        caption.setGravity(Gravity.CENTER);
-        caption.setPadding(0, dp(c, 12), 0, 0);
-        box.addView(caption, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        box.addView(new ChibiView(c, ChibiMotion.pageFor(context)), new LinearLayout.LayoutParams(size, size));
         return box;
     }
 
     public static LinearLayout errorState(Context c, String message, final Runnable retry) {
-        LinearLayout box = vertical(c);
-        box.setGravity(Gravity.CENTER);
-        box.setPadding(dp(c, 32), dp(c, 24), dp(c, 32), dp(c, 24));
-        box.addView(new ChibiView(c), new LinearLayout.LayoutParams(dp(c, 88), dp(c, 88)));
-        box.addView(spacer(c, 12));
-        boolean hasDetails = message != null && message.length() > 90;
-        TextView m = text(c, hasDetails ? "Couldn't load this page." : message, 15, ERROR, false);
-        m.setGravity(Gravity.CENTER);
-        box.addView(m);
-        if (hasDetails) box.addView(button(c, "Details", false, v -> message(c, "Loading details", message)));
+        LinearLayout box = emptyChibi(c, "This source is unavailable.");
+        // Keep full error diagnostics on demand without a decorative caption.
+        if (message != null && !message.trim().isEmpty())
+            box.addView(button(c, "Details", false, v -> message(c, "Loading details", message)));
         if (retry != null) {
             box.addView(spacer(c, 14));
-            box.addView(button(c, "Retry", false, new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    retry.run();
-                }
-            }));
+            box.addView(button(c, "Retry", false, v -> retry.run()));
         }
         return box;
     }
