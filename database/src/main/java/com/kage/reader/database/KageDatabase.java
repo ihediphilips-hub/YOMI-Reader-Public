@@ -311,6 +311,39 @@ public final class KageDatabase extends SQLiteOpenHelper {
         return out;
     }
 
+    /**
+     * Marks chapters read or unread without touching History or the last-read position. Used by the
+     * details screen ("mark read up to here"). Existing page positions are kept.
+     */
+    public void markChapters(long mangaId, java.util.Collection<String> chapterIds, boolean completed) {
+        if (chapterIds == null || chapterIds.isEmpty()) return;
+        SQLiteDatabase db = getWritableDatabase();
+        long now = System.currentTimeMillis();
+        db.beginTransaction();
+        try {
+            for (String chapterId : chapterIds) {
+                if (completed) {
+                    ContentValues p = new ContentValues();
+                    p.put("manga_id", mangaId);
+                    p.put("chapter_id", chapterId);
+                    p.put("page_index", 0);
+                    p.put("page_count", 0);
+                    p.put("completed", 1);
+                    p.put("updated_at", now);
+                    db.insertWithOnConflict(DatabaseContract.TABLE_PROGRESS, null, p, SQLiteDatabase.CONFLICT_IGNORE);
+                }
+                ContentValues u = new ContentValues();
+                u.put("completed", completed ? 1 : 0);
+                u.put("updated_at", now);
+                db.update(DatabaseContract.TABLE_PROGRESS, u, "manga_id=? AND chapter_id=?",
+                        new String[]{String.valueOf(mangaId), chapterId});
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     // ------------------------------------------------------------- bookmarks
 
     public long addBookmark(long mangaId, String chapterId, String chapterName, int pageIndex, String note) {

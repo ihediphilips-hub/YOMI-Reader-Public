@@ -334,6 +334,13 @@ public final class SearchScreen extends Screen {
         submit(q);
     }
 
+    /** Runs a search as if the user had typed it (used by the details screen's Find similar / Alternatives). */
+    public void searchFor(String q) {
+        if (q == null || q.trim().isEmpty()) return;
+        getView();
+        applyQuery(q.trim());
+    }
+
     // ------------------------------------------------------------ idle content
 
     private void showIdle() {

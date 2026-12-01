@@ -12,7 +12,8 @@ public class IconView extends View {
     public enum Kind {
         SEARCH, BACK, HISTORY, HEART, COMPASS, FEED, DOWNLOAD, BOOKMARK, DICE,
         STORAGE, CLOSE, SETTINGS, SORT, PREV, NEXT, LIST,
-        LIBRARY, UPDATES, MORE, TRASH, REFRESH, INFO, GHOST, CHECK, PLAY, PLUS, GLOBE
+        LIBRARY, UPDATES, MORE, TRASH, REFRESH, INFO, GHOST, CHECK, PLAY, PLUS, GLOBE,
+        SHARE, GRID, STAR, STAR_FILLED, CHEVRON_DOWN, CHEVRON_UP, EDIT
     }
 
     private Kind kind;
@@ -257,6 +258,58 @@ public class IconView extends View {
                 path.lineTo(9.5f, 17);
                 path.lineTo(19, 7.5f);
                 c.drawPath(path, stroke);
+                break;
+            case SHARE:
+                c.drawCircle(18, 5.5f, 2.4f, stroke);
+                c.drawCircle(6, 12, 2.4f, stroke);
+                c.drawCircle(18, 18.5f, 2.4f, stroke);
+                c.drawLine(8.1f, 10.8f, 15.9f, 6.7f, stroke);
+                c.drawLine(8.1f, 13.2f, 15.9f, 17.3f, stroke);
+                break;
+            case GRID:
+                rect.set(4, 4, 10.5f, 10.5f);
+                c.drawRoundRect(rect, 1.5f, 1.5f, stroke);
+                rect.set(13.5f, 4, 20, 10.5f);
+                c.drawRoundRect(rect, 1.5f, 1.5f, stroke);
+                rect.set(4, 13.5f, 10.5f, 20);
+                c.drawRoundRect(rect, 1.5f, 1.5f, stroke);
+                rect.set(13.5f, 13.5f, 20, 20);
+                c.drawRoundRect(rect, 1.5f, 1.5f, stroke);
+                break;
+            case STAR:
+            case STAR_FILLED:
+                for (int i = 0; i < 10; i++) {
+                    double a = -Math.PI / 2 + i * Math.PI / 5;
+                    float r = (i % 2 == 0) ? 9f : 4.1f;
+                    float x = (float) (12 + r * Math.cos(a));
+                    float y = (float) (12.6f + r * Math.sin(a));
+                    if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
+                }
+                path.close();
+                if (kind == Kind.STAR_FILLED) c.drawPath(path, fill);
+                c.drawPath(path, stroke);
+                break;
+            case CHEVRON_DOWN:
+                path.moveTo(6, 9);
+                path.lineTo(12, 15);
+                path.lineTo(18, 9);
+                c.drawPath(path, stroke);
+                break;
+            case CHEVRON_UP:
+                path.moveTo(6, 15);
+                path.lineTo(12, 9);
+                path.lineTo(18, 15);
+                c.drawPath(path, stroke);
+                break;
+            case EDIT:
+                path.moveTo(4.5f, 19.5f);
+                path.lineTo(4.5f, 16);
+                path.lineTo(16, 4.5f);
+                path.lineTo(19.5f, 8);
+                path.lineTo(8, 19.5f);
+                path.close();
+                c.drawPath(path, stroke);
+                c.drawLine(13.3f, 7.2f, 16.8f, 10.7f, stroke);
                 break;
             default:
                 break;
