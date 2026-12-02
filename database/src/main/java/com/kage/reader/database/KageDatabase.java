@@ -471,4 +471,8 @@ public final class KageDatabase extends SQLiteOpenHelper {
         }
         return out;
     }
+    /** Prevent a user-deleted migrated ZIP being re-imported from the legacy table next launch. */
+    public void removeLegacyDownload(String source,String manga,String chapter){
+        getWritableDatabase().execSQL("DELETE FROM downloads WHERE chapter_id=? AND manga_id IN (SELECT _id FROM manga WHERE source_id=? AND source_manga_id=?)",new Object[]{chapter,source,manga});
+    }
 }

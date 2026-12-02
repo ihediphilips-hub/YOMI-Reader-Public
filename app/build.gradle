@@ -69,3 +69,22 @@ tasks.register('archiveSelfTest', JavaExec) {
     args layout.buildDirectory.dir('archive-self-test/output').get().asFile.absolutePath
 }
 tasks.named('check') { dependsOn 'archiveSelfTest' }
+
+// Executes the same bounded manga scheduler used by the foreground download manager.
+tasks.register('compileMangaBatchSelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/core/MangaBatchExecutor.java',
+            'src/test/java/com/kage/reader/core/MangaBatchExecutorSelfTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('manga-batch-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('mangaBatchSelfTest', JavaExec) {
+    dependsOn 'compileMangaBatchSelfTest'
+    classpath = files(layout.buildDirectory.dir('manga-batch-self-test/classes'))
+    mainClass = 'com.kage.reader.core.MangaBatchExecutorSelfTest'
+}
+tasks.named('check') { dependsOn 'mangaBatchSelfTest' }
+
+// Keep the existing Actions workflow untouched: its normal preBuild runs shared download checks.
+tasks.named('preBuild') { dependsOn 'mangaBatchSelfTest', 'archiveSelfTest' }

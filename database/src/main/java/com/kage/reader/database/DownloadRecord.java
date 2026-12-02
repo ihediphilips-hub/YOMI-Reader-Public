@@ -1,6 +1,6 @@
 package com.kage.reader.database;
 
-/** Offline download state. The table exists; no downloader is implemented yet. */
+/** Legacy database download state. The current manager imports these records without changing the schema. */
 public final class DownloadRecord {
     public long id;
     public MangaRecord manga;

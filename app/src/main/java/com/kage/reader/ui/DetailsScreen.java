@@ -1792,6 +1792,8 @@ public final class DetailsScreen extends Screen {
         final boolean done = completed.contains(c.id);
         List<String> labels = new ArrayList<>();
         final List<Runnable> actions = new ArrayList<>();
+        labels.add("Download selected chapters");
+        actions.add(()->DownloadDialog.select(activity,entry,chapters,c.id));
         labels.add("Start reading here");
         actions.add(() -> openChapter(c.id, 0));
         labels.add(done ? "Mark as unread" : "Mark as read");

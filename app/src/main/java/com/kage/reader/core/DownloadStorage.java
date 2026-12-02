@@ -46,37 +46,48 @@ public final class DownloadStorage {
         if(result==null)throw new IOException("Cannot create folder "+name);
         return result;
     }
-    public static String commit(Context c,String treeValue,String title,String chapter,File archive)throws IOException {
-        String book=ChapterArchive.safeName(title),ch=ChapterArchive.safeName(chapter);
-        if(treeValue==null || treeValue.isEmpty()) {
-            File chapterDir=new File(new File(defaultRoot(c),book),ch);
-            if(!chapterDir.isDirectory() && !chapterDir.mkdirs())throw new IOException("Cannot create chapter folder");
-            File dst=new File(chapterDir,ch+".zip"),part=new File(chapterDir,ch+".zip.part");
-            try {copy(new FileInputStream(archive),new FileOutputStream(part));
-                if(!part.renameTo(dst))throw new IOException("Cannot finish chapter ZIP");
-            }finally{part.delete();}
+    public static String commit(Context c,String tree,String title,String chapter,File archive)throws IOException{return commit(c,tree,"Legacy",title,chapter,archive);}
+    public static String commit(Context c,String treeValue,String source,String title,String chapter,File archive)throws IOException {
+        String sourceName=ChapterArchive.safeName(source),book=ChapterArchive.safeName(title),ch=ChapterArchive.safeName(chapter);
+        if(treeValue==null||treeValue.isEmpty()){
+            File folder=new File(new File(defaultRoot(c),sourceName),book);if(!folder.isDirectory()&&!folder.mkdirs())throw new IOException("Cannot create source/manga folder.");
+            if(folder.getUsableSpace()<archive.length()+1024*1024)throw new IOException("Not enough free storage for this chapter.");
+            File dst=new File(folder,ch+".zip");if(dst.exists()){
+                if(equal(new FileInputStream(dst),new FileInputStream(archive)))return Uri.fromFile(dst).toString();
+                throw new IOException("A different ZIP already exists with this chapter name. It was not overwritten.");
+            }
+            File part=new File(folder,ch+".zip.part");try{copy(new FileInputStream(archive),new FileOutputStream(part));if(!part.renameTo(dst))throw new IOException("Cannot finish chapter ZIP.");}finally{part.delete();}
             return Uri.fromFile(dst).toString();
         }
-        Uri tree=Uri.parse(treeValue),bookDir=directory(c,tree,root(tree),book),chDir=directory(c,tree,bookDir,ch);
-        String temporary=ch+".zip.part";
-        Uri old=child(c,tree,chDir,temporary);
-        if(old!=null)DocumentsContract.deleteDocument(c.getContentResolver(),old);
-        Uri part=DocumentsContract.createDocument(c.getContentResolver(),chDir,"application/zip",temporary);
-        if(part==null)throw new IOException("Cannot create chapter ZIP");
-        try {
-            OutputStream out=c.getContentResolver().openOutputStream(part,"wt");
-            if(out==null)throw new IOException("Cannot write chapter ZIP");
-            copy(new FileInputStream(archive),out);
-            Uri existing=child(c,tree,chDir,ch+".zip");
-            if(existing!=null)DocumentsContract.deleteDocument(c.getContentResolver(),existing);
-            Uri result=DocumentsContract.renameDocument(c.getContentResolver(),part,ch+".zip");
-            if(result==null)throw new IOException("This folder does not support renaming ZIP files. Choose another folder.");
-            return result.toString();
-        } catch(Exception e) {
-            try{DocumentsContract.deleteDocument(c.getContentResolver(),part);}catch(Exception ignored){}
-            if(e instanceof IOException)throw (IOException)e;
-            throw new IOException("Cannot save ZIP. Check the chosen folder and available space.",e);
+        try{
+            Uri tree=Uri.parse(treeValue),sourceDir=directory(c,tree,root(tree),sourceName),bookDir=directory(c,tree,sourceDir,book);
+            Uri existing=child(c,tree,bookDir,ch+".zip");if(existing!=null){
+                if(equal(open(c,existing.toString()),new FileInputStream(archive)))return existing.toString();
+                throw new IOException("A different ZIP already exists with this chapter name. It was not overwritten.");
+            }
+            Uri part=DocumentsContract.createDocument(c.getContentResolver(),bookDir,"application/zip",ch+".zip.part");if(part==null)throw new IOException("Cannot create chapter ZIP.");
+            try{OutputStream out=c.getContentResolver().openOutputStream(part,"wt");if(out==null)throw new IOException("Cannot write chapter ZIP.");copy(new FileInputStream(archive),out);
+                Uri result=DocumentsContract.renameDocument(c.getContentResolver(),part,ch+".zip");if(result==null)throw new IOException("Folder does not support safe ZIP renaming. Choose another folder.");return result.toString();
+            }catch(Exception e){try{DocumentsContract.deleteDocument(c.getContentResolver(),part);}catch(Exception ignored){}if(e instanceof IOException)throw (IOException)e;throw new IOException("Cannot save ZIP. Check folder access and free space.",e);}
+        }catch(SecurityException e){throw new IOException("Folder permission expired. Choose the download folder again.",e);}
+    }
+    private static boolean equal(InputStream a,InputStream b)throws IOException{
+        // ZIP metadata timestamps may differ after a crash. Compare verified named page contents instead.
+        try(java.util.zip.ZipInputStream x=new java.util.zip.ZipInputStream(new BufferedInputStream(a));java.util.zip.ZipInputStream y=new java.util.zip.ZipInputStream(new BufferedInputStream(b))){
+            java.util.zip.ZipEntry left,right;byte[] xb=new byte[32768],yb=new byte[32768];int entries=0;
+            while((left=x.getNextEntry())!=null){right=y.getNextEntry();if(right==null||!left.getName().equals(right.getName()))return false;
+                int n;while((n=x.read(xb))!=-1){int off=0;while(off<n){int count=y.read(yb,off,n-off);if(count<0)return false;off+=count;}for(int i=0;i<n;i++)if(xb[i]!=yb[i])return false;}
+                if(y.read()!=-1)return false;x.closeEntry();y.closeEntry();entries++;
+            }
+            return entries>0&&y.getNextEntry()==null;
         }
+    }
+    public static long available(Context c,String tree){try{return tree==null||tree.isEmpty()?defaultRoot(c).getUsableSpace():-1;}catch(Exception e){return -1;}}
+    public static String existing(Context c,String treeValue,String source,String title,String chapter)throws IOException{
+        String sourceName=ChapterArchive.safeName(source),manga=ChapterArchive.safeName(title),name=ChapterArchive.safeName(chapter)+".zip";
+        if(treeValue==null||treeValue.isEmpty()){File file=new File(new File(new File(defaultRoot(c),sourceName),manga),name);return file.isFile()?Uri.fromFile(file).toString():null;}
+        try{Uri tree=Uri.parse(treeValue),src=child(c,tree,root(tree),sourceName);if(src==null)return null;Uri book=child(c,tree,src,manga);if(book==null)return null;Uri zip=child(c,tree,book,name);return zip==null?null:zip.toString();}
+        catch(SecurityException e){throw new IOException("Folder permission expired. Choose the download folder again.",e);}
     }
     public static void copy(InputStream input,OutputStream output)throws IOException {
         try(InputStream in=input;OutputStream out=output){byte[] buf=new byte[32768];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);}

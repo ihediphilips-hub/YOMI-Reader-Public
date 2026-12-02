@@ -30,7 +30,7 @@ public final class DownloadDeviceTest extends ApplicationTestCase<KageApp> {
             public List<String> logos(String source,int size,CancellationToken token)throws Exception{return source.equals(sid)?Collections.emptyList():original.logos(source,size,token);}
             public byte[] logo(String source,String url,CancellationToken token)throws Exception{return original.logo(source,url,token);}
         });
-        DownloadManager manager=DownloadManager.get();String id=sid+"\n"+mid+"\n"+cid;
+        DownloadManager manager=DownloadManager.get();assertEquals("This test requires an allowed network for the production network policy", "",manager.networkRestriction());String id=sid+"\n"+mid+"\n"+cid;
         try {
             manager.enqueue(new MangaEntry(sid,mid,mid,null),Collections.singletonList(new ChapterEntry(cid,"Chapter 1",1,0)),"",false);
             DownloadManager.Job job=waitForJob(manager,sid,mid,cid);
@@ -41,7 +41,7 @@ public final class DownloadDeviceTest extends ApplicationTestCase<KageApp> {
             manager.drain((name,count,total)->{});
             job=manager.find(sid,mid,cid);assertEquals(job.error,DownloadManager.DONE,job.status);
             File zip=new File(Uri.parse(job.output).getPath());assertTrue(zip.isFile());
-            assertEquals("Chapter 1.zip",zip.getName());assertEquals("Chapter 1",zip.getParentFile().getName());assertEquals(mid,zip.getParentFile().getParentFile().getName());
+            assertEquals("Chapter 1.zip",zip.getName());assertEquals(mid,zip.getParentFile().getName());assertEquals("Download test",zip.getParentFile().getParentFile().getName());
             ChapterArchive.verify(zip,2);
             List<String> pages=manager.offlinePages(sid,mid,cid);assertEquals(2,pages.size());
             for(String page:pages){File image=new File(Uri.parse(page).getPath());assertTrue(image.isFile());assertEquals(png.length,image.length());}

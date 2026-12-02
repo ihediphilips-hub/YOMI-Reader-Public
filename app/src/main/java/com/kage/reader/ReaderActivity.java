@@ -402,7 +402,10 @@ public class ReaderActivity extends Activity {
                 Boot b = new Boot();
                 List<ChapterEntry> list = known;
                 if (list == null) list = ReaderSession.get(sourceId, mangaKey);
-                if (list == null && src == null) list = com.kage.reader.core.DownloadManager.get().offlineChapters(sourceId, mangaKey);
+                if (list == null) {
+                    com.kage.reader.core.DownloadManager.Job saved=com.kage.reader.core.DownloadManager.get().find(sourceId,mangaKey,firstChapterId);
+                    if(src==null || (saved!=null&&com.kage.reader.core.DownloadManager.DONE.equals(saved.status)))list=com.kage.reader.core.DownloadManager.get().offlineChapters(sourceId,mangaKey);
+                }
                 if (list == null) list = src.getChapters(mangaKey, requestToken);
                 int idx = index;
                 if (idx < 0) {

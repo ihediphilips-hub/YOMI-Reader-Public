@@ -180,4 +180,12 @@ public final class Prefs {
     public boolean downloadImmediately() { return sp.getBoolean("download_immediately", true); }
     public void setDownloadImmediately(boolean value) { sp.edit().putBoolean("download_immediately", value).apply(); }
 
+    public int simultaneousManga(){return Math.max(1,Math.min(4,sp.getInt("download_parallel_manga",2)));}
+    public void setSimultaneousManga(int value){sp.edit().putInt("download_parallel_manga",Math.max(1,Math.min(4,value))).apply();}
+    public boolean downloadWifiOnly(){return sp.getBoolean("download_wifi_only",true);}
+    public void setDownloadWifiOnly(boolean value){sp.edit().putBoolean("download_wifi_only",value).apply();}
+    public boolean downloadMobile(){return sp.getBoolean("download_mobile",false);}
+    public void setDownloadMobile(boolean value){sp.edit().putBoolean("download_mobile",value).apply();}
+    public boolean downloadAutoResume(){return sp.getBoolean("download_auto_resume",true);}
+    public void setDownloadAutoResume(boolean value){sp.edit().putBoolean("download_auto_resume",value).apply();}
 }

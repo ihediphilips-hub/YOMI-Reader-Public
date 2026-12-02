@@ -46,6 +46,7 @@ public final class ChapterArchive {
         e.setSize(bytes.length);e.setCompressedSize(bytes.length);e.setCrc(crc.getValue());
         zip.putNextEntry(e);zip.write(bytes);zip.closeEntry();
     }
+    public static int count(File file)throws IOException{try(ZipFile zip=new ZipFile(file)){return zip.size();}}
     /** Verify CRC, ordering and count before a chapter is committed as complete. */
     public static void verify(File file,int expected) throws IOException {
         try(ZipFile z=new ZipFile(file)) {
