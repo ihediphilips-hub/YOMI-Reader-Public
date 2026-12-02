@@ -44,7 +44,10 @@ public final class BookmarksScreen extends Screen {
                 "No bookmarks yet.");
         frame.addView(empty, Ui.center());
         list = new ListView(activity);
-        list.setDivider(null);
+        list.setDivider(new android.graphics.drawable.ColorDrawable(Ui.BG));
+        list.setDividerHeight(Ui.dp(activity,8));
+        list.setPadding(Ui.dp(activity,16),Ui.dp(activity,8),Ui.dp(activity,16),Ui.dp(activity,24));
+        list.setClipToPadding(false);
         adapter = new BaseAdapter() {
             @Override public int getCount() { return items.size(); }
             @Override public Object getItem(int i) { return items.get(i); }
@@ -56,6 +59,7 @@ public final class BookmarksScreen extends Screen {
                 LinearLayout row = Ui.vertical(activity);
                 row.setPadding(Ui.dp(activity, 20), Ui.dp(activity, 14), Ui.dp(activity, 20), Ui.dp(activity, 14));
                 row.setMinimumHeight(Ui.dp(activity, 64));
+                row.setBackground(SettingsStyle.card(activity));
                 row.addView(Ui.text(activity, b.manga.title, 15, Ui.TEXT, true));
                 String chapter = b.chapterName == null || b.chapterName.isEmpty() ? "Chapter" : b.chapterName;
                 row.addView(Ui.text(activity, chapter + " · page " + (b.pageIndex + 1) + " · "

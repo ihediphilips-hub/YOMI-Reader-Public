@@ -73,7 +73,7 @@ public final class ReaderSettingsView {
         controls.addView(switchRow(c, "Tap screen edges to turn pages",
                 "Paged modes. The middle of the screen shows or hides the controls",
                 prefs.tapTurn(), new Flag() {
-                    @Override public void set(boolean v) { prefs.setTapTurn(v); changed(onChange); }
+                    @Override public void set(boolean v) { prefs.setTapTurn(v); updateDependencies(col); changed(onChange); }
                 }));
         controls.addView(divider(c));
         controls.addView(switchRow(c, "Swap the tap sides",
@@ -85,7 +85,7 @@ public final class ReaderSettingsView {
         controls.addView(switchRow(c, "Volume keys turn pages",
                 "Volume down goes forward, volume up goes back",
                 prefs.volumeKeys(), new Flag() {
-                    @Override public void set(boolean v) { prefs.setVolumeKeys(v); changed(onChange); }
+                    @Override public void set(boolean v) { prefs.setVolumeKeys(v); updateDependencies(col); changed(onChange); }
                 }));
         controls.addView(divider(c));
         controls.addView(switchRow(c, "Swap the volume keys",
@@ -154,7 +154,19 @@ public final class ReaderSettingsView {
                     @Override public void set(int v) { prefs.setAutoScrollSpeed(v); changed(onChange); }
                 }));
         col.addView(loading);
+        updateDependencies(col);
         return scroll;
+    }
+
+    private static void updateDependencies(View view) {
+        Object tag=view.getTag();
+        if("Swap the tap sides".equals(tag))enableTree(view,KageApp.get().prefs().tapTurn());
+        else if("Swap the volume keys".equals(tag))enableTree(view,KageApp.get().prefs().volumeKeys());
+        else if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)updateDependencies(group.getChildAt(i));}
+    }
+    private static void enableTree(View view,boolean enabled) {
+        view.setEnabled(enabled);view.setAlpha(enabled?1f:0.5f);
+        if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++){View child=group.getChildAt(i);child.setEnabled(enabled);}}
     }
 
     private static void changed(Runnable r) {
@@ -165,7 +177,7 @@ public final class ReaderSettingsView {
 
     private static LinearLayout card(Context c) {
         LinearLayout card = Ui.vertical(c);
-        card.setBackground(Ui.round(c, Ui.PANEL, 20));
+        card.setBackground(SettingsStyle.card(c));
         card.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 16), Ui.dp(c, 4));
         card.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -209,6 +221,7 @@ public final class ReaderSettingsView {
 
     private static View switchRow(Context c, String title, String subtitle, boolean checked, final Flag flag) {
         LinearLayout r = Ui.horizontal(c);
+        r.setTag(title);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setMinimumHeight(Ui.dp(c, 64));
         r.setPadding(0, Ui.dp(c, 6), 0, Ui.dp(c, 6));
@@ -232,19 +245,23 @@ public final class ReaderSettingsView {
 
     private static View menuRow(final Context c, String title, String subtitle,
                                 final String[] labels, final Choice choice) {
-        LinearLayout r = Ui.horizontal(c);
-        r.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout r = Ui.vertical(c);
+        r.setGravity(Gravity.START);
         r.setMinimumHeight(Ui.dp(c, 64));
         r.setPadding(0, Ui.dp(c, 6), 0, Ui.dp(c, 6));
         r.addView(titleBlock(c, title, subtitle),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         final TextView value = Ui.text(c, labels[clamp(choice.get(), labels.length)] + "  ▾",
                 14, Ui.PILL_TEXT, true);
         value.setGravity(Gravity.CENTER);
-        value.setMinHeight(Ui.dp(c, 40));
+        value.setMinHeight(Ui.dp(c, 48));
+        value.setMaxLines(2);
         value.setPadding(Ui.dp(c, 16), Ui.dp(c, 8), Ui.dp(c, 14), Ui.dp(c, 8));
         value.setBackground(Ui.interactive(c, Ui.PILL, 20));
-        r.addView(value);
+        LinearLayout.LayoutParams choiceLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        choiceLp.topMargin = Ui.dp(c, 8);
+        r.addView(value, choiceLp);
         View.OnClickListener open = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -260,7 +277,7 @@ public final class ReaderSettingsView {
         final PopupWindow[] holder = new PopupWindow[1];
         final int current = clamp(choice.get(), labels.length);
         LinearLayout list = Ui.vertical(c);
-        GradientDrawable bg = Ui.round(c, Ui.PANEL_HI, 18);
+        GradientDrawable bg = SettingsStyle.card(c);
         bg.setStroke(Ui.dp(c, 1), Ui.DIVIDER);
         list.setBackground(bg);
         list.setClipToOutline(true);
@@ -289,7 +306,9 @@ public final class ReaderSettingsView {
             list.addView(item, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        PopupWindow pw = new PopupWindow(list,
+        ScrollView menuScroll = new ScrollView(c);
+        menuScroll.addView(list);
+        PopupWindow pw = new PopupWindow(menuScroll,
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
         pw.setBackgroundDrawable(new ColorDrawable(0x00000000));
         pw.setOutsideTouchable(true);

@@ -70,7 +70,7 @@ final class SettingsIndex {
                 "reading read pages webtoon manhwa", IconView.Kind.BOOKMARK, true, reader));
         list.add(new Entry("Sources", "Choose which sources are used", "Settings",
                 "source catalog pin search updates", IconView.Kind.LIST, true, sources));
-        list.add(new Entry("Downloads", "Offline chapters", "Settings",
+        list.add(new Entry("Downloads", "Chapter ZIPs, storage and offline reading", "Settings",
                 "download queue offline", IconView.Kind.DOWNLOAD, true, new Runnable() {
                     @Override public void run() { a.push(new DownloadsScreen(a)); }
                 }));
@@ -123,6 +123,9 @@ final class SettingsIndex {
         for (String[] it : readerItems) {
             list.add(new Entry(it[0], null, "Reader", it[1], IconView.Kind.BOOKMARK, false, reader));
         }
+        final Runnable downloads = () -> a.push(new DownloadsScreen(a));
+        list.add(new Entry("Storage", null, "Downloads", "folder zip storage Android data", IconView.Kind.STORAGE, false, downloads));
+        list.add(new Entry("Start downloads immediately", null, "Downloads", "queue pause start", IconView.Kind.DOWNLOAD, false, downloads));
         list.add(new Entry("Source catalog", null, "Sources", "pin sources search updates",
                 IconView.Kind.LIST, false, sources));
         list.add(new Entry("Incognito mode", null, "Privacy", "pause reading history private",

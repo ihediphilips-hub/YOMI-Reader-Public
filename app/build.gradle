@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.kage.reader'
+        applicationId 'com.yomi.reader'
         minSdk 23
         targetSdk 35
         versionCode 20
@@ -51,3 +51,21 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
     implementation project(':database')
 }
+
+// Portable chapter archive regression tests run as part of the normal check task.
+tasks.register('compileArchiveSelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/core/ChapterArchive.java',
+            'src/test/java/com/kage/reader/core/ChapterArchiveSelfTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('archive-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('archiveSelfTest', JavaExec) {
+    dependsOn 'compileArchiveSelfTest'
+    classpath = files(layout.buildDirectory.dir('archive-self-test/classes'))
+    mainClass = 'com.kage.reader.core.ChapterArchiveSelfTest'
+    systemProperty 'java.awt.headless', 'true'
+    args layout.buildDirectory.dir('archive-self-test/output').get().asFile.absolutePath
+}
+tasks.named('check') { dependsOn 'archiveSelfTest' }

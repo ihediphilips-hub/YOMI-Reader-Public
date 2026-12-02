@@ -143,7 +143,7 @@ public class ReaderActivity extends Activity {
         setContentView(root);
         applyReaderPrefs();
 
-        if (source == null || mangaKey == null) {
+        if (mangaKey == null || (source == null && com.kage.reader.core.DownloadManager.get().offlineChapters(sourceId, mangaKey).isEmpty())) {
             showMessage("This source is not available in this version of Yomi.", false);
             return;
         }
@@ -402,6 +402,7 @@ public class ReaderActivity extends Activity {
                 Boot b = new Boot();
                 List<ChapterEntry> list = known;
                 if (list == null) list = ReaderSession.get(sourceId, mangaKey);
+                if (list == null && src == null) list = com.kage.reader.core.DownloadManager.get().offlineChapters(sourceId, mangaKey);
                 if (list == null) list = src.getChapters(mangaKey, requestToken);
                 int idx = index;
                 if (idx < 0) {
@@ -414,7 +415,11 @@ public class ReaderActivity extends Activity {
                 }
                 if (idx < 0 || idx >= list.size()) throw SourceException.parse("Chapter not found", null);
                 ChapterEntry chapter = list.get(idx);
-                List<String> urls = src.getPages(mangaKey, chapter.id, requestToken);
+                List<String> urls = com.kage.reader.core.DownloadManager.get().offlinePages(sourceId, mangaKey, chapter.id);
+                if (urls == null) {
+                    if(src==null)throw new java.io.IOException("Chapter is not downloaded and its source is unavailable");
+                    urls = src.getPages(mangaKey, chapter.id, requestToken);
+                }
                 if (urls == null || urls.isEmpty()) throw SourceException.parse("The source returned no pages", null);
                 KageDatabase db = KageApp.get().db();
                 MangaRecord record = new MangaRecord(sourceId, mangaKey, title);
@@ -784,7 +789,7 @@ public class ReaderActivity extends Activity {
     }
 
     private int renderSignature() {
-        return effectiveMode() * 10 + app.prefs().readerFit();
+        return (effectiveMode() * 10 + app.prefs().readerFit()) * 10 + app.prefs().readerBackground();
     }
 
     private int backgroundColor() {

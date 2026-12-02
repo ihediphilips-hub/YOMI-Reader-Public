@@ -53,7 +53,7 @@ public final class SettingsSearchScreen extends Screen {
         input.setTextColor(Ui.TEXT);
         input.setSingleLine(true);
         input.setTextSize(16);
-        input.setBackground(Ui.round(activity, Ui.PANEL, 24));
+        input.setBackground(Ui.searchField(activity));
         input.setPadding(Ui.dp(activity, 18), 0, Ui.dp(activity, 18), 0);
         input.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
@@ -98,6 +98,7 @@ public final class SettingsSearchScreen extends Screen {
                 public void onClick(View v) {
                     hideKeyboard();
                     e.open.run();
+                    if(!e.onHome)activity.revealSetting(e.title);
                 }
             });
             results.addView(row);

@@ -47,7 +47,12 @@ public final class PrivacyScreen extends Screen {
                     }
                 });
         r.addView(incognito);
-        page.addView(r);
+        r.setBackground(SettingsStyle.card(activity));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 16), 0);
+        page.addView(r, lp);
+        r.setOnClickListener(v -> incognito.toggle());
         return page;
     }
 }

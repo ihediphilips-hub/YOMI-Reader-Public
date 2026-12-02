@@ -190,7 +190,7 @@ public final class AppearanceScreen extends Screen {
 
         // search pill
         View search = new View(activity);
-        search.setBackground(Ui.round(activity, Ui.PANEL, 14));
+        search.setBackground(Ui.searchField(activity));
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 26));
         slp.topMargin = Ui.dp(activity, 8);
@@ -275,19 +275,23 @@ public final class AppearanceScreen extends Screen {
 
     /** A row with the title on the left and the current choice on the right; tapping opens a pop-up menu. */
     private View menuRow(String title, final String[] labels, final Choice choice) {
-        LinearLayout r = Ui.horizontal(activity);
-        r.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout r = Ui.vertical(activity);
+        r.setGravity(Gravity.START);
         r.setMinimumHeight(Ui.dp(activity, 64));
         r.setPadding(0, Ui.dp(activity, 6), 0, Ui.dp(activity, 6));
         r.addView(Ui.text(activity, title, 16, Ui.TEXT, true),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         final TextView value = Ui.text(activity, labels[clamp(choice.get(), labels.length)] + "  \u25BE",
                 14, Ui.PILL_TEXT, true);
         value.setGravity(Gravity.CENTER);
-        value.setMinHeight(Ui.dp(activity, 40));
+        value.setMinHeight(Ui.dp(activity, 48));
+        value.setMaxLines(2);
         value.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 14), Ui.dp(activity, 8));
         value.setBackground(Ui.interactive(activity, Ui.PILL, 20));
-        r.addView(value);
+        LinearLayout.LayoutParams choiceLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        choiceLp.topMargin = Ui.dp(activity, 8);
+        r.addView(value, choiceLp);
         View.OnClickListener open = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -307,7 +311,7 @@ public final class AppearanceScreen extends Screen {
         final android.widget.PopupWindow[] holder = new android.widget.PopupWindow[1];
         final int current = clamp(choice.get(), labels.length);
         LinearLayout list = Ui.vertical(activity);
-        android.graphics.drawable.GradientDrawable bg = Ui.round(activity, Ui.PANEL_HI, 18);
+        android.graphics.drawable.GradientDrawable bg = SettingsStyle.card(activity);
         bg.setStroke(Ui.dp(activity, 1), Ui.DIVIDER);
         list.setBackground(bg);
         list.setClipToOutline(true);
@@ -337,7 +341,9 @@ public final class AppearanceScreen extends Screen {
             list.addView(item, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        android.widget.PopupWindow pw = new android.widget.PopupWindow(list,
+        android.widget.ScrollView menuScroll = new android.widget.ScrollView(activity);
+        menuScroll.addView(list);
+        android.widget.PopupWindow pw = new android.widget.PopupWindow(menuScroll,
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
         pw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
         pw.setOutsideTouchable(true);
@@ -347,7 +353,7 @@ public final class AppearanceScreen extends Screen {
 
     private LinearLayout card() {
         LinearLayout c = Ui.vertical(activity);
-        c.setBackground(Ui.round(activity, Ui.PANEL, 20));
+        c.setBackground(SettingsStyle.card(activity));
         c.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return c;

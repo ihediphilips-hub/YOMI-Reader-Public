@@ -121,8 +121,8 @@ public final class BrowseScreen extends Screen {
             @Override public void onClick(View v) { showMenu(more); }
         });
         bar.addView(more, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 64));
-        blp.setMargins(Ui.dp(activity, 18), Ui.dp(activity, 12), Ui.dp(activity, 18), Ui.dp(activity, 8));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, Ui.SEARCH_BAR_HEIGHT_DP));
+        blp.setMargins(Ui.dp(activity, 18), Ui.dp(activity, 4), Ui.dp(activity, 18), Ui.dp(activity, 18));
         page.addView(bar, blp);
 
         // tab strip

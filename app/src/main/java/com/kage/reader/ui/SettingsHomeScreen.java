@@ -57,7 +57,7 @@ public final class SettingsHomeScreen extends Screen {
         col.addView(l);
 
         LinearLayout card = Ui.vertical(activity);
-        card.setBackground(Ui.round(activity, Ui.PANEL, 20));
+        card.setBackground(SettingsStyle.card(activity));
         card.setClipToOutline(true);
         for (int i = 0; i < entries.size(); i++) {
             SettingsIndex.Entry e = entries.get(i);

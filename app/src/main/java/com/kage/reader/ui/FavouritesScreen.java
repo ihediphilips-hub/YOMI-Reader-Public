@@ -94,7 +94,7 @@ public final class FavouritesScreen extends Screen {
         });
         LinearLayout holder = Ui.vertical(activity);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 64));
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, Ui.SEARCH_BAR_HEIGHT_DP));
         lp.setMargins(Ui.dp(activity, SIDE_DP), Ui.dp(activity, 4), Ui.dp(activity, SIDE_DP), Ui.dp(activity, SIDE_DP));
         holder.addView(bar, lp);
         return holder;

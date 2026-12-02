@@ -238,7 +238,7 @@ public final class SourceListScreen extends Screen {
         final ListPopupWindow popup = new ListPopupWindow(activity);
         popup.setAnchorView(anchor);
         popup.setModal(true);
-        popup.setBackgroundDrawable(Ui.round(activity, Ui.PANEL_HI, 12));
+        popup.setBackgroundDrawable(SettingsStyle.card(activity));
         popup.setWidth(Ui.dp(activity, 260));
         popup.setHeight(Math.min(Ui.dp(activity, 480),
                 activity.getResources().getDisplayMetrics().heightPixels * 6 / 10));

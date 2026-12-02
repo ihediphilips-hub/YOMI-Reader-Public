@@ -324,7 +324,7 @@ public final class DetailsScreen extends Screen {
         barTitle.setPadding(dp(4), 0, dp(8), 0);
         topBar.addView(barTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         topBar.addView(barIcon(IconView.Kind.SHARE, "Share", v -> shareManga()));
-        topBar.addView(barIcon(IconView.Kind.DOWNLOAD, "Download", v -> downloadComingSoon()));
+        topBar.addView(barIcon(IconView.Kind.DOWNLOAD, "Download", v -> showDownloadDialog()));
         final IconView more = barIcon(IconView.Kind.MORE, "More options", null);
         more.setOnClickListener(v -> showOverflowMenu(more));
         topBar.addView(more);
@@ -1694,8 +1694,9 @@ public final class DetailsScreen extends Screen {
         screen.searchFor(query);
     }
 
-    private void downloadComingSoon() {
-        Ui.message(activity, "Download", "Chapter downloads are not built into Yomi yet.");
+    private void showDownloadDialog() {
+        if (!chaptersLoaded) {Ui.message(activity, "Download", "Wait for the chapter list to finish loading.");return;}
+        DownloadDialog.show(activity, entry, chapters, completed);
     }
 
     // ----------------------------------------------------------------- menus
@@ -1783,7 +1784,7 @@ public final class DetailsScreen extends Screen {
         items.add(new Item("Mark all as read", IconView.Kind.CHECK, canRead, () -> markChapters(new ArrayList<>(chapters), true)));
         items.add(new Item("Mark all as unread", IconView.Kind.CLOSE, canRead && readCount() > 0,
                 () -> markChapters(new ArrayList<>(chapters), false)));
-        items.add(new Item("Download", IconView.Kind.DOWNLOAD, true, this::downloadComingSoon));
+        items.add(new Item("Download", IconView.Kind.DOWNLOAD, true, this::showDownloadDialog));
         showMenu(readArrowBox, true, items);
     }
 
@@ -1805,7 +1806,7 @@ public final class DetailsScreen extends Screen {
             markChapters(upTo, true);
         });
         labels.add("Download");
-        actions.add(this::downloadComingSoon);
+        actions.add(() -> DownloadDialog.show(activity, entry, java.util.Collections.singletonList(c), completed));
         Ui.dialog(activity).setTitle(c.name.isEmpty() ? "Chapter" : c.name)
                 .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run()).show();
     }

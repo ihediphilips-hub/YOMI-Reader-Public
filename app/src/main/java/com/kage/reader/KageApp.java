@@ -74,6 +74,7 @@ public class KageApp extends Application {
         prefs = new Prefs(this);
         browsePrefs = new BrowsePrefs(this);
         database = new KageDatabase(this);
+        com.kage.reader.core.DownloadManager.get();
 
         // The opening animation needs only the settings above. The heavy source/plugin set-up runs on
         // its own thread so the animation can draw on the very first frame; every accessor that

@@ -63,6 +63,35 @@ public class MainActivity extends Activity {
     private int insetL, insetT, insetR, insetB, navBarB;
     private View navDivider;
 
+    private java.util.function.Consumer<String> folderResult;
+    /** The system folder picker can select an existing folder or create one with its New folder action. */
+    public void chooseDownloadFolder(java.util.function.Consumer<String> done) {
+        folderResult=done;
+        Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+        try { startActivityForResult(pick,806); }
+        catch(android.content.ActivityNotFoundException e) {folderResult=null;Ui.message(this,"Download folder","No system folder picker is available.");}
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data) {
+        super.onActivityResult(request,result,data);
+        if(request!=806)return;
+        java.util.function.Consumer<String> callback=folderResult;folderResult=null;
+        if(result!=RESULT_OK || data==null || data.getData()==null)return;
+        android.net.Uri tree=data.getData();
+        try {
+            int grants=data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            if((grants & Intent.FLAG_GRANT_WRITE_URI_PERMISSION)==0)throw new SecurityException("Folder is read-only");
+            if((grants & Intent.FLAG_GRANT_READ_URI_PERMISSION)==0)throw new SecurityException("Folder cannot be read");
+            getContentResolver().takePersistableUriPermission(tree,Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            KageApp.get().prefs().setDownloadTree(tree.toString());
+            if(callback!=null)callback.accept(tree.toString());
+        }catch(SecurityException e){Ui.message(this,"Download folder","Cannot keep access to this folder. Choose another writable folder.");}
+    }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);setIntent(intent);
+        if(intent.getBooleanExtra("open_downloads",false)){showTab(4);push(new com.kage.reader.ui.DownloadsScreen(this));}
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -102,6 +131,7 @@ public class MainActivity extends Activity {
         } else {
             showTab(KageApp.get().prefs().startTab());
         }
+        if(getIntent().getBooleanExtra("open_downloads",false)) {showTab(4);push(new com.kage.reader.ui.DownloadsScreen(this));}
     }
 
     /**
@@ -200,6 +230,19 @@ public class MainActivity extends Activity {
         render();
     }
 
+    public void revealSetting(String title) {
+        if(stack.isEmpty())return;
+        View page=top().getView();
+        page.post(()->{
+            View match=findSetting(page,title);
+            if(match!=null){android.graphics.Rect rect=new android.graphics.Rect(0,0,match.getWidth(),match.getHeight());match.requestRectangleOnScreen(rect,false);match.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);}
+        });
+    }
+    private View findSetting(View root,String title) {
+        if(root instanceof TextView && title.contentEquals(((TextView)root).getText()))return root;
+        if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++){View found=findSetting(group.getChildAt(i),title);if(found!=null)return found;}}
+        return null;
+    }
     public void pop() {
         if (stack.size() <= 1) {
             finish();

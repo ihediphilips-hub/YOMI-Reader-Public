@@ -8,6 +8,7 @@ import android.util.LruCache;
 import android.widget.ImageView;
 import android.view.View;
 
+import com.kage.reader.KageApp;
 import com.kage.reader.sources.CancellationToken;
 import com.kage.reader.sources.HttpClient;
 import com.kage.reader.sources.SourceException;
@@ -171,7 +172,18 @@ public final class ImageLoader {
         if(url==null || url.isEmpty())return;String k=identity(url,headers)+"@"+width;if(cache.get(k)!=null)return;
         pool.execute(()->{try{cache.put(k,fetch(url,width,headers,new CancellationToken()));}catch(Exception ignored){}});
     }
+    /** Original, source-aware bytes for ZIP downloads. Never invokes interactive verification. */
+    public byte[] downloadPage(String sourceId,String url,Map<String,String> headers,CancellationToken token)throws Exception {
+        token.throwIfCancelled();SourceImages bridge=sourceImages;
+        return bridge!=null && bridge.supports(sourceId)?bridge.image(sourceId,url,token):http.getBytes(url,headers,token);
+    }
     private Bitmap fetch(String url,int width,Map<String,String> headers,CancellationToken t)throws Exception{
+        if(url.startsWith("file:")) {
+            File local=new File(android.net.Uri.parse(url).getPath());
+            String allowed=new File(KageApp.get().getCacheDir(),"offline").getCanonicalPath()+File.separator;
+            if(!local.getCanonicalPath().startsWith(allowed))throw new IOException("Invalid offline page path");
+            return decode(read(local),width);
+        }
         String k=identity(url,headers);byte[] bytes;
         synchronized(gates[(k.hashCode()&0x7fffffff)%gates.length]){
             t.throwIfCancelled();imageDir.mkdirs();File f=new File(imageDir,k+".img");
@@ -205,6 +217,7 @@ public final class ImageLoader {
     }
     private static int le(byte[] b,int o){return (b[o]&255)|((b[o+1]&255)<<8)|((b[o+2]&255)<<16)|((b[o+3]&255)<<24);}
     private String identity(String url,Map<String,String> headers){
+        if(url!=null && url.startsWith("file:"))return publicKey(url);
         try{MessageDigest d=MessageDigest.getInstance("SHA-256");byte[] b=d.digest((url+"\n"+(headers==null?"":new TreeMap<>(headers))+"\n"+http.sessionPartition(url)).getBytes("UTF-8"));StringBuilder s=new StringBuilder();for(byte n:b)s.append(String.format(java.util.Locale.ROOT,"%02x",n));return s.toString();}catch(Exception e){throw new IllegalStateException(e);}
     }
     private static byte[] read(File f)throws IOException{

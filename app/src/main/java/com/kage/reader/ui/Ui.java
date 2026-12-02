@@ -22,6 +22,7 @@ import android.widget.TextView;
 
 /** Design tokens and small view factories. Light / dark themes with a rose, ocean or dynamic accent. */
 public final class Ui {
+    public static final int SEARCH_BAR_HEIGHT_DP = 64;
     // Theme tokens. Set by applyTheme() before any screen is built; default is dark rose.
     public static int BG = 0xFF000000;
     public static int PANEL = 0xFF1B1B22;

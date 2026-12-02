@@ -174,4 +174,10 @@ public final class Prefs {
     /** Auto scroll speed: 0 slow, 1 normal, 2 fast. */
     public int autoScrollSpeed() { return Math.max(0, Math.min(2, sp.getInt("r_autoscroll", 1))); }
     public void setAutoScrollSpeed(int v) { sp.edit().putInt("r_autoscroll", v).apply(); }
+    /** SAF tree selected by the user; empty uses app-specific external Android/data storage. */
+    public String downloadTree() { return sp.getString("download_tree", ""); }
+    public void setDownloadTree(String value) { sp.edit().putString("download_tree", value == null ? "" : value).apply(); }
+    public boolean downloadImmediately() { return sp.getBoolean("download_immediately", true); }
+    public void setDownloadImmediately(boolean value) { sp.edit().putBoolean("download_immediately", value).apply(); }
+
 }
