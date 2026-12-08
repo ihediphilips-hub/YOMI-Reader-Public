@@ -1,0 +1,70 @@
+{
+  "version": "0.7.23",
+  "versionCode": 43,
+  "on_device_execution": false,
+  "ui_visual_verification": false,
+  "device_scroll_latency_measured": false,
+  "apks": [
+    {
+      "file": "Yomi_0.7.23_Icons_Notifications.apk",
+      "package": "com.yomi.reader",
+      "sha256": "84f3a5b9743e6b373e063a2a6efb090b5e305db9af7ef901c0e1c2270f85bee8",
+      "signer_sha256": "9b238344104f765153ff207b2255fb8477d51f85992493243eb54645be58035e",
+      "matches_0722_signer": true
+    },
+    {
+      "file": "Yomi_Preview_0.7.23_Icons_Notifications.apk",
+      "package": "com.yomi.reader.preview",
+      "sha256": "b9836cd2393c0d81d24edb21f4e3a9ff83b9b925c5efe795ebc011ea26cd6161",
+      "signer_sha256": "9b238344104f765153ff207b2255fb8477d51f85992493243eb54645be58035e",
+      "matches_0722_signer": true
+    }
+  ],
+  "tests": {
+    "source-engine:test": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "extension-runtime:testDebugUnitTest": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "extension-runtime:testReleaseUnitTest": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app:testDebugUnitTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "app:testReleaseUnitTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    }
+  },
+  "lint_errors": 0,
+  "structural_checks": [
+    "Plugins rows use view types and recycled holders",
+    "No registry scan or synchronous logo disk decoding in Plugins row binding",
+    "Persistent notification master/category switches, permission and system channel settings added",
+    "Single background update lane, validated network, six-hour cadence, scrolling deferral",
+    "Auto install revalidates preference/existing installation/signature/package/source under manual-install lock",
+    "Plugin details retains Update and uses full-box logo; sequential plugin queue posts phone progress/results",
+    "Light toast uses white background/dark text; reader confirmation suppression unchanged"
+  ],
+  "limitations": [
+    "No connected Android device/emulator; no measured frame times or visual verification",
+    "External APK fixture unavailable: three app tests skipped per variant",
+    "Device instrumentation compiled, not executed"
+  ]
+}

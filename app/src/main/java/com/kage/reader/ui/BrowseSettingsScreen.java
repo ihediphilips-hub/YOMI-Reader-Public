@@ -41,6 +41,7 @@ public final class BrowseSettingsScreen extends Screen {
         LinearLayout body = Ui.vertical(activity);
         body.setPadding(0, 0, 0, Ui.dp(activity, 24));
 
+        body.addView(SettingsHomeScreen.sourceAutoUpdateRow(activity));
         body.addView(BrowseUi.sectionHeader(activity, "Global search"));
         LinearLayout concurrent = Ui.vertical(activity);
         concurrent.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 10), Ui.dp(activity, 16), Ui.dp(activity, 10));

@@ -680,13 +680,13 @@ public final class DetailsScreen extends Screen {
         }
         toolbar.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1));
 
-        readButton = Ui.text(activity, "Read", 14, Ui.ON_ACCENT, true);
+        readButton = Ui.text(activity, "Read", 13, Ui.ACCENT, true);
         readButton.setGravity(Gravity.CENTER);
         readButton.setSingleLine(true);
         readButton.setMinHeight(dp(TOOLBAR_DP));
         readButton.setPadding(dp(20), 0, dp(16), 0);
         readButton.setTag("details-read");
-        float big = dp(TOOLBAR_DP / 2f), small = dp(5);
+        float big = dp(10), small = dp(10);
         readButton.setBackground(shapeRipple(Ui.ACCENT, new float[]{big, big, small, small, small, small, big, big}));
         readButton.setOnClickListener(v -> readOrContinue());
         toolbar.addView(readButton, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(TOOLBAR_DP)));
@@ -694,7 +694,7 @@ public final class DetailsScreen extends Screen {
         readArrowBox = Ui.horizontal(activity);
         readArrowBox.setGravity(Gravity.CENTER);
         readArrowBox.setBackground(shapeRipple(Ui.ACCENT, new float[]{small, small, big, big, big, big, small, small}));
-        readArrow = new IconView(activity, IconView.Kind.CHEVRON_UP, Ui.ON_ACCENT);
+        readArrow = new IconView(activity, IconView.Kind.CHEVRON_UP, Ui.ACCENT);
         readArrowBox.addView(readArrow, new LinearLayout.LayoutParams(dp(20), dp(20)));
         readArrowBox.setContentDescription("More reading actions");
         readArrowBox.setOnClickListener(v -> showReadMenu());
@@ -729,7 +729,7 @@ public final class DetailsScreen extends Screen {
 
     private RippleDrawable shapeRipple(int color, float[] radii) {
         GradientDrawable content = new GradientDrawable();
-        content.setColor(color);
+        content.setColor(Ui.surfaceColor(color));
         content.setCornerRadii(radii);
         GradientDrawable mask = new GradientDrawable();
         mask.setColor(0xFFFFFFFF);
@@ -920,9 +920,18 @@ public final class DetailsScreen extends Screen {
         IconView sort = new IconView(activity, IconView.Kind.SORT, Ui.TEXT);
         sort.setPadding(dp(11), dp(11), dp(11), dp(11));
         sort.setBackground(Ui.interactive(activity, 0x00000000, 22));
-        sort.setContentDescription("Reverse chapter order");
+        sort.setRotation(reversed ? 180f : 0f);
+        sort.setSelected(reversed);
+        sort.setContentDescription(reversed ? "Chapter order: reversed. Tap to restore source order" : "Chapter order: source order. Tap to reverse");
         sort.setOnClickListener(v -> {
             reversed = !reversed;
+            // Cancel from the current angle: repeated taps remain responsive and reflect real order.
+            sort.animate().cancel();
+            sort.animate().rotation(reversed ? 180f : 0f).setDuration(240L)
+                    .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator()).start();
+            sort.setSelected(reversed);
+            sort.setContentDescription(reversed ? "Chapter order: reversed. Tap to restore source order" : "Chapter order: source order. Tap to reverse");
+            sort.announceForAccessibility(reversed ? "Chapter order reversed" : "Chapter order restored");
             refreshChapterList();
         });
         tools.addView(sort, new LinearLayout.LayoutParams(dp(44), dp(44)));
@@ -1008,7 +1017,7 @@ public final class DetailsScreen extends Screen {
         unreadChip.setSelected(unreadOnly);
         unreadChip.setTextColor(unreadOnly ? Ui.PILL_TEXT : Ui.TEXT2);
         GradientDrawable d = Ui.round(activity, unreadOnly ? Ui.PILL : 0x00000000, 10);
-        if (!unreadOnly) d.setStroke(dp(1), Ui.DIVIDER);
+        d.setStroke(Math.max(1, dp(1)), unreadOnly ? Ui.CONTROL : Ui.DIVIDER);
         unreadChip.setBackground(d);
         chapterAdapter.notifyDataSetChanged();
         if (chaptersLoaded && !chapters.isEmpty()) {
@@ -1215,7 +1224,7 @@ public final class DetailsScreen extends Screen {
                 }, new Async.Done<Boolean>() {
                     @Override
                     public void done(Boolean ok, Exception error) {
-                        if (usable()) loadBookmarks();
+                        if (usable()) { if(error==null){loadBookmarks();Ui.notice(activity,"Bookmark deleted");}else Ui.notice(activity,"Could not delete bookmark"); }
                     }
                 })).show();
     }
@@ -1306,7 +1315,7 @@ public final class DetailsScreen extends Screen {
         t.setPadding(dp(14), dp(5), dp(14), dp(5));
         GradientDrawable d = Ui.round(activity, 0x00000000, 10);
         d.setStroke(dp(1), Ui.TEXT2);
-        t.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(Ui.ACCENT, 36)), d, Ui.round(activity, 0xFFFFFFFF, 10)));
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(Ui.TEXT, 28)), d, Ui.round(activity, 0xFFFFFFFF, 10)));
         t.setOnClickListener(v -> findRelated(label));
         t.setContentDescription("Find more: " + label);
         return t;
@@ -1390,16 +1399,16 @@ public final class DetailsScreen extends Screen {
         GradientDrawable d = new GradientDrawable();
         d.setCornerRadius(dp(18));
         if (favourite) {
-            d.setColor(Ui.PILL);
+            d.setColor(Ui.BUTTON);
             d.setStroke(dp(1), Ui.PILL);
         } else {
             d.setColor(0x00000000);
-            d.setStroke(dp(1), Ui.ACCENT);
+            d.setStroke(dp(1), Ui.CONTROL);
         }
         GradientDrawable mask = new GradientDrawable();
         mask.setColor(0xFFFFFFFF);
         mask.setCornerRadius(dp(18));
-        favRow.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(Ui.ACCENT, 36)), d, mask));
+        favRow.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(Ui.TEXT, 28)), d, mask));
         favLabel.setText(favourite ? "In favourites" : "Favourite this");
         int color = favourite ? Ui.PILL_TEXT : Ui.ACCENT;
         favLabel.setTextColor(color);
@@ -1459,6 +1468,66 @@ public final class DetailsScreen extends Screen {
         loadChapters();
     }
 
+    private boolean verificationOpening;
+    private boolean automaticCheckAttempted;
+
+    private boolean needsWebsiteCheck(SourceException error) {
+        return error.kind == SourceException.Kind.ACCESS_RESTRICTED &&
+                (error.captcha || error.httpCode == 403);
+    }
+
+    /** The title screen must offer a visible recovery, not a dead-end CAPTCHA label. */
+    private void requestAutomaticCheck() {
+        showWebsiteCheck();
+        if (automaticCheckAttempted || verificationOpening) return;
+        automaticCheckAttempted = true;
+        activity.getWindow().getDecorView().post(() -> {
+            if (usable() && !token.isCancelled()) openWebsiteCheck();
+        });
+    }
+
+    private void showWebsiteCheck() {
+        detailsNote.setText("Website check needed — tap to verify");
+        detailsNote.setVisibility(View.VISIBLE);
+        detailsNote.setClickable(true);
+        detailsNote.setOnClickListener(v -> openWebsiteCheck());
+        chapterStatus.removeAllViews();
+        LinearLayout box = Ui.vertical(activity);
+        TextView label = Ui.text(activity, "Complete the website check to load this title.", 14, Ui.TEXT2, false);
+        label.setGravity(Gravity.CENTER);
+        box.addView(label);
+        box.addView(Ui.spacer(activity, 10));
+        box.addView(Ui.stateAction(activity, "Verify", true, v -> openWebsiteCheck()));
+        chapterStatus.addView(box);
+    }
+
+    private void clearVerifyAction() {
+        detailsNote.setOnClickListener(null);
+        detailsNote.setClickable(false);
+    }
+
+    private void openWebsiteCheck() {
+        if (!usable() || source == null || verificationOpening) return;
+        verificationOpening = true;
+        KageApp.get().browserSessions().onActivityResumed(activity);
+        detailsNote.setText("Opening website check…");
+        String base = source.getInfo().baseUrl;
+        String candidate;
+        try { candidate = java.net.URI.create(base).resolve(entry.id).toString(); }
+        catch (RuntimeException invalid) { candidate = base; }
+        // A saved title may only open its own registered source origin.
+        if (!java.util.Objects.equals(com.kage.reader.core.BrowserSessions.host(base),
+                com.kage.reader.core.BrowserSessions.host(candidate))) candidate = base;
+        final String url = candidate;
+        final CancellationToken checkToken = token;
+        Async.run(() -> KageApp.get().browserSessions().verifyVisible(url, null, checkToken), (ok, error) -> {
+            verificationOpening = false;
+            if (!usable() || checkToken.isCancelled() || checkToken != token) return;
+            if (Boolean.TRUE.equals(ok)) loadRemote();
+            else { showWebsiteCheck(); Ui.verificationFailed(activity); }
+        });
+    }
+
     private void loadDetails() {
         final MangaSource src = source;
         Async.run(new Async.Work<MangaDetails>() {
@@ -1473,11 +1542,14 @@ public final class DetailsScreen extends Screen {
                 if (error != null) {
                     SourceException se = SourceException.wrap(error);
                     if (se.kind == SourceException.Kind.CANCELLED) return;
+                    if (needsWebsiteCheck(se)) { requestAutomaticCheck(); return; }
+                    clearVerifyAction();
                     detailsNote.setText("Details unavailable: " + se.userMessage());
                     detailsNote.setVisibility(View.VISIBLE);
                     return;
                 }
                 details = result;
+                clearVerifyAction();
                 detailsNote.setVisibility(View.GONE);
                 updateHeader();
                 updateRating();
@@ -1505,11 +1577,14 @@ public final class DetailsScreen extends Screen {
                 if (error != null) {
                     SourceException se = SourceException.wrap(error);
                     if (se.kind == SourceException.Kind.CANCELLED) return;
+                    if (needsWebsiteCheck(se)) { requestAutomaticCheck(); return; }
                     showChapterMessage(se.userMessage(), true);
                     return;
                 }
                 chapters.clear();
-                chapters.addAll(result);
+                if (result != null) for (ChapterEntry chapter : result) {
+                    if (chapter != null && chapter.id != null) chapters.add(chapter);
+                }
                 chaptersLoaded = true;
                 chapterStatus.removeAllViews();
                 if (chapters.isEmpty()) showChapterMessage("The source returned no chapters.", false);
@@ -1549,10 +1624,12 @@ public final class DetailsScreen extends Screen {
         }, new Async.Done<Boolean>() {
             @Override
             public void done(Boolean now, Exception error) {
-                if (!usable() || now == null) return;
+                if (!usable()) return;
+                if(error!=null||now==null){Ui.notice(activity,"Could not change favourite");return;}
                 localId = idHolder[0];
                 favourite = now;
                 updateFavouriteControl();
+                Ui.notice(activity, now ? "Favourited" : "Removed from favourites");
             }
         });
     }
@@ -1572,10 +1649,12 @@ public final class DetailsScreen extends Screen {
         }, new Async.Done<Boolean>() {
             @Override
             public void done(Boolean ok, Exception error) {
-                if (!usable() || ok == null) return;
+                if (!usable()) return;
+                if(error!=null||ok==null){Ui.notice(activity,"Could not favourite");return;}
                 localId = idHolder[0];
                 favourite = true;
                 updateFavouriteControl();
+                Ui.notice(activity,"Favourited");
             }
         });
     }
@@ -1655,9 +1734,11 @@ public final class DetailsScreen extends Screen {
             @Override
             public void done(Boolean ok, Exception error) {
                 if (!usable()) return;
+                if(error!=null){Ui.notice(activity,"Could not delete history");return;}
                 lastRead = null;
                 updateAll();
                 refreshChapterList();
+                Ui.notice(activity,"History deleted");
             }
         });
     }
@@ -1718,7 +1799,7 @@ public final class DetailsScreen extends Screen {
     private void showMenu(View anchor, boolean above, List<Item> items) {
         final int width = dp(250);
         LinearLayout col = Ui.vertical(activity);
-        col.setBackground(Ui.round(activity, Ui.PANEL_HI, 18));
+        col.setBackground(Ui.backgroundPopup(activity, 18));
         col.setPadding(0, dp(8), 0, dp(8));
         final PopupWindow popup = new PopupWindow(col, width, ViewGroup.LayoutParams.WRAP_CONTENT, true);
         popup.setBackgroundDrawable(new ColorDrawable(0x00000000));
@@ -1729,12 +1810,7 @@ public final class DetailsScreen extends Screen {
             row.setMinimumHeight(dp(50));
             row.setPadding(dp(18), 0, dp(18), 0);
             row.setAlpha(item.enabled ? 1f : 0.4f);
-            if (item.icon != null) {
-                IconView icon = new IconView(activity, item.icon, Ui.TEXT);
-                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(22), dp(22));
-                ilp.rightMargin = dp(16);
-                row.addView(icon, ilp);
-            }
+            // Text-only menu rows: retain every action without decorative glyphs.
             row.addView(Ui.text(activity, item.label, 15, Ui.TEXT, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             if (item.enabled) {
@@ -1830,6 +1906,7 @@ public final class DetailsScreen extends Screen {
         renderListChecks(checks, all, picked);
 
         CheckBox laterBox = new CheckBox(activity);
+        CircularSelectionDrawable.apply(laterBox);
         laterBox.setText("Read later");
         laterBox.setTextColor(Ui.TEXT);
         laterBox.setChecked(later[0]);
@@ -1857,6 +1934,7 @@ public final class DetailsScreen extends Screen {
         checks.removeAllViews();
         for (final String list : all) {
             CheckBox box = new CheckBox(activity);
+            CircularSelectionDrawable.apply(box);
             box.setText(list);
             box.setTextColor(Ui.TEXT);
             box.setChecked(picked.contains(list));
@@ -1982,32 +2060,37 @@ public final class DetailsScreen extends Screen {
         public View getView(int position, View convertView, ViewGroup parent) {
             ChapterEntry c = shown.get(position);
             LinearLayout row = Ui.horizontal(activity);
-            row.setPadding(dp(16), dp(10), dp(16), dp(10));
+            row.setPadding(dp(20), dp(14), dp(20), dp(14));
             boolean done = completed.contains(c.id);
             boolean current = lastRead != null && c.id.equals(lastRead.chapterId);
-            row.setMinimumHeight(dp(64));
+            row.setMinimumHeight(dp(72));
             row.setBackground(Ui.interactive(activity, current ? Ui.PANEL_HI : 0x00000000, 0));
-            IconView marker = new IconView(activity, done ? IconView.Kind.CHECK : (current ? IconView.Kind.PLAY : IconView.Kind.NEXT),
-                    current ? Ui.ACCENT : Ui.TEXT2);
-            marker.setPadding(dp(10), dp(10), dp(10), dp(10));
-            marker.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            LinearLayout.LayoutParams markerLp = new LinearLayout.LayoutParams(dp(40), dp(40));
-            markerLp.rightMargin = dp(8);
-            row.addView(marker, markerLp);
+            // Unread chapters need no skip icon. Keep meaningful read/current status markers.
+            if (done || current) {
+                IconView marker = new IconView(activity, current ? IconView.Kind.PLAY : IconView.Kind.CHECK,
+                        current ? Ui.ACCENT : Ui.TEXT2);
+                marker.setPadding(dp(10), dp(10), dp(10), dp(10));
+                marker.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                LinearLayout.LayoutParams markerLp = new LinearLayout.LayoutParams(dp(40), dp(40));
+                markerLp.rightMargin = dp(8);
+                row.addView(marker, markerLp);
+            }
+
 
             LinearLayout labels = Ui.vertical(activity);
-            TextView name = Ui.text(activity, c.name.isEmpty() ? "Chapter" : c.name, 15,
+            TextView name = Ui.text(activity, c.name.isEmpty() ? "Chapter" : c.name, 14,
                     done ? Ui.TEXT2 : Ui.TEXT, current);
             name.setMaxLines(2);
             name.setEllipsize(TextUtils.TruncateAt.END);
             labels.addView(name);
             StringBuilder sub = new StringBuilder();
             String date = Format.date(c.uploadedAt);
-            if (!date.isEmpty()) sub.append(date);
+            sub.append(date.isEmpty()?"Date unavailable":date);
             if (current) sub.append(sub.length() > 0 ? " · " : "").append("Last read");
             else if (done) sub.append(sub.length() > 0 ? " · " : "").append("Read");
             if (sub.length() > 0) {
-                labels.addView(Ui.text(activity, sub.toString(), 12, current ? Ui.ACCENT : Ui.TEXT2, false));
+                TextView metadata = Ui.text(activity, sub.toString(), 12, current ? Ui.ACCENT : Ui.TEXT2, false);
+                metadata.setPadding(0,dp(5),0,0);labels.addView(metadata);
             }
             row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 

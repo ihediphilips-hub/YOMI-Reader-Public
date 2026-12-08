@@ -88,6 +88,9 @@ final class SettingsIndex {
                     }
                 }));
 
+        list.add(new Entry("Source auto update",null,"Network preferences","automatic plugin extension update background",IconView.Kind.DOWNLOAD,false,()->a.push(new BrowseSettingsScreen(a))));
+        list.add(new Entry("Notifications","All app alerts and phone notification permission","Settings","notify notification favourite favorite download plugin update sound",IconView.Kind.INFO,false,()->a.push(new NotificationSettingsScreen(a))));
+        for(String name:new String[]{"All notifications","Favourite updates","Plugin updates","Phone notification permission"})list.add(new Entry(name,null,"Notifications","notification alert updates",IconView.Kind.INFO,false,()->a.push(new NotificationSettingsScreen(a))));
         // Individual options, so search can jump straight to the page that holds them.
         String[][] appearanceItems = {
                 {"Colour scheme", "accent color rose ocean forest violet amber dynamic"},
@@ -117,7 +120,6 @@ final class SettingsIndex {
                 {"Orientation", "rotate portrait landscape"},
                 {"Page background", "black white grey gray colour"},
                 {"Page number badge", "page counter corner"},
-                {"Chapter change message", "toast popup chapter name"},
                 {"Preload pages", "prefetch cache ahead loading"},
                 {"Auto scroll speed", "automatic scrolling slow fast"}};
         for (String[] it : readerItems) {
@@ -143,7 +145,7 @@ final class SettingsIndex {
 
         LinearLayout tile = new LinearLayout(a);
         tile.setGravity(Gravity.CENTER);
-        tile.setBackground(Ui.round(a, (Ui.ACCENT & 0x00FFFFFF) | (0x2E << 24), 12));
+        tile.setBackground(Ui.round(a, (Ui.CONTROL & 0x00FFFFFF) | (0x2E << 24), 12));
         tile.addView(new IconView(a, e.icon, Ui.ACCENT),
                 new LinearLayout.LayoutParams(Ui.dp(a, 22), Ui.dp(a, 22)));
         r.addView(tile, new LinearLayout.LayoutParams(Ui.dp(a, 40), Ui.dp(a, 40)));

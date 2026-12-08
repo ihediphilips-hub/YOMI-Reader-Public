@@ -127,3 +127,11 @@ tasks.register('repositoryTest', JavaExec) {
     mainClass = 'com.kage.reader.sources.RepositoryTest'
 }
 tasks.named('check') { dependsOn 'repositoryTest' }
+
+// Recorded official index and production identity matcher, no live HTTP or device claim.
+tasks.register('extensionCompatibilityTest', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kage.reader.sources.ExtensionCompatibilityTest'
+    args rootProject.file('source-engine/src/test/resources/extensions/keiyoushi-2026-12-07.pb').absolutePath
+}
+tasks.named('check') { dependsOn 'extensionCompatibilityTest' }

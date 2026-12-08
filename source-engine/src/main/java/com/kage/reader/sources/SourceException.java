@@ -80,6 +80,8 @@ public class SourceException extends Exception {
                 if("READING_EXTRACTION".equals(reason))return "Pages unavailable.";
                 return "Source needs an update.";
             case UNSUPPORTED:
+                if(getMessage()!=null && getMessage().contains("Extension runtime unavailable"))
+                    return "Extension runtime unavailable. Update Yomi.";
                 if(getMessage()!=null && getMessage().contains("MangaDex has no hosted English chapters"))
                     return "No English chapters are hosted here. Open the official publisher or try another source.";
                 return "Not supported.";

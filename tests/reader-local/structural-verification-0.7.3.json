@@ -1,0 +1,15 @@
+{
+  "no_system_toast_calls": true,
+  "no_range_dialog": true,
+  "drag_selection_wired": true,
+  "centered_download_popups": true,
+  "separate_sheet_route": true,
+  "neutral_buttons": true,
+  "neutral_surface_palette": true,
+  "no_boundary_pills": true,
+  "no_chapter_message_setting": true,
+  "sequential_startup_fade": true,
+  "neutral_controls": true,
+  "queue_errors_inline": true,
+  "oldest_first_marker_preserved": true
+}

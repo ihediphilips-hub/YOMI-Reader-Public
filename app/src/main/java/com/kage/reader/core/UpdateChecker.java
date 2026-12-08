@@ -138,10 +138,11 @@ public final class UpdateChecker {
     // ------------------------------------------------------------------ checks
 
     /** Starts a check of all favourites. Without force it is skipped if one ran recently. */
-    public void check(boolean force) {
+    public void check(boolean force){check(force,null);}
+    public void check(boolean force,Runnable completed) {
         long now = System.currentTimeMillis();
-        if (!force && now - lastRun < AUTO_INTERVAL_MS) return;
-        if (!running.compareAndSet(false, true)) return;
+        if (!force && now - lastRun < AUTO_INTERVAL_MS){if(completed!=null)completed.run();return;}
+        if (!running.compareAndSet(false, true)){if(completed!=null)completed.run();return;}
         lastRun = now;
         KageApp.get().io().execute(new Runnable() {
             @Override
@@ -152,6 +153,7 @@ public final class UpdateChecker {
                     // a failed check must never crash the app; try again next time
                 } finally {
                     running.set(false);
+                    if(completed!=null)completed.run();
                 }
             }
         });
@@ -162,6 +164,7 @@ public final class UpdateChecker {
         List<MangaRecord> favourites = app.db().listFavourites();
         Set<String> keep = new HashSet<>();
         CancellationToken token = new CancellationToken();
+        java.util.List<String> notices=new java.util.ArrayList<>();
         for (MangaRecord f : favourites) {
             keep.add(key(f.sourceId, f.sourceMangaId));
             MangaSource source = app.registry().getConnector(f.sourceId);
@@ -173,9 +176,14 @@ public final class UpdateChecker {
                 continue;   // this source is unreachable right now; others still get checked
             }
             if (chapters == null || chapters.isEmpty()) continue;
-            if (apply(f, chapters)) notifyChanged();
+            int before=newCount(f.sourceId,f.sourceMangaId);
+            if (apply(f, chapters)){notifyChanged();int added=newCount(f.sourceId,f.sourceMangaId)-before;if(added>0)notices.add(f.title+" · "+added+" new chapter(s)");}
         }
         if (prune(keep)) notifyChanged();
+        if(!notices.isEmpty()){
+            android.app.Notification.InboxStyle style=new android.app.Notification.InboxStyle();for(String line:notices)style.addLine(line);
+            AppNotifications.post(app,AppNotifications.FAVOURITES,AppNotifications.FAVOURITE_ID,AppNotifications.builder(app,AppNotifications.FAVOURITES).setContentTitle("Yomi · Favourite updates").setContentText(notices.size()+" favourite(s) have new chapters").setStyle(style).setAutoCancel(true).build());
+        }
     }
 
     private synchronized boolean apply(MangaRecord f, List<ChapterEntry> chapters) {
@@ -185,7 +193,7 @@ public final class UpdateChecker {
         try {
             if (o == null) {
                 JSONArray ids = new JSONArray();
-                for (ChapterEntry c : chapters) ids.put(c.id);
+                for (ChapterEntry c : chapters) if (c != null && c.id != null) ids.put(c.id);
                 JSONObject fresh = new JSONObject();
                 fresh.put("k", ids);
                 fresh.put("n", 0);
@@ -200,6 +208,7 @@ public final class UpdateChecker {
             int added = 0;
             JSONArray merged = old != null ? old : new JSONArray();
             for (ChapterEntry c : chapters) {
+                if (c == null || c.id == null) continue;
                 if (known.add(c.id)) {
                     added++;
                     merged.put(c.id);

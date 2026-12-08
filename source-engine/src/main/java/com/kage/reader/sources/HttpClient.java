@@ -19,8 +19,8 @@ import java.util.Map;
  * are reported as {@link SourceException.Kind#ACCESS_RESTRICTED}.
  */
 public final class HttpClient {
-    public static final int DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
-    public static final int DEFAULT_READ_TIMEOUT_MS = 20_000;
+    public static final int DEFAULT_CONNECT_TIMEOUT_MS = 12_000;
+    public static final int DEFAULT_READ_TIMEOUT_MS = 30_000;
     public static final int DEFAULT_MAX_ATTEMPTS = 3;
 
     private static final int MAX_TEXT_BYTES = 8 * 1024 * 1024;

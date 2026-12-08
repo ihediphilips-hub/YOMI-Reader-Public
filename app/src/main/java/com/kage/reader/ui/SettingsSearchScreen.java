@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -20,6 +21,9 @@ import java.util.List;
 public final class SettingsSearchScreen extends Screen {
     private EditText input;
     private LinearLayout results;
+    private View clearButton;
+    private ScrollView scroll;
+    private FrameLayout stateHolder;
     private List<SettingsIndex.Entry> entries;
 
     public SettingsSearchScreen(MainActivity activity) {
@@ -33,7 +37,7 @@ public final class SettingsSearchScreen extends Screen {
 
         LinearLayout bar = Ui.horizontal(activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(0, Ui.dp(activity, 6), Ui.dp(activity, 12), Ui.dp(activity, 8));
+        bar.setPadding(0, Ui.dp(activity, 6), 0, Ui.dp(activity, 8));
         IconView back = new IconView(activity, IconView.Kind.BACK, Ui.TEXT);
         back.setPadding(Ui.dp(activity, 14), Ui.dp(activity, 14), Ui.dp(activity, 14), Ui.dp(activity, 14));
         back.setContentDescription("Back");
@@ -53,23 +57,44 @@ public final class SettingsSearchScreen extends Screen {
         input.setTextColor(Ui.TEXT);
         input.setSingleLine(true);
         input.setTextSize(16);
-        input.setBackground(Ui.searchField(activity));
-        input.setPadding(Ui.dp(activity, 18), 0, Ui.dp(activity, 18), 0);
+        input.setBackground(null);
+        input.setPadding(Ui.dp(activity, 8), 0, Ui.dp(activity, 8), 0);
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        input.setOnEditorActionListener((v, action, event) -> {
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) { hideKeyboard(); return true; }
+            return false;
+        });
         input.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void afterTextChanged(Editable s) {
+                if (clearButton != null) clearButton.setVisibility(s.length() == 0 ? View.GONE : View.VISIBLE);
                 showResults(s.toString().trim());
             }
         });
         bar.addView(input, new LinearLayout.LayoutParams(0, Ui.dp(activity, 48), 1));
+        FrameLayout clear = new FrameLayout(activity);
+        clear.setBackground(Ui.interactive(activity, 0x00000000, 24));
+        clear.setContentDescription("Clear search");
+        clear.addView(new IconView(activity, IconView.Kind.CLOSE, Ui.TEXT),
+                new FrameLayout.LayoutParams(Ui.dp(activity, 22), Ui.dp(activity, 22), Gravity.CENTER));
+        clear.setOnClickListener(v -> input.setText(""));
+        clear.setVisibility(View.GONE);
+        clearButton = clear;
+        bar.addView(clear, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
         page.addView(bar);
+        View line = new View(activity);
+        line.setBackgroundColor(Ui.DIVIDER);
+        page.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 1)));
 
-        ScrollView scroll = new ScrollView(activity);
+        FrameLayout body = new FrameLayout(activity);
+        scroll = new ScrollView(activity);
         results = Ui.vertical(activity);
-        scroll.addView(results, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        scroll.addView(results, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        body.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        stateHolder = new FrameLayout(activity);
+        body.addView(stateHolder, new FrameLayout.LayoutParams(-1, -1));
+        page.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         showResults("");
 
         input.requestFocus();
@@ -104,9 +129,10 @@ public final class SettingsSearchScreen extends Screen {
             results.addView(row);
             shown++;
         }
-        if (shown == 0) {
-            results.addView(Ui.emptyChibi(activity, "No matching settings."));
-        }
+        stateHolder.removeAllViews();
+        stateHolder.setVisibility(shown == 0 ? View.VISIBLE : View.GONE);
+        scroll.setVisibility(shown == 0 ? View.GONE : View.VISIBLE);
+        if (shown == 0) stateHolder.addView(Ui.emptyChibi(activity, "No matching settings."), Ui.center());
     }
 
     private void hideKeyboard() {

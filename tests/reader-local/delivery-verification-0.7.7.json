@@ -1,0 +1,35 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.7_Reader_Dates_Menu.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.7",
+      "versionCode": 27,
+      "signerMatches076": true,
+      "sha256": "16658a5d03c4c7be313ee6a7e3edde192743c9efd4d522713def3fc07c2b1e88",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.7_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.7",
+      "versionCode": 27,
+      "signerMatches076": true,
+      "sha256": "53c31fd01d66aac1deeb79d53fff21207af322fa51865c44b59caae098219f4c",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    }
+  ],
+  "gradleCheckPassed": true,
+  "lintErrors": 0,
+  "lintWarnings": 98,
+  "requestedStructuralChecksPassed": 13,
+  "priorDesignChecksPassed": 13,
+  "readerGeometryCasesPassed": 19,
+  "chapterDateCasesPassed": 51,
+  "instrumentationCompiled": true,
+  "instrumentationRun": false,
+  "visualReview": false,
+  "phoneAcceptanceTests": false
+}

@@ -10,79 +10,69 @@ import com.kage.reader.core.*;
 import com.kage.reader.sources.*;
 import java.util.*;
 
-/** Rounded download selector matching the supplied reference, adapted to the active app palette. */
+/** App-themed download sheets; source/storage snapshots never run on the main thread. */
 public final class DownloadDialog {
-    private DownloadDialog() {}
-    public static void chooseFolder(MainActivity a,Runnable changed) {
-        Ui.dialog(a).setTitle("Download folder")
-            .setItems(new String[]{"Use default app folder", "Choose or create a folder", "Create a subfolder here"},(d,index)->{
-                if(index==0){KageApp.get().prefs().setDownloadTree("");changed.run();}
-                else if(index==1)a.chooseDownloadFolder(tree->changed.run());
-                else {
-                    String tree=KageApp.get().prefs().downloadTree();
-                    if(tree.isEmpty()) {a.chooseDownloadFolder(value->createSubfolder(a,value,changed));}
-                    else createSubfolder(a,tree,changed);
-                }
-            }).setNegativeButton("Cancel",null).show();
+    private DownloadDialog(){}
+    public static void chooseFolder(MainActivity a,Runnable changed){
+        Dialog d=new Dialog(a);LinearLayout sheet=DownloadStyle.sheet(a,"Download folder");
+        sheet.addView(DownloadStyle.option(a,IconView.Kind.STORAGE,"App folder","Default storage",v->{KageApp.get().prefs().setDownloadTree("");d.dismiss();changed.run();}));
+        sheet.addView(DownloadStyle.option(a,IconView.Kind.COMPASS,"Choose folder","Select a location",v->{d.dismiss();a.chooseDownloadFolder(tree->changed.run());}));
+        sheet.addView(DownloadStyle.action(a,"Cancel",v->d.dismiss()));DownloadStyle.show(d,sheet);
     }
-    private static void createSubfolder(MainActivity a,String tree,Runnable changed) {
-        EditText name=new EditText(a);name.setSingleLine(true);name.setHint("Folder name");name.setTextColor(Ui.TEXT);
-        name.setHintTextColor(Ui.TEXT2);name.setPadding(Ui.dp(a,24),Ui.dp(a,12),Ui.dp(a,24),Ui.dp(a,12));
-        Ui.dialog(a).setTitle("Create folder").setView(name).setNegativeButton("Cancel",null).setPositiveButton("Create",(d,w)->{
-            String value=name.getText().toString().trim();if(value.isEmpty()){Toast.makeText(a,"Enter a folder name",Toast.LENGTH_SHORT).show();return;}
-            Async.run(()->DownloadStorage.createFolder(a.getApplicationContext(),tree,value),(result,error)->{
-                if(a.isFinishing()||a.isDestroyed())return;
-                if(error!=null)Ui.message(a,"Create folder",error.getMessage());
-                else {KageApp.get().prefs().setDownloadTree(result);changed.run();}
-            });
-        }).show();
-    }
-    /** Source order is authoritative; never sort opaque IDs, specials or decimal chapters as integers. */
+    /** Preserve authoritative source order; reverse only sources explicitly newest-first. */
     public static List<ChapterEntry> readingOrder(MangaEntry manga,List<ChapterEntry> chapters){
-        List<ChapterEntry> result=new ArrayList<>(chapters);com.kage.reader.sources.SourceInfo info=KageApp.get().registry().getInfo(manga.sourceId);
+        List<ChapterEntry> result=new ArrayList<>(chapters);SourceInfo info=KageApp.get().registry().getInfo(manga.sourceId);
         if(info!=null){if(info.chapterOrder==ChapterOrder.NEWEST_FIRST)Collections.reverse(result);}
-        else if(result.size()>1 && Double.isFinite(result.get(0).number)&&Double.isFinite(result.get(result.size()-1).number)&&result.get(0).number>result.get(result.size()-1).number)Collections.reverse(result);
+        else if(result.size()>1&&Double.isFinite(result.get(0).number)&&Double.isFinite(result.get(result.size()-1).number)&&result.get(0).number>result.get(result.size()-1).number)Collections.reverse(result);
         return result;
     }
-    private static boolean available(MangaEntry manga,ChapterEntry chapter){DownloadManager.Job job=DownloadManager.get().find(manga.sourceId,manga.id,chapter.id);return job==null||(!DownloadManager.DONE.equals(job.status)&&!DownloadManager.QUEUED.equals(job.status)&&!DownloadManager.RUNNING.equals(job.status));}
-    public static void select(MainActivity a,MangaEntry manga,List<ChapterEntry> chapters,String initial){
-        List<ChapterEntry> all=readingOrder(manga,chapters);String[] names=new String[all.size()];boolean[] selected=new boolean[all.size()];for(int i=0;i<all.size();i++){names[i]=all.get(i).name;selected[i]=all.get(i).id.equals(initial);}
-        android.app.AlertDialog dialog=Ui.dialog(a).setTitle("Select chapters").setMultiChoiceItems(names,selected,(d,w,on)->selected[w]=on)
-            .setPositiveButton("Save",(d,w)->{List<ChapterEntry> result=new ArrayList<>();for(int i=0;i<all.size();i++)if(selected[i]&&available(manga,all.get(i)))result.add(all.get(i));enqueue(a,manga,all,result);})
-            .setNeutralButton("Select range",null).setNegativeButton("Cancel",null).create();dialog.show();
-        dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{
-            LinearLayout range=Ui.vertical(a);range.setPadding(Ui.dp(a,20),Ui.dp(a,12),Ui.dp(a,20),Ui.dp(a,12));range.addView(Ui.text(a,"Choose the first and last chapter in reading order.",14,Ui.TEXT2,false));
-            Spinner first=new Spinner(a),last=new Spinner(a);android.widget.ArrayAdapter<String> adapter=new android.widget.ArrayAdapter<>(a,android.R.layout.simple_spinner_dropdown_item,names);first.setAdapter(adapter);last.setAdapter(adapter);last.setSelection(Math.max(0,names.length-1));range.addView(first);range.addView(last);
-            Ui.dialog(a).setTitle("Chapter range").setView(range).setPositiveButton("Select",(d,w)->{int start=Math.min(first.getSelectedItemPosition(),last.getSelectedItemPosition()),end=Math.max(first.getSelectedItemPosition(),last.getSelectedItemPosition());for(int i=0;i<selected.length;i++){selected[i]=i>=start&&i<=end;dialog.getListView().setItemChecked(i,selected[i]);}}).setNegativeButton("Cancel",null).show();
-        });
+    private static List<ChapterEntry> available(MangaEntry manga,List<ChapterEntry> chapters){
+        Map<String,DownloadManager.Job> jobs=new HashMap<>();for(DownloadManager.Job job:DownloadManager.get().snapshot())if(manga.sourceId.equals(job.source)&&manga.id.equals(job.manga))jobs.put(job.chapter,job);
+        List<ChapterEntry> result=new ArrayList<>();for(ChapterEntry ch:chapters){DownloadManager.Job j=jobs.get(ch.id);if(j==null||(!DownloadManager.DONE.equals(j.status)&&!DownloadManager.QUEUED.equals(j.status)&&!DownloadManager.RUNNING.equals(j.status)))result.add(ch);}return result;
     }
     private static void enqueue(MainActivity a,MangaEntry manga,List<ChapterEntry> canonical,List<ChapterEntry> selected){
-        if(selected.isEmpty()){Toast.makeText(a,"No new chapters selected",Toast.LENGTH_SHORT).show();return;}
-        if(KageApp.get().prefs().downloadImmediately() && Build.VERSION.SDK_INT>=33 && a.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)a.requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},807);
-        DownloadManager.get().enqueue(manga,canonical,selected,KageApp.get().prefs().downloadTree(),KageApp.get().prefs().downloadImmediately());
+        Async.run(()->available(manga,selected),(ready,error)->{
+            if(a.isFinishing()||a.isDestroyed())return;
+            if(error!=null){Ui.message(a,"Download",error.getMessage());return;}
+            if(ready.isEmpty())return;
+            if(KageApp.get().prefs().downloadImmediately()&&Build.VERSION.SDK_INT>=33&&a.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)a.requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},809);
+            DownloadManager.get().enqueue(manga,canonical,ready,KageApp.get().prefs().downloadTree(),KageApp.get().prefs().downloadImmediately(),true);
+        });
     }
+    public static void select(MainActivity a,MangaEntry manga,List<ChapterEntry> chapters,String initial){
+        List<ChapterEntry> all=readingOrder(manga,chapters);boolean[] selected=new boolean[all.size()];for(int i=0;i<all.size();i++)selected[i]=all.get(i).id.equals(initial);
+        Dialog d=new Dialog(a);LinearLayout sheet=DownloadStyle.sheet(a,"Select chapters");
+        ListView list=new ChapterSelectionList(a,selected);list.setDivider(new android.graphics.drawable.InsetDrawable(new android.graphics.drawable.ColorDrawable(Ui.DIVIDER),Ui.dp(a,16),0,Ui.dp(a,16),0));list.setDividerHeight(Ui.dp(a,1));list.setAdapter(new BaseAdapter(){public int getCount(){return all.size();}public Object getItem(int i){return all.get(i);}public long getItemId(int i){return i;}
+            public View getView(int i,View recycled,ViewGroup parent){CheckBox check=new CheckBox(a);check.setText(all.get(i).name);check.setTextColor(Ui.TEXT);check.setTextSize(14);check.setMinHeight(Ui.dp(a,48));check.setButtonTintList(tint());CircularSelectionDrawable.apply(check);check.setChecked(selected[i]);check.setOnCheckedChangeListener((button,on)->selected[i]=on);return check;}});
+        sheet.addView(list,new LinearLayout.LayoutParams(-1,Ui.dp(a,Math.min(360,Math.max(128,all.size()*64)))));
+        TextView hint=Ui.text(a,"Tap or hold and drag",12,Ui.TEXT2,false);hint.setPadding(0,Ui.dp(a,8),0,Ui.dp(a,12));sheet.addView(hint);
+        LinearLayout actions=Ui.horizontal(a);actions.setGravity(Gravity.END);
+        actions.addView(DownloadStyle.action(a,"All",v->{Arrays.fill(selected,true);((BaseAdapter)list.getAdapter()).notifyDataSetChanged();}));
+        actions.addView(DownloadStyle.action(a,"Clear",v->{Arrays.fill(selected,false);((BaseAdapter)list.getAdapter()).notifyDataSetChanged();}));
+        actions.addView(Ui.button(a,"Save",true,v->{List<ChapterEntry> chosen=new ArrayList<>();for(int i=0;i<all.size();i++)if(selected[i])chosen.add(all.get(i));enqueue(a,manga,all,chosen);d.dismiss();}));spread(a,actions);sheet.addView(actions);DownloadStyle.show(d,sheet);
+    }
+    private static void spread(MainActivity a,LinearLayout row){for(int i=0;i<row.getChildCount();i++){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);if(i>0)p.leftMargin=Ui.dp(a,8);row.getChildAt(i).setLayoutParams(p);}}
+    private static android.content.res.ColorStateList tint(){return new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{Ui.CONTROL,Ui.TEXT2});}
     public static void show(MainActivity a,MangaEntry manga,List<ChapterEntry> chapters,Set<String> completed){
-        if(chapters.isEmpty()){Ui.message(a,"Downloads","Wait for the chapter list to load first.");return;}
-        List<ChapterEntry> all=readingOrder(manga,chapters),whole=new ArrayList<>(),first=new ArrayList<>(),unread=new ArrayList<>();
-        for(int i=0;i<all.size();i++){ChapterEntry ch=all.get(i);if(available(manga,ch)){whole.add(ch);if(i<5)first.add(ch);if(!completed.contains(ch.id)&&unread.size()<5)unread.add(ch);}}
-        Dialog dialog=new Dialog(a);ScrollView scroll=new ScrollView(a);LinearLayout col=Ui.vertical(a);col.setPadding(Ui.dp(a,24),Ui.dp(a,24),Ui.dp(a,24),Ui.dp(a,18));col.setBackground(Ui.round(a,Ui.isDark()?0xFF29272E:0xFFF3F1F7,28));scroll.addView(col);
-        col.addView(Ui.text(a,"Save manga",24,Ui.TEXT,false));TextView title=Ui.text(a,manga.title,14,Ui.TEXT2,false);title.setPadding(0,Ui.dp(a,16),0,Ui.dp(a,8));col.addView(title);
-        RadioGroup options=new RadioGroup(a);String[] labels={"The whole manga","First 5 chapters","Next unread 5 chapters"};
-        for(String label:labels){RadioButton b=new RadioButton(a);b.setId(View.generateViewId());b.setText(label);b.setTextSize(16);b.setTextColor(Ui.TEXT);b.setButtonTintList(android.content.res.ColorStateList.valueOf(DownloadStyle.accent()));b.setMinHeight(Ui.dp(a,48));options.addView(b);}
-        options.check(options.getChildAt(0).getId());col.addView(options);
-        TextView count=Ui.text(a,all.size()+" chapters",12,Ui.TEXT2,false);count.setPadding(Ui.dp(a,36),0,0,Ui.dp(a,4));col.addView(count);
-        TextView instruction=Ui.text(a,"You can select chapters to download by long click on item in the chapter list.",12,Ui.TEXT2,false);instruction.setPadding(0,Ui.dp(a,14),0,Ui.dp(a,14));instruction.setOnClickListener(v->{dialog.dismiss();select(a,manga,chapters,null);});col.addView(instruction);
-        LinearLayout startRow=Ui.horizontal(a);startRow.setGravity(Gravity.CENTER_VERTICAL);startRow.setMinimumHeight(Ui.dp(a,52));startRow.addView(Ui.text(a,"Start download",16,Ui.TEXT,false),new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1));
-        Switch start=Ui.toggle(a,KageApp.get().prefs().downloadImmediately(),(button,on)->KageApp.get().prefs().setDownloadImmediately(on));start.setThumbTintList(android.content.res.ColorStateList.valueOf(DownloadStyle.accent()));start.setTrackTintList(android.content.res.ColorStateList.valueOf(Ui.isDark()?0xFF645877:0xFFD6CCE7));startRow.addView(start);startRow.setOnClickListener(v->start.toggle());col.addView(startRow);
-        LinearLayout extras=Ui.vertical(a);extras.setVisibility(View.GONE);
-        LinearLayout more=Ui.horizontal(a);more.setGravity(Gravity.CENTER_VERTICAL);more.setMinimumHeight(Ui.dp(a,52));more.addView(Ui.text(a,"More options",16,Ui.TEXT,false),new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1));IconView arrow=new IconView(a,IconView.Kind.CHEVRON_DOWN,Ui.TEXT2);more.addView(arrow,new LinearLayout.LayoutParams(Ui.dp(a,24),Ui.dp(a,24)));col.addView(more);
-        LinearLayout folder=Ui.vertical(a);folder.setMinimumHeight(Ui.dp(a,72));TextView folderTitle=Ui.text(a,"Destination directory",16,Ui.TEXT,false);folder.addView(folderTitle);TextView location=Ui.text(a,"",13,Ui.TEXT2,false);Runnable refresh=()->location.setText(DownloadStorage.describe(a,KageApp.get().prefs().downloadTree()));refresh.run();folder.addView(location);folder.setOnClickListener(v->chooseFolder(a,refresh));extras.addView(folder);
-        LinearLayout format=Ui.vertical(a);format.setMinimumHeight(Ui.dp(a,64));format.addView(Ui.text(a,"Preferred download format",16,Ui.TEXT,false));format.addView(Ui.text(a,"ZIP",13,Ui.TEXT2,false));format.setOnClickListener(v->Ui.message(a,"Download format","ZIP preserves original image bytes and supports Yomi offline reading."));extras.addView(format);col.addView(extras);
-        LinearLayout actions=Ui.horizontal(a);actions.setGravity(Gravity.END);actions.setPadding(0,Ui.dp(a,10),0,0);
-        TextView cancel=Ui.text(a,"Cancel",14,DownloadStyle.accent(),true),save=Ui.text(a,"Save",14,DownloadStyle.accent(),true);
-        for(TextView button:new TextView[]{cancel,save}){button.setGravity(Gravity.CENTER);button.setMinHeight(Ui.dp(a,48));button.setMinWidth(Ui.dp(a,72));button.setBackground(Ui.interactive(a,0,24));actions.addView(button);}
-        cancel.setOnClickListener(v->dialog.dismiss());save.setOnClickListener(v->{int id=options.getCheckedRadioButtonId();List<ChapterEntry> selected=id==options.getChildAt(0).getId()?whole:id==options.getChildAt(1).getId()?first:unread;enqueue(a,manga,all,selected);if(!selected.isEmpty())dialog.dismiss();});col.addView(actions);
-        dialog.setContentView(scroll);dialog.show();Window window=dialog.getWindow();if(window!=null){window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));int width=Math.min(Ui.screenWidth(a)-Ui.dp(a,48),Ui.dp(a,420)),max=a.getResources().getDisplayMetrics().heightPixels-Ui.dp(a,96);
-            Runnable resize=()->{scroll.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(max,View.MeasureSpec.AT_MOST));window.setLayout(width,Math.min(max,scroll.getMeasuredHeight()));};resize.run();more.setOnClickListener(v->{boolean open=extras.getVisibility()!=View.VISIBLE;extras.setVisibility(open?View.VISIBLE:View.GONE);arrow.setKind(open?IconView.Kind.CHEVRON_UP:IconView.Kind.CHEVRON_DOWN);resize.run();});}
+        if(chapters.isEmpty()){Ui.message(a,"Download","Chapters are still loading");return;}
+        List<ChapterEntry> all=readingOrder(manga,chapters);List<ChapterEntry> whole=new ArrayList<>(),first=new ArrayList<>(),unread=new ArrayList<>();
+        Dialog d=new Dialog(a);LinearLayout sheet=DownloadStyle.sheet(a,"Save manga");TextView title=Ui.text(a,manga.title,14,Ui.TEXT2,false);title.setMaxLines(2);title.setEllipsize(android.text.TextUtils.TruncateAt.END);title.setPadding(0,0,0,Ui.dp(a,16));sheet.addView(title);
+        RadioGroup options=new RadioGroup(a);String[] labels={"All chapters","First 5","Next 5 unread"};
+        for(String label:labels){RadioButton b=new RadioButton(a);b.setId(View.generateViewId());b.setText(label);b.setTextSize(15);b.setTextColor(Ui.TEXT);b.setButtonTintList(tint());b.setMinHeight(Ui.dp(a,52));b.setPadding(Ui.dp(a,4),0,Ui.dp(a,8),0);options.addView(b);}
+        options.check(options.getChildAt(0).getId());sheet.addView(options);
+        TextView count=Ui.text(a,"Loading…",12,Ui.TEXT2,false);count.setPadding(Ui.dp(a,36),0,0,Ui.dp(a,12));sheet.addView(count);
+        LinearLayout row=Ui.horizontal(a);row.setMinimumHeight(Ui.dp(a,56));row.setGravity(Gravity.CENTER_VERTICAL);row.addView(Ui.text(a,"Start now",15,Ui.TEXT,false),new LinearLayout.LayoutParams(0,-2,1));
+        Switch start=Ui.toggle(a,KageApp.get().prefs().downloadImmediately(),(button,on)->KageApp.get().prefs().setDownloadImmediately(on));row.addView(start);row.setOnClickListener(v->start.toggle());sheet.addView(row);
+        sheet.addView(DownloadStyle.option(a,IconView.Kind.LIST,"Select chapters",null,v->{d.dismiss();select(a,manga,chapters,null);}));
+        sheet.addView(DownloadStyle.option(a,IconView.Kind.STORAGE,"Download folder",null,v->chooseFolder(a,()->{})));
+        LinearLayout actions=Ui.horizontal(a);actions.setGravity(Gravity.END);actions.setPadding(0,Ui.dp(a,8),0,0);
+        actions.addView(DownloadStyle.action(a,"Cancel",v->d.dismiss()));TextView save=Ui.button(a,"Save",true,v->{int id=options.getCheckedRadioButtonId();List<ChapterEntry> chosen=id==options.getChildAt(0).getId()?whole:id==options.getChildAt(1).getId()?first:unread;enqueue(a,manga,all,chosen);d.dismiss();});save.setEnabled(false);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-2,-2);sp.leftMargin=Ui.dp(a,12);actions.addView(save,sp);sheet.addView(actions);DownloadStyle.show(d,sheet);
+        options.setOnCheckedChangeListener((group,id)->count.setText((id==options.getChildAt(0).getId()?whole:id==options.getChildAt(1).getId()?first:unread).size()+" chapters"));
+        Async.run(()->available(manga,all),(ready,error)->{
+            if(!d.isShowing())return;if(error!=null){count.setText("Could not load chapters");return;}
+            whole.addAll(ready);Set<String> ids=new HashSet<>();for(ChapterEntry ch:ready)ids.add(ch.id);
+            for(int i=0;i<all.size();i++){ChapterEntry ch=all.get(i);if(ids.contains(ch.id)){if(i<5)first.add(ch);if(!completed.contains(ch.id)&&unread.size()<5)unread.add(ch);}}
+            int id=options.getCheckedRadioButtonId();count.setText((id==options.getChildAt(0).getId()?whole:id==options.getChildAt(1).getId()?first:unread).size()+" chapters");save.setEnabled(true);
+        });
     }
 }

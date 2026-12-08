@@ -17,10 +17,10 @@ public final class DownloadManager {
     public interface Listener {void changed();}
     public static final class Job {
         public String id,source,manga,title,folder,cover,chapter,name,tree,output="",status=QUEUED,error="";
-        public double number;public int pages,total;public long order,bytes;public String sourceFolder="";
-        public Job copy(){Job j=new Job();j.id=id;j.source=source;j.manga=manga;j.title=title;j.folder=folder;j.cover=cover;j.chapter=chapter;j.name=name;j.tree=tree;j.output=output;j.status=status;j.error=error;j.number=number;j.pages=pages;j.total=total;j.order=order;j.bytes=bytes;j.sourceFolder=sourceFolder;return j;}
-        JSONObject json()throws JSONException {return new JSONObject().put("id",id).put("source",source).put("manga",manga).put("title",title).put("folder",folder).put("cover",cover).put("chapter",chapter).put("name",name).put("number",Double.isFinite(number)?number:JSONObject.NULL).put("tree",tree).put("output",output).put("status",status).put("error",error).put("pages",pages).put("total",total).put("order",order).put("bytes",bytes).put("sourceFolder",sourceFolder);}
-        static Job read(JSONObject o){Job j=new Job();j.id=o.optString("id");j.source=o.optString("source");j.manga=o.optString("manga");j.title=o.optString("title");j.folder=o.optString("folder",j.title);j.cover=o.optString("cover");j.chapter=o.optString("chapter");j.name=o.optString("name");j.number=o.optDouble("number",Double.NaN);j.tree=o.optString("tree");j.output=o.optString("output");j.status=o.optString("status",PAUSED);j.error=o.optString("error");j.pages=o.optInt("pages");j.total=o.optInt("total");j.order=o.optLong("order",-1);j.bytes=o.optLong("bytes");j.sourceFolder=o.optString("sourceFolder");return j;}
+        public boolean historyHidden;public boolean oldestFirst;public double number;public int pages,total;public long order,bytes;public String sourceFolder="";
+        public Job copy(){Job j=new Job();j.id=id;j.source=source;j.manga=manga;j.title=title;j.folder=folder;j.cover=cover;j.chapter=chapter;j.name=name;j.tree=tree;j.output=output;j.status=status;j.error=error;j.historyHidden=historyHidden;j.oldestFirst=oldestFirst;j.number=number;j.pages=pages;j.total=total;j.order=order;j.bytes=bytes;j.sourceFolder=sourceFolder;return j;}
+        JSONObject json()throws JSONException {return new JSONObject().put("id",id).put("source",source).put("manga",manga).put("title",title).put("folder",folder).put("cover",cover).put("chapter",chapter).put("name",name).put("number",Double.isFinite(number)?number:JSONObject.NULL).put("tree",tree).put("output",output).put("status",status).put("error",error).put("pages",pages).put("total",total).put("order",order).put("bytes",bytes).put("sourceFolder",sourceFolder).put("oldestFirst",oldestFirst).put("historyHidden",historyHidden);}
+        static Job read(JSONObject o){Job j=new Job();j.id=o.optString("id");j.source=o.optString("source");j.manga=o.optString("manga");j.title=o.optString("title");j.folder=o.optString("folder",j.title);j.cover=o.optString("cover");j.chapter=o.optString("chapter");j.name=o.optString("name");j.number=o.optDouble("number",Double.NaN);j.tree=o.optString("tree");j.output=o.optString("output");j.status=o.optString("status",PAUSED);j.error=o.optString("error");j.pages=o.optInt("pages");j.total=o.optInt("total");j.order=o.optLong("order",-1);j.bytes=o.optLong("bytes");j.sourceFolder=o.optString("sourceFolder");j.historyHidden=o.optBoolean("historyHidden",false);j.oldestFirst=o.optBoolean("oldestFirst",false);return j;}
     }
     private static volatile DownloadManager instance;
     public static DownloadManager get(){if(instance==null)synchronized(DownloadManager.class){if(instance==null)instance=new DownloadManager(KageApp.get());}return instance;}
@@ -40,7 +40,7 @@ public final class DownloadManager {
     }
     public synchronized List<Batch> batches(){
         LinkedHashMap<String,Batch> map=new LinkedHashMap<>();
-        for(Job job:jobs.values()){String id=lane(job);Batch batch=map.get(id);if(batch==null){batch=new Batch();batch.id=id;batch.source=job.source;batch.manga=job.manga;batch.title=job.title;batch.cover=job.cover;map.put(id,batch);}batch.chapters.add(job.copy());}
+        for(Job job:jobs.values()){if(job.historyHidden)continue;String id=lane(job);Batch batch=map.get(id);if(batch==null){batch=new Batch();batch.id=id;batch.source=job.source;batch.manga=job.manga;batch.title=job.title;batch.cover=job.cover;map.put(id,batch);}batch.chapters.add(job.copy());}
         for(Batch b:map.values()){
             b.chapters.sort(Comparator.comparingLong(job->job.order));b.total=b.chapters.size();boolean running=false,queued=false,paused=false,failed=false,cancelled=false;
             for(Job job:b.chapters){b.bytes+=job.bytes;if(DONE.equals(job.status))b.completed++;
@@ -81,12 +81,12 @@ public final class DownloadManager {
                 synchronized(this){jobs.putAll(loaded);}restored=true;break;
             }catch(Exception e){android.util.Log.e("YomiDownloads","Cannot read download index",e);}
         }
-        if(!restored&&(index.exists()||backup.exists())){restoreError="Download index could not be read. Existing ZIPs have not been deleted. Restore the index backup before adding downloads.";return;}
+        if(!restored&&(index.exists()||backup.exists())){restoreError="Download index could not be read. Existing archives have not been deleted. Restore the index backup before adding downloads.";return;}
         if(networkPolicy!=null)return;
         try{for(com.kage.reader.database.DownloadRecord record:KageApp.get().db().listDownloads()){
             if(record.manga==null||record.destination==null||record.destination.isEmpty())continue;
             String id=key(record.manga.sourceId,record.manga.sourceMangaId,record.chapterId);if(jobs.containsKey(id))continue;
-            Job job=new Job();job.id=id;job.source=record.manga.sourceId;job.manga=record.manga.sourceMangaId;job.title=record.manga.title;job.folder=job.title;job.cover=record.manga.coverUrl;job.chapter=record.chapterId;job.name="Chapter "+record.chapterId;try{String filename=Uri.parse(record.destination).getLastPathSegment();if(filename!=null&&filename.endsWith(".zip"))job.name=filename.substring(0,filename.length()-4);}catch(Exception ignored){}job.number=Double.NaN;job.order=jobs.size();
+            Job job=new Job();job.id=id;job.source=record.manga.sourceId;job.manga=record.manga.sourceMangaId;job.title=record.manga.title;job.folder=job.title;job.cover=record.manga.coverUrl;job.chapter=record.chapterId;job.name="Chapter "+record.chapterId;try{String filename=Uri.parse(record.destination).getLastPathSegment();if(filename!=null&&(filename.endsWith(".zip")||filename.endsWith(".cbz")))job.name=filename.substring(0,filename.length()-4);}catch(Exception ignored){}job.number=Double.NaN;job.order=jobs.size();
             job.output=record.destination.startsWith("/")?Uri.fromFile(new File(record.destination)).toString():record.destination;
             job.status=record.verified?DONE:PAUSED;jobs.put(id,job);
         }}catch(Exception e){android.util.Log.w("YomiDownloads","Legacy download table unavailable",e);}
@@ -106,14 +106,15 @@ public final class DownloadManager {
     public synchronized Job find(String source,String manga,String chapter){Job j=jobs.get(key(source,manga,chapter));return j==null?null:j.copy();}
     private static String key(String s,String m,String ch){return s+"\n"+m+"\n"+ch;}
     public void enqueue(MangaEntry manga,List<ChapterEntry> chapters,String tree,boolean start){enqueue(manga,chapters,chapters,tree,start);}
-    public void enqueue(MangaEntry manga,List<ChapterEntry> canonical,List<ChapterEntry> chapters,String tree,boolean start){
+    public void enqueue(MangaEntry manga,List<ChapterEntry> canonical,List<ChapterEntry> chapters,String tree,boolean start){enqueue(manga,canonical,chapters,tree,start,false);}
+    public void enqueue(MangaEntry manga,List<ChapterEntry> canonical,List<ChapterEntry> chapters,String tree,boolean start,boolean oldestFirst){
         final Map<String,Long> order=new HashMap<>();for(int i=0;i<canonical.size();i++)order.put(canonical.get(i).id,(long)i);
         final List<ChapterEntry> selected=new ArrayList<>(chapters);
         storage.execute(()->{try{await();int added=0;
-            synchronized(this){for(Job existing:jobs.values())if(existing.source.equals(manga.sourceId)&&existing.manga.equals(manga.id)&&order.containsKey(existing.chapter))existing.order=order.get(existing.chapter);for(ChapterEntry ch:selected){String id=key(manga.sourceId,manga.id,ch.id);Job old=jobs.get(id);
+            synchronized(this){for(Job existing:jobs.values())if(existing.source.equals(manga.sourceId)&&existing.manga.equals(manga.id)&&order.containsKey(existing.chapter)){existing.order=order.get(existing.chapter);existing.oldestFirst=oldestFirst;}for(ChapterEntry ch:selected){String id=key(manga.sourceId,manga.id,ch.id);Job old=jobs.get(id);
                 if(old!=null && (DONE.equals(old.status)||RUNNING.equals(old.status)||QUEUED.equals(old.status)||!old.output.isEmpty()))continue;
                 Job j=new Job();j.id=id;j.source=manga.sourceId;j.manga=manga.id;j.title=manga.title;j.cover=manga.coverUrl;
-                j.order=order.getOrDefault(ch.id,(long)jobs.size());
+                j.oldestFirst=oldestFirst;j.order=order.getOrDefault(ch.id,(long)jobs.size());
                 SourceInfo info=KageApp.get().registry().getInfo(j.source);
                 j.sourceFolder=ChapterArchive.safeName(info==null?j.source:info.name);
                 for(Job other:jobs.values())if(other.source.equals(j.source) && !other.sourceFolder.isEmpty()){j.sourceFolder=other.sourceFolder;break;}
@@ -129,7 +130,7 @@ public final class DownloadManager {
                 for(Job other:jobs.values())if(other.manga.equals(j.manga)&&other.source.equals(j.source)&&!other.chapter.equals(j.chapter)&&ChapterArchive.safeName(other.name).equals(ChapterArchive.safeName(j.name))){j.name = ChapterArchive.distinctName(j.name,ch.id);break;}
                 j.status=start?QUEUED:PAUSED;
                 j.number=ch.number;j.tree=tree==null?"":tree;jobs.put(id,j);added++;}persist();}
-            final int count=added;notifyChanged();main.post(()->{android.widget.Toast.makeText(context,count+" chapter(s) queued",android.widget.Toast.LENGTH_SHORT).show();if(start && (count>0 || hasQueued()))start();});
+            final int count=added;notifyChanged();main.post(()->{com.kage.reader.ui.Ui.notice(context,count==0?"Already in downloads":count+ (start?" chapter(s) queued for downloading":" chapter(s) saved to queue"));if(start && (count>0 || hasQueued()))start();});
         }catch(Exception e){showError(e);}});
     }
     public void start(){stopping=false;Intent intent=new Intent(context,DownloadService.class);try{if(Build.VERSION.SDK_INT>=26)context.startForegroundService(intent);else context.startService(intent);}catch(RuntimeException e){showError(e);}}
@@ -141,27 +142,31 @@ public final class DownloadManager {
             if(FAILED.equals(j.status)&&!CANCELLED.equals(state))continue;
             CancellationToken token=active.get(j.id);if(token!=null&&!QUEUED.equals(state))token.cancel();
             if(QUEUED.equals(state) && CANCELLED.equals(j.status))continue;
-            j.status=state;
-        }persist();}notifyChanged();if(start)main.post(this::start);}catch(Exception e){showError(e);}});
+            j.historyHidden=false;j.status=state;
+        }persist();}notifyChanged();main.post(()->com.kage.reader.ui.Ui.notice(context,state.equals(CANCELLED)?"Download cancelled":state.equals(PAUSED)?"Downloads paused":"Downloads resumed"));if(start)main.post(this::start);}catch(Exception e){showError(e);}});
     }
     public void pauseAll(){stop();changeBatch(null,PAUSED,false);}
     public void resumeAll(){changeBatch(null,QUEUED,true);}
     public void pauseBatch(String id){changeBatch(id,PAUSED,false);}
     public void resumeBatch(String id){changeBatch(id,QUEUED,true);}
     public void cancelBatch(String id){changeBatch(id,CANCELLED,false);}
-    public void retry(String id){storage.execute(()->{try{await();synchronized(this){Job j=jobs.get(id);if(j==null || DONE.equals(j.status)||RUNNING.equals(j.status))return;if(!j.output.isEmpty())throw new IOException("Delete or restore the saved chapter ZIP before retrying this damaged download.");j.status=QUEUED;j.error="";persist();}notifyChanged();main.post(this::start);}catch(Exception e){showError(e);}});}
+    public void retry(String id){storage.execute(()->{try{await();synchronized(this){Job j=jobs.get(id);if(j==null || DONE.equals(j.status)||RUNNING.equals(j.status))return;if(!j.output.isEmpty())throw new IOException("Delete or restore the saved chapter archive before retrying this damaged download.");j.historyHidden=false;j.status=QUEUED;j.error="";persist();}notifyChanged();main.post(this::start);}catch(Exception e){showError(e);}});}
     public void connectivityChanged(){String restriction=networkRestriction();networkWait=restriction;if(!restriction.isEmpty()){synchronized(this){for(CancellationToken token:active.values())token.cancel();}if(!KageApp.get().prefs().downloadAutoResume())pauseAll();}notifyChanged();}
     public void remove(String id){
         synchronized(this){CancellationToken token=active.get(id);if(token!=null)token.cancel();Job job=jobs.get(id);if(job!=null&&!DONE.equals(job.status))job.status=CANCELLED;}
-        storage.execute(()->{try{await();synchronized(commitLock){Job j;synchronized(this){j=jobs.get(id);}if(j!=null){DownloadStorage.delete(context,j.output);synchronized(this){jobs.remove(id);persist();clearParts(id);KageApp.get().db().removeLegacyDownload(j.source,j.manga,j.chapter);}}}notifyChanged();}catch(Exception e){showError(e);}});
+        storage.execute(()->{try{await();synchronized(commitLock){Job j;synchronized(this){j=jobs.get(id);}if(j!=null){DownloadStorage.delete(context,j.output);if("local-import".equals(j.source)&&j.cover!=null&&j.cover.startsWith("file:")){File cover=new File(Uri.parse(j.cover).getPath());String allowed=new File(context.getFilesDir(),"local-imports").getCanonicalPath()+File.separator;boolean shared=false;synchronized(this){for(Job other:jobs.values())if(!other.id.equals(j.id)&&j.cover.equals(other.cover)){shared=true;break;}}if(!shared&&cover.getCanonicalPath().startsWith(allowed))cover.delete();}synchronized(this){jobs.remove(id);persist();clearParts(id);KageApp.get().db().removeLegacyDownload(j.source,j.manga,j.chapter);}}}notifyChanged();main.post(()->com.kage.reader.ui.Ui.notice(context,"Download deleted"));}catch(Exception e){showError(e);}});
     }
+    /** Clear terminal history only. Keep the complete offline index and every saved file. */
+    public void clearHistory(){storage.execute(()->{try{await();synchronized(this){for(Job j:jobs.values())if(DONE.equals(j.status)||CANCELLED.equals(j.status))j.historyHidden=true;persist();}notifyChanged();}catch(Exception e){showError(e);}});}
     public void removeBatch(String batch){for(Job job:snapshot())if(lane(job).equals(batch))remove(job.id);}
     /** Hides completed cards without removing offline records or ZIP archives. */
     public void hideCompleted(){KageApp.get().getSharedPreferences("kage_prefs",Context.MODE_PRIVATE).edit().putBoolean("download_hide_completed",true).apply();notifyChanged();}
     public boolean hideCompletedEnabled(){return KageApp.get().getSharedPreferences("kage_prefs",Context.MODE_PRIVATE).getBoolean("download_hide_completed",false);}
     public void showCompleted(){KageApp.get().getSharedPreferences("kage_prefs",Context.MODE_PRIVATE).edit().putBoolean("download_hide_completed",false).apply();notifyChanged();}
     private void clearParts(String id){try{File folder=new File(context.getCacheDir(),"download-parts/"+digest(id));File[] files=folder.listFiles();if(files!=null)for(File file:files)file.delete();folder.delete();}catch(Exception ignored){}}
-    private void showError(Exception e){main.post(()->android.widget.Toast.makeText(context,e.getMessage()==null?"Download failed":e.getMessage(),android.widget.Toast.LENGTH_LONG).show());}
+    private volatile String operationError="";
+    public String operationError(){return operationError;}
+    private void showError(Exception e){operationError=e.getMessage()==null?"Download failed":e.getMessage();android.util.Log.w("YomiDownloads",operationError,e);notifyChanged();}
     public interface Progress {void update(String title,int pages,int total);}
     /** Foreground coordinator delegates one sequential lane per source/manga to the bounded scheduler. */
     public void drain(Progress progress)throws InterruptedException {
@@ -210,7 +215,7 @@ public final class DownloadManager {
         if(pages==null||pages.isEmpty())throw new IOException("This chapter has no downloadable pages.");
         File parts=new File(context.getCacheDir(),"download-parts/"+digest(task.id));if(!parts.isDirectory()&&!parts.mkdirs())throw new IOException("Cannot prepare download cache. Check free space.");
         String manifest=new JSONArray(pages).toString();File pageIndex=new File(parts,"pages.json");
-        if(pageIndex.exists()&&!readText(pageIndex).equals(manifest)){for(File f:Objects.requireNonNull(parts.listFiles()))f.delete();}
+        if(pageIndex.exists()&&!readText(pageIndex).equals(manifest)){File[] oldParts=parts.listFiles();if(oldParts!=null)for(File f:oldParts)f.delete();}
         try(FileOutputStream out=new FileOutputStream(pageIndex)){out.write(manifest.getBytes("UTF-8"));}
         synchronized(this){task.total=pages.size();task.pages=0;}
         File tmp=new File(parts,"chapter.zip.part");
@@ -233,20 +238,111 @@ public final class DownloadManager {
             String output=DownloadStorage.commit(context,task.tree,folder,task.folder,task.name,tmp);
             File check=new File(parts,"verified.zip");
             try{DownloadStorage.copy(DownloadStorage.open(context,output),new FileOutputStream(check));ChapterArchive.verify(check,pages.size());}
-            catch(Exception e){synchronized(this){if(jobs.containsKey(task.id)){task.output=output;persist();}}throw new IOException("The saved ZIP could not be verified. It was preserved; restore folder access or delete it explicitly before retrying.",e);}finally{check.delete();}
+            catch(Exception e){synchronized(this){if(jobs.containsKey(task.id)){task.output=output;persist();}}throw new IOException("The saved archive could not be verified. It was preserved; restore folder access or delete it explicitly before retrying.",e);}finally{check.delete();}
             // A fully written and verified archive survives a simultaneous Pause/Cancel.
             synchronized(this){if(jobs.containsKey(task.id)){task.output=output;task.status=DONE;task.bytes=tmp.length();persist();}}
         }
-        for(File f:Objects.requireNonNull(parts.listFiles()))f.delete();parts.delete();
+        File[] oldParts=parts.listFiles();if(oldParts!=null)for(File f:oldParts)f.delete();parts.delete();
     }
-    private static byte[] readBytes(File file)throws IOException{try(InputStream in=new FileInputStream(file);ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[32768];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toByteArray();}}
+    private static byte[] readBytes(File file)throws IOException{if(file.length()>32L*1024*1024)throw new IOException("Cached page or manifest is too large");try(InputStream in=new FileInputStream(file)){return ImageSafety.readLimited(in,32*1024*1024);}}
     private static String readText(File file)throws IOException{return new String(readBytes(file),java.nio.charset.StandardCharsets.UTF_8);}
     private static void validateImage(byte[] bytes,int i)throws IOException{
         if(bytes==null)throw new IOException("Page "+(i+1)+" returned no image.");ChapterArchive.extension(bytes);
         android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();bounds.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);
         if(bounds.outWidth<=0||bounds.outHeight<=0)throw new IOException("Page "+(i+1)+" is invalid or unsupported on this Android version.");
     }
-    public List<ChapterEntry> offlineChapters(String source,String manga){List<ChapterEntry> result=new ArrayList<>();List<Job> ordered=snapshot();ordered.sort(Comparator.comparingLong(job->job.order));for(Job j:ordered)if(DONE.equals(j.status)&&source.equals(j.source)&&manga.equals(j.manga))result.add(new ChapterEntry(j.chapter,j.name,j.number,0));return result;}
+    /** Import a single ZIP/CBZ chapter, with bounded extraction and no trusted archive paths. */
+    public Job importArchive(Uri uri) throws Exception {return importArchiveInternal(uri,true);}
+    private Job importArchiveInternal(Uri uri,boolean publish) throws Exception {
+        await();
+        String display = "Imported manga";
+        try (android.database.Cursor cursor = "file".equals(uri.getScheme())?null:context.getContentResolver().query(uri, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) display = cursor.getString(0);
+        }
+        if (display == null || display.trim().isEmpty()) display = "Imported manga";
+        display = display.replaceFirst("(?i)\\.(cbz|zip)$", "");
+        File work = new File(context.getCacheDir(), "import-" + java.util.UUID.randomUUID());
+        if (!work.mkdirs()) throw new IOException("Cannot prepare import");
+        File output = null, coverFile = null; boolean committed = false;
+        try {
+            java.util.TreeMap<String, File> images = new java.util.TreeMap<>((a,b) -> {
+                // Natural numeric ordering: page 2 before page 10.
+                String x = a.replaceAll("[0-9]+", "#"), y = b.replaceAll("[0-9]+", "#");
+                if (x.equalsIgnoreCase(y)) {
+                    java.util.regex.Matcher ma = java.util.regex.Pattern.compile("[0-9]+").matcher(a);
+                    java.util.regex.Matcher mb = java.util.regex.Pattern.compile("[0-9]+").matcher(b);
+                    while (ma.find() && mb.find()) { int c = new java.math.BigInteger(ma.group()).compareTo(new java.math.BigInteger(mb.group())); if (c != 0) return c; }
+                }
+                int c = a.compareToIgnoreCase(b); return c != 0 ? c : a.compareTo(b);
+            });
+            long total = 0; int entries = 0;
+            try (InputStream input = DownloadStorage.open(context,uri.toString());
+                 ZipInputStream zip = new ZipInputStream(new BufferedInputStream(input))) {
+                ZipEntry entry; byte[] buffer = new byte[32768];
+                while ((entry = zip.getNextEntry()) != null) {
+                    if (++entries > 10000) throw new IOException("Too many archive entries");
+                    String name = entry.getName();
+                    if (name.startsWith("/") || name.contains("..") || name.contains("\\")) throw new IOException("Unsafe archive entry");
+                    boolean image = !entry.isDirectory() && name.toLowerCase(Locale.ROOT).matches(".*\\.(jpg|jpeg|png|webp|gif|avif)");
+                    File page = image ? new File(work, Integer.toString(entries)) : null;
+                    long size = 0;
+                    try (OutputStream out = image ? new FileOutputStream(page) : new ByteArrayOutputStream(0)) {
+                        int n; while ((n = zip.read(buffer)) != -1) {
+                            size += n; total += n;
+                            if (size > 32L*1024*1024 || total > 512L*1024*1024) throw new IOException("Archive exceeds safe import limits");
+                            if (image) out.write(buffer, 0, n);
+                        }
+                    }
+                    if (image) {
+                        if (images.put(name, page) != null) throw new IOException("Duplicate archive page");
+                        validateImage(readBytes(page), images.size()-1);
+                    }
+                    zip.closeEntry();
+                }
+            }
+            if (images.isEmpty()) throw new IOException("No supported images in this ZIP/CBZ");
+            String identity = java.util.UUID.randomUUID().toString();
+            File folder = new File(context.getFilesDir(), "local-imports");
+            if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("Cannot save import");
+            output = new File(folder, identity + ".cbz");
+            try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(output)))) {
+                int i = 0; for (File page : images.values()) ChapterArchive.addPage(zip, i++, readBytes(page));
+            }
+            ChapterArchive.verify(output, images.size());
+            byte[] coverBytes=readBytes(images.firstEntry().getValue());
+            coverFile=new File(folder, identity+"-cover"+ChapterArchive.extension(coverBytes));
+            try(OutputStream out=new FileOutputStream(coverFile)){out.write(coverBytes);}
+            Job job = new Job();job.source="local-import";job.manga=identity;job.chapter="1";
+            job.id=key(job.source,job.manga,job.chapter);job.title=display;job.folder=display;job.name="Imported chapter";job.cover=Uri.fromFile(coverFile).toString();
+            job.number=1;job.pages=images.size();job.total=images.size();job.bytes=output.length();job.status=DONE;job.output=Uri.fromFile(output).toString();
+            if(publish)synchronized(this) { job.order=jobs.size();jobs.put(job.id,job);try{persist();}catch(Exception e){jobs.remove(job.id);throw e;} }
+            committed=true;if(publish)notifyChanged();return job.copy();
+        } finally {
+            File[] files = work.listFiles();if(files!=null)for(File file:files)file.delete();work.delete();
+            if (!committed && output != null) output.delete();
+            if (!committed && coverFile != null) coverFile.delete();
+        }
+    }
+    private static final class ImportDocument {Uri uri;String name,mime;ImportDocument(Uri u,String n,String m){uri=u;name=n;mime=m;}boolean directory(){return android.provider.DocumentsContract.Document.MIME_TYPE_DIR.equals(mime);}boolean image(){return name.toLowerCase(Locale.ROOT).matches(".*\\.(jpg|jpeg|png|webp|gif|avif)");}boolean archive(){return name.toLowerCase(Locale.ROOT).matches(".*\\.(cbz|zip)");}}
+    private List<ImportDocument> children(Uri tree,Uri parent)throws Exception{List<ImportDocument> list=new ArrayList<>();Uri query=android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(tree,android.provider.DocumentsContract.getDocumentId(parent));try(android.database.Cursor c=context.getContentResolver().query(query,new String[]{android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID,android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME,android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE},null,null,null)){if(c==null)throw new IOException("Folder provider is unavailable");while(c.moveToNext()){if(list.size()>=10000)throw new IOException("Too many files in folder");list.add(new ImportDocument(android.provider.DocumentsContract.buildDocumentUriUsingTree(tree,c.getString(0)),c.getString(1),c.getString(2)));}}list.sort((a,b)->NaturalOrder.INSTANCE.compare(a.name,b.name));return list;}
+    private static final class FolderChapter {String name;Uri archive;List<ImportDocument> images;FolderChapter(String n,Uri a,List<ImportDocument> i){name=n;archive=a;images=i;}}
+    private void collectFolder(Uri tree,Uri folder,String path,List<FolderChapter> chapters,int depth,Set<String> visited)throws Exception{if(depth>12||!visited.add(folder.toString()))throw new IOException("Folder nesting is too deep or cyclic");List<ImportDocument> docs=children(tree,folder),images=new ArrayList<>();for(ImportDocument d:docs)if(d.image()&&!d.name.toLowerCase(Locale.ROOT).matches("(cover|folder|thumbnail)\\..*"))images.add(d);if(!images.isEmpty())chapters.add(new FolderChapter(path.isEmpty()?"Chapter 1":path,null,images));for(ImportDocument d:docs){if(chapters.size()>2000)throw new IOException("Too many chapters");String name=path.isEmpty()?d.name:path+" / "+d.name;if(d.directory())collectFolder(tree,d.uri,name,chapters,depth+1,visited);else if(d.archive())chapters.add(new FolderChapter(name.replaceFirst("(?i)\\.(cbz|zip)$",""),d.uri,null));}}
+    /** All-or-nothing private-copy import: selected manga folder becomes one title, with ordered chapters. */
+    public int importFolder(Uri tree)throws Exception{await();Uri folder=android.provider.DocumentsContract.buildDocumentUriUsingTree(tree,android.provider.DocumentsContract.getTreeDocumentId(tree));String title="Imported manga";try(android.database.Cursor c=context.getContentResolver().query(folder,new String[]{android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME},null,null,null)){if(c!=null&&c.moveToFirst())title=c.getString(0);}List<FolderChapter> chapters=new ArrayList<>();collectFolder(tree,folder,"",chapters,0,new HashSet<>());if(chapters.isEmpty())throw new IOException("No chapter folders or ZIP/CBZ files found");chapters.sort((a,b)->NaturalOrder.INSTANCE.compare(a.name,b.name));String identity=UUID.randomUUID().toString();List<Job> imported=new ArrayList<>();File staged=null;try{int index=0;for(FolderChapter ch:chapters){Uri input=ch.archive;if(input==null){staged=new File(context.getCacheDir(),"folder-import-"+UUID.randomUUID()+".zip");long total=0;try(ZipOutputStream zip=new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(staged)))){byte[] buffer=new byte[32768];for(ImportDocument image:ch.images){zip.putNextEntry(new ZipEntry(image.name));long size=0;try(InputStream in=DownloadStorage.open(context,image.uri.toString())){int n;while((n=in.read(buffer))!=-1){size+=n;total+=n;if(size>32L*1024*1024||total>512L*1024*1024)throw new IOException("Chapter exceeds safe import limits");zip.write(buffer,0,n);}}zip.closeEntry();}}input=Uri.fromFile(staged);}Job importedJob=importArchiveInternal(input,false);imported.add(importedJob);if(staged!=null){staged.delete();staged=null;}index++;}
+        synchronized(commitLock){synchronized(this){int index2=0;String cover=imported.get(0).cover;for(Job old:imported){jobs.remove(old.id);Job job=old.copy();job.manga=identity;job.chapter=Integer.toString(++index2);job.id=key(job.source,job.manga,job.chapter);job.title=title;job.folder=title;job.name=chapters.get(index2-1).name;job.number=index2;job.oldestFirst=true;job.order=jobs.size();job.cover=cover;jobs.put(job.id,job);}persist();}}for(int i=1;i<imported.size();i++)DownloadStorage.delete(context,imported.get(i).cover);notifyChanged();return imported.size();
+    }catch(Exception e){synchronized(this){jobs.values().removeIf(job->identity.equals(job.manga)||imported.stream().anyMatch(old->old.id.equals(job.id)));persist();}for(Job job:imported){DownloadStorage.delete(context,job.output);DownloadStorage.delete(context,job.cover);}notifyChanged();throw e;}finally{if(staged!=null)staged.delete();}}
+    public List<ChapterEntry> offlineChapters(String source,String manga){
+        List<ChapterEntry> result=new ArrayList<>();List<Job> ordered=snapshot();ordered.sort(Comparator.comparingLong(job->job.order));
+        boolean marked=true,numeric=true;Set<Double> numbers=new HashSet<>();
+        for(Job job:ordered)if(DONE.equals(job.status)&&source.equals(job.source)&&manga.equals(job.manga)){
+            result.add(new ChapterEntry(job.chapter,job.name,job.number,0));marked&=job.oldestFirst;
+            numeric&=Double.isFinite(job.number)&&numbers.add(job.number);
+        }
+        if(numeric)result.sort(Comparator.comparingDouble(ch->ch.number));
+        else if(!marked){SourceInfo info=KageApp.get().registry().getInfo(source);
+            if(result.size()>1&&OfflineChapterOrder.shouldReverse(info!=null,info!=null&&info.chapterOrder==ChapterOrder.NEWEST_FIRST,result.get(0).number,result.get(result.size()-1).number))Collections.reverse(result);}
+        return result;
+    }
     /** Unpacks only numbered pages into the private cache. Never trusts archive paths. */
     public List<String> offlinePages(String source,String manga,String chapter)throws Exception {
         await();
@@ -255,7 +351,7 @@ public final class DownloadManager {
     private final Object offlineLock=new Object();
     private List<String> extractOffline(String source,String manga,String chapter)throws Exception {
         try{return readOffline(source,manga,chapter);}catch(Exception e){
-            synchronized(this){Job job=jobs.get(key(source,manga,chapter));if(job!=null&&DONE.equals(job.status)){job.status=FAILED;job.error="Saved chapter is missing or damaged. Delete the damaged ZIP before retrying, or restore folder access.";try{persist();}catch(Exception save){showError(save);}}}
+            synchronized(this){Job job=jobs.get(key(source,manga,chapter));if(job!=null&&DONE.equals(job.status)){job.historyHidden=false;job.status=FAILED;job.error="Saved chapter is missing or damaged. Delete the damaged archive before retrying, or restore folder access.";try{persist();}catch(Exception save){showError(save);}}}
             notifyChanged();throw e;
         }
     }
@@ -269,7 +365,7 @@ public final class DownloadManager {
         try(ZipInputStream zip=new ZipInputStream(new BufferedInputStream(DownloadStorage.open(context,j.output)))){
             ZipEntry entry;byte[] buf=new byte[32768];
             while((entry=zip.getNextEntry())!=null){
-                String name=entry.getName();if(entry.isDirectory()||!name.matches("[0-9]{5}\\.(jpg|png|webp|gif|avif)"))throw new IOException("Unsafe or invalid page in chapter ZIP");
+                String name=entry.getName();if(entry.isDirectory()||!name.matches("[0-9]{5}\\.(jpg|png|webp|gif|avif)"))throw new IOException("Unsafe or invalid page in chapter archive");
                 if(!seen.add(name))throw new IOException("Duplicate chapter page in ZIP");
                 if(result.size()>=10000)throw new IOException("Too many chapter pages");
                 File page=new File(dir,name),part=new File(dir,name+".part");

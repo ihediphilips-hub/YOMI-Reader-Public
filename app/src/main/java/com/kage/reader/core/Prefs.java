@@ -26,6 +26,16 @@ public final class Prefs {
 
     public Prefs(Context c) {
         sp = c.getApplicationContext().getSharedPreferences("kage_prefs", Context.MODE_PRIVATE);
+        // Restore the five requested navigation names on upgrade, including older icon-only installs.
+        // Run once so subsequent explicit changes to the Tab labels option remain respected.
+        if (!sp.getBoolean("nav_labels_restored_0714", false)) {
+            sp.edit().putBoolean("nav_labels", true)
+                    .putBoolean("nav_labels_restored_0714", true).apply();
+        }
+        // Adopt the requested softer dark default once; the AMOLED option remains available.
+        if (!sp.getBoolean("soft_dark_default_v1", false)) {
+            sp.edit().putBoolean("pure_black", false).putBoolean("soft_dark_default_v1", true).apply();
+        }
     }
 
     public int readerMode() { return sp.getInt("reader_mode", MODE_VERTICAL); }

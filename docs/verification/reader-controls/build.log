@@ -1,0 +1,684 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :database:preBuild UP-TO-DATE
+> Task :yomi-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :database:preDebugBuild UP-TO-DATE
+> Task :yomi-parsers:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :database:mergeDebugJniLibFolders UP-TO-DATE
+> Task :database:mergeDebugNativeLibs NO-SOURCE
+> Task :database:stripDebugDebugSymbols NO-SOURCE
+> Task :database:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :database:generateDebugResValues UP-TO-DATE
+> Task :database:generateDebugResources UP-TO-DATE
+> Task :database:packageDebugResources UP-TO-DATE
+> Task :database:parseDebugLocalResources UP-TO-DATE
+> Task :source-engine:compileJava UP-TO-DATE
+> Task :yomi-parser-processor:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :database:generateDebugRFile UP-TO-DATE
+> Task :app:compileArchiveSelfTest UP-TO-DATE
+> Task :database:extractDebugAnnotations UP-TO-DATE
+> Task :database:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :database:javaPreCompileDebug UP-TO-DATE
+> Task :database:compileDebugJavaWithJavac UP-TO-DATE
+> Task :database:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :database:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :database:mergeDebugShaders UP-TO-DATE
+> Task :database:compileDebugShaders NO-SOURCE
+> Task :database:generateDebugAssets UP-TO-DATE
+> Task :database:packageDebugAssets UP-TO-DATE
+> Task :database:prepareDebugArtProfile UP-TO-DATE
+> Task :database:prepareLintJarForPublish UP-TO-DATE
+> Task :database:processDebugManifest UP-TO-DATE
+> Task :database:processDebugJavaRes NO-SOURCE
+> Task :database:mergeDebugJavaResource UP-TO-DATE
+> Task :database:syncDebugLibJars UP-TO-DATE
+> Task :yomi-parser-processor:compileKotlin UP-TO-DATE
+> Task :database:writeDebugAarMetadata UP-TO-DATE
+> Task :yomi-parser-processor:compileJava NO-SOURCE
+> Task :database:bundleDebugLocalLintAar UP-TO-DATE
+> Task :yomi-parser-processor:processResources UP-TO-DATE
+> Task :yomi-parser-processor:classes UP-TO-DATE
+> Task :yomi-parser-processor:jar UP-TO-DATE
+> Task :yomi-engine:processResources NO-SOURCE
+> Task :source-engine:processResources UP-TO-DATE
+> Task :source-engine:classes UP-TO-DATE
+> Task :source-engine:jar UP-TO-DATE
+> Task :database:extractDeepLinksDebug UP-TO-DATE
+> Task :database:compileDebugLibraryResources UP-TO-DATE
+
+> Task :app:archiveSelfTest
+ChapterArchiveSelfTest: 62 checks, 0 failures; real PNG pages, archive order, original bytes, CRC and unsafe-path rejection.
+
+> Task :app:compileLayoutMetricsSelfTest UP-TO-DATE
+
+> Task :app:layoutMetricsSelfTest
+LayoutMetricsTest: 8178 assertions, 0 failures (geometry only)
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :database:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:compileMangaBatchSelfTest UP-TO-DATE
+> Task :database:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :database:createFullJarDebug UP-TO-DATE
+> Task :database:writeDebugLintModelMetadata UP-TO-DATE
+> Task :database:extractProguardFiles UP-TO-DATE
+> Task :database:generateDebugLintModel UP-TO-DATE
+> Task :database:lintAnalyzeDebug UP-TO-DATE
+> Task :database:preDebugAndroidTestBuild UP-TO-DATE
+> Task :database:generateDebugAndroidTestResValues UP-TO-DATE
+
+> Task :app:mangaBatchSelfTest
+MangaBatchExecutorSelfTest: 944 checks, 0 failures. Production shared scheduler only; Android, SAF and source networking not exercised.
+
+> Task :source-engine:compileTestJava UP-TO-DATE
+> Task :database:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :yomi-parsers:kspKotlin UP-TO-DATE
+> Task :database:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileStartupTimingSelfTest UP-TO-DATE
+> Task :database:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :database:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :database:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :database:preReleaseBuild UP-TO-DATE
+> Task :database:writeReleaseAarMetadata UP-TO-DATE
+> Task :database:generateReleaseResValues UP-TO-DATE
+> Task :database:generateReleaseResources UP-TO-DATE
+
+> Task :app:startupTimingSelfTest
+StartupTimingTest: 8 checks passed
+
+> Task :database:packageReleaseResources UP-TO-DATE
+> Task :app:compileThemePaletteSelfTest UP-TO-DATE
+> Task :database:extractDeepLinksRelease UP-TO-DATE
+
+> Task :app:themePaletteSelfTest
+ThemePaletteTest: 9 checks, 0 failures (palette only)
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :source-engine:processTestResources UP-TO-DATE
+> Task :source-engine:testClasses UP-TO-DATE
+> Task :database:processReleaseManifest UP-TO-DATE
+
+> Task :source-engine:browserVerificationTest
+PASS ArazNovel Turkish Turnstile challenge page is detected
+PASS HTTP200 challenge retries the original catalogue after interactive approval
+PASS one verification and one continuation GET
+PASS original catalogue GET automatically retries while verified clearance propagates
+PASS verified session is reused on manga details
+PASS verified session is reused on chapter list
+PASS verified session is reused on reader image request
+PASS catalogue, details, chapters and reader image share one verification session
+PASS selected original URL retained after clearance propagation retries
+PASS user-initiated reader image GET can request one manual verification
+PASS background image fetch stays non-interactive
+PASS native request uses WebView session user agent
+PASS same session uses cached response
+PASS session generation partitions text cache
+PASS invalidated simulated session requests re-verification
+
+> Task :database:compileReleaseLibraryResources UP-TO-DATE
+> Task :database:parseReleaseLocalResources UP-TO-DATE
+> Task :database:generateReleaseRFile UP-TO-DATE
+> Task :database:javaPreCompileRelease UP-TO-DATE
+> Task :database:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :database:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :database:processReleaseJavaRes NO-SOURCE
+> Task :database:generateDebugLintReportModel UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :database:lintReportDebug UP-TO-DATE
+> Task :database:lintDebug
+> Task :database:lint
+> Task :database:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :database:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :database:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :database:processDebugUnitTestJavaRes NO-SOURCE
+> Task :database:testDebugUnitTest NO-SOURCE
+> Task :database:preReleaseUnitTestBuild UP-TO-DATE
+> Task :database:generateReleaseUnitTestStubRFile UP-TO-DATE
+> Task :database:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :database:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :database:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :database:testReleaseUnitTest NO-SOURCE
+> Task :database:test UP-TO-DATE
+> Task :database:check
+> Task :yomi-engine:processTestResources NO-SOURCE
+> Task :yomi-parser-processor:compileTestKotlin NO-SOURCE
+> Task :yomi-parser-processor:compileTestJava NO-SOURCE
+> Task :yomi-parser-processor:processTestResources NO-SOURCE
+> Task :yomi-parser-processor:testClasses UP-TO-DATE
+> Task :yomi-parser-processor:test NO-SOURCE
+> Task :yomi-parser-processor:check UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :yomi-parsers:compileKotlin UP-TO-DATE
+> Task :yomi-parsers:compileJava NO-SOURCE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :yomi-parsers:processResources NO-SOURCE
+> Task :yomi-parsers:classes UP-TO-DATE
+> Task :yomi-parsers:jar UP-TO-DATE
+> Task :yomi-parsers:kspTestKotlin NO-SOURCE
+> Task :yomi-parsers:compileTestKotlin NO-SOURCE
+> Task :yomi-parsers:compileTestJava NO-SOURCE
+> Task :yomi-parsers:processTestResources NO-SOURCE
+> Task :yomi-parsers:testClasses UP-TO-DATE
+> Task :yomi-parsers:test NO-SOURCE
+> Task :yomi-parsers:check UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :database:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :database:createFullJarRelease UP-TO-DATE
+> Task :database:generateReleaseLintModel UP-TO-DATE
+> Task :database:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :database:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :database:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :database:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :database:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :yomi-engine:compileKotlin UP-TO-DATE
+> Task :yomi-engine:compileJava NO-SOURCE
+> Task :yomi-engine:classes UP-TO-DATE
+> Task :database:extractReleaseAnnotations UP-TO-DATE
+> Task :yomi-engine:jar UP-TO-DATE
+> Task :database:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :database:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :database:mergeReleaseShaders UP-TO-DATE
+> Task :database:compileReleaseShaders NO-SOURCE
+> Task :database:generateReleaseAssets UP-TO-DATE
+> Task :database:packageReleaseAssets UP-TO-DATE
+> Task :database:prepareReleaseArtProfile UP-TO-DATE
+> Task :database:mergeReleaseJavaResource UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :database:syncReleaseLibJars UP-TO-DATE
+> Task :database:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :database:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :database:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :database:generateReleaseLintVitalModel UP-TO-DATE
+> Task :database:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :yomi-engine:compileTestKotlin UP-TO-DATE
+> Task :yomi-engine:compileTestJava NO-SOURCE
+> Task :yomi-engine:testClasses UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:preDebugUnitTestBuild
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+
+> Task :source-engine:browserVerificationTest
+PASS denial remains restricted without loop
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:preReleaseBuild
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin
+> Task :app:compileDebugKotlin
+
+> Task :source-engine:browserVerificationTest
+PASS plain403 gets one interactive opportunity, not an infinite loop
+PASS plain rate limit does not launch verification
+PASS form POST never auto-replayed or verified by transport
+PASS explicit read-only AJAX gets one replay after verifying its parent page
+PASS verification probe never recursively launches browser
+PASS image fetch detects HTML challenge without launching browser
+PASS HTTP200 wrong MIME is not verified catalogue success
+PASS Set-Cookie response synchronized before subsequent requests
+PASS Set-Cookie on redirect applied to destination request
+PASS cross-host redirect does not forward session cookie
+PASS cf-mitigated challenge header recognized even without usual HTML markers
+PASS cancelled original request cannot continue
+PASS title-based human verification detection
+PASS normal CAPTCHA plugin mention is not a challenge
+PASS Cloudflare analytics/JSD script on normal page is not itself a challenge
+PASS cleared200 without manga structure is rejected
+PASS runtime manga structure gate accepts synthetic catalogue fixture
+33 verification checks, 0 failures (simulation only)
+
+> Task :source-engine:correctionTest
+PASS ToonGod uses its own archive route, not homepage or manga/
+PASS ToonGod explicit source profile
+PASS ToonGod source identity retained
+PASS synthetic title-container/cover-anchor variation extracted
+PASS synthetic chapter/title paths not rewritten
+PASS only source-provided sort/genre links discovered; foreign excluded
+PASS sort/genre semantics retained
+PASS arbitrary/unobserved option blocked before network
+PASS HTTP200 empty shell is not catalogue success
+PASS explicit no-results differs from parser failure
+PASS brand metadata preferred; manga cover metadata not mistaken for logo
+PASS explicit captured profile hentaixdickgirl
+PASS hentaixdickgirl recorded options domain-confined
+PASS explicit captured profile hm2d
+PASS hm2d recorded options domain-confined
+PASS explicit captured profile mangadistrict
+PASS mangadistrict recorded options domain-confined
+PASS explicit captured profile mangalc
+PASS mangalc recorded options domain-confined
+PASS explicit captured profile mangamaniacs
+PASS mangamaniacs recorded options domain-confined
+PASS explicit captured profile manhuahot
+PASS manhuahot recorded options domain-confined
+PASS explicit captured profile mundomanhwa
+PASS mundomanhwa recorded options domain-confined
+PASS explicit captured profile petrotechsociety
+PASS petrotechsociety recorded options domain-confined
+PASS explicit captured profile richtoscan
+PASS richtoscan recorded options domain-confined
+PASS explicit captured profile ruyamanga
+PASS ruyamanga recorded options domain-confined
+PASS explicit captured profile tiamanhwa
+PASS tiamanhwa recorded options domain-confined
+PASS explicit captured profile toonily
+PASS toonily recorded options domain-confined
+PASS Unicode image path encoded for native transport, not sent as raw HTTP characters
+PASS LiteSpeed browser verification is distinct from a normal HTTP200 page
+PASS Apoll Comics Madara profile shares its observed image CDN host
+PASS ArthurScan Madara X uses its observed AJAX chapter endpoint
+PASS ArthurScan Madara X manga__item catalogue card
+PASS ArthurScan Madara X detail title selector
+PASS ArthurScan Madara X chapter list selector
+PASS ArthurScan Madara X reader page selector
+PASS HTTP-only image source not advertised as secure native reader
+44 correction checks, 0 failures (recorded fixtures and labeled synthetic cases)
+
+> Task :yomi-engine:engineSelfTest
+REGISTRATION {upstreamCatalogue=1255, registered=1255, legacyRetained=0} elapsedMs=799
+MERGED_SOURCE_COUNT=1317
+A_SOURCE_AUDIT_BEGIN count=72
+A_SOURCE_AUDIT|yomi_acomics|AComics|https://acomics.ru|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_adonisfansub|AdonisFansub|https://manga.adonisfansub.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_adult_webtoon|AdultWebtoon (18+)|https://adultwebtoon.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_adumanga|AduManga|https://adumanga.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_afroditscans|AfroditScans|https://afroditscans.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_agscomics|AgsComics|https://agrcomics.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_ainzscans|AinzScans|https://ainzscans.net|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_aiyumangascanlation|AiyuManhua|https://www.aiyumanhua.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_alceascan|AlceaScan|https://alceacomic.my.id|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_allhentai|AllHentai (18+)|https://20.allhen.online|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_allied_fansub|AlliedFansub (18+)|https://alliedfansub.net|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|allporncomic|AllPornComic (18+)|https://allporncomic.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|alonescanlator|AloneScanlator|https://alonescanlator.com.br|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_altayscans|AltayScans|https://altayscans.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_alterkaiscans|AlterkaiScans|https://alterkaiscans.my.id|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_alucardscans|AlucardScans|https://alucardscans.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_ancientcomics|AncientComics|https://ancientcomics.com.br|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_anibel|Anibel|https://anibel.net|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_anigliscans|AnigliScans|https://anigliscans.xyz|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_anikiga|Anikiga|https://anikiga.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_ninenineninehentai|AnimeH (18+)|https://animeh.to|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_animesama|AnimeSama|https://anime-sama.fr|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_animexnovel|AnimeXNovel|https://www.animexnovel.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_anisa_manga|AnisaManga|https://anisamanga.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_anisascans|AnisaScans|https://anisascans.in|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_anshscans|AnshScans|https://anshscans.org|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_anteikuscan|AnteikuScan|https://anteikuscan.fr|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_anzmangashd|AnzMangasHd|https://www.anzmanga25.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|apcomics|apcomics|https://apcomics.org||NOT_YET_RESEARCHED|PLANNED|false
+A_SOURCE_AUDIT|amuy|Apenasmaisum Yaoi (18+)|https://apenasmaisumyaoi.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_apkomik|Apkomik|https://apkomik.cc|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|apollcomics|ApollComics|https://apollcomics.es|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|aquamanga|AquaManga|https://aquareader.net|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_scansraw|AquaScans.com|https://aquascans.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_arabshentai|Arabs Hentai (18+)|https://arabshentai.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_arabsdoujin|ArabsDoujin (18+)|https://www.arabsdoujin.online|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|arabtoons|ArabToons (18+)|https://arabtoons.net|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_arareascans|ArAreaScans|https://ar.kenmanga.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|araznovel|ArazNovel|https://araznovel.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|arcrelight|Arc-Relight|https://arc-relight.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_arcanescans|ArcaneScans|https://arcanescans.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_arcticscan|ArcticScan|https://arcticscan.top|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_arcurafansub|ArcuraFansub (18+)|https://arcurafansub.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_areascans|AreaScans|https://ar.kenmanga.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_argoscomics|ArgosComics|https://argoscomic.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_armoniscans|ArmoniScans|https://armoniscans.net|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_artessupremas|ArtesSupremas|https://artessupremas.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|arthurscan|ArthurScan|https://arthurscan.xyz|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|artlapsa|artlapsa|https://artlapsa.com||NOT_YET_RESEARCHED|PLANNED|false
+A_SOURCE_AUDIT|arvencomics|ArvenComics|https://arvencomics.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|aryascans|AryaScans|https://aryascans.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_ascalonscans|AscalonScans|https://ascalonscans.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_asemifansub|AsemiFansub|https://asemifansub.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_asialotuss|AsiaLotuss|https://asialotuss.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_asmhentai|AsmHentai (18+)|https://asmhentai.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|asmotoon|asmotoon|https://asmotoon.com||NOT_YET_RESEARCHED|PLANNED|false
+A_SOURCE_AUDIT|assortedscans|AssortedScans|https://assortedscans.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_astralmanga|AstralManga|https://astral-manga.fr|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_astrames|Astrames|https://astrames.fr|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|yomi_astrascans|AstraScans|https://astrascans.org|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_asupankomik|AsupanKomik|https://www.asupankomik.my.id|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|asura|Asura Scans|https://asurascans.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_asurascans_us|AsuraScans.us|https://asurascans.us|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_asurascansgg|AsuraScansGg|https://asurascans.us|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_asurascanstr|AsuraScansTR|https://asurascans.com.tr|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_atemporal|Atemporal|https://atemporal.cloud|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_athenamanga|AthenaManga|https://athenamanga.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_atikrost|Atikrost|https://mangaoku.com.tr|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|yomi_atlantisscan|AtlantisScan|https://scansatlanticos.com|yomi-parser|UPSTREAM_BROKEN|WORKING|false
+A_SOURCE_AUDIT|atsumaru|atsumaru|https://atsu.moe||NOT_YET_RESEARCHED|PLANNED|false
+A_SOURCE_AUDIT|yomi_ayatoon|AyaToon|https://ayatoon.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT|azora|AzoraMoon|https://azorafly.com|yomi-parser|IMPLEMENTED_DEVICE_UNVERIFIED|WORKING|false
+A_SOURCE_AUDIT_END
+
+> Task :source-engine:expansionTest
+PASS recorded workflow manga3asq chapters=50 pages=17
+PASS recorded workflow mangacrazy chapters=116 pages=17
+PASS recorded workflow covenscan chapters=19 pages=7
+PASS recorded workflow euphoriascan chapters=52 pages=10
+PASS recorded workflow manhwaden chapters=50 pages=7
+PASS recorded workflow manhwatop chapters=3869 pages=12
+PASS recorded workflow topmanhua chapters=30 pages=78
+PASS recorded workflow tritiniascans chapters=212 pages=18
+PASS recorded workflow turkcemangaoku chapters=305 pages=20
+Expansion: 5600 checks, 0 failures (recorded fixtures and labeled synthetic negatives; no device claim)
+
+> Task :yomi-engine:engineSelfTest
+FIXTURE PASS lianscans chapters=1 pages=5
+FIXTURE PASS bymichiby chapters=2 pages=18
+FIXTURE PASS tsundoku chapters=115 pages=4
+FIXTURE PASS lelmanga chapters=1 pages=13
+
+> Task :source-engine:fixtureTest
+20224 checks, 0 failures
+
+> Task :source-engine:mangaStreamTest
+PASS mangastream hentai20 chapters=30 pages=25
+PASS mangastream mihentai chapters=1 pages=31
+PASS mangastream rackusreads chapters=90 pages=9
+PASS mangastream rizzfables chapters=127 pages=21
+PASS mangastream rokaricomics chapters=25 pages=17
+MangaStream: 448 checks, 0 failures (recorded fixtures only)
+
+> Task :yomi-engine:engineSelfTest
+FIXTURE PASS sereinscan chapters=96 pages=10
+FIXTURE PASS lamimanga chapters=102 pages=170
+FIXTURE PASS toomtammanga chapters=1 pages=23
+FIXTURE PASS mangasusuku chapters=12 pages=33
+FIXTURE PASS doujin69 chapters=1 pages=28
+
+> Task :source-engine:massTest
+PASS recorded workflow allporncomic chapters=17 pages=46 ajax=false
+PASS recorded workflow apcomics chapters=14 pages=175 ajax=true
+PASS recorded workflow gedecomix chapters=5 pages=19 ajax=false
+PASS recorded workflow hentaixcomic chapters=1 pages=12 ajax=true
+PASS recorded workflow hentaixyuri chapters=1 pages=34 ajax=true
+PASS recorded workflow lilymanga chapters=9 pages=31 ajax=true
+PASS recorded workflow mangaforfreecom chapters=352 pages=83 ajax=true
+PASS recorded workflow mangagg chapters=24 pages=55 ajax=true
+PASS recorded workflow mangaowlio chapters=15 pages=15 ajax=true
+PASS recorded workflow mangawow chapters=460 pages=14 ajax=false
+PASS recorded workflow topcomicporno chapters=30 pages=33 ajax=true
+PASS recorded workflow zinmanga chapters=22 pages=118 ajax=false
+Mass expansion: 1908 checks, 0 failures (recorded fixtures only)
+
+> Task :source-engine:newPlatformTest
+PASS mgeko chapters=41 pages=23
+PASS webtoon episodes=22 pages=143
+New platforms: 487 checks, 0 failures (recorded fixtures only)
+
+> Task :source-engine:repositoryTest
+PASS repository name read
+PASS only the two valid entries are accepted (got 2)
+PASS six invalid entries each reported, none silent (got 6)
+PASS language lower-cased, repo url recorded
+PASS capabilities derive from routes
+PASS no search/latest when routes absent
+PASS profile built for existing engine
+PASS base url trimmed
+PASS garbage -> INVALID_JSON (The file is not valid JSON. Check that the link points to the raw index file.)
+PASS empty file -> INVALID_JSON (The repository returned an empty file.)
+PASS missing format marker -> NOT_YOMI_FORMAT (This is not a Yomi source repository (missing "format": "yomi-source-repository").)
+PASS bare array -> NOT_YOMI_FORMAT (This is not a Yomi source repository (expected a JSON object with a "sources" list).)
+PASS future version -> UNSUPPORTED_VERSION (This repository uses format version 2; this Yomi understands version 1.)
+PASS no sources -> EMPTY (The repository contains no usable sources.)
+PASS only invalid sources -> EMPTY (The repository contains no usable sources. Entry #1 (x) skipped: invalid id (use 2-48 lower-case letters, digits, - or _).)
+PASS LNReader JavaScript novel repository -> INCOMPATIBLE_LNREADER (This is an LNReader repository. Its plugins are JavaScript light-novel plugins, but Yomi reads manga, manhwa and manhua and cannot run them.)
+PASS oversized index -> TOO_LARGE (The repository index is too large (over 2 MB).)
+PASS 1.2.10 newer than 1.2.9
+PASS 1.0 equals 1.0.0
+PASS 2 older than 10
+PASS version validity
+PASS owner/repo shorthand
+PASS github link
+PASS github .git link
+PASS github branch link
+PASS direct json link kept
+PASS rejected address ''
+PASS rejected address '   '
+PASS rejected address 'http://example.com/index.json'
+PASS rejected address 'ftp://x/y.json'
+PASS rejected address 'https://example.com/page.html'
+PASS rejected address 'just words'
+PASS rejected address 'https://user:pw@example.com/i.json'
+PASS rejected address 'file:///etc/passwd'
+PASS new store has no repositories
+PASS add repository
+PASS duplicate repository (case-insensitive) refused
+PASS disable persisted
+PASS survives a new store instance (restart)
+PASS index cache round-trip
+PASS installed plugin persisted
+PASS damaged installed file skipped, not fatal
+PASS remove repository clears list and cache
+PASS removing a repository keeps its installed plugins
+PASS uninstall deletes definition
+PASS search finished
+PASS never more than 3 sources at once (peak 3)
+PASS failures isolated: 5 hits, 1 empty, 2 failed
+PASS summary counts 6 ok / 2 failed
+PASS empty source list finishes immediately
+PASS cancel stops further results (0 late)
+PASS bundled repository has no skipped entries
+PASS bundled repository lists 14 sources (got 14)
+PASS bundled entry usable: toonily
+PASS bundled entry usable: manhuaplus
+PASS bundled entry usable: mangareadorg
+PASS bundled entry usable: manhwatop
+PASS bundled entry usable: mangasushi
+PASS bundled entry usable: zinmanga
+PASS bundled entry usable: topmanhua
+PASS bundled entry usable: mangaforfreecom
+PASS bundled entry usable: manhwaden
+PASS bundled entry usable: mangaowlio
+PASS bundled entry usable: manhuahot
+PASS bundled entry usable: mangagg
+PASS bundled entry usable: mangacrazy
+PASS bundled entry usable: lilymanga
+ALL REPOSITORY CHECKS PASSED
+
+> Task :yomi-engine:engineSelfTest
+FIXTURE PASS manhwabreakup chapters=15 pages=21
+FIXTURE PASS mangaeclipse chapters=61 pages=30
+FIXTURE PASS tortugaceviri chapters=479 pages=19
+FIXTURE PASS doujinza chapters=135 pages=82
+YomiEngine: 4046 checks; 13/13 captured workflows; Android not tested
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :source-engine:selfTest
+PASS  200 returns body and sends custom headers
+PASS  POST sends an encoded form body and headers
+PASS  404 maps to NOT_FOUND
+PASS  404 is not retried
+PASS  503 twice then 200 succeeds after bounded retries
+PASS  persistent 500 maps to SITE_UNAVAILABLE
+PASS  persistent 500 stops after exactly 3 attempts, not forever
+PASS  captcha page maps to ACCESS_RESTRICTED (captcha)
+PASS  captcha is not retried or bypassed
+PASS  captcha message is explicit
+PASS  background request never launches browser verification
+PASS  user-opened source may launch browser verification
+PASS  plain 403 maps to ACCESS_RESTRICTED without retry
+PASS  read timeout maps to TIMEOUT
+PASS  connection refused maps to NETWORK
+PASS  non-http(s) URL is rejected
+PASS  cancelled token stops before any request
+PASS  registry keeps 3 distinct sources
+PASS  declared source without connector is PLANNED
+PASS  unsupported flag yields UNSUPPORTED
+PASS  registered connector is WORKING
+PASS  only connectors are listed as working
+PASS  duplicate id is reported, not silently accepted
+PASS  unimplemented operation throws UNSUPPORTED
+PASS  default image headers carry Referer
+PASS  challenge detector recognises a bot-check page
+PASS  challenge detector ignores normal pages
+
+> Task :app:generateDebugLintReportModel
+
+> Task :source-engine:selfTest
+PASS  normal HTML mentioning captcha is not blocked
+PASS  JSON containing captcha is not a challenge
+PASS  incorrect MIME maps to FORMAT
+PASS  HTTP200 browser verification is restricted
+PASS  redirect final URL retained
+PASS  identical request uses bounded text cache
+PASS  captcha keyword alone does not classify a challenge
+
+34 checks, 0 failed
+
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:compileDebugUnitTestKotlin NO-SOURCE
+> Task :app:compileDebugUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes NO-SOURCE
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :source-engine:test UP-TO-DATE
+> Task :app:testDebugUnitTest
+> Task :app:javaPreCompileRelease UP-TO-DATE
+
+> Task :source-engine:yomiWaveTest
+PASS wave6 lianscans cards=40 chapters=1 pages=5
+PASS wave6 bymichiby cards=20 chapters=2 pages=18
+PASS wave6 tsundoku cards=50 chapters=115 pages=4
+PASS wave6 lelmanga cards=20 chapters=1 pages=13
+PASS wave6 sereinscan cards=20 chapters=96 pages=10
+PASS wave6 lamimanga cards=30 chapters=102 pages=170
+PASS wave6 toomtammanga cards=30 chapters=1 pages=23
+PASS wave6 mangasusuku cards=20 chapters=12 pages=33
+PASS wave6 doujin69 cards=21 chapters=1 pages=28
+PASS wave6 manhwabreakup cards=10 chapters=15 pages=21
+PASS wave6 mangaeclipse cards=12 chapters=61 pages=30
+PASS wave6 tortugaceviri cards=20 chapters=479 pages=19
+PASS wave6 doujinza cards=18 chapters=135 pages=82
+YomiWave: 1214 checks, 0 failures (recorded fixtures only, 4 JSON page lists)
+
+> Task :source-engine:check
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file://<workspace>/temp/yomi-download-redesign/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+> Task :app:lint
+> Task :app:preReleaseUnitTestBuild
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:l8DexDesugarLibDebug UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:dexBuilderDebug
+> Task :app:compileReleaseUnitTestKotlin NO-SOURCE
+> Task :app:compileReleaseUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :app:testReleaseUnitTest
+> Task :app:test
+> Task :app:check
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseArtProfile UP-TO-DATE
+> Task :app:expandReleaseL8ArtProfileWildcards UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:mergeProjectDexDebug
+> Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile UP-TO-DATE
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:mergeExtDexRelease UP-TO-DATE
+> Task :app:lintVitalReportRelease SKIPPED
+> Task :app:lintVitalRelease SKIPPED
+> Task :app:mergeReleaseGlobalSynthetics UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:compressReleaseAssets UP-TO-DATE
+> Task :app:extractReleaseVersionControlInfo UP-TO-DATE
+> Task :app:mergeReleaseJavaResource UP-TO-DATE
+> Task :app:optimizeReleaseResources UP-TO-DATE
+> Task :app:collectReleaseDependencies UP-TO-DATE
+> Task :app:sdkReleaseDependencyData UP-TO-DATE
+> Task :app:writeReleaseAppMetadata UP-TO-DATE
+> Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug
+> Task :app:mergeDexRelease
+> Task :app:l8DexDesugarLibRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleRelease
+
+> Task :yomi-engine:sourceMetadataSelfTest
+SourceMetadataSelfTest: 3777 checks, 0 failures; 1255 registered content types verified
+
+> Task :yomi-engine:test UP-TO-DATE
+> Task :yomi-engine:check
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 36s
+212 actionable tasks: 46 executed, 166 up-to-date

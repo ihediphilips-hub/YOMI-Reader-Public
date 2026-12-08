@@ -1,0 +1,21 @@
+{
+  "watchdog_before_js": true,
+  "lost_callback_resets": true,
+  "navigation_invalidates_callbacks": true,
+  "no_poll_attempt_cutoff": true,
+  "no_http_probe": true,
+  "no_browser_forced_reload_automation": true,
+  "capture_requires_real_page": true,
+  "capture_timeout_recovers": true,
+  "capture_before_success_return": true,
+  "exact_verified_document_reused": true,
+  "widget_cookies_enabled": true,
+  "cookie_does_not_prove_success": true,
+  "single_root_insets": true,
+  "footer_background_covers_inset": true,
+  "edge_to_edge_both_api_paths": true,
+  "capture_still_allowed": true,
+  "security_preserved": true,
+  "manual_reload_remains": true,
+  "five_minute_wait": true
+}

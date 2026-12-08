@@ -1,0 +1,106 @@
+{
+  "Yomi_0.7.19_Plugin_Runtime_Fix.apk": [
+    {
+      "extension": "Aethon_Webcomics",
+      "sha256": "020347fc34641148754f1c73fc415873bfb35de4d29b3255f29f153144555c7b",
+      "audit": "Static inherited abstract obligations checked: 177\nStatic extension library ABI references checked: 295\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "AllManga",
+      "sha256": "b6ed532a70ffaf11830f990db72763bda38a5cf583c779912aa053ac2ac88fab",
+      "audit": "Static inherited abstract obligations checked: 241\nStatic extension library ABI references checked: 355\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "Asura_Scans",
+      "sha256": "b138a7527394c411d8ffd0a39f31bff3ecedce201b56c775a0847b363d081e01",
+      "audit": "Static inherited abstract obligations checked: 197\nStatic extension library ABI references checked: 344\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "Asuratoons_(unoriginal)",
+      "sha256": "bfc0cd1c41fd66fb8e60205118ffcf56f84a41d704249fddbbadf933b15898d8",
+      "audit": "Static inherited abstract obligations checked: 149\nStatic extension library ABI references checked: 302\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "Comic_Asura",
+      "sha256": "24ec42df4e96c984f4cd2cda58c10bfcc9ccfb3e2e9db43b4b5f35e6884c59a0",
+      "audit": "Static inherited abstract obligations checked: 118\nStatic extension library ABI references checked: 315\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaDex",
+      "sha256": "abe4589c74bcbf15318cfef2ce0510f7882876095bd9e3764b51a5a55099b33a",
+      "audit": "Static inherited abstract obligations checked: 280\nStatic extension library ABI references checked: 329\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaFire",
+      "sha256": "06db32989c7c21fc245c01b52ac7860dc1ccc09e1f5f0831c213cd26ffd24e07",
+      "audit": "Static inherited abstract obligations checked: 246\nStatic extension library ABI references checked: 371\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaKatana",
+      "sha256": "bbc96a75d14d8a01a16eff8dddfc4619618c456193e469b15e03ebec947dccc7",
+      "audit": "Static inherited abstract obligations checked: 110\nStatic extension library ABI references checked: 241\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaPill",
+      "sha256": "d4c90970bb6fe224288363d9878a2273bdcc188311bd87f3820309e75e9133da",
+      "audit": "Static inherited abstract obligations checked: 100\nStatic extension library ABI references checked: 214\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "AchyManga",
+      "sha256": "ba06f509584a9a44d8e5d7e3bf9d577a65f49e98ead5322a281cefaaefea230e",
+      "audit": "Static inherited abstract obligations checked: 124\nStatic extension library ABI references checked: 306\nPASS missing library symbols: 0\n"
+    }
+  ],
+  "Yomi_Preview_0.7.19_Plugin_Runtime_Fix.apk": [
+    {
+      "extension": "Aethon_Webcomics",
+      "sha256": "020347fc34641148754f1c73fc415873bfb35de4d29b3255f29f153144555c7b",
+      "audit": "Static inherited abstract obligations checked: 177\nStatic extension library ABI references checked: 295\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "AllManga",
+      "sha256": "b6ed532a70ffaf11830f990db72763bda38a5cf583c779912aa053ac2ac88fab",
+      "audit": "Static inherited abstract obligations checked: 241\nStatic extension library ABI references checked: 355\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "Asura_Scans",
+      "sha256": "b138a7527394c411d8ffd0a39f31bff3ecedce201b56c775a0847b363d081e01",
+      "audit": "Static inherited abstract obligations checked: 197\nStatic extension library ABI references checked: 344\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "Asuratoons_(unoriginal)",
+      "sha256": "bfc0cd1c41fd66fb8e60205118ffcf56f84a41d704249fddbbadf933b15898d8",
+      "audit": "Static inherited abstract obligations checked: 149\nStatic extension library ABI references checked: 302\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "Comic_Asura",
+      "sha256": "24ec42df4e96c984f4cd2cda58c10bfcc9ccfb3e2e9db43b4b5f35e6884c59a0",
+      "audit": "Static inherited abstract obligations checked: 118\nStatic extension library ABI references checked: 315\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaDex",
+      "sha256": "abe4589c74bcbf15318cfef2ce0510f7882876095bd9e3764b51a5a55099b33a",
+      "audit": "Static inherited abstract obligations checked: 280\nStatic extension library ABI references checked: 329\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaFire",
+      "sha256": "06db32989c7c21fc245c01b52ac7860dc1ccc09e1f5f0831c213cd26ffd24e07",
+      "audit": "Static inherited abstract obligations checked: 246\nStatic extension library ABI references checked: 371\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaKatana",
+      "sha256": "bbc96a75d14d8a01a16eff8dddfc4619618c456193e469b15e03ebec947dccc7",
+      "audit": "Static inherited abstract obligations checked: 110\nStatic extension library ABI references checked: 241\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "MangaPill",
+      "sha256": "d4c90970bb6fe224288363d9878a2273bdcc188311bd87f3820309e75e9133da",
+      "audit": "Static inherited abstract obligations checked: 100\nStatic extension library ABI references checked: 214\nPASS missing library symbols: 0\n"
+    },
+    {
+      "extension": "AchyManga",
+      "sha256": "ba06f509584a9a44d8e5d7e3bf9d577a65f49e98ead5322a281cefaaefea230e",
+      "audit": "Static inherited abstract obligations checked: 124\nStatic extension library ABI references checked: 306\nPASS missing library symbols: 0\n"
+    }
+  ]
+}

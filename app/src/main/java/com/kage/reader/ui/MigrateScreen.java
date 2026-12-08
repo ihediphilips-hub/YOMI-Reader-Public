@@ -4,6 +4,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -25,6 +26,8 @@ import java.util.Map;
  */
 public final class MigrateScreen extends Screen {
     private LinearLayout body;
+    private FrameLayout stateHolder;
+    private ScrollView scroll;
     private TextView title;
     private final Map<String, List<MangaRecord>> bySource = new LinkedHashMap<>();
     private String selected;
@@ -45,9 +48,14 @@ public final class MigrateScreen extends Screen {
         title = (TextView) bar.findViewWithTag("title");
         page.addView(bar);
         body = Ui.vertical(activity);
-        ScrollView scroll = new ScrollView(activity);
+        FrameLayout content = new FrameLayout(activity);
+        scroll = new ScrollView(activity);
         scroll.addView(body);
-        page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        content.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        stateHolder = new FrameLayout(activity);
+        stateHolder.setVisibility(View.GONE);
+        content.addView(stateHolder, new FrameLayout.LayoutParams(-1, -1));
+        page.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         body.addView(BrowseUi.message(activity, "Loading your Library..."));
         Async.run(new Async.Work<List<MangaRecord>>() {
             @Override public List<MangaRecord> run() { return KageApp.get().db().listFavourites(); }
@@ -70,10 +78,15 @@ public final class MigrateScreen extends Screen {
 
     private void render() {
         body.removeAllViews();
+        stateHolder.removeAllViews();
+        stateHolder.setVisibility(View.GONE);
+        scroll.setVisibility(View.VISIBLE);
         if (selected == null) {
             title.setText("Select Source");
             if (bySource.isEmpty()) {
-                body.addView(Ui.emptyChibi(activity, "Nothing to migrate yet."));
+                stateHolder.addView(Ui.emptyChibi(activity, "Nothing to migrate yet."), Ui.center());
+                stateHolder.setVisibility(View.VISIBLE);
+                scroll.setVisibility(View.GONE);
                 return;
             }
             TextView h = Ui.text(activity, "SELECT A SOURCE TO MIGRATE FROM", 12, Ui.TEXT2, false);

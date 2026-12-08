@@ -1,0 +1,37 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.8_Menu_Verification.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.8",
+      "versionCode": 28,
+      "signerMatches077": true,
+      "sha256": "735b9001e3c1dfa995c2ef6b4145eb65c34dc9b1a913fab6f5e4ea54def94999",
+      "zipIntegrity": true,
+      "requestedCompiledContent": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.8_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.8",
+      "versionCode": 28,
+      "signerMatches077": true,
+      "sha256": "76240889fbf97f8463c994eb47c65571a40da797c589bc14e33afa00dd7ff60c",
+      "zipIntegrity": true,
+      "requestedCompiledContent": true
+    }
+  ],
+  "appCheckPassed": true,
+  "yomiEngineCheckPassed": true,
+  "lintErrors": 0,
+  "lintWarnings": 100,
+  "newStructuralChecks": 16,
+  "prior077StructuralChecks": 13,
+  "prior076StructuralChecks": 18,
+  "instrumentationCompiled": true,
+  "instrumentationRun": false,
+  "phoneTest": false,
+  "liveCloudflareTest": false,
+  "renderedUiChecked": false,
+  "sourceEngineJUnitCheck": "Unavailable: JUnit 4.13.2 not cached for offline build; app and engine fixture/self-tests passed"
+}

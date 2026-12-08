@@ -14,6 +14,7 @@ import android.widget.CompoundButton;
 import android.widget.Switch;
 
 import com.kage.reader.KageApp;
+import com.kage.reader.R;
 import com.kage.reader.core.Prefs;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -22,13 +23,16 @@ import android.widget.TextView;
 
 /** Design tokens and small view factories. Light / dark themes with a rose, ocean or dynamic accent. */
 public final class Ui {
-    public static final int SEARCH_BAR_HEIGHT_DP = 64;
+    public static final int SEARCH_BAR_HEIGHT_DP = LayoutMetrics.SEARCH_HEIGHT_DP;
     // Theme tokens. Set by applyTheme() before any screen is built; default is dark rose.
-    public static int BG = 0xFF000000;
+    public static int BG = ThemePalette.DARK_BACKGROUND;
     public static int PANEL = 0xFF1B1B22;
     public static int PANEL_HI = 0xFF26262F;
-    public static int NAV = 0xFF000000;
+    public static int NAV = ThemePalette.DARK_BACKGROUND;
     public static int ACCENT = 0xFFD84B70;
+    public static int CONTROL = 0xFF626570;
+    public static int BUTTON = 0xFF3A3C45;
+    public static int ON_CONTROL = 0xFFF5F5F7;
     public static int ON_ACCENT = 0xFFFFFFFF;
     public static int PILL = 0xFF4A2430;
     public static int PILL_TEXT = 0xFFFFD9E2;
@@ -83,12 +87,24 @@ public final class Ui {
             }
             presetAccent(accent);
         }
-        // Canvas and navigation always follow Light / Dark / System, including dynamic accents.
-        BG = dark ? 0xFF000000 : 0xFFFFFFFF;
+        // Neutral surfaces follow Light / Dark / System, independently of accent presets.
+        // True black is optional, never forced on every dark theme.
+        boolean pureBlack = KageApp.get().prefs().pureBlack();
+        BG = ThemePalette.background(dark, pureBlack);
         NAV = BG;
-        if (dark && KageApp.get().prefs().pureBlack()) {
-            BG = 0xFF000000; NAV = 0xFF000000; PANEL = 0xFF0D0D10; PANEL_HI = 0xFF1A1A1F; DIVIDER = 0xFF202026;
+        if (dark) {
+            PANEL = pureBlack ? 0xFF101114 : ThemePalette.DARK_PANEL;
+            PANEL_HI = pureBlack ? 0xFF202126 : ThemePalette.DARK_PANEL_HIGH;
+            DIVIDER = pureBlack ? 0xFF303138 : ThemePalette.DARK_DIVIDER;
+            TEXT = 0xFFF5F5F7; TEXT2 = ThemePalette.DARK_SECONDARY_TEXT;
+            BUTTON = 0xFF3A3C45; CONTROL = 0xFF979BAA; ON_CONTROL = 0xFF202126;
+        } else {
+            PANEL = 0xFFF5F6F8; PANEL_HI = 0xFFE9EBEF; DIVIDER = 0xFFD5D8DF;
+            TEXT = 0xFF262932; TEXT2 = 0xFF636773;
+            BUTTON = 0xFFE2E5EB; CONTROL = 0xFF626775; ON_CONTROL = 0xFFFFFFFF;
         }
+        PILL = BUTTON; PILL_TEXT = ACCENT;
+
     }
 
     /** {accent, pill, pillText} of a built-in colour scheme for the current light/dark mode, for previews. */
@@ -175,12 +191,19 @@ public final class Ui {
 
     public static GradientDrawable round(Context c, int color, float radiusDp) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(color);
+        d.setColor(surfaceColor(color));
         d.setCornerRadius(dp(c, radiusDp));
         return d;
     }
 
-    private static int withAlpha(int color, int alpha) {
+    /** Accent colours belong to iconography and text, never component surfaces. */
+    public static int surfaceColor(int color) {
+        if((color>>>24)==0)return color;
+        if((color&0xFFFFFF)==(ACCENT&0xFFFFFF))return (BUTTON&0xFFFFFF)|(color&0xFF000000);
+        return color;
+    }
+
+    public static int withAlpha(int color, int alpha) {
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 
@@ -192,14 +215,25 @@ public final class Ui {
         return 0xFF000000 | (red << 16) | (green << 8) | blue;
     }
 
-    /** Search bar surface: accent tint plus hairline outline, so it never looks washed out. */
+    public static int searchBarInset(Context c) {
+        return dp(c, LayoutMetrics.searchInsetDp(Math.round(screenWidth(c) / c.getResources().getDisplayMetrics().density)));
+    }
+
+    /** Popup surfaces follow the page background, never the selected accent palette. */
+    public static GradientDrawable backgroundPopup(Context c, float radiusDp) {
+        GradientDrawable d = round(c, PANEL, radiusDp);
+        d.setStroke(Math.max(1, dp(c, 1)), withAlpha(TEXT, dark ? 48 : 32));
+        return d;
+    }
+
+    /** Search surfaces exactly match the page, with a neutral outline and touch feedback. */
     public static android.graphics.drawable.Drawable searchField(Context c) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(dark ? blendSurface(ACCENT, 36, 0xFF151519) : blendSurface(ACCENT, 26, 0xFFFFFFFF));
+        d.setColor(BG);
         d.setCornerRadius(dp(c, 28));
         d.setStroke(Math.max(1, dp(c, 1)), dark ? 0x33FFFFFF : 0x22000000);
         return new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(withAlpha(ACCENT, 40)), d, null);
+                android.content.res.ColorStateList.valueOf(withAlpha(TEXT, 32)), d, null);
     }
 
     /** Hairline that separates the bottom navigation from page content. */
@@ -212,7 +246,7 @@ public final class Ui {
     /** Theme-aware feedback; existing rose/ocean/dynamic tokens are unchanged. */
     public static android.graphics.drawable.RippleDrawable interactive(Context c, int color, float radiusDp) {
         return new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(withAlpha(ACCENT, 36)),
+                android.content.res.ColorStateList.valueOf(withAlpha(TEXT, 28)),
                 round(c, color, radiusDp), round(c, 0xFFFFFFFF, radiusDp));
     }
 
@@ -233,7 +267,7 @@ public final class Ui {
     public static TextView text(Context c, String s, float sp, int color, boolean bold) {
         TextView t = new TextView(c);
         t.setText(s);
-        t.setTextSize(sp * TEXT_SCALE);
+        t.setTextSize(Math.min(sp,18f) * TEXT_SCALE);
         t.setTextColor(color);
         t.setLineSpacing(0, 1.08f);
         if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -247,10 +281,21 @@ public final class Ui {
     }
 
     public static LinearLayout horizontal(Context c) {
-        LinearLayout l = new LinearLayout(c);
+        LinearLayout l = new ActionRow(c);
         l.setOrientation(LinearLayout.HORIZONTAL);
         return l;
     }
+
+    /** Responsive, evenly spaced action rows; long labels wrap inside their allocated width. */
+    private static final class ActionRow extends LinearLayout {
+        ActionRow(Context c){super(c);}
+        @Override protected void onMeasure(int widthSpec,int heightSpec){
+            if(getOrientation()==HORIZONTAL&&getChildCount()>1&&View.MeasureSpec.getMode(widthSpec)!=View.MeasureSpec.UNSPECIFIED){boolean buttons=true;for(int i=0;i<getChildCount();i++)buttons &= Boolean.TRUE.equals(getChildAt(i).getTag(com.kage.reader.R.id.yomi_action_button));
+                if(buttons){for(int i=0;i<getChildCount();i++){TextView v=(TextView)getChildAt(i);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.leftMargin=i==0?0:dp(getContext(),12);LinearLayout.LayoutParams old=(LinearLayout.LayoutParams)v.getLayoutParams();if(old.width!=0||old.height!=-2||old.weight!=1||old.leftMargin!=p.leftMargin)v.setLayoutParams(p);v.setMinWidth(0);v.setSingleLine(false);v.setMaxLines(2);v.setEllipsize(TextUtils.TruncateAt.END);v.setPadding(dp(getContext(),10),dp(getContext(),8),dp(getContext(),10),dp(getContext(),8));}}
+            }super.onMeasure(widthSpec,heightSpec);
+        }
+    }
+    public static IconView floatingPlus(Context c,String description,View.OnClickListener click){IconView v=new IconView(c,IconView.Kind.PLUS,ACCENT);v.setPadding(dp(c,16),dp(c,16),dp(c,16),dp(c,16));v.setBackground(interactive(c,BUTTON,16));v.setElevation(dp(c,5));v.setContentDescription(description);v.setOnClickListener(click);return v;}
 
     public static View spacer(Context c, int heightDp) {
         View v = new View(c);
@@ -261,17 +306,22 @@ public final class Ui {
     public static ProgressBar spinner(Context c) {
         ProgressBar p = new ProgressBar(c);
         p.setIndeterminate(true);
+        p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(CONTROL));
         return p;
     }
 
     /** Rounded text button with a 48dp minimum touch target. */
     public static TextView button(Context c, String label, boolean primary, View.OnClickListener l) {
-        TextView t = text(c, label, 14, primary ? ON_ACCENT : ACCENT, true);
+        TextView t = text(c, label, 13, primary ? ACCENT : TEXT, true);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(dp(c, TOUCH_TARGET_DP));
         t.setMinWidth(dp(c, TOUCH_TARGET_DP));
-        t.setPadding(dp(c, 18), dp(c, 8), dp(c, 18), dp(c, 8));
-        t.setBackground(interactive(c, primary ? ACCENT : PANEL_HI, 24));
+        t.setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6));
+        GradientDrawable face = round(c, primary ? BUTTON : PANEL_HI, 10);
+        face.setStroke(Math.max(1, dp(c, 1)), DIVIDER);
+        android.graphics.drawable.InsetDrawable inset = new android.graphics.drawable.InsetDrawable(face,0,dp(c,4),0,dp(c,4));
+        t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(withAlpha(TEXT,28)),inset,null));
+        t.setTag(com.kage.reader.R.id.yomi_action_button,Boolean.TRUE);
         t.setOnClickListener(l);
         return t;
     }
@@ -286,9 +336,7 @@ public final class Ui {
         if ("Offline downloads".equals(title)) return emptyChibi(c, "Offline downloads aren't available yet.");
         String text = message == null || message.trim().isEmpty() ? title : message.trim();
         if (text.length() <= 90) return emptyChibi(c, text);
-        LinearLayout box = emptyChibi(c, "This source is unavailable.");
-        box.addView(button(c, "Details", false, v -> message(c, title, message)));
-        return box;
+        return emptyChibi(c, "This source is unavailable.");
     }
 
     /** Context is used for page-appropriate motion, never rendered as a caption. */
@@ -301,16 +349,43 @@ public final class Ui {
         return box;
     }
 
+    /** Borderless state action. Verify is start-aligned; Retry remains below the chibi. */
+    public static TextView stateAction(Context c, String label, boolean startAligned, View.OnClickListener listener) {
+        TextView action = text(c, label, 14, ACCENT, true);
+        action.setGravity((startAligned ? Gravity.START : Gravity.CENTER_HORIZONTAL) | Gravity.CENTER_VERTICAL);
+        action.setMinHeight(dp(c, TOUCH_TARGET_DP));
+        action.setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6));
+        action.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(withAlpha(ACCENT, 28)), null, null));
+        action.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        action.setContentDescription(label);
+        action.setOnClickListener(listener);
+        return action;
+    }
+
     public static LinearLayout errorState(Context c, String message, final Runnable retry) {
         LinearLayout box = emptyChibi(c, "This source is unavailable.");
-        // Keep full error diagnostics on demand without a decorative caption.
-        if (message != null && !message.trim().isEmpty())
-            box.addView(button(c, "Details", false, v -> message(c, "Loading details", message)));
+        TextView reason = text(c, message == null || message.trim().isEmpty()
+                ? "Request failed." : message.trim(), 14, TEXT2, false);
+        reason.setGravity(Gravity.CENTER);
+        box.addView(spacer(c, 12));
+        box.addView(reason);
         if (retry != null) {
-            box.addView(spacer(c, 14));
-            box.addView(button(c, "Retry", false, v -> retry.run()));
+            box.addView(spacer(c, 10));
+            box.addView(stateAction(c, "Retry", false, v -> retry.run()));
         }
         return box;
+    }
+
+    /** A short, self-dismissing failure popup after a visible website check ends. */
+    public static void verificationFailed(android.app.Activity activity) {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        final AlertDialog popup = dialog(activity).setTitle("Verification failed")
+                .setMessage("The website check did not complete. Try again.").show();
+        final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable dismiss = () -> { if (popup.isShowing()) popup.dismiss(); };
+        handler.postDelayed(dismiss, 2400);
+        popup.setOnDismissListener(d -> handler.removeCallbacks(dismiss));
     }
 
     public static FrameLayout.LayoutParams center() {
@@ -352,8 +427,81 @@ public final class Ui {
     }
 
     public static AlertDialog.Builder dialog(Context c) {
-        return new AlertDialog.Builder(c, dark ? android.R.style.Theme_Material_Dialog_Alert
-                : android.R.style.Theme_Material_Light_Dialog_Alert);
+        return new AlertDialog.Builder(c, dark ? com.kage.reader.R.style.YomiDialogDark : com.kage.reader.R.style.YomiDialogLight){
+            @Override public AlertDialog create(){AlertDialog d=super.create();d.setOnShowListener(x->styleDialog(d));return d;}
+            @Override public AlertDialog show(){AlertDialog d=super.show();styleDialog(d);return d;}
+        };
+    }
+    private static void styleDialog(AlertDialog d){
+        Context c=d.getContext();android.view.Window w=d.getWindow();
+        if(w!=null){w.setBackgroundDrawable(backgroundPopup(c,18));w.setGravity(Gravity.CENTER);w.setLayout(Math.min(screenWidth(c)-dp(c,40),dp(c,420)),-2);}
+        for(String name:new String[]{"parentPanel","topPanel","contentPanel","buttonPanel"}){int id=c.getResources().getIdentifier(name,"id","android");View v=d.findViewById(id);if(v!=null)v.setBackgroundColor(PANEL);}
+        // Standard dialog actions retain native click/dismiss behaviour, but no filled face or outline.
+        for (int which : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL}) {
+            android.widget.Button action = d.getButton(which);
+            if (action == null) continue;
+            stylePopupTextAction(action);
+            action.setMinWidth(dp(c, 64));
+            action.setMaxWidth(Math.max(dp(c, 64), (Math.min(screenWidth(c) - dp(c, 40), dp(c, 420)) - dp(c, 60)) / 3));
+            if (action.getLayoutParams() instanceof LinearLayout.LayoutParams) {
+                LinearLayout.LayoutParams layout = (LinearLayout.LayoutParams) action.getLayoutParams();
+                layout.leftMargin = dp(c, 8);
+                layout.rightMargin = dp(c, 4);
+                action.setLayoutParams(layout);
+            }
+        }
+        if (w != null) {stylePopupActions(w.getDecorView());styleDialogContent(w.getDecorView());}
+    }
+    private static void styleDialogContent(View v){
+        if(v instanceof android.widget.CompoundButton){
+            ((android.widget.CompoundButton)v).setButtonTintList(new android.content.res.ColorStateList(
+                new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{CONTROL,TEXT2}));
+        }
+        if(v instanceof android.widget.CheckedTextView){
+            android.widget.CheckedTextView t=(android.widget.CheckedTextView)v;
+            t.setCheckMarkTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{CONTROL,TEXT2}));
+        }
+        if(v instanceof android.widget.TextView && !(v instanceof android.widget.Button)){
+            ((android.widget.TextView)v).setTextColor(TEXT);
+        }
+        if(v instanceof android.widget.ProgressBar)((android.widget.ProgressBar)v).setIndeterminateTintList(android.content.res.ColorStateList.valueOf(CONTROL));
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)styleDialogContent(g.getChildAt(i));}
+    }
+
+    /** Borderless, clickable popup text. No permanent fill, outline, tint or elevation. */
+    private static void stylePopupTextAction(TextView action) {
+        Context c = action.getContext();
+        action.setBackgroundTintList(null);
+        action.setStateListAnimator(null);
+        action.setElevation(0f);
+        action.setTranslationZ(0f);
+        action.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(withAlpha(ACCENT, 28)), null, null));
+        action.setTextColor(new android.content.res.ColorStateList(
+                new int[][]{new int[]{-android.R.attr.state_enabled}, new int[]{}},
+                new int[]{TEXT2, ACCENT}));
+        action.setTextSize(14 * TEXT_SCALE);
+        action.setAllCaps(false);
+        action.setMinHeight(dp(c, TOUCH_TARGET_DP));
+        action.setMinWidth(dp(c, TOUCH_TARGET_DP));
+        action.setSingleLine(false);
+        action.setMaxLines(2);
+        action.setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6));
+        // Do not replace listeners, force enablement or remove button accessibility semantics.
+    }
+
+    /** Only invoked on popup/sheet content; normal screen buttons keep their boxed style. */
+    public static void stylePopupActions(View content) {
+        boolean appAction = Boolean.TRUE.equals(content.getTag(com.kage.reader.R.id.yomi_action_button));
+        boolean nativeAction = content instanceof android.widget.Button
+                && !(content instanceof CompoundButton);
+        if (content instanceof TextView && (appAction || nativeAction)) {
+            stylePopupTextAction((TextView) content);
+        }
+        if (content instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) content;
+            for (int i = 0; i < group.getChildCount(); i++) stylePopupActions(group.getChildAt(i));
+        }
     }
 
     public static void message(Context c, String title, String message) {
@@ -404,39 +552,224 @@ public final class Ui {
         t.setSelected(selected);
         t.setPadding(dp(c, 14), dp(c, 8), dp(c, 14), dp(c, 8));
         GradientDrawable d = round(c, selected ? PILL : 0x00000000, 10);
-        if (!selected) d.setStroke(dp(c, 1), DIVIDER);
+        d.setStroke(Math.max(1, dp(c, 1)), selected ? CONTROL : DIVIDER);
         t.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(withAlpha(ACCENT, 36)), d, round(c, 0xFFFFFFFF, 10)));
+                android.content.res.ColorStateList.valueOf(withAlpha(TEXT, 28)), d, round(c, 0xFFFFFFFF, 10)));
         t.setOnClickListener(l);
         return t;
     }
 
-    /** Segmented control (System / Light / Dark style). */
+    /** Rounded, inset selection pills with equal-height segments, including wrapped labels. */
     public static LinearLayout segmented(Context c, String[] labels, int selected, final IntListener l) {
         LinearLayout row = horizontal(c);
-        GradientDrawable frame = round(c, 0x00000000, 22);
-        frame.setStroke(dp(c, 1), TEXT2);
+        row.setPadding(dp(c, 4), dp(c, 4), dp(c, 4), dp(c, 4));
+        GradientDrawable frame = round(c, PANEL_HI, 20);
+        frame.setStroke(Math.max(1, dp(c, 1)), TEXT2);
         row.setBackground(frame);
-        row.setClipToOutline(true);
         for (int i = 0; i < labels.length; i++) {
             final int index = i;
             boolean on = i == selected;
             TextView t = text(c, labels[i], 14, on ? PILL_TEXT : TEXT, on);
             t.setGravity(Gravity.CENTER);
             t.setMinHeight(dp(c, TOUCH_TARGET_DP));
-            t.setPadding(dp(c, 6), dp(c, 8), dp(c, 6), dp(c, 8));
+            t.setPadding(dp(c, 6), dp(c, 10), dp(c, 6), dp(c, 10));
             t.setSelected(on);
-            t.setBackground(interactive(c, on ? PILL : 0x00000000, 0));
-
-            t.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    l.on(index);
-                }
-            });
-            row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            t.setContentDescription(labels[i] + (on ? ", selected" : ""));
+            GradientDrawable segment = round(c, on ? PILL : 0x00000000, 16);
+            if (on) segment.setStroke(Math.max(1, dp(c, 1)), CONTROL);
+            t.setBackground(new android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf(withAlpha(TEXT, 28)),
+                    segment, round(c, 0xFFFFFFFF, 16)));
+            t.setOnClickListener(v -> l.on(index));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            if (i > 0) lp.leftMargin = dp(c, 3);
+            row.addView(t, lp);
         }
         return row;
+    }
+
+    /** A centred, width-capped popup; no sheet handle, bottom anchoring or expansion affordance. */
+    public static void showPopup(final android.app.Dialog dialog, final View content) {
+        Context c=dialog.getContext();
+        stylePopupActions(content);
+        android.widget.ScrollView scroll=new android.widget.ScrollView(c){
+            @Override protected void onMeasure(int w,int h){int cap=(int)(getResources().getDisplayMetrics().heightPixels*0.78f);super.onMeasure(w,View.MeasureSpec.makeMeasureSpec(cap,View.MeasureSpec.AT_MOST));}
+        };
+        scroll.setFillViewport(false);scroll.setBackground(content.getBackground());content.setBackground(null);scroll.setClipToOutline(true);
+        scroll.addView(content,new android.widget.ScrollView.LayoutParams(-1,-2));dialog.setContentView(scroll);
+        android.view.Window w=dialog.getWindow();if(w!=null){w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);w.setDimAmount(0.44f);w.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);w.getAttributes().windowAnimations=com.kage.reader.R.style.YomiPopupAnimation;}
+        dialog.show();if(w!=null){w.setGravity(Gravity.CENTER);w.setLayout(Math.min(screenWidth(c)-dp(c,40),dp(c,420)),ViewGroup.LayoutParams.WRAP_CONTENT);w.getDecorView().setPadding(0,0,0,0);}
+    }
+
+    private static java.lang.ref.WeakReference<android.app.Activity> noticeHost = new java.lang.ref.WeakReference<>(null);
+    public static void noticeHost(android.app.Activity activity, boolean active){
+        if(active)noticeHost=new java.lang.ref.WeakReference<>(activity);
+        else if(noticeHost.get()==activity)noticeHost.clear();
+    }
+    /** Small confirmation pill in the app's own style: "Installed", "Bookmarked", "Downloading" and so on. */
+    public static void toast(android.app.Activity activity, String text) {
+        if (activity == null || activity instanceof com.kage.reader.ReaderActivity || text == null || text.trim().isEmpty()) return;
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        ViewGroup root = activity.findViewById(android.R.id.content);
+        if (root == null) return;
+        for (int i = root.getChildCount() - 1; i >= 0; i--) {
+            View child = root.getChildAt(i);
+            if (Boolean.TRUE.equals(child.getTag(R.id.yomi_toast_marker))) root.removeView(child);
+        }
+        TextView pill = text(activity, text, 13.5f, isDark()?0xFFFFFFFF:0xFF23262B, false);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setPadding(dp(activity, 18), dp(activity, 11), dp(activity, 18), dp(activity, 11));
+        GradientDrawable face = round(activity, isDark() ? 0xFF2B2D33 : 0xFFFFFFFF, 22);
+        face.setStroke(Math.max(1, dp(activity, 1)), withAlpha(ACCENT, 96));
+        pill.setBackground(face);
+        pill.setElevation(dp(activity, 8));
+        pill.setAlpha(0f);
+        pill.setTag(R.id.yomi_toast_marker, Boolean.TRUE);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        lp.bottomMargin = dp(activity, 100);
+        lp.leftMargin = dp(activity, 24);
+        lp.rightMargin = dp(activity, 24);
+        root.addView(pill, lp);
+        pill.setTranslationY(dp(activity, 14));
+        pill.animate().alpha(1f).translationY(0f).setDuration(170).start();
+        pill.postDelayed(new Runnable() {
+            @Override public void run() {
+                pill.animate().alpha(0f).translationY(dp(activity, 8)).setDuration(180).withEndAction(new Runnable() {
+                    @Override public void run() {
+                        try { ((ViewGroup) pill.getParent()).removeView(pill); } catch (RuntimeException ignored) { }
+                    }
+                }).start();
+            }
+        }, 2100);
+    }
+
+    /** Rounded, app-coloured working popup that replaces the platform progress dialog. */
+    public static android.app.Dialog progress(Context c, String label) {
+        android.app.Dialog d = new android.app.Dialog(c);
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(c);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(c, 26), dp(c, 22), dp(c, 26), dp(c, 22));
+        box.setBackground(backgroundPopup(c, 22));
+        box.addView(spinner(c), new LinearLayout.LayoutParams(dp(c, 28), dp(c, 28)));
+        TextView t = text(c, label, 14, TEXT, false);
+        t.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(c, 12);
+        box.addView(t, lp);
+        d.setContentView(box);
+        d.setCancelable(false);
+        d.setCanceledOnTouchOutside(false);
+        android.view.Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            w.setDimAmount(0.44f);
+        }
+        d.show();
+        if (w != null) {
+            w.setGravity(Gravity.CENTER);
+            w.setLayout(Math.min(screenWidth(c) - dp(c, 64), dp(c, 300)), ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        return d;
+    }
+
+    public static void close(android.app.Dialog d) {
+        try { if (d != null && d.isShowing()) d.dismiss(); } catch (RuntimeException ignored) { }
+    }
+
+    /** Successes become a short in-app confirmation; real failures stay readable as dialogs. Never in the reader. */
+    public static void notice(Context c,String message) {
+        if(message==null)return;
+        if(!(c instanceof android.app.Activity)){android.app.Activity host=noticeHost.get();if(host!=null)host.runOnUiThread(()->notice(host,message));return;}
+        String lower=message.toLowerCase(java.util.Locale.ROOT);
+        boolean failure=lower.contains("failed")||lower.contains(" cannot ")||lower.startsWith("could not")||lower.startsWith("no browser")||lower.startsWith("no app can")||lower.startsWith("cannot")||lower.contains("not available");
+        if(c instanceof com.kage.reader.ReaderActivity && !failure)return; // no success pills in the reader; failures remain actionable
+        if(!failure){if(c instanceof android.app.Activity)toast((android.app.Activity)c,message);return;}
+        if(c instanceof android.app.Activity){android.app.Activity a=(android.app.Activity)c;if(!a.isFinishing()&&!a.isDestroyed())message(c,"Unable to complete",message);}
+        else android.util.Log.w("Yomi",message);
+    }
+
+    /** A real bottom-anchored sheet, not a platform floating dialog with default decor margins. */
+    public static void showBottomSheet(final android.app.Dialog dialog, final View sheet) {
+        Context c = dialog.getContext();
+        stylePopupActions(sheet);
+        final FrameLayout host = new FrameLayout(c);
+        host.setOnClickListener(v -> dialog.dismiss());
+        final android.widget.ScrollView scroll = new android.widget.ScrollView(c) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                int available = View.MeasureSpec.getSize(heightSpec);
+                if (available == 0) available = getResources().getDisplayMetrics().heightPixels;
+                // Keep the handle reachable in landscape/large text; overflowing content scrolls.
+                int cap = Math.max(1, available - dp(getContext(), 32));
+                super.onMeasure(widthSpec, View.MeasureSpec.makeMeasureSpec(cap, View.MeasureSpec.AT_MOST));
+            }
+        };
+        scroll.setFillViewport(false);
+        scroll.setClipToPadding(false);
+        android.graphics.drawable.Drawable surface = sheet.getBackground();
+        sheet.setBackground(null);
+        scroll.setBackground(surface);
+        scroll.setClipToOutline(true);
+        scroll.setClickable(true);
+        sheet.setClickable(true);
+        scroll.addView(sheet, new android.widget.ScrollView.LayoutParams(-1, -2));
+        host.addView(scroll, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        final int left = sheet.getPaddingLeft(), top = sheet.getPaddingTop();
+        final int right = sheet.getPaddingRight(), bottom = sheet.getPaddingBottom();
+        host.setOnApplyWindowInsetsListener((v, insets) -> {
+            int l, r, b, t;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                l = bars.left; r = bars.right; b = bars.bottom; t = bars.top;
+            } else {
+                l = insets.getSystemWindowInsetLeft(); r = insets.getSystemWindowInsetRight();
+                b = insets.getSystemWindowInsetBottom(); t = insets.getSystemWindowInsetTop();
+            }
+            // Sheet surface extends to the physical bottom; only its controls avoid system bars.
+            host.setPadding(0, t, 0, 0);
+            sheet.setPadding(left + l, top, right + r, bottom + b);
+            return insets;
+        });
+        dialog.setContentView(host);
+        android.view.Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND
+                    | android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
+                    | android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
+            android.view.WindowManager.LayoutParams attrs = w.getAttributes();
+            attrs.dimAmount = 0.48f;
+            attrs.windowAnimations = 0;
+            attrs.x = 0; attrs.y = 0;
+            attrs.horizontalMargin = 0; attrs.verticalMargin = 0;
+            w.setAttributes(attrs);
+            w.setStatusBarColor(0x00000000);
+            w.setNavigationBarColor(0x00000000);
+            if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
+            if (Build.VERSION.SDK_INT >= 30) w.setDecorFitsSystemWindows(false);
+            else w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | (!isDark() && Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
+        }
+        dialog.show();
+        if (w != null) {
+            // Set AFTER show: PhoneWindow's default floating-dialog dimensions cannot overwrite it.
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            w.setGravity(Gravity.BOTTOM);
+            w.getDecorView().setPadding(0, 0, 0, 0);
+            if (Build.VERSION.SDK_INT >= 30 && w.getDecorView().getWindowInsetsController() != null) {
+                w.getDecorView().getWindowInsetsController().setSystemBarsAppearance(
+                        isDark() ? 0 : android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                                | android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                                | android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+            }
+        }
+        host.requestApplyInsets();
     }
 
     /** Toggle drawn by the app itself, so it follows the colour scheme and theme on every card. */

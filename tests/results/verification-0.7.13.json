@@ -1,0 +1,6 @@
+{
+  "checks": 4549,
+  "failures": 0,
+  "baseline_files_unchanged": 2243,
+  "scope": "Source structure/preservation only; no Android visual or interaction claims"
+}

@@ -1,0 +1,43 @@
+{
+  "version": "0.7.21",
+  "versionCode": 41,
+  "device_execution": "not performed; no connected device",
+  "apks": [
+    {
+      "file": "Yomi_0.7.21_UI_Source_Fixes.apk",
+      "package": "com.yomi.reader",
+      "sha256": "c7d3697a020e486f6dc780b5df26b7acd5cb30beed6ef434a48ce57582bd4a34",
+      "certificate": "9b238344104f765153ff207b2255fb8477d51f85992493243eb54645be58035e",
+      "matches_0.7.20": true
+    },
+    {
+      "file": "Yomi_Preview_0.7.21_UI_Source_Fixes.apk",
+      "package": "com.yomi.reader.preview",
+      "sha256": "884be771c95bd90d78c0f5768729bdaa08fff64c10494506d5585fbcd58ce17f",
+      "certificate": "9b238344104f765153ff207b2255fb8477d51f85992493243eb54645be58035e",
+      "matches_0.7.20": true
+    }
+  ],
+  "checks": {
+    "source_engine_unit_tests": {
+      "tests": 10,
+      "failures": 0
+    },
+    "runtime_debug_tests": {
+      "tests": 19,
+      "failures": 0
+    },
+    "runtime_release_tests": {
+      "tests": 19,
+      "failures": 0
+    },
+    "app_unit_tests": {
+      "tests": 4,
+      "failures": 0,
+      "skipped_missing_apk_fixture": 3
+    },
+    "app_lint_errors": 0,
+    "app_and_all_engine_checks": "passed",
+    "instrumentation": "compiled for both variants, not executed"
+  }
+}

@@ -10,7 +10,9 @@ public final class PageResult<T> {
     public final boolean hasNext;
 
     public PageResult(List<T> items, boolean hasNext) {
-        this.items = Collections.unmodifiableList(new ArrayList<>(items));
+        List<T> safe = new ArrayList<>();
+        if (items != null) for (T item : items) if (item != null) safe.add(item);
+        this.items = Collections.unmodifiableList(safe);
         this.hasNext = hasNext;
     }
 }

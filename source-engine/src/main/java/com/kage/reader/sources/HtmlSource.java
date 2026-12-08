@@ -98,7 +98,7 @@ abstract class HtmlSource implements MangaSource {
         if(t.contains("hiatus"))return MangaStatus.HIATUS; if(t.contains("cancelled"))return MangaStatus.CANCELLED;
         return MangaStatus.UNKNOWN;
     }
-    static long date(Element e){if(e==null)return 0;String raw=e.attr("datetime");try{return java.time.OffsetDateTime.parse(raw).toInstant().toEpochMilli();}catch(Exception ignored){}return 0;}
+    static long date(Element e){if(e==null)return 0;return ChapterReleaseDate.parse(e.hasAttr("datetime")?e.attr("datetime"):e.text());}
     protected String next(Document doc){
         Element n=doc.selectFirst("a[rel=next],a.next.page-numbers,a.nextpostslink,a.next");
         if(n==null) for(Element a:doc.select("a[href]"))if(a.text().trim().equals("Next")){n=a;break;}

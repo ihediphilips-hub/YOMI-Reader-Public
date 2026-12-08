@@ -37,7 +37,7 @@ public final class ReaderSettingsView {
         final Prefs prefs = KageApp.get().prefs();
         ScrollView scroll = new ScrollView(c);
         LinearLayout col = Ui.vertical(c);
-        col.setPadding(Ui.dp(c, 16), 0, Ui.dp(c, 16), Ui.dp(c, 32));
+        col.setPadding(Ui.dp(c, 24), 0, Ui.dp(c, 24), Ui.dp(c, 16));
         scroll.addView(col, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -129,12 +129,6 @@ public final class ReaderSettingsView {
                 prefs.pageBadge(), new Flag() {
                     @Override public void set(boolean v) { prefs.setPageBadge(v); changed(onChange); }
                 }));
-        screen.addView(divider(c));
-        screen.addView(switchRow(c, "Chapter change message",
-                "Show the chapter name when you move to another chapter",
-                prefs.chapterMessage(), new Flag() {
-                    @Override public void set(boolean v) { prefs.setChapterMessage(v); changed(onChange); }
-                }));
         col.addView(screen);
 
         // ---- Loading and scrolling
@@ -177,15 +171,15 @@ public final class ReaderSettingsView {
 
     private static LinearLayout card(Context c) {
         LinearLayout card = Ui.vertical(c);
-        card.setBackground(SettingsStyle.card(c));
-        card.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 16), Ui.dp(c, 4));
+        card.setBackgroundColor(0x00000000);
+        card.setPadding(0, 0, 0, 0);
         card.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return card;
     }
 
     private static TextView section(Context c, String title) {
-        TextView t = Ui.text(c, title, 13, Ui.ACCENT, true);
+        TextView t = Ui.text(c, title, 13, Ui.TEXT2, true);
         t.setPadding(Ui.dp(c, 8), Ui.dp(c, 20), 0, Ui.dp(c, 8));
         return t;
     }
@@ -206,7 +200,7 @@ public final class ReaderSettingsView {
     private static LinearLayout titleBlock(Context c, String title, String subtitle) {
         LinearLayout text = Ui.vertical(c);
         text.setPadding(0, 0, Ui.dp(c, 12), 0);
-        text.addView(Ui.text(c, title, 16, Ui.TEXT, true));
+        text.addView(Ui.text(c, title, 16, Ui.TEXT, false));
         if (subtitle != null) {
             TextView s = Ui.text(c, subtitle, 13, Ui.TEXT2, false);
             s.setPadding(0, Ui.dp(c, 2), 0, 0);
@@ -243,76 +237,27 @@ public final class ReaderSettingsView {
         return r;
     }
 
-    private static View menuRow(final Context c, String title, String subtitle,
+    private static View menuRow(final Context c, final String title, String subtitle,
                                 final String[] labels, final Choice choice) {
-        LinearLayout r = Ui.vertical(c);
-        r.setGravity(Gravity.START);
-        r.setMinimumHeight(Ui.dp(c, 64));
-        r.setPadding(0, Ui.dp(c, 6), 0, Ui.dp(c, 6));
-        r.addView(titleBlock(c, title, subtitle),
-                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        final TextView value = Ui.text(c, labels[clamp(choice.get(), labels.length)] + "  ▾",
-                14, Ui.PILL_TEXT, true);
-        value.setGravity(Gravity.CENTER);
-        value.setMinHeight(Ui.dp(c, 48));
-        value.setMaxLines(2);
-        value.setPadding(Ui.dp(c, 16), Ui.dp(c, 8), Ui.dp(c, 14), Ui.dp(c, 8));
-        value.setBackground(Ui.interactive(c, Ui.PILL, 20));
-        LinearLayout.LayoutParams choiceLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        choiceLp.topMargin = Ui.dp(c, 8);
-        r.addView(value, choiceLp);
-        View.OnClickListener open = new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showMenu(c, value, labels, choice);
-            }
-        };
-        value.setOnClickListener(open);
-        r.setOnClickListener(open);
-        return r;
-    }
-
-    private static void showMenu(Context c, final TextView value, final String[] labels, final Choice choice) {
-        final PopupWindow[] holder = new PopupWindow[1];
-        final int current = clamp(choice.get(), labels.length);
-        LinearLayout list = Ui.vertical(c);
-        GradientDrawable bg = SettingsStyle.card(c);
-        bg.setStroke(Ui.dp(c, 1), Ui.DIVIDER);
-        list.setBackground(bg);
-        list.setClipToOutline(true);
-        list.setMinimumWidth(Ui.dp(c, 176));
-        list.setPadding(0, Ui.dp(c, 6), 0, Ui.dp(c, 6));
-        for (int i = 0; i < labels.length; i++) {
-            final int index = i;
-            boolean selected = i == current;
-            LinearLayout item = Ui.horizontal(c);
-            item.setGravity(Gravity.CENTER_VERTICAL);
-            item.setMinimumHeight(Ui.dp(c, 48));
-            item.setPadding(Ui.dp(c, 18), 0, Ui.dp(c, 18), 0);
-            item.addView(Ui.text(c, labels[i], 15, selected ? Ui.PILL_TEXT : Ui.TEXT, selected),
-                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            if (selected) item.addView(Ui.text(c, "✓", 15, Ui.PILL_TEXT, true));
-            item.setBackground(Ui.interactive(c, selected ? Ui.PILL : 0x00000000, 0));
-            item.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    holder[0].dismiss();
-                    if (index == current) return;
-                    choice.set(index);
-                    value.setText(labels[index] + "  ▾");
-                }
-            });
-            list.addView(item, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        }
-        ScrollView menuScroll = new ScrollView(c);
-        menuScroll.addView(list);
-        PopupWindow pw = new PopupWindow(menuScroll,
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
-        pw.setBackgroundDrawable(new ColorDrawable(0x00000000));
-        pw.setOutsideTouchable(true);
-        holder[0] = pw;
-        pw.showAsDropDown(value, 0, 0, Gravity.END);
+        LinearLayout row = Ui.vertical(c);
+        row.setMinimumHeight(Ui.dp(c, 72));
+        row.setPadding(0, Ui.dp(c, 14), 0, Ui.dp(c, 14));
+        row.setBackground(Ui.interactive(c, 0x00000000, 0));
+        row.addView(titleBlock(c, title, subtitle));
+        final TextView value = Ui.text(c, labels[clamp(choice.get(), labels.length)], 14, Ui.TEXT2, false);
+        value.setPadding(0, Ui.dp(c, 4), 0, 0);
+        row.addView(value);
+        row.setOnClickListener(v -> {
+            final int[] selected = {clamp(choice.get(), labels.length)};
+            Ui.dialog(c).setTitle(title)
+                    .setSingleChoiceItems(labels, selected[0], (dialog, which) -> selected[0] = which)
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        if (selected[0] == choice.get()) return;
+                        choice.set(selected[0]);
+                        value.setText(labels[selected[0]]);
+                    }).show();
+        });
+        return row;
     }
 }

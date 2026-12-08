@@ -44,6 +44,7 @@ public final class PrivacyScreen extends Screen {
                     @Override
                     public void onCheckedChanged(CompoundButton b, boolean checked) {
                         KageApp.get().prefs().setIncognito(checked);
+                        Ui.notice(activity,checked?"Incognito enabled":"Incognito disabled");
                     }
                 });
         r.addView(incognito);

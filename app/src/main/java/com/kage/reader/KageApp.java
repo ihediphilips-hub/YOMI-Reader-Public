@@ -60,6 +60,11 @@ public class KageApp extends Application {
         if (interrupted) Thread.currentThread().interrupt();
     }
 
+    /** Non-blocking startup probe: the opening animation must never wait on the UI thread. */
+    public boolean isStartupReady() {
+        return initDone.getCount() == 0;
+    }
+
     public static KageApp get() {
         return instance;
     }
@@ -90,6 +95,8 @@ public class KageApp extends Application {
             }
         }, "yomi-init");
         initThread.start();
+        com.kage.reader.core.SourceAutoUpdater.schedule(this);
+        FavouriteUpdateJobService.configure(this);
     }
 
     private void initHeavy() {

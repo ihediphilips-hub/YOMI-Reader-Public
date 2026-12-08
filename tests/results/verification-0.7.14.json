@@ -1,0 +1,39 @@
+{
+  "source_files_unchanged_from_0713": 2258,
+  "changed_existing_files": [
+    "app/build.gradle",
+    "app/src/main/java/com/kage/reader/core/Prefs.java"
+  ],
+  "labels": [
+    "Library",
+    "Updates",
+    "History",
+    "Browse",
+    "Settings"
+  ],
+  "migration": "Enable navigation labels once for existing and fresh installs; later explicit switch choices remain respected",
+  "standard_build_and_app_checks": "passed",
+  "preview_build": "passed",
+  "instrumentation_compilation": "passed",
+  "device_tests_executed": false,
+  "visual_review_executed": false,
+  "signer_matches_0713": true,
+  "artifacts": [
+    {
+      "filename": "Yomi_0.7.14_Nav_Labels.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.14",
+      "versionCode": 34,
+      "signer_sha256": "a7d43f68f4f108a321307045b01acc35bc78ce2bd4ba23ed6eece23ea766551d",
+      "sha256": "3731f05e55a8ed6fdbf179e27bf450fe9342f772d9127af63fc532fa737f7077"
+    },
+    {
+      "filename": "Yomi_Preview_0.7.14_Nav_Labels.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.14",
+      "versionCode": 34,
+      "signer_sha256": "a7d43f68f4f108a321307045b01acc35bc78ce2bd4ba23ed6eece23ea766551d",
+      "sha256": "c7708b2ecf64e518116b627911090494abaea4d6fa91359432a211a636d8b478"
+    }
+  ]
+}

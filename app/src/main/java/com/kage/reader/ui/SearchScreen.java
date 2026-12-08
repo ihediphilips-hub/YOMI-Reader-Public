@@ -168,8 +168,9 @@ public final class SearchScreen extends Screen {
                 onQueryChanged();
             }
         });
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(0, Ui.dp(activity, 48), 1);
-        ilp.rightMargin = Ui.dp(activity, 4);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(0, Ui.dp(activity, Ui.SEARCH_BAR_HEIGHT_DP), 1);
+        ilp.leftMargin = Ui.dp(activity, 6);
+        ilp.rightMargin = Ui.dp(activity, 12);
         bar.addView(input, ilp);
 
         resultTitle = Ui.vertical(activity);
@@ -225,10 +226,11 @@ public final class SearchScreen extends Screen {
         page.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 1)));
 
         ScrollView scroll = new ScrollView(activity);
+        scroll.setFillViewport(true);
         LinearLayout column = Ui.vertical(activity);
         results = Ui.vertical(activity);
         column.addView(results, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         spinnerHolder = new FrameLayout(activity);
         spinnerHolder.addView(Ui.spinner(activity), new FrameLayout.LayoutParams(
                 Ui.dp(activity, 32), Ui.dp(activity, 32), Gravity.CENTER));
@@ -345,6 +347,7 @@ public final class SearchScreen extends Screen {
 
     private void showIdle() {
         results.removeAllViews();
+        results.setGravity(Gravity.TOP);
         spinnerHolder.setVisibility(View.GONE);
         results.addView(stripHolder, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -381,6 +384,7 @@ public final class SearchScreen extends Screen {
     /** Instant suggestions: matching covers, matching titles, saved searches and sources. */
     private void renderSuggestions(final String q) {
         results.removeAllViews();
+        results.setGravity(Gravity.TOP);
         spinnerHolder.setVisibility(View.GONE);
         String needle = q.toLowerCase(Locale.ROOT);
 
@@ -932,6 +936,7 @@ public final class SearchScreen extends Screen {
 
     private void showLocal(final String q) {
         results.removeAllViews();
+        results.setGravity(Gravity.TOP);
         if (!poolLoaded) {
             results.addView(status("Searching\u2026", Ui.TEXT2));
             return;
@@ -943,7 +948,7 @@ public final class SearchScreen extends Screen {
             results.addView(localRow(r, q));
             shown++;
         }
-        if (shown == 0) results.addView(Ui.emptyChibi(activity, "No matching titles."));
+        if (shown == 0) { results.setGravity(Gravity.CENTER); results.addView(Ui.emptyChibi(activity, "No matching titles.")); }
     }
 
     private View localRow(final MangaRecord r, final String q) {
@@ -1027,13 +1032,12 @@ public final class SearchScreen extends Screen {
         inResults = true;
         updateBar();
         results.removeAllViews();
+        results.setGravity(Gravity.TOP);
         List<MangaSource> sources = orderedSearchSources();
         if (sources.isEmpty()) {
-            FrameLayout f = new FrameLayout(activity);
-            f.addView(Ui.emptyState(activity, IconView.Kind.SEARCH, "No sources to search",
-                    "Turn on a language in Browse Settings or add a repository."), Ui.center());
-            results.addView(f, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 360)));
+            results.setGravity(Gravity.CENTER);
+            results.addView(Ui.emptyState(activity, IconView.Kind.SEARCH, "No sources to search",
+                    "Choose a language or add sources."));
             return;
         }
         pending = sources.size();
@@ -1071,7 +1075,13 @@ public final class SearchScreen extends Screen {
                         if (se.kind != SourceException.Kind.CANCELLED) {
                             errorCount++;
                             results.addView(sourceHeader(source, q));
-                            results.addView(errorRow(se.userMessage()));
+                            if (se.kind == SourceException.Kind.ACCESS_RESTRICTED) {
+                                LinearLayout check = Ui.vertical(activity);
+                                check.setPadding(Ui.dp(activity,16),0,Ui.dp(activity,16),Ui.dp(activity,12));
+                                check.addView(Ui.text(activity,"Website check needed",13,Ui.TEXT2,false));
+                                check.addView(Ui.stateAction(activity,"Verify",true,v -> activity.push(new SourceSearchScreen(activity,source.getInfo().id,q))));
+                                results.addView(check);
+                            } else results.addView(errorRow(se.userMessage()));
                         }
                         afterSource();
                     }
@@ -1091,7 +1101,7 @@ public final class SearchScreen extends Screen {
     private void afterSource() {
         if (pending > 0) { adjustSpinner(); return; }
         spinnerHolder.setVisibility(View.GONE);
-        if (hitCount == 0 && errorCount == 0) results.addView(Ui.emptyChibi(activity, "No results found."));
+        if (hitCount == 0 && errorCount == 0) { results.setGravity(Gravity.CENTER); results.addView(Ui.emptyChibi(activity, "No results found.")); }
     }
 
     private View sourceHeader(final MangaSource source, final String q) {

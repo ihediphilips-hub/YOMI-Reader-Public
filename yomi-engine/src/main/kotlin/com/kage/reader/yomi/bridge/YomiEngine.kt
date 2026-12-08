@@ -29,6 +29,8 @@ interface YomiPlatform {
 
 class YomiContext(private val root: File, private val platform: YomiPlatform) : MangaLoaderContext() {
     @Volatile var session: WebsiteSession? = null
+    private val sourceTag = ThreadLocal<String?>()
+    fun sourceTagContext(value: String): kotlin.coroutines.CoroutineContext = sourceTag.asContextElement(value)
     private val requestTag = ThreadLocal<Any?>()
     override fun getRequestTag(): Any? = requestTag.get()
     fun requestTagContext(value: Any?): kotlin.coroutines.CoroutineContext = requestTag.asContextElement(value)
@@ -62,12 +64,15 @@ class YomiContext(private val root: File, private val platform: YomiPlatform) : 
             val req = chain.request().newBuilder().apply {
                 if(chain.request().header("User-Agent") == null) header("User-Agent", getDefaultUserAgent())
             }.build()
+            sourceTag.get()?.let { session?.registerSourceHost(it, req.url.toString()) }
             val response=chain.proceed(req)
             val type=response.header("Content-Type").orEmpty()
             val challenge=response.header("cf-mitigated").equals("challenge",ignoreCase=true) ||
                 (type.contains("html",ignoreCase=true) && HttpClient.looksLikeChallenge(response.peekBody(32768).string()))
             if(challenge){
                 response.close()
+                if(req.tag(CancellationToken::class.java)?.isInteractiveVerificationAllowed()==true)
+                    chain.call().timeout().clearTimeout()
                 val token=req.tag(CancellationToken::class.java)
                 val bridge=session
                 // Only requests carrying the originating screen's consent token may
@@ -249,8 +254,17 @@ class YomiSource(private val info: SourceInfo, val parserName: String, private v
     private val paging=ConcurrentHashMap<String,MutableMap<Int,Pair<Int,List<Manga>>>>()
     override fun getInfo()=info
     fun <T> block(token:CancellationToken, action:suspend ()->T):T {
+        engine.context.session?.registerSourceHost(info.id,info.baseUrl)
         token.throwIfCancelled();val job=Job();val hook=Runnable { job.cancel() };token.onCancel(hook)
-        try { return runBlocking(job + engine.context.requestTagContext(token)) { action() } }
+        try { return runBlocking(job + engine.context.requestTagContext(token) + engine.context.sourceTagContext(info.id)) {
+            try { action() } catch (needed:YomiBrowserRequired) {
+                // Some parsers request a browser directly instead of returning a challenge response.
+                engine.context.session?.registerSourceHost(info.id,needed.page)
+                if (!token.isInteractiveVerificationAllowed() || engine.context.session?.verify(needed.page,null,token)!=true) throw needed
+                token.throwIfCancelled()
+                action() // exactly one retry; a persistent check remains an actionable source error
+            }
+        } }
         catch(e:Exception){
             if(token.isCancelled || e is CancellationException)throw SourceException.cancelled()
             if(e is SourceException)throw e

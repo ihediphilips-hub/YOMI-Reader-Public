@@ -14,15 +14,16 @@ import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
 import com.kage.reader.core.Prefs;
 
-/** Appearance page: live preview, colour, text and shapes, navigation and manga details. */
+/** Plain preference rows and confirmed radio-choice dialogs; optional standalone live preview. */
 public final class AppearanceScreen extends Screen {
     private static final String[] START_TABS = {"Library", "Updates", "History", "Browse"};
-    private static final String[] THEMES = {"System", "Light", "Dark"};
+    private static final String[] THEMES = {"System default", "Light", "Dark"};
     private static final String[] TEXT_SIZES = {"Small", "Default", "Large", "Huge"};
     private static final String[] CORNERS = {"Square", "Soft", "Round"};
     private static final String[] COLUMN_LABELS = {"2", "3", "4"};
 
     private FrameLayout previewHolder;
+    private final boolean inline;
 
     /** A saved choice that is one of a few labelled options. */
     private interface Choice {
@@ -31,14 +32,19 @@ public final class AppearanceScreen extends Screen {
     }
 
     public AppearanceScreen(MainActivity activity) {
+        this(activity, false);
+    }
+
+    AppearanceScreen(MainActivity activity, boolean inline) {
         super(activity);
+        this.inline = inline;
     }
 
     @Override
     protected View build() {
         final Prefs prefs = KageApp.get().prefs();
         LinearLayout page = Ui.vertical(activity);
-        page.addView(Ui.topBar(activity, "Appearance", new Runnable() {
+        if (!inline) page.addView(Ui.topBar(activity, "Appearance", new Runnable() {
             @Override
             public void run() {
                 activity.pop();
@@ -47,25 +53,46 @@ public final class AppearanceScreen extends Screen {
 
         ScrollView scroll = new ScrollView(activity);
         LinearLayout col = Ui.vertical(activity);
-        col.setPadding(Ui.dp(activity, 16), 0, Ui.dp(activity, 16), Ui.dp(activity, 28));
+        col.setPadding(Ui.dp(activity, 24), 0, Ui.dp(activity, 24), Ui.dp(activity, 16));
         scroll.addView(col, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         // ---- Live preview
-        previewHolder = new FrameLayout(activity);
+        if (!inline) {
+            previewHolder = new FrameLayout(activity);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         plp.topMargin = Ui.dp(activity, 8);
         col.addView(previewHolder, plp);
         refreshPreview();
 
+        }
+
         // ---- Colour
         col.addView(sectionLabel("Colour"));
         LinearLayout colour = card();
-        colour.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 6));
-        colour.addView(fieldLabel("Colour scheme"));
-        colour.addView(Appearance.accentPicker(activity));
+        colour.setPadding(0, 0, 0, 0);
+        final int[] accents = android.os.Build.VERSION.SDK_INT >= 31
+                ? new int[]{Prefs.ACCENT_ROSE, Prefs.ACCENT_OCEAN, Prefs.ACCENT_FOREST,
+                        Prefs.ACCENT_VIOLET, Prefs.ACCENT_AMBER, Prefs.ACCENT_DYNAMIC}
+                : new int[]{Prefs.ACCENT_ROSE, Prefs.ACCENT_OCEAN, Prefs.ACCENT_FOREST,
+                        Prefs.ACCENT_VIOLET, Prefs.ACCENT_AMBER};
+        final String[] accentNames = android.os.Build.VERSION.SDK_INT >= 31
+                ? new String[]{"Rose", "Ocean", "Forest", "Violet", "Amber", "Dynamic"}
+                : new String[]{"Rose", "Ocean", "Forest", "Violet", "Amber"};
+        colour.addView(menuRow("Colour scheme", accentNames, new Choice() {
+            @Override public int get() {
+                for (int i = 0; i < accents.length; i++) if (accents[i] == prefs.accent()) return i;
+                return 0;
+            }
+            @Override public void set(int value) {
+                if (prefs.accent() == accents[value]) return;
+                prefs.setAccent(accents[value]);
+                activity.applyThemeChange();
+            }
+        }));
+        colour.addView(divider());
         colour.addView(menuRow("Theme", THEMES, new Choice() {
             @Override public int get() { return prefs.themeMode(); }
             @Override public void set(int v) {
@@ -75,7 +102,7 @@ public final class AppearanceScreen extends Screen {
             }
         }));
         colour.addView(divider());
-        colour.addView(switchRow("Pure black", "Dark theme panels only. The page background is always black.",
+        colour.addView(switchRow("Pure black", "Optional AMOLED-black background. Turn off for the softer dark-gray theme.",
                 prefs.pureBlack(), new CompoundButton.OnCheckedChangeListener() {
                     @Override
                     public void onCheckedChanged(CompoundButton b, boolean checked) {
@@ -89,7 +116,7 @@ public final class AppearanceScreen extends Screen {
         // ---- Text and shapes
         col.addView(sectionLabel("Text and covers"));
         LinearLayout shapes = card();
-        shapes.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 16));
+        shapes.setPadding(0, 0, 0, 0);
         shapes.addView(menuRow("Text size", TEXT_SIZES, new Choice() {
             @Override public int get() { return prefs.textScale(); }
             @Override public void set(int v) {
@@ -119,7 +146,7 @@ public final class AppearanceScreen extends Screen {
         // ---- Navigation
         col.addView(sectionLabel("Navigation"));
         LinearLayout nav = card();
-        nav.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 6));
+        nav.setPadding(0, 0, 0, 0);
         nav.addView(menuRow("Open the app on", START_TABS, new Choice() {
             @Override public int get() { return prefs.startTab(); }
             @Override public void set(int v) { prefs.setStartTab(v); }
@@ -155,7 +182,7 @@ public final class AppearanceScreen extends Screen {
         // ---- Manga details
         col.addView(sectionLabel("Manga details"));
         LinearLayout details = card();
-        details.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 6), Ui.dp(activity, 16), Ui.dp(activity, 6));
+        details.setPadding(0, 0, 0, 0);
         details.addView(switchRow("Collapse long descriptions", "Start with four lines; tap the text to expand.",
                 prefs.collapseDescription(), new CompoundButton.OnCheckedChangeListener() {
                     @Override
@@ -164,6 +191,10 @@ public final class AppearanceScreen extends Screen {
                     }
                 }));
         col.addView(details);
+        if (inline) {
+            scroll.removeView(col);
+            return col;
+        }
         return page;
     }
 
@@ -194,6 +225,8 @@ public final class AppearanceScreen extends Screen {
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 26));
         slp.topMargin = Ui.dp(activity, 8);
+        slp.leftMargin = Ui.dp(activity, 8);
+        slp.rightMargin = Ui.dp(activity, 8);
         box.addView(search, slp);
 
         // covers
@@ -273,95 +306,54 @@ public final class AppearanceScreen extends Screen {
         return v;
     }
 
-    /** A row with the title on the left and the current choice on the right; tapping opens a pop-up menu. */
-    private View menuRow(String title, final String[] labels, final Choice choice) {
-        LinearLayout r = Ui.vertical(activity);
-        r.setGravity(Gravity.START);
-        r.setMinimumHeight(Ui.dp(activity, 64));
-        r.setPadding(0, Ui.dp(activity, 6), 0, Ui.dp(activity, 6));
-        r.addView(Ui.text(activity, title, 16, Ui.TEXT, true),
-                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        final TextView value = Ui.text(activity, labels[clamp(choice.get(), labels.length)] + "  \u25BE",
-                14, Ui.PILL_TEXT, true);
-        value.setGravity(Gravity.CENTER);
-        value.setMinHeight(Ui.dp(activity, 48));
-        value.setMaxLines(2);
-        value.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 14), Ui.dp(activity, 8));
-        value.setBackground(Ui.interactive(activity, Ui.PILL, 20));
-        LinearLayout.LayoutParams choiceLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        choiceLp.topMargin = Ui.dp(activity, 8);
-        r.addView(value, choiceLp);
-        View.OnClickListener open = new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showMenu(value, labels, choice);
-            }
-        };
-        value.setOnClickListener(open);
-        r.setOnClickListener(open);
-        return r;
+    /** Plain title/value rows, matching the reference settings list. */
+    private View menuRow(final String title, final String[] labels, final Choice choice) {
+        LinearLayout row = Ui.vertical(activity);
+        row.setMinimumHeight(Ui.dp(activity, 72));
+        row.setPadding(0, Ui.dp(activity, 14), 0, Ui.dp(activity, 14));
+        row.setBackground(Ui.interactive(activity, 0x00000000, 0));
+        row.addView(Ui.text(activity, title, 16, Ui.TEXT, false));
+        final TextView value = Ui.text(activity, labels[clamp(choice.get(), labels.length)], 14, Ui.TEXT2, false);
+        value.setPadding(0, Ui.dp(activity, 4), 0, 0);
+        row.addView(value);
+        row.setOnClickListener(v -> showMenu(title, value, labels, choice));
+        return row;
     }
 
     private static int clamp(int v, int size) {
         return Math.max(0, Math.min(size - 1, v));
     }
 
-    private void showMenu(final TextView value, final String[] labels, final Choice choice) {
-        final android.widget.PopupWindow[] holder = new android.widget.PopupWindow[1];
+    private void showMenu(String title, final TextView value, final String[] labels, final Choice choice) {
+        // Keep stored theme indices (system=0, light=1, dark=2) while using screenshot order.
+        final boolean theme = "Theme".equals(title);
+        final int[] mapping = theme ? new int[]{1, 2, 0} : null;
+        final String[] displayed = theme ? new String[]{"Light", "Dark", "System default"} : labels;
         final int current = clamp(choice.get(), labels.length);
-        LinearLayout list = Ui.vertical(activity);
-        android.graphics.drawable.GradientDrawable bg = SettingsStyle.card(activity);
-        bg.setStroke(Ui.dp(activity, 1), Ui.DIVIDER);
-        list.setBackground(bg);
-        list.setClipToOutline(true);
-        list.setMinimumWidth(Ui.dp(activity, 176));
-        list.setPadding(0, Ui.dp(activity, 6), 0, Ui.dp(activity, 6));
-        for (int i = 0; i < labels.length; i++) {
-            final int index = i;
-            boolean selected = i == current;
-            LinearLayout item = Ui.horizontal(activity);
-            item.setGravity(Gravity.CENTER_VERTICAL);
-            item.setMinimumHeight(Ui.dp(activity, 48));
-            item.setPadding(Ui.dp(activity, 18), 0, Ui.dp(activity, 18), 0);
-            item.addView(Ui.text(activity, labels[i], 15, selected ? Ui.PILL_TEXT : Ui.TEXT, selected),
-                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            if (selected) item.addView(Ui.text(activity, "\u2713", 15, Ui.PILL_TEXT, true));
-            item.setBackground(Ui.interactive(activity, selected ? Ui.PILL : 0x00000000, 0));
-            item.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    holder[0].dismiss();
-                    if (index == current) return;
-                    choice.set(index);
-                    value.setText(labels[index] + "  \u25BE");
+        final int[] selected = {current};
+        int checked = theme ? (current == 0 ? 2 : current - 1) : current;
+        Ui.dialog(activity).setTitle(title)
+                .setSingleChoiceItems(displayed, checked, (dialog, which) -> selected[0] = theme ? mapping[which] : which)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("OK", (dialog, which) -> {
+                    if (selected[0] == current) return;
+                    choice.set(selected[0]);
+                    value.setText(labels[selected[0]]);
                     refreshPreview();
-                }
-            });
-            list.addView(item, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        }
-        android.widget.ScrollView menuScroll = new android.widget.ScrollView(activity);
-        menuScroll.addView(list);
-        android.widget.PopupWindow pw = new android.widget.PopupWindow(menuScroll,
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
-        pw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
-        pw.setOutsideTouchable(true);
-        holder[0] = pw;
-        pw.showAsDropDown(value, 0, 0, Gravity.END);
+                }).show();
     }
 
     private LinearLayout card() {
         LinearLayout c = Ui.vertical(activity);
-        c.setBackground(SettingsStyle.card(activity));
+        c.setBackgroundColor(0x00000000);
         c.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return c;
     }
 
     private TextView sectionLabel(String title) {
-        TextView t = Ui.text(activity, title, 13, Ui.ACCENT, true);
-        t.setPadding(Ui.dp(activity, 8), Ui.dp(activity, 20), 0, Ui.dp(activity, 8));
+        TextView t = Ui.text(activity, title, 13, Ui.TEXT2, true);
+        t.setPadding(0, Ui.dp(activity, 16), 0, Ui.dp(activity, 4));
         return t;
     }
 
@@ -379,7 +371,7 @@ public final class AppearanceScreen extends Screen {
         r.setPadding(0, Ui.dp(activity, 6), 0, Ui.dp(activity, 6));
         LinearLayout text = Ui.vertical(activity);
         text.setPadding(0, 0, Ui.dp(activity, 12), 0);
-        text.addView(Ui.text(activity, title, 16, Ui.TEXT, true));
+        text.addView(Ui.text(activity, title, 16, Ui.TEXT, false));
         TextView s = Ui.text(activity, subtitle, 13, Ui.TEXT2, false);
         s.setPadding(0, Ui.dp(activity, 2), 0, 0);
         text.addView(s);

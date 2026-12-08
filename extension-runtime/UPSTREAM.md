@@ -1,0 +1,1 @@
+Source API adapted from mihonapp/mihon, commit 200ec95c0f7ef7316244fb7c1b61ea9a0ef99ed2. Apache 2.0; see LICENSE-UPSTREAM. Network adapters and Yomi bridge are local implementations. This is not an official Mihon build.

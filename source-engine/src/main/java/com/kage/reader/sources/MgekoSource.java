@@ -62,7 +62,9 @@ public final class MgekoSource extends HtmlSource {
             String href=a.absUrl("href");if(!CHAPTER.matcher(DynastyScansSource.path(href)).matches())continue;
             String cid=idOf(href);if(cid==null || !seen.add(cid))continue;
             String name=text(a.selectFirst(".chapter-title"));if(name==null || name.isEmpty())name=a.text().replaceAll("\\s+"," ").trim();
-            out.add(new ChapterEntry(cid,name,number(name),0));
+            Element row=a.closest("li");if(row==null)row=a;
+            Element published=row.selectFirst("time.chapter-update, time[datetime], .chapter-update");
+            out.add(new ChapterEntry(cid,name,number(name),date(published)));
         }
         if(out.isEmpty())throw SourceException.parse("Mgeko all-chapters page contains no chapter links",null);
         return out;

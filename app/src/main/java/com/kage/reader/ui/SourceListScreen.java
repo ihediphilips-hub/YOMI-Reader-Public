@@ -22,7 +22,6 @@ import android.widget.LinearLayout;
 import android.widget.ListPopupWindow;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
@@ -66,9 +65,16 @@ public final class SourceListScreen extends Screen {
         super(activity);
     }
 
+    @Override public void onResume(){
+        if(adapter==null)return;
+        all.clear();all.addAll(com.kage.reader.core.PluginManager.get().sourceSettingsEntries());
+        Collections.sort(all,(a,b)->a.name.compareToIgnoreCase(b.name));
+        applyFilters();
+    }
+
     @Override
     protected View build() {
-        all.addAll(KageApp.get().registry().getInfos());
+        all.addAll(com.kage.reader.core.PluginManager.get().sourceSettingsEntries());
         Collections.sort(all, new Comparator<SourceInfo>() {
             @Override
             public int compare(SourceInfo a, SourceInfo b) {
@@ -99,7 +105,7 @@ public final class SourceListScreen extends Screen {
         searchInput.setHint("Search sources");
         searchInput.setHintTextColor(Ui.TEXT2);
         searchInput.setTextColor(Ui.TEXT);
-        searchInput.setTextSize(17);
+        searchInput.setTextSize(16*Ui.TEXT_SCALE);
         searchInput.setSingleLine(true);
         searchInput.setBackground(null);
         searchInput.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
@@ -365,8 +371,8 @@ public final class SourceListScreen extends Screen {
                     public void onClick(View v) {
                         boolean now = !app.isEnabled(info.id);
                         app.setEnabled(info.id, now);
-                        Toast.makeText(activity, now ? info.name + " added to search and updates"
-                                : info.name + " removed from search and updates", Toast.LENGTH_SHORT).show();
+                        com.kage.reader.ui.Ui.notice(activity,now ? info.name + " added to search and updates"
+                                : info.name + " removed from search and updates");
                         adapter.notifyDataSetChanged();
                     }
                 });

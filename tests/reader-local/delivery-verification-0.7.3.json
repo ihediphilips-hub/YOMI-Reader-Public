@@ -1,0 +1,34 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.3_Popup_Drag_Select.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.3",
+      "versionCode": 23,
+      "signatureMatchesDelivered072": true,
+      "sha256": "d8bc0e920a552a744772393aa521439881f1ca550a7ae7a3f108a577d3ae76f8",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.3_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.3",
+      "versionCode": 23,
+      "signatureMatchesDelivered072": true,
+      "sha256": "3affcfc28cb75750bb434c5156caed4236f9d891842de5dd02361c50b570c261",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    }
+  ],
+  "lintErrors": 0,
+  "lintWarnings": 94,
+  "dragStateChecksPassed": 10,
+  "boundaryCasesPassed": 9,
+  "legacyOrderCasesPassed": 4,
+  "sourceStructuralChecksPassed": 13,
+  "instrumentationCompiled": true,
+  "instrumentationRun": false,
+  "phoneAcceptanceTests": false,
+  "visualReview": false
+}

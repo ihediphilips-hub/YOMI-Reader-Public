@@ -1,6 +1,7 @@
 package com.kage.reader.core;
 
 import android.content.Context;
+import com.kage.reader.KageApp;
 import android.content.SharedPreferences;
 
 import java.util.HashSet;
@@ -10,6 +11,10 @@ import java.util.Set;
 public final class BrowsePrefs {
     public static final int MIN_CONCURRENT = 1;
     public static final int MAX_CONCURRENT = 16;
+    public boolean sourceAutoUpdate(){return sp.getBoolean("source_auto_update",false)&&autoReplaceBuiltins();}
+    public boolean autoReplaceBuiltins(){return sp.getBoolean("source_auto_replace_builtin",false);}
+    public void consentToBuiltinUpdates(){sp.edit().putBoolean("source_auto_replace_builtin",true).apply();}
+    public void setSourceAutoUpdate(boolean value){sp.edit().putBoolean("source_auto_update",value).apply();SourceAutoUpdater.configure(KageApp.get(),value);}
     /** Language code used for sources that do not declare a language. */
     public static final String VARIOUS = "";
 

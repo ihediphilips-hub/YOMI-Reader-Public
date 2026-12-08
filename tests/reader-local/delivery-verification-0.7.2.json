@@ -1,0 +1,30 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.2_Download_Local.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.2",
+      "versionCode": 22,
+      "signatureMatchesDelivered071": true,
+      "sha256": "abf92f3b4391c85aff2c6b7808e212c0912529500b4fa9df243b773903c56275",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.2_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.2",
+      "versionCode": 22,
+      "signatureMatchesDelivered071": true,
+      "sha256": "a444eda6e8efc8722cb4c0303c4f2b1135c985509e34a6b5c70f544cae9faf20",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    }
+  ],
+  "runtimePhoneTests": false,
+  "visualReview": false,
+  "lintErrors": 0,
+  "lintWarnings": 96,
+  "boundaryCasesPassed": 9,
+  "legacyOrderCasesPassed": 4
+}

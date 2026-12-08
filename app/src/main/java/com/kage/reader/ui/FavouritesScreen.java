@@ -84,8 +84,14 @@ public final class FavouritesScreen extends Screen {
                 new LinearLayout.LayoutParams(Ui.dp(activity, 22), Ui.dp(activity, 22)));
         TextView hint = Ui.text(activity, "Search manga", 16, Ui.TEXT2, false);
         hint.setSingleLine(true);
+        hint.setEllipsize(android.text.TextUtils.TruncateAt.END);
         hint.setPadding(Ui.dp(activity, 18), 0, 0, 0);
-        bar.addView(hint);
+        bar.addView(hint, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        IconView local = Ui.barIcon(activity, IconView.Kind.DOWNLOAD,
+                v -> activity.push(new LocalScreen(activity)));
+        local.setContentDescription("Local storage — downloaded manga");
+        local.setTag("library-local-downloads");
+        bar.addView(local, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
         bar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -95,7 +101,7 @@ public final class FavouritesScreen extends Screen {
         LinearLayout holder = Ui.vertical(activity);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, Ui.SEARCH_BAR_HEIGHT_DP));
-        lp.setMargins(Ui.dp(activity, SIDE_DP), Ui.dp(activity, 4), Ui.dp(activity, SIDE_DP), Ui.dp(activity, SIDE_DP));
+        lp.setMargins(Ui.searchBarInset(activity), Ui.dp(activity, 4), Ui.searchBarInset(activity), Ui.dp(activity, SIDE_DP));
         holder.addView(bar, lp);
         return holder;
     }
@@ -138,7 +144,7 @@ public final class FavouritesScreen extends Screen {
                         }, new Async.Done<Boolean>() {
                             @Override
                             public void done(Boolean r, Exception e) {
-                                if (usable()) reload();
+                                if (usable()) {if(e==null){reload();Ui.notice(activity,"Removed from favourites");}else Ui.notice(activity,"Could not remove favourite");}
                             }
                         });
                     }

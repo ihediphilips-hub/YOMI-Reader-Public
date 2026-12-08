@@ -38,9 +38,14 @@ public final class ChapterArchiveSelfTest {
         check(".webp".equals(ChapterArchive.extension("RIFF0000WEBP".getBytes("ASCII"))),"WebP");
         check(".avif".equals(ChapterArchive.extension(new byte[]{0,0,0,20,'f','t','y','p','a','v','i','f'})),"AVIF");
         boolean rejected=false;try{ChapterArchive.extension("<html>error</html>".getBytes());}catch(IOException e){rejected=true;}check(rejected,"HTML denied");
-        File zipFile=new File(dir,"Chapter 1.zip");List<byte[]> pages=new ArrayList<>();for(int i=0;i<12;i++)pages.add(png(i));
+        check("Chapter 1.cbz".equals(ChapterArchive.fileName("Chapter 1")),"CBZ output filename");
+        check("Chapter_ 2.cbz".equals(ChapterArchive.fileName("Chapter: 2")),"safe CBZ output filename");
+        check("application/vnd.comicbook+zip".equals(ChapterArchive.MIME_TYPE),"CBZ MIME type");
+        File zipFile=new File(dir,ChapterArchive.fileName("Chapter 1"));List<byte[]> pages=new ArrayList<>();for(int i=0;i<12;i++)pages.add(png(i));
         try(ZipOutputStream z=new ZipOutputStream(new FileOutputStream(zipFile))){for(int i=0;i<pages.size();i++)ChapterArchive.addPage(z,i,pages.get(i));}
-        ChapterArchive.verify(zipFile,12);check(true,"ZIP CRC and full count");
+        ChapterArchive.verify(zipFile,12);check(true,"CBZ CRC and full count");
+        File legacy=new File(dir,"Legacy chapter.zip");java.nio.file.Files.copy(zipFile.toPath(),legacy.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        ChapterArchive.verify(legacy,12);check(true,"legacy ZIP remains readable by the same archive reader");legacy.delete();
         try(ZipFile zip=new ZipFile(zipFile)){Enumeration<? extends ZipEntry> entries=zip.entries();int index=0;while(entries.hasMoreElements()){
             ZipEntry e=entries.nextElement();check(e.getName().equals(String.format(Locale.ROOT,"%05d.png",index+1)),"page order");
             check(e.getMethod()==ZipEntry.STORED,"no costly recompression");

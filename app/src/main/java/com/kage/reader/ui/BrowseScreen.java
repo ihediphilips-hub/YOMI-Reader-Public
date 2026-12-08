@@ -10,9 +10,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.PopupMenu;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
@@ -62,6 +60,7 @@ public final class BrowseScreen extends Screen {
 
     private final List<Row> rows = new ArrayList<>();
     private BaseAdapter adapter;
+    private boolean listScrolling;
     private TextView tabSources, tabPlugins;
     private View indicatorSources, indicatorPlugins;
 
@@ -107,6 +106,7 @@ public final class BrowseScreen extends Screen {
                 new LinearLayout.LayoutParams(Ui.dp(activity, 22), Ui.dp(activity, 22)));
         TextView hint = Ui.text(activity, "Search manga", 16, Ui.TEXT2, false);
         hint.setSingleLine(true);
+        hint.setEllipsize(android.text.TextUtils.TruncateAt.END);
         hint.setPadding(Ui.dp(activity, 18), 0, 0, 0);
         bar.addView(hint, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         bar.setOnClickListener(new View.OnClickListener() {
@@ -122,7 +122,7 @@ public final class BrowseScreen extends Screen {
         });
         bar.addView(more, new LinearLayout.LayoutParams(Ui.dp(activity, 48), Ui.dp(activity, 48)));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, Ui.SEARCH_BAR_HEIGHT_DP));
-        blp.setMargins(Ui.dp(activity, 18), Ui.dp(activity, 4), Ui.dp(activity, 18), Ui.dp(activity, 18));
+        blp.setMargins(Ui.searchBarInset(activity), Ui.dp(activity, 4), Ui.searchBarInset(activity), Ui.dp(activity, 18));
         page.addView(bar, blp);
 
         // tab strip
@@ -146,6 +146,14 @@ public final class BrowseScreen extends Screen {
         list.setPadding(0, 0, 0, Ui.dp(activity, 16));
         adapter = new RowAdapter();
         list.setAdapter(adapter);
+        list.setOnScrollListener(new android.widget.AbsListView.OnScrollListener(){
+            public void onScroll(android.widget.AbsListView v,int first,int visible,int total){}
+            public void onScrollStateChanged(android.widget.AbsListView v,int state){
+                boolean was=listScrolling;listScrolling=state!=SCROLL_STATE_IDLE;
+                com.kage.reader.core.SourceAutoUpdater.setScrolling(listScrolling);
+                if(was&&!listScrolling)adapter.notifyDataSetChanged();
+            }
+        });
         page.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         // The source and plugin set-up runs on its own thread at app start. Touching the registry or the
@@ -190,8 +198,8 @@ public final class BrowseScreen extends Screen {
         lastTab = which;
         tabSources.setTextColor(which == TAB_SOURCES ? Ui.TEXT : Ui.TEXT2);
         tabPlugins.setTextColor(which == TAB_PLUGINS ? Ui.TEXT : Ui.TEXT2);
-        indicatorSources.setBackgroundColor(which == TAB_SOURCES ? Ui.ACCENT : 0x00000000);
-        indicatorPlugins.setBackgroundColor(which == TAB_PLUGINS ? Ui.ACCENT : 0x00000000);
+        indicatorSources.setBackgroundColor(which == TAB_SOURCES ? Ui.CONTROL : 0x00000000);
+        indicatorPlugins.setBackgroundColor(which == TAB_PLUGINS ? Ui.CONTROL : 0x00000000);
         rebuild();
         if (which == TAB_PLUGINS && !refreshedOnce && ready) refreshPlugins();
     }
@@ -204,30 +212,53 @@ public final class BrowseScreen extends Screen {
     // ------------------------------------------------------------------- menu
 
     private void showMenu(View anchor) {
-        PopupMenu menu = new PopupMenu(activity, anchor);
-        menu.getMenu().add(0, 1, 0, "Migrate");
-        menu.getMenu().add(0, 2, 1, "Repositories");
-        menu.getMenu().add(0, 3, 2, "Browse Settings");
-        menu.getMenu().add(0, 4, 3, "Refresh plugins");
-        menu.getMenu().add(0, 5, 4, "Bookmarks");
-        menu.getMenu().add(0, 6, 5, "Downloads");
-        menu.getMenu().add(0, 7, 6, "Random");
-        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(android.view.MenuItem item) {
-                switch (item.getItemId()) {
-                    case 1: activity.push(new MigrateScreen(activity)); return true;
-                    case 2: activity.push(new RepositoriesScreen(activity)); return true;
-                    case 3: activity.push(new BrowseSettingsScreen(activity)); return true;
-                    case 4: selectTab(TAB_PLUGINS); refreshPlugins(); return true;
-                    case 5: activity.push(new BookmarksScreen(activity)); return true;
-                    case 6: activity.push(new DownloadsScreen(activity)); return true;
-                    case 7: openRandom(); return true;
-                    default: return false;
-                }
-            }
-        });
-        menu.show();
+        final String[] labels={"Migrate","Repositories","Browse Settings","Refresh plugins","Bookmarks","Downloads","Random"};
+        final Runnable[] actions={
+                () -> activity.push(new MigrateScreen(activity)),
+                () -> activity.push(new RepositoriesScreen(activity)),
+                () -> activity.push(new BrowseSettingsScreen(activity)),
+                () -> {selectTab(TAB_PLUGINS);refreshPlugins();},
+                () -> activity.push(new BookmarksScreen(activity)),
+                () -> activity.push(new DownloadsScreen(activity)),
+                () -> openRandom()
+        };
+        // Compact text menu, positioned by window coordinates: its right edge sits flush with the
+        // screen edge and its top edge sits directly below the three-dot button, exactly like the
+        // reference. A plain ListPopupWindow anchors to the inset search button instead, which left
+        // a visible margin on the right and made the menu look shifted.
+        LinearLayout card = Ui.vertical(activity);
+        card.setBackground(Ui.backgroundPopup(activity, 10));
+        int cardPad = Ui.dp(activity, 6);
+        card.setPadding(0, cardPad, 0, cardPad);
+        final android.widget.PopupWindow popup = new android.widget.PopupWindow(card,
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+        popup.setElevation(Ui.dp(activity, 10));
+        popup.setOutsideTouchable(true);
+        for (int i = 0; i < labels.length; i++) {
+            final int index = i;
+            TextView row = Ui.text(activity, labels[i], 15, Ui.TEXT, false);
+            row.setTag("browse-themed-overflow");
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setSingleLine(true);
+            row.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            row.setPadding(Ui.dp(activity, 18), 0, Ui.dp(activity, 18), 0);
+            row.setBackground(Ui.interactive(activity, 0x00000000, 0));
+            row.setOnClickListener(v -> { popup.dismiss(); actions[index].run(); });
+            card.addView(row, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 48)));
+        }
+        android.graphics.Rect visible = new android.graphics.Rect();
+        anchor.getWindowVisibleDisplayFrame(visible);
+        int[] location = new int[2];
+        anchor.getLocationOnScreen(location);
+        int width = Math.min(Ui.dp(activity, 198), visible.width() - Ui.dp(activity, 8));
+        card.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        popup.setWidth(width);
+        popup.setHeight(card.getMeasuredHeight());
+        popup.showAtLocation(anchor, Gravity.NO_GRAVITY,
+                visible.right - width, location[1] + anchor.getHeight());
     }
 
     // ------------------------------------------------------------------- data
@@ -290,15 +321,16 @@ public final class BrowseScreen extends Screen {
         PluginManager pm = PluginManager.get();
         java.util.Set<String> enabledLanguages = prefs.languages();   // read once, not once per source
         boolean hiddenBuiltIns = !prefs.showBuiltInSources();
-        for (MangaSource s : app.registry().getWorking()) {
-            if (pm.visible(s.getInfo().id)) working.add(s.getInfo());
-        }
+        working.addAll(pm.sourceEntries());
+        java.util.Set<String> displayedIds=new java.util.HashSet<>();
+        java.util.Set<String> installedIds=new java.util.HashSet<>();
+        for(SourceInfo i:working){displayedIds.add(i.id);if(pm.isPlugin(i.id))installedIds.add(i.id);}
 
         // Last used: the sources the user opened most recently, whatever their language.
         List<SourceInfo> last = new ArrayList<>();
         for (String id : SearchStore.recentSources()) {
             SourceInfo i = app.registry().getInfo(id);
-            if (i != null && pm.visible(id) && app.registry().statusOf(id) == SourceStatus.WORKING && matches(i.name)) last.add(i);
+            if (i != null && displayedIds.contains(id) && pm.visible(id) && app.registry().statusOf(id) == SourceStatus.WORKING && matches(i.name)) last.add(i);
             if (last.size() >= LAST_USED_LIMIT) break;
         }
         if (!last.isEmpty()) {
@@ -306,10 +338,13 @@ public final class BrowseScreen extends Screen {
             for (SourceInfo i : last) addSource(i);
         }
 
+        java.util.Set<String> recentIds=new java.util.HashSet<>();
+        for(SourceInfo info:last)recentIds.add(info.id);
         Map<String, List<SourceInfo>> groups = new TreeMap<>(new LanguageOrder());
         for (SourceInfo i : working) {
+            if(recentIds.contains(i.id))continue;
             String lang = i.language == null ? "" : i.language.toLowerCase(Locale.ROOT);
-            if (!enabledLanguages.contains(lang) || !matches(i.name)) continue;
+            if (!com.kage.reader.sources.repo.SourceIdentity.listed(i,installedIds,enabledLanguages) || !matches(i.name)) continue;
             List<SourceInfo> g = groups.get(lang);
             if (g == null) { g = new ArrayList<>(); groups.put(lang, g); }
             g.add(i);
@@ -367,14 +402,18 @@ public final class BrowseScreen extends Screen {
         });
         boolean hasUserRepo = false;
         for (RepositoryStore.Repo ur : repos) if (!PluginManager.isBundled(ur.url)) hasUserRepo = true;
+        java.util.Map<String,PluginEntry> offeredUpdates=new java.util.HashMap<>();
+        for(PluginEntry offer:pm.available())offeredUpdates.put(offer.id,offer);
         boolean any = false;
         List<Row> updateRows = new ArrayList<>();
         for (PluginEntry e : installed) {
-            PluginEntry newer = pm.updateFor(e.id);
+            PluginEntry newer = offeredUpdates.get(e.id);
+            if(newer!=null && com.kage.reader.sources.repo.Versions.compare(newer.version,e.version)<=0)newer=null;
             if (newer == null || !matches(e.name)) continue;
             Row r = new Row(Row.INSTALLED);
             r.entry = e;
             r.update = newer;
+            r.text = BrowseUi.languageName(e.lang)+" · "+e.version+" · update "+newer.version;
             updateRows.add(r);
         }
         if (!updateRows.isEmpty()) {
@@ -400,6 +439,7 @@ public final class BrowseScreen extends Screen {
             for (PluginEntry e : g.getValue()) {
                 Row r = new Row(Row.AVAILABLE);
                 r.entry = e;
+                r.text = BrowseUi.languageName(e.lang)+" · "+e.version;
                 r.builtIn = false;
                 rows.add(r);
             }
@@ -421,15 +461,17 @@ public final class BrowseScreen extends Screen {
         @Override public Object getItem(int i) { return rows.get(i); }
         @Override public long getItemId(int i) { return i; }
         @Override public boolean isEnabled(int position) { return false; }
+        @Override public int getViewTypeCount(){return 7;}
+        @Override public int getItemViewType(int position){return rows.get(position).type;}
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             Row r = rows.get(position);
+            if(r.type==Row.AVAILABLE||r.type==Row.INSTALLED)return bindPluginRow(r,convertView);
+            if(r.type==Row.HEADER && convertView instanceof TextView){((TextView)convertView).setText(r.text);return convertView;}
             switch (r.type) {
                 case Row.HEADER: return BrowseUi.sectionHeader(activity, r.text);
                 case Row.SOURCE: return sourceRow(r.info);
-                case Row.INSTALLED: return installedRow(r);
-                case Row.AVAILABLE: return availableRow(r);
                 case Row.ERROR: {
                     TextView t = Ui.text(activity, r.text, 13, Ui.ERROR, false);
                     t.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 4));
@@ -454,8 +496,52 @@ public final class BrowseScreen extends Screen {
         }
     }
 
+    @Override public void onDestroy(){com.kage.reader.core.SourceAutoUpdater.setScrolling(false);super.onDestroy();}
+    private static final class PluginRowHolder {
+        LinearLayout row;TextView title,subtitle,letter;android.widget.ImageView image;
+        IconView website,action;
+    }
+    private View bindPluginRow(final Row data,View recycled){
+        PluginRowHolder h;
+        if(recycled!=null && recycled.getTag() instanceof PluginRowHolder)h=(PluginRowHolder)recycled.getTag();
+        else{
+            h=new PluginRowHolder();
+            FrameLayout logo=new FrameLayout(activity);logo.setBackground(Ui.round(activity,Ui.PANEL_HI,10));logo.setClipToOutline(true);
+            h.letter=Ui.text(activity,"",24,Ui.ACCENT,true);h.letter.setGravity(Gravity.CENTER);
+            logo.addView(h.letter,new FrameLayout.LayoutParams(-1,-1));
+            h.image=new android.widget.ImageView(activity);h.image.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            logo.addView(h.image,new FrameLayout.LayoutParams(-1,-1));
+            h.website=BrowseUi.iconAction(activity,IconView.Kind.GLOBE,"Website",null);
+            h.action=BrowseUi.iconAction(activity,IconView.Kind.DOWNLOAD,"Plugin details",null);
+            h.row=BrowseUi.row(activity,logo,"","",h.website,h.action);
+            LinearLayout texts=(LinearLayout)h.row.getChildAt(1);
+            h.title=(TextView)texts.getChildAt(0);
+            h.subtitle=Ui.text(activity,"",13,Ui.TEXT2,false);h.subtitle.setSingleLine(true);h.subtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);h.subtitle.setPadding(0,Ui.dp(activity,2),0,0);texts.addView(h.subtitle);
+            h.row.setTag(h);
+        }
+        PluginEntry e=data.entry;
+        h.title.setText(e.name);h.subtitle.setText(data.text);
+        h.letter.setText(e.name==null||e.name.isEmpty()?"?":e.name.substring(0,1).toUpperCase(Locale.ROOT));
+        float hue=((e.name==null?0:e.name.hashCode())&0x7fffffff)%360;
+        h.letter.setTextColor(android.graphics.Color.HSVToColor(new float[]{hue,0.65f,0.75f}));
+        boolean installed=data.type==Row.INSTALLED;
+        h.website.setVisibility(installed?View.GONE:View.VISIBLE);
+        h.website.setColor(Ui.ACCENT);h.action.setColor(Ui.ACCENT);
+        h.action.setKind(IconView.Kind.DOWNLOAD);
+        h.action.setContentDescription((installed?"Details of ":"Download plugin ")+e.name);
+        h.action.setOnClickListener(v->{if(installed)activity.push(new PluginDetailsScreen(activity,e.id));else activity.push(new PluginDetailsScreen(activity,e));});
+        h.website.setOnClickListener(v->BrowseUi.openWebsite(activity,e.site));
+        h.row.setOnClickListener(installed?v->activity.push(new PluginDetailsScreen(activity,e.id)):null);
+        h.row.setContentDescription(e.name);
+        // Memory only during scrolling. New logo work is limited to visible rows when idle.
+        com.kage.reader.core.ImageLoader images=KageApp.get().images();
+        images.bindPluginLogo(h.image,h.letter,e.id,e.name,e.iconUrl,e.baseUrl(),!listScrolling);
+        return h.row;
+    }
+
     private View sourceRow(final SourceInfo info) {
         String sub = BrowseUi.languageName(info.language == null ? "" : info.language.toLowerCase(Locale.ROOT));
+        if(PluginManager.get().loadError(info.id)!=null)sub += " · Needs reinstall";
         LinearLayout row = BrowseUi.row(activity,
                 BrowseUi.logo(activity, info.id, info.name, info.logoAsset, info.baseUrl, 48), info.name, sub);
         row.setContentDescription(info.name);
@@ -476,47 +562,18 @@ public final class BrowseScreen extends Screen {
     }
 
     private void openSource(SourceInfo info) {
+        if(PluginManager.get().loadError(info.id)!=null){activity.push(new PluginDetailsScreen(activity,info.id));return;}
         activity.push(new CatalogScreen(activity, info.id, null));
     }
 
-    private View installedRow(final Row r) {
-        final PluginEntry e = r.entry;
-        List<View> trailing = new ArrayList<>();
-        if (r.update != null) {
-            final PluginEntry newer = r.update;
-            trailing.add(BrowseUi.textAction(activity, "Update", new View.OnClickListener() {
-                @Override public void onClick(View v) { install(newer, true); }
-            }));
-        }
-        trailing.add(BrowseUi.iconAction(activity, IconView.Kind.SETTINGS, "Details of " + e.name, new View.OnClickListener() {
-            @Override public void onClick(View v) { activity.push(new PluginDetailsScreen(activity, e.id)); }
-        }));
-        String sub = BrowseUi.languageName(e.lang) + " · " + e.version
-                + (r.update != null ? " · update " + r.update.version : "");
-        LinearLayout row = BrowseUi.row(activity,
-                BrowseUi.logo(activity, e.id, e.name, null, e.baseUrl(), 48), e.name, sub,
-                trailing.toArray(new View[0]));
-        row.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { activity.push(new PluginDetailsScreen(activity, e.id)); }
-        });
-        return row;
-    }
-
-    private View availableRow(final Row r) {
-        final PluginEntry e = r.entry;
-        List<View> trailing = new ArrayList<>();
-        trailing.add(BrowseUi.iconAction(activity, IconView.Kind.GLOBE, "Open the website of " + e.name, new View.OnClickListener() {
-            @Override public void onClick(View v) { BrowseUi.openWebsite(activity, e.site); }
-        }));
-        trailing.add(BrowseUi.iconAction(activity, IconView.Kind.DOWNLOAD, "Install " + e.name, new View.OnClickListener() {
-            @Override public void onClick(View v) { install(e, false); }
-        }));
-        String sub = BrowseUi.languageName(e.lang) + " · " + e.version;
-        return BrowseUi.row(activity, BrowseUi.logo(activity, e.id, e.name, null, e.baseUrl(), 48), e.name, sub,
-                trailing.toArray(new View[0]));
-    }
-
     private void install(final PluginEntry entry, final boolean update) {
+        if(entry.isExtension()){
+            Ui.confirm(activity, update?"Update extension":"Install extension","Plugins run inside Yomi and can access app data. Install only from a repository you trust.",update?"Update":"Install",()->installConfirmed(entry,update));
+            return;
+        }
+        installConfirmed(entry,update);
+    }
+    private void installConfirmed(final PluginEntry entry, final boolean update) {
         Async.run(new Async.Work<Boolean>() {
             @Override public Boolean run() throws Exception {
                 PluginManager.get().install(entry);
@@ -525,11 +582,10 @@ public final class BrowseScreen extends Screen {
         }, new Async.Done<Boolean>() {
             @Override public void done(Boolean ok, Exception error) {
                 if (error != null) {
-                    Toast.makeText(activity, "Could not " + (update ? "update " : "install ") + entry.name + ": "
-                            + error.getMessage(), Toast.LENGTH_LONG).show();
+                    com.kage.reader.ui.Ui.notice(activity,"Could not " + (update ? "update " : "install ") + entry.name + ": "
+                            + error.getMessage());
                 } else {
-                    Toast.makeText(activity, entry.name + (update ? " updated to " + entry.version : " installed"),
-                            Toast.LENGTH_SHORT).show();
+                    com.kage.reader.ui.Ui.notice(activity,entry.name + (update ? " updated to " + entry.version : " installed"));
                 }
                 if (usable()) rebuild();
             }
@@ -540,7 +596,7 @@ public final class BrowseScreen extends Screen {
 
     private void openRandom() {
         if (!ready) {
-            Toast.makeText(activity, "Sources are still loading. Try again in a moment.", Toast.LENGTH_SHORT).show();
+            com.kage.reader.ui.Ui.notice(activity,"Sources are still loading. Try again in a moment.");
             return;
         }
         // Random discovery must not depend on the user's pinned search/feed sources.

@@ -13,7 +13,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
@@ -46,6 +45,8 @@ public final class BrowseSearchScreen extends Screen {
     private LinearLayout problems;
     private TextView summary;
     private FrameLayout stateHolder;
+    private FrameLayout emptyHolder;
+    private ScrollView scroll;
     private ConcurrentSearch search;
     private int generation;
 
@@ -79,7 +80,7 @@ public final class BrowseSearchScreen extends Screen {
         input.setHint(migrateFrom == null ? "Global search" : "Find in another source");
         input.setHintTextColor(Ui.TEXT2);
         input.setTextColor(Ui.TEXT);
-        input.setTextSize(17);
+        input.setTextSize(16*Ui.TEXT_SCALE);
         input.setSingleLine(true);
         input.setBackground(null);
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
@@ -112,9 +113,12 @@ public final class BrowseSearchScreen extends Screen {
         column.addView(results);
         column.addView(problems);
         column.setPadding(0, 0, 0, Ui.dp(activity, 24));
-        ScrollView scroll = new ScrollView(activity);
+        scroll = new ScrollView(activity);
         scroll.addView(column);
         stateHolder.addView(scroll, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        emptyHolder = new FrameLayout(activity);
+        emptyHolder.setVisibility(View.GONE);
+        stateHolder.addView(emptyHolder, new FrameLayout.LayoutParams(-1, -1));
         page.addView(stateHolder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         showIdle();
@@ -126,8 +130,7 @@ public final class BrowseSearchScreen extends Screen {
         results.removeAllViews();
         problems.removeAllViews();
         summary.setVisibility(View.GONE);
-        results.addView(Ui.emptyFace(activity, "_φ(.. )",
-                migrateFrom == null ? "Search for a manga." : "Find this title in another source."));
+        showEmpty(migrateFrom == null ? "Search for a manga." : "Find this title in another source.");
     }
 
     @Override
@@ -152,6 +155,9 @@ public final class BrowseSearchScreen extends Screen {
         if (search != null) search.cancel();
         results.removeAllViews();
         problems.removeAllViews();
+        emptyHolder.removeAllViews();
+        emptyHolder.setVisibility(View.GONE);
+        scroll.setVisibility(View.VISIBLE);
         total = done = hits = empty = failed = 0;
 
         KageApp app = KageApp.get();
@@ -169,7 +175,7 @@ public final class BrowseSearchScreen extends Screen {
         final List<MangaSource> chosen = pinned.isEmpty() ? eligible : pinned;
         if (chosen.isEmpty()) {
             summary.setVisibility(View.GONE);
-            results.addView(Ui.emptyChibi(activity, "No searchable sources. Check Browse Settings."));
+            showEmpty("No searchable sources. Check Browse Settings.");
             return;
         }
         total = chosen.size();
@@ -217,13 +223,23 @@ public final class BrowseSearchScreen extends Screen {
                         if (!usable() || gen != generation) return;
                         updateSummary(scope);
                         if (hits == 0) {
-                            results.addView(Ui.emptyChibi(activity, failed == total
-                                    ? "Search failed. Check your connection." : "No results found."));
+                            if (failed > 0) showEmpty(Ui.errorState(activity,
+                                    "Search failed. Check your connection.", () -> submit(query)));
+                            else showEmpty("No results found.");
                         }
                     }
                 });
             }
         });
+    }
+
+    private void showEmpty(String context) { showEmpty(Ui.emptyChibi(activity, context)); }
+
+    private void showEmpty(View state) {
+        emptyHolder.removeAllViews();
+        emptyHolder.addView(state, Ui.center());
+        emptyHolder.setVisibility(View.VISIBLE);
+        scroll.setVisibility(View.GONE);
     }
 
     private void updateSummary(String scope) {
@@ -301,10 +317,10 @@ public final class BrowseSearchScreen extends Screen {
         }, new Async.Done<Boolean>() {
             @Override public void done(Boolean ok, Exception error) {
                 if (error != null) {
-                    Toast.makeText(activity, "Could not add to Library: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                    com.kage.reader.ui.Ui.notice(activity,"Could not add to Library: " + error.getMessage());
                     return;
                 }
-                Toast.makeText(activity, "\"" + entry.title + "\" added to your Library", Toast.LENGTH_LONG).show();
+                com.kage.reader.ui.Ui.notice(activity,"\"" + entry.title + "\" added to your Library");
                 if (usable()) activity.pop();
             }
         });

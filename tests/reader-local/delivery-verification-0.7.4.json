@@ -1,0 +1,55 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.4_Search_Folder_Reader.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.4",
+      "versionCode": 24,
+      "signatureMatches073": true,
+      "sha256": "e670709cef9437359a3e2e13596cc9a5089dbcaec6542f19512360a905c89383",
+      "sizeBytes": 9702864,
+      "zipIntegrity": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.4_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.4",
+      "versionCode": 24,
+      "signatureMatches073": true,
+      "sha256": "ec2135079f6d4885f4aadc6cebc4e391583acb3cb458d2b0cbc0a457f1634024",
+      "sizeBytes": 9486741,
+      "zipIntegrity": true
+    }
+  ],
+  "structuralChecks": {
+    "bookmark_search_top_right": true,
+    "bookmark_hold_delete_centered": true,
+    "local_search_plus_separated": true,
+    "whole_folder_import": true,
+    "read_only_folder_grant": true,
+    "history_preserves_offline_index": true,
+    "history_action_visible": true,
+    "downloads_large_buttons": true,
+    "shared_button_spacing": true,
+    "bundled_repo_filtered": true,
+    "repo_plus_fab": true,
+    "stable_page_geometry": true,
+    "no_fixed_320dp_reader_rows": true,
+    "artwork_not_covered_by_spinner": true,
+    "next_chapter_same_lane": true,
+    "chapter_local_progress_and_bookmarks": true,
+    "bounded_prefetch": true,
+    "neutral_buttons": true,
+    "no_toasts": true
+  },
+  "readerLaneChecksPassed": 5,
+  "readerGeometryAndNaturalOrderCasesPassed": 17,
+  "previousDesignChecksPassed": 13,
+  "gradleCheckPassed": true,
+  "lintErrors": 0,
+  "lintWarnings": 97,
+  "instrumentationCompiled": true,
+  "instrumentationExecuted": false,
+  "phoneAcceptance": false,
+  "visualReview": false
+}

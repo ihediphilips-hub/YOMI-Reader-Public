@@ -38,12 +38,58 @@ public class MainActivity extends Activity {
 
     /** Set before recreate() so the Settings screen reopens after a theme change. */
     private static boolean reopenSettings = false;
+    private static boolean reopenSettingsInline = false;
 
     private final ArrayList<Screen> stack = new ArrayList<>();
     private FrameLayout content;
     private LinearLayout nav;
     private int currentTab = 0;
     private LinearLayout rootView;
+    private FrameLayout launchHost;
+    private com.kage.reader.ui.SplashView launchSplash;
+    private boolean shellBuilt;
+    private boolean shellDrawn;
+    private final Runnable prepareShell = new Runnable() {
+        @Override public void run() {
+            if (isFinishing() || isDestroyed() || shellBuilt) return;
+            if ((launchSplash != null && launchSplash.firstFrameAt() == 0L)
+                    || !KageApp.get().isStartupReady()) {
+                timer.postDelayed(this, 32L);
+                return;
+            }
+            shellBuilt = true;
+            buildShell();
+            rootView.getViewTreeObserver().addOnDrawListener(new android.view.ViewTreeObserver.OnDrawListener() {
+                @Override public void onDraw() {
+                    if (shellDrawn) return;
+                    shellDrawn = true;
+                    rootView.post(() -> {
+                        if (rootView.getViewTreeObserver().isAlive())
+                            rootView.getViewTreeObserver().removeOnDrawListener(this);
+                        finishLaunch();
+                    });
+                }
+            });
+        }
+    };
+
+    private void finishLaunch() {
+        if (launchSplash == null || isFinishing() || isDestroyed()) return;
+        long remaining = com.kage.reader.ui.StartupTiming.remaining(
+                launchSplash.firstFrameAt(), android.os.SystemClock.uptimeMillis(), shellDrawn);
+        if (remaining > 0) {
+            timer.postDelayed(this::finishLaunch, remaining);
+            return;
+        }
+        final com.kage.reader.ui.SplashView splash = launchSplash;
+        // The ready shell stays visible underneath: fade directly into the app, not a blank screen.
+        rootView.setAlpha(1f);
+        splash.release(() -> {
+            launchHost.removeView(splash);
+            if (launchSplash == splash) launchSplash = null;
+            rootView.setAlpha(1f);
+        });
+    }
     private long lastBackPress = 0;
     private View updatesDot;
     private final android.os.Handler timer = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -63,6 +109,19 @@ public class MainActivity extends Activity {
     private int insetL, insetT, insetR, insetB, navBarB;
     private View navDivider;
 
+    private java.util.function.Consumer<android.net.Uri> archiveResult;
+    public void chooseLocalArchive(java.util.function.Consumer<android.net.Uri> done) {
+        archiveResult = done;
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        pick.setType("*/*");
+        pick.addCategory(Intent.CATEGORY_OPENABLE);
+        pick.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/x-zip-compressed", "application/vnd.comicbook+zip", "application/x-cbz", "application/octet-stream"});
+        pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try { startActivityForResult(pick, 807); }
+        catch (android.content.ActivityNotFoundException e) { archiveResult = null; Ui.message(this, "Import", "No file picker is available."); }
+    }
+    private java.util.function.Consumer<android.net.Uri> localFolderResult;
+    public void chooseLocalFolder(java.util.function.Consumer<android.net.Uri> done){localFolderResult=done;Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION|Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);try{startActivityForResult(pick,808);}catch(android.content.ActivityNotFoundException e){localFolderResult=null;Ui.message(this,"Add folder","No folder picker is available.");}}
     private java.util.function.Consumer<String> folderResult;
     /** The system folder picker can select an existing folder or create one with its New folder action. */
     public void chooseDownloadFolder(java.util.function.Consumer<String> done) {
@@ -75,6 +134,12 @@ public class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
+        if(request==808){java.util.function.Consumer<android.net.Uri> callback=localFolderResult;localFolderResult=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&callback!=null){android.net.Uri uri=data.getData();try{getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(SecurityException ignored){}callback.accept(uri);}return;}
+        if (request == 807) {
+            java.util.function.Consumer<android.net.Uri> callback = archiveResult; archiveResult = null;
+            if (result == RESULT_OK && data != null && data.getData() != null && callback != null) callback.accept(data.getData());
+            return;
+        }
         if(request!=806)return;
         java.util.function.Consumer<String> callback=folderResult;folderResult=null;
         if(result!=RESULT_OK || data==null || data.getData()==null)return;
@@ -88,15 +153,40 @@ public class MainActivity extends Activity {
             if(callback!=null)callback.accept(tree.toString());
         }catch(SecurityException e){Ui.message(this,"Download folder","Cannot keep access to this folder. Choose another writable folder.");}
     }
+    private void handleNotificationIntent(Intent intent){
+        String destination=intent.getStringExtra("notification_destination");
+        if(intent.getBooleanExtra("open_downloads",false)||"downloads".equals(destination)){showTab(4);push(new com.kage.reader.ui.DownloadsScreen(this));}
+        else if("favourites".equals(destination))showTab(1);
+        else if("plugins".equals(destination)){showTab(4);push(new com.kage.reader.ui.NotificationSettingsScreen(this));}
+        intent.removeExtra("notification_destination");intent.removeExtra("open_downloads");
+    }
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);setIntent(intent);
-        if(intent.getBooleanExtra("open_downloads",false)){showTab(4);push(new com.kage.reader.ui.DownloadsScreen(this));}
+        if(shellBuilt)handleNotificationIntent(intent);
     }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Ui.applyTheme(this);
 
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Ui.BG));
+        launchHost = new FrameLayout(this);
+        launchHost.setBackgroundColor(Ui.BG);
+        // Theme recreation retains its destination; a real cold launch keeps the full animation.
+        if ((savedInstanceState == null && !reopenSettings) || !KageApp.get().isStartupReady()) {
+            launchSplash = new com.kage.reader.ui.SplashView(this);
+            launchSplash.setBackgroundColor(Ui.BG);
+            launchSplash.setClickable(true);
+            launchSplash.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            launchHost.addView(launchSplash, new FrameLayout.LayoutParams(-1, -1));
+        }
+        setContentView(launchHost);
+        Ui.styleSystemBars(this);
+        Ui.enableEdgeToEdge(this);
+        timer.post(prepareShell);
+    }
+
+    private void buildShell() {
         LinearLayout root = new LinearLayout(this);
         rootView = root;
         root.setOrientation(LinearLayout.VERTICAL);
@@ -116,10 +206,8 @@ public class MainActivity extends Activity {
         root.addView(nav, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        setContentView(root);
-        // Install the window decor before touching its system-bar controller.
-        Ui.styleSystemBars(this);
-        Ui.enableEdgeToEdge(this);
+        // Both layers share one window: no activity animation, position jump or blank frame.
+        launchHost.addView(root, 0, new FrameLayout.LayoutParams(-1, -1));
         installInsets(root);
 
         // The first-run pages were removed on request: the app opens straight on the start tab.
@@ -127,11 +215,13 @@ public class MainActivity extends Activity {
         if (reopenSettings) {
             reopenSettings = false;
             showTab(4);
-            push(new AppearanceScreen(this));
+            if (!reopenSettingsInline) push(new AppearanceScreen(this));
+            reopenSettingsInline = false;
         } else {
             showTab(KageApp.get().prefs().startTab());
         }
-        if(getIntent().getBooleanExtra("open_downloads",false)) {showTab(4);push(new com.kage.reader.ui.DownloadsScreen(this));}
+        handleNotificationIntent(getIntent());
+        com.kage.reader.ui.SearchScreen.warmUp();
     }
 
     /**
@@ -187,6 +277,7 @@ public class MainActivity extends Activity {
 
     /** Rebuilds the whole UI with the saved theme (the activity is recreated). */
     public void applyThemeChange() {
+        reopenSettingsInline = top() instanceof SettingsHomeScreen;
         reopenSettings = true;
         recreate();
     }
@@ -199,7 +290,8 @@ public class MainActivity extends Activity {
             boolean nowDark = (newConfig.uiMode & Configuration.UI_MODE_NIGHT_MASK)
                     == Configuration.UI_MODE_NIGHT_YES;
             if (nowDark != Ui.isDark()) {
-                reopenSettings = stack.size() > 1 && top() instanceof AppearanceScreen;
+                reopenSettingsInline = top() instanceof SettingsHomeScreen;
+                reopenSettings = reopenSettingsInline || (stack.size() > 1 && top() instanceof AppearanceScreen);
                 recreate();
             }
         }
@@ -235,7 +327,24 @@ public class MainActivity extends Activity {
         View page=top().getView();
         page.post(()->{
             View match=findSetting(page,title);
-            if(match!=null){android.graphics.Rect rect=new android.graphics.Rect(0,0,match.getWidth(),match.getHeight());match.requestRectangleOnScreen(rect,false);match.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);}
+            if(match==null)return;
+            View row=match;
+            while(row.getParent() instanceof View && !row.isClickable()){
+                View parent=(View)row.getParent();
+                if(parent instanceof android.widget.ScrollView || parent==page)break;
+                row=parent;
+            }
+            final View target=row;
+            android.graphics.drawable.Drawable old=target.getBackground();
+            target.setBackground(Ui.interactive(this,Ui.withAlpha(Ui.ACCENT,48),12));
+            target.setTag(com.kage.reader.R.id.yomi_setting_highlight,title);
+            target.post(()->{
+                android.graphics.Rect rect=new android.graphics.Rect(0,0,target.getWidth(),target.getHeight());
+                target.requestRectangleOnScreen(rect,false);
+                target.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);
+                target.announceForAccessibility(title);
+            });
+            target.postDelayed(()->{if(title.equals(target.getTag(com.kage.reader.R.id.yomi_setting_highlight))){target.setBackground(old);target.setTag(com.kage.reader.R.id.yomi_setting_highlight,null);}},3000);
         });
     }
     private View findSetting(View root,String title) {
@@ -259,6 +368,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (launchSplash != null || !shellBuilt) return;
         if (stack.size() > 1) {
             pop();
         } else if (top().isTab() && currentTab != 0) {
@@ -266,15 +376,32 @@ public class MainActivity extends Activity {
         } else if (KageApp.get().prefs().exitConfirm()
                 && android.os.SystemClock.elapsedRealtime() - lastBackPress > 2000) {
             lastBackPress = android.os.SystemClock.elapsedRealtime();
-            android.widget.Toast.makeText(this, "Press Back again to exit", android.widget.Toast.LENGTH_SHORT).show();
+            com.kage.reader.ui.Ui.notice(this,"Press Back again to exit");
         } else {
             super.onBackPressed();
         }
     }
 
+    private boolean verificationHostResumed;
+    private final Runnable bindVerificationHost = new Runnable() {
+        @Override public void run() {
+            if (!verificationHostResumed || isFinishing() || isDestroyed()) return;
+            // Sessions register lifecycle callbacks during background source initialization.
+            // A cold-start MainActivity may have already resumed by then: replay that state
+            // explicitly, without blocking the UI on the initialization latch.
+            if (!KageApp.get().isReady()) { timer.postDelayed(this, 100); return; }
+            KageApp.get().browserSessions().onActivityResumed(MainActivity.this);
+        }
+    };
+
     @Override
     protected void onResume() {
         super.onResume();
+        Ui.noticeHost(this,true);
+        com.kage.reader.core.SourceAutoUpdater.request(this,false,new java.util.concurrent.atomic.AtomicBoolean(),null);
+        verificationHostResumed = true;
+        timer.removeCallbacks(bindVerificationHost);
+        timer.post(bindVerificationHost);
         // the reader switches the palette to dark while it is open; restore the app theme
         Ui.applyTheme(this);
         if (!stack.isEmpty()) top().onResume();
@@ -283,12 +410,15 @@ public class MainActivity extends Activity {
         refreshUpdatesDot();
         timer.removeCallbacks(periodicCheck);
         timer.post(periodicCheck);
-        // The opening animation steps aside as soon as this screen is really on screen.
-        SplashActivity.shellReady();
+
     }
 
     @Override
     protected void onPause() {
+        Ui.noticeHost(this,false);
+        verificationHostResumed = false;
+        timer.removeCallbacks(bindVerificationHost);
+        if (KageApp.get().isReady()) KageApp.get().browserSessions().onActivityPaused(this);
         timer.removeCallbacks(periodicCheck);
         UpdateChecker.get().removeListener(updatesListener);
         super.onPause();
@@ -306,6 +436,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        timer.removeCallbacksAndMessages(null);
+        if (launchSplash != null) launchSplash.stop();
         for (Screen s : stack) s.onDestroy();
         super.onDestroy();
     }
@@ -421,7 +553,16 @@ public class MainActivity extends Activity {
         push(new DetailsScreen(this, entry));
     }
 
+    public void openOfflineReader(MangaEntry entry, String chapterId, int startPage) {
+        openOfflineReader(entry, chapterId, startPage, 0);
+    }
+    public void openOfflineReader(MangaEntry entry, String chapterId, int startPage, int offset) {
+        openReader(entry, chapterId, startPage, true, offset);
+    }
     public void openReader(MangaEntry entry, String chapterId, int startPage) {
+        openReader(entry, chapterId, startPage, false, 0);
+    }
+    private void openReader(MangaEntry entry, String chapterId, int startPage, boolean offline, int offset) {
         Intent i = new Intent(this, ReaderActivity.class);
         i.putExtra(ReaderActivity.EXTRA_SOURCE_ID, entry.sourceId);
         i.putExtra(ReaderActivity.EXTRA_MANGA_ID, entry.id);
@@ -429,6 +570,8 @@ public class MainActivity extends Activity {
         i.putExtra(ReaderActivity.EXTRA_COVER, entry.coverUrl);
         i.putExtra(ReaderActivity.EXTRA_CHAPTER_ID, chapterId);
         i.putExtra(ReaderActivity.EXTRA_START_PAGE, startPage);
+        i.putExtra(ReaderActivity.EXTRA_OFFLINE_ONLY, offline);
+        i.putExtra(ReaderActivity.EXTRA_START_OFFSET, offset);
         startActivity(i);
     }
 }

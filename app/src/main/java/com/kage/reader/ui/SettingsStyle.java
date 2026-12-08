@@ -7,7 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 public final class SettingsStyle {
     private SettingsStyle() {}
     public static int surface() {
-        return Ui.isDark() ? (com.kage.reader.KageApp.get().prefs().pureBlack() ? 0xFF080808 : 0xFF151517) : 0xFFF8F9F8;
+        return ThemePalette.settingsSurface(Ui.isDark(), com.kage.reader.KageApp.get().prefs().pureBlack());
     }
     public static GradientDrawable card(Context c) {
         GradientDrawable d = Ui.round(c, surface(), 20);

@@ -21,8 +21,12 @@ class YomiImages(private val engine:YomiEngine):ImageLoader.SourceImages {
         override fun redrawImageResponse(response:okhttp3.Response,redraw:(com.kage.reader.yomi.parsers.bitmap.Bitmap)->com.kage.reader.yomi.parsers.bitmap.Bitmap)=engine.context.redrawImageResponse(response,redraw)
         override fun createBitmap(width:Int,height:Int)=engine.context.createBitmap(width,height)
     }
-    override fun supports(sourceId:String)=engine.source(sourceId)!=null
-    override fun image(sourceId:String,url:String,token:CancellationToken)=engine.imageBytes(sourceId,url,token)
+    override fun supports(sourceId:String)=PluginManager.get().extensionBridge(sourceId)!=null || engine.source(sourceId)!=null
+    override fun image(sourceId:String,url:String,token:CancellationToken):ByteArray {
+        val extension=PluginManager.get().extensionBridge(sourceId)
+        if(extension!=null && (extension.canHandleImage(url)||engine.source(sourceId)==null))return extension.image(url,token)
+        return engine.imageBytes(sourceId,url,token)
+    }
     override fun logos(sourceId:String,size:Int,token:CancellationToken):List<String>{
         val source=engine.source(sourceId) ?: return emptyList()
         return source.block(token){

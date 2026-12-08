@@ -1,0 +1,32 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.9_Verification_Return.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.9",
+      "signerMatches078": true,
+      "sha256": "c4856bf2629095fcd1bb4c4b0192c8aad72e4347f1a36e5cabf2d73230234d3b",
+      "zipIntegrity": true,
+      "requestedCompiledContent": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.9_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.9",
+      "signerMatches078": true,
+      "sha256": "6508969072498daf0801be4e0b1e820df800ae06fdef2ba5035c858e8f1436a9",
+      "zipIntegrity": true,
+      "requestedCompiledContent": true
+    }
+  ],
+  "appCheckPassed": true,
+  "parserEngineCheckPassed": true,
+  "lintErrors": 0,
+  "newStructuralChecks": 19,
+  "productionPageStateFixturesPassed": 12,
+  "previousStructuralChecksPassed": 47,
+  "instrumentationCompiled": true,
+  "instrumentationExecuted": false,
+  "liveCloudflarePassVerified": false,
+  "deviceLayoutVerified": false
+}

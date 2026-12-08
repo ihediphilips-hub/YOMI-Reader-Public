@@ -4,9 +4,13 @@ import java.io.*;
 import java.util.*;
 import java.util.zip.*;
 
-/** Portable chapter ZIP rules. Pages retain reading order and original encoded bytes. */
+/** Portable CBZ (ZIP container) chapter rules. Pages retain reading order and original encoded bytes. */
 public final class ChapterArchive {
     private ChapterArchive() {}
+    public static final String FILE_EXTENSION = ".cbz";
+    public static final String MIME_TYPE = "application/vnd.comicbook+zip";
+    public static String fileName(String chapter) { return safeName(chapter) + FILE_EXTENSION; }
+
     public static String safeName(String name) {
         String s = name == null ? "" : name.trim().replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_");
         s = s.replaceAll("^[. ]+|[. ]+$", "");

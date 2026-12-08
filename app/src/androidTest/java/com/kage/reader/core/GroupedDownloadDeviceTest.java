@@ -44,7 +44,7 @@ public final class GroupedDownloadDeviceTest extends InstrumentationTestCase {
     private void runQueue()throws Exception{ExecutorService executor=Executors.newSingleThreadExecutor();try{executor.submit(()->{try{manager.drain((name,pages,total)->{});}catch(InterruptedException e){Thread.currentThread().interrupt();}}).get(30,TimeUnit.SECONDS);}finally{manager.stop();executor.shutdownNow();}}
     public void testAOneMangaHundredSequentialChaptersAndFolder()throws Exception{
         List<ChapterEntry> list=chapters(100);add("one",list);assertEquals(1,manager.batches().size());assertEquals(100,manager.batches().get(0).chapters.size());queue("one");runQueue();DownloadManager.Batch b=manager.batches().get(0);assertEquals(100,b.completed);assertEquals(100d,b.percent,0.001);
-        for(int i=0;i<100;i++){assertEquals(list.get(i).id,calls.get("one").get(i));File zip=new File(Uri.parse(b.chapters.get(i).output).getPath());assertEquals(titlePrefix,zip.getParentFile().getParentFile().getName());assertEquals(titlePrefix+"-one",zip.getParentFile().getName());ChapterArchive.verify(zip,1);}
+        for(int i=0;i<100;i++){assertEquals(list.get(i).id,calls.get("one").get(i));File zip=new File(Uri.parse(b.chapters.get(i).output).getPath());assertEquals(titlePrefix,zip.getParentFile().getParentFile().getName());assertEquals(titlePrefix+"-one",zip.getParentFile().getName());assertEquals(ChapterArchive.fileName(b.chapters.get(i).name),zip.getName());ChapterArchive.verify(zip,1);}
     }
     public void testBThreeMangaRunSimultaneouslyWithIndependentProgress()throws Exception{
         for(String id:new String[]{"a","b","c"}){add(id,chapters(8));queue(id);}runQueue();assertEquals(3,manager.batches().size());assertTrue(peak.get()>=2);assertTrue(peak.get()<=2);for(DownloadManager.Batch b:manager.batches()){assertEquals(8,b.completed);assertEquals(DownloadManager.DONE,b.status);}
@@ -54,12 +54,28 @@ public final class GroupedDownloadDeviceTest extends InstrumentationTestCase {
         DownloadManager restored=new DownloadManager(app,index,()->"");awaitReady(restored);assertEquals(5,restored.batches().get(0).completed);String archive=restored.batches().get(0).chapters.get(0).output;manager=restored;queueFailed("recover");runQueue();assertEquals(6,manager.batches().get(0).completed);assertEquals(archive,manager.batches().get(0).chapters.get(0).output);assertEquals(7,calls.get("recover").size());
     }
     private void queueFailed(String manga)throws Exception{Field field=DownloadManager.class.getDeclaredField("jobs");field.setAccessible(true);synchronized(manager){for(DownloadManager.Job job:((Map<String,DownloadManager.Job>)field.get(manager)).values())if(job.manga.equals(manga)&&DownloadManager.FAILED.equals(job.status))job.status=DownloadManager.QUEUED;}}
+    public void testLegacyZipRecoveryDoesNotDuplicateOrRenameDownload()throws Exception{
+        add("legacy",chapters(1));
+        File folder=new File(new File(DownloadStorage.defaultRoot(app),titlePrefix),titlePrefix+"-legacy");assertTrue(folder.isDirectory()||folder.mkdirs());
+        File legacy=new File(folder,"Chapter 1.zip");try(java.util.zip.ZipOutputStream out=new java.util.zip.ZipOutputStream(new FileOutputStream(legacy))){ChapterArchive.addPage(out,0,png);}
+        ChapterArchive.verify(legacy,1);String originalPath=Uri.fromFile(legacy).toString();
+        assertEquals(originalPath,DownloadStorage.existing(app,"",titlePrefix,titlePrefix+"-legacy","Chapter 1"));
+        queue("legacy");runQueue();assertEquals(originalPath,manager.find(sourceId,"legacy","opaque-1").output);
+        assertTrue(legacy.isFile());assertFalse(new File(folder,"Chapter 1.cbz").exists());assertFalse(calls.containsKey("legacy"));
+        assertEquals(1,manager.offlinePages(sourceId,"legacy","opaque-1").size());
+    }
     public void testEOfflinePagesUseSavedZipWithoutSourceRequests()throws Exception{
         add("offline",chapters(3));queue("offline");runQueue();int requests=calls.get("offline").size();app.registry().unregister(sourceId);List<String> pages=manager.offlinePages(sourceId,"offline","opaque-1");assertEquals(1,pages.size());assertEquals(requests,calls.get("offline").size());assertTrue(new File(Uri.parse(pages.get(0)).getPath()).isFile());assertEquals(3,manager.offlineChapters(sourceId,"offline").size());
     }
     public void testPauseAndCancelPreserveCompletedZip()throws Exception{
         add("controls",chapters(50));queue("controls");ExecutorService executor=Executors.newSingleThreadExecutor();Future<?> work=executor.submit(()->{try{manager.drain((n,p,t)->{});}catch(InterruptedException e){Thread.currentThread().interrupt();}});
         long until=System.currentTimeMillis()+10000;while(manager.batches().get(0).completed<2&&System.currentTimeMillis()<until)Thread.sleep(10);manager.pauseBatch(sourceId+"\ncontrols");work.get(10,TimeUnit.SECONDS);int completed=manager.batches().get(0).completed;assertTrue(completed>=2);manager.cancelBatch(sourceId+"\ncontrols");Thread.sleep(150);assertEquals(completed,manager.batches().get(0).completed);for(DownloadManager.Job job:manager.batches().get(0).chapters)if(DownloadManager.DONE.equals(job.status))assertTrue(new File(Uri.parse(job.output).getPath()).isFile());executor.shutdownNow();
+    }
+    public void testClearHistoryKeepsArchivesAndOfflineRecordsAcrossRestore()throws Exception{
+        add("clear-history",chapters(2));queue("clear-history");runQueue();String output=manager.find(sourceId,"clear-history","opaque-1").output;
+        add("keep-paused",chapters(1));manager.clearHistory();long until=System.currentTimeMillis()+10000;while(!manager.find(sourceId,"clear-history","opaque-1").historyHidden&&System.currentTimeMillis()<until)Thread.sleep(10);
+        assertTrue(manager.find(sourceId,"clear-history","opaque-1").historyHidden);assertTrue(new File(Uri.parse(output).getPath()).isFile());assertEquals(2,manager.offlineChapters(sourceId,"clear-history").size());assertEquals(1,manager.offlinePages(sourceId,"clear-history","opaque-1").size());assertEquals(1,manager.batches().size());
+        DownloadManager restored=new DownloadManager(app,index,()->"");awaitReady(restored);assertTrue(restored.find(sourceId,"clear-history","opaque-1").historyHidden);assertEquals(2,restored.offlineChapters(sourceId,"clear-history").size());assertEquals(1,restored.batches().size());
     }
     @Override protected void tearDown()throws Exception{manager.stop();for(DownloadManager.Job job:manager.snapshot())manager.remove(job.id);app.images().setSourceImages(original);app.registry().unregister(sourceId);app.prefs().setSimultaneousManga(previousParallelism);super.tearDown();}
 }

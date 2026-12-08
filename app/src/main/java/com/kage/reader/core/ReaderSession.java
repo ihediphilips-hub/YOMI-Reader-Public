@@ -15,14 +15,14 @@ public final class ReaderSession {
     public static synchronized void set(String source, String manga, List<ChapterEntry> list) {
         sourceId = source;
         mangaId = manga;
-        chapters = list;
+        chapters = list == null ? null : new java.util.ArrayList<>(list);
     }
 
     /** Returns the stored list if it belongs to this manga, otherwise null. */
     public static synchronized List<ChapterEntry> get(String source, String manga) {
         if (chapters != null && source != null && source.equals(sourceId)
                 && manga != null && manga.equals(mangaId)) {
-            return chapters;
+            return new java.util.ArrayList<>(chapters);
         }
         return null;
     }

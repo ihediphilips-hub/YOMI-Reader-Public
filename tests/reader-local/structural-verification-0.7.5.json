@@ -1,0 +1,17 @@
+{
+  "chapter_selectors_are_circles": true,
+  "circle_keeps_checkbox_semantics": true,
+  "local_has_no_explanatory_sentence": true,
+  "local_has_no_duplicate_action": true,
+  "local_search_opens_page": true,
+  "bookmarks_search_opens_page": true,
+  "no_inline_search_fields": true,
+  "search_page_is_search_first": true,
+  "search_pages_filter_titles": true,
+  "bookmark_page_targets_saved_page": true,
+  "local_page_targets_offline_reader": true,
+  "browse_uses_themed_popup": true,
+  "browse_popup_has_all_actions": true,
+  "browse_dot_still_opens_menu": true,
+  "no_toasts": true
+}

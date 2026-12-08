@@ -73,7 +73,7 @@ public final class CatalogScreen extends Screen {
     private boolean hasNext = true;
     private boolean loading = false;
     private int generation = 0;
-    private CancellationToken token = new CancellationToken();
+    private CancellationToken token = new CancellationToken().allowInteractiveVerification();
     private final Set<String> seen = new HashSet<>();
 
     private boolean hasPopular, hasLatest;
@@ -204,7 +204,7 @@ public final class CatalogScreen extends Screen {
         grid.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> p, View v, int position, long id) {
-                activity.openDetails(adapter.items().get(position));
+                if (position >= 0 && position < adapter.items().size()) activity.openDetails(adapter.items().get(position));
             }
         });
         grid.setOnScrollListener(new AbsListView.OnScrollListener() {
@@ -289,7 +289,7 @@ public final class CatalogScreen extends Screen {
                 open.setPadding(0, Ui.dp(activity, 12), 0, Ui.dp(activity, 12));
                 open.setOnClickListener(v -> {
                     try { activity.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(info.baseUrl))); }
-                    catch (android.content.ActivityNotFoundException e) { android.widget.Toast.makeText(activity, "No browser is installed", android.widget.Toast.LENGTH_SHORT).show(); }
+                    catch (android.content.ActivityNotFoundException e) { com.kage.reader.ui.Ui.notice(activity,"No browser is installed"); }
                 });
                 unavailable.addView(open);
             }
@@ -314,6 +314,7 @@ public final class CatalogScreen extends Screen {
                     "This source does not provide any catalogue operations yet."));
             return root;
         }
+        KageApp.get().browserSessions().onActivityResumed(activity);
         refreshChrome();
         if (info.supports(Capability.FILTERS)) loadCatalogueOptions();
         reloadFirst();
@@ -688,23 +689,13 @@ public final class CatalogScreen extends Screen {
             }
         });
 
-        dialog.setContentView(sheet);
-        Window window = dialog.getWindow();
-        if (window != null) {
-            window.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-            window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-            window.setGravity(Gravity.BOTTOM);
-            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            WindowManager.LayoutParams attrs = window.getAttributes();
-            attrs.dimAmount = 0.48f;
-            window.setAttributes(attrs);
-        }
-        dialog.show();
+        // Shared edge-anchored layout also fixes the catalogue sheet's floating bottom gap.
+        Ui.showBottomSheet(dialog, sheet);
     }
 
     private void openRandomTitle() {
         if (adapter == null || adapter.items().isEmpty()) {
-            android.widget.Toast.makeText(activity, "Load the catalogue first to pick a random title", android.widget.Toast.LENGTH_SHORT).show();
+            com.kage.reader.ui.Ui.notice(activity,"Load the catalogue first to pick a random title");
             return;
         }
         int index = new java.util.Random().nextInt(adapter.items().size());
@@ -714,31 +705,57 @@ public final class CatalogScreen extends Screen {
     // -------------------------------------------------------------- loading
 
     /** Browser verification is the only legitimate way past a Cloudflare check; offer it, then retry. */
+    private boolean automaticCheckAttempted;
+    private boolean verificationOpening;
+
+    private void openAutomaticCheck(final CancellationToken mine, final int gen) {
+        if (!usable() || automaticCheckAttempted || verificationOpening || info == null) return;
+        automaticCheckAttempted = true;
+        verificationOpening = true;
+        showState(Ui.spinner(activity));
+        // Queue after attachment: the verification Activity must have a visible launch host.
+        activity.getWindow().getDecorView().post(() -> {
+            if (!usable() || mine.isCancelled() || gen != generation) { verificationOpening = false; return; }
+            KageApp.get().browserSessions().onActivityResumed(activity);
+            Async.run(() -> KageApp.get().browserSessions().verifyVisible(info.baseUrl, null, mine), (ok, error) -> {
+                verificationOpening = false;
+                if (!usable() || mine.isCancelled() || gen != generation) return;
+                if (Boolean.TRUE.equals(ok)) reloadFirst();
+                else { showState(restrictedState("Website check not complete.")); Ui.verificationFailed(activity); }
+            });
+        });
+    }
+
     private View restrictedState(String message) {
         LinearLayout box = Ui.vertical(activity);
         box.setGravity(Gravity.CENTER);
         box.addView(Ui.emptyState(activity, IconView.Kind.COMPASS, sourceName,
-                message + " If the browser below also stays on \"Just a moment\", this network address is being blocked \u2014 try mobile data."));
-        box.addView(Ui.button(activity, "Verify in browser", true, new View.OnClickListener() {
+                "Complete the website check to continue."));
+        box.addView(Ui.stateAction(activity, "Verify", true, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 final KageApp app = KageApp.get();
+                app.browserSessions().onActivityResumed(activity);
+                token.cancel();token=new CancellationToken().allowInteractiveVerification();
+                final CancellationToken checkToken=token;
+                final int checkGeneration = ++generation;
                 showState(Ui.spinner(activity));
                 Async.run(new Async.Work<Boolean>() {
                     @Override
                     public Boolean run() throws Exception {
                         String url = info != null && info.baseUrl.endsWith("/") ? info.baseUrl : (info == null ? "" : info.baseUrl + "/");
-                        return app.browserSessions().verify(url, null, new CancellationToken());
+                        return app.browserSessions().verifyVisible(url, null, checkToken);
                     }
                 }, new Async.Done<Boolean>() {
                     @Override
                     public void done(Boolean ok, Exception error) {
-                        if (!usable()) return;
+                        if (!usable() || checkToken.isCancelled() || checkGeneration != generation) return;
                         if (ok != null && ok) {
                             KageApp.get().http().clearTextCache();
                             reloadFirst();
                         } else {
-                            showState(restrictedState("The site did not release this connection after verification."));
+                            showState(restrictedState("Website check not complete."));
+                            Ui.verificationFailed(activity);
                         }
                     }
                 });
@@ -751,7 +768,7 @@ public final class CatalogScreen extends Screen {
                     activity.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
                             android.net.Uri.parse(info == null ? "" : info.baseUrl)));
                 } catch (android.content.ActivityNotFoundException e) {
-                    android.widget.Toast.makeText(activity, "No browser is installed", android.widget.Toast.LENGTH_SHORT).show();
+                    com.kage.reader.ui.Ui.notice(activity,"No browser is installed");
                 }
             }
         }));
@@ -817,12 +834,15 @@ public final class CatalogScreen extends Screen {
                 if (!usable() || gen != generation) return;
                 loading = false;
                 footerSpinner.setVisibility(View.GONE);
+                if (error == null && result == null) error = SourceException.format("The source returned an empty response. Try again.");
                 if (error != null) {
                     SourceException se = SourceException.wrap(error);
                     if (se.kind == SourceException.Kind.CANCELLED) return;
                     if (adapter.items().isEmpty()) {
                         if (se.kind == SourceException.Kind.ACCESS_RESTRICTED) {
-                            showState(restrictedState(se.userMessage()));
+                            if ((se.captcha || se.httpCode == 403) && !automaticCheckAttempted) {
+                                openAutomaticCheck(tk, gen);
+                            } else showState(restrictedState(se.userMessage()));
                             return;
                         }
                         showState(Ui.errorState(activity, se.userMessage(), new Runnable() {
@@ -837,7 +857,7 @@ public final class CatalogScreen extends Screen {
                     return;
                 }
                 for (MangaEntry e : result.items) {
-                    if (seen.add(e.id)) adapter.items().add(e);
+                    if (e != null && e.id != null && e.sourceId != null && seen.add(e.id)) adapter.items().add(e);
                 }
                 hasNext = result.hasNext && !result.items.isEmpty();
                 page = requested + 1;

@@ -45,6 +45,7 @@ public final class SourceSearchScreen extends Screen {
     private static final long TYPING_PAUSE_MS = 350;
 
     private final String sourceId;
+    private final String initialQuery;
     private String sourceName = "";
     private MangaSource source;
 
@@ -64,7 +65,7 @@ public final class SourceSearchScreen extends Screen {
         }
     };
     private final Set<String> seen = new HashSet<>();
-    private CancellationToken token = new CancellationToken();
+    private CancellationToken token = new CancellationToken().allowInteractiveVerification();
     private String activeQuery = "";
     private int generation = 0;
     private int page = 1;
@@ -72,8 +73,12 @@ public final class SourceSearchScreen extends Screen {
     private boolean loading = false;
 
     public SourceSearchScreen(MainActivity activity, String sourceId) {
+        this(activity, sourceId, "");
+    }
+    public SourceSearchScreen(MainActivity activity, String sourceId, String query) {
         super(activity);
         this.sourceId = sourceId;
+        this.initialQuery = query == null ? "" : query;
     }
 
     private String historyKey() {
@@ -175,7 +180,7 @@ public final class SourceSearchScreen extends Screen {
             public void onItemClick(AdapterView<?> p, View v, int position, long id) {
                 hideKeyboard();
                 if (!activeQuery.isEmpty()) SearchStore.addQuery(historyKey(), activeQuery);
-                activity.openDetails(adapter.items().get(position));
+                if (position >= 0 && position < adapter.items().size()) activity.openDetails(adapter.items().get(position));
             }
         });
         grid.setOnScrollListener(new AbsListView.OnScrollListener() {
@@ -221,6 +226,7 @@ public final class SourceSearchScreen extends Screen {
         page.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         showIdle();
+        if (!initialQuery.isEmpty()) input.setText(initialQuery);
 
         input.requestFocus();
         input.postDelayed(new Runnable() {
@@ -271,7 +277,7 @@ public final class SourceSearchScreen extends Screen {
         if (q.isEmpty() || source == null) return;
         generation++;
         token.cancel();
-        token = new CancellationToken();
+        token = new CancellationToken().allowInteractiveVerification();
         activeQuery = q;
         adapter.items().clear();
         adapter.notifyDataSetChanged();
@@ -306,26 +312,23 @@ public final class SourceSearchScreen extends Screen {
                 if (!usable() || gen != generation) return;
                 loading = false;
                 footerSpinner.setVisibility(View.GONE);
+                if (error == null && result == null) error = SourceException.format("The source returned an empty response. Try again.");
                 if (error != null) {
                     SourceException se = SourceException.wrap(error);
                     if (se.kind == SourceException.Kind.CANCELLED) return;
                     if (adapter.items().isEmpty()) {
-                        String message = se.kind == SourceException.Kind.ACCESS_RESTRICTED
-                                ? se.userMessage() + " Open " + sourceName + " from Browse and complete the browser check, then search again."
-                                : se.userMessage();
-                        showState(Ui.errorState(activity, message, new Runnable() {
-                            @Override
-                            public void run() {
-                                startSearch(input.getText().toString().trim());
-                            }
-                        }), true);
+                        if (se.kind == SourceException.Kind.ACCESS_RESTRICTED) {
+                            showState(verificationState(), true);
+                        } else {
+                            showState(Ui.errorState(activity, se.userMessage(), () -> startSearch(input.getText().toString().trim())), true);
+                        }
                     } else {
                         retryFooter.setVisibility(View.VISIBLE);
                     }
                     return;
                 }
                 for (MangaEntry e : result.items) {
-                    if (seen.add(e.id)) adapter.items().add(e);
+                    if (e != null && e.id != null && e.sourceId != null && seen.add(e.id)) adapter.items().add(e);
                 }
                 hasNext = result.hasNext && !result.items.isEmpty();
                 page = requested + 1;
@@ -343,6 +346,24 @@ public final class SourceSearchScreen extends Screen {
     }
 
     // ------------------------------------------------------------------ states
+
+    private View verificationState() {
+        LinearLayout box = Ui.emptyChibi(activity, "Website check");
+        TextView label = Ui.text(activity, "Website check needed", 14, Ui.TEXT2, false);
+        label.setGravity(Gravity.CENTER);box.addView(label);
+        box.addView(Ui.spacer(activity, 10));
+        box.addView(Ui.stateAction(activity, "Verify", true, v -> {
+            token.cancel();token = new CancellationToken().allowInteractiveVerification();
+            final CancellationToken mine = token; final int gen = ++generation;
+            showState(Ui.spinner(activity), true);
+            Async.run(() -> KageApp.get().browserSessions().verifyVisible(source.getInfo().baseUrl, null, mine), (ok, error) -> {
+                if (!usable() || gen != generation || mine.isCancelled()) return;
+                if (Boolean.TRUE.equals(ok)) startSearch(input.getText().toString().trim());
+                else { showState(verificationState(), true); Ui.verificationFailed(activity); }
+            });
+        }));
+        return box;
+    }
 
     private void showState(View v, boolean centered) {
         stateHolder.removeAllViews();

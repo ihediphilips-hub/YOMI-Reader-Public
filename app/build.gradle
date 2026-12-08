@@ -29,11 +29,14 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.yomi.reader'
-        minSdk 23
+        applicationId (System.getenv('YOMI_SIDE_BY_SIDE') == '1' ? 'com.yomi.reader.preview' : 'com.yomi.reader')
+        // Separately compiled API-1.6 extensions need real interface default/static
+        // methods, not host-only D8 companion rewrites. Extensions already require 26.
+        minSdk 26
         targetSdk 35
-        versionCode 20
-        versionName '0.7.0'
+        manifestPlaceholders = [yomiAppLabel: (System.getenv('YOMI_SIDE_BY_SIDE') == '1' ? 'Yomi Preview' : 'Yomi')]
+        versionCode 44
+        versionName '0.7.24'
         testInstrumentationRunner 'android.test.InstrumentationTestRunner'
     }
 
@@ -45,10 +48,13 @@ android {
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
     implementation project(':source-engine')
     implementation project(':yomi-engine')
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation project(':extension-runtime')
+    implementation 'com.android.tools.build:apksig:8.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     implementation project(':database')
 }
 
@@ -88,3 +94,138 @@ tasks.named('check') { dependsOn 'mangaBatchSelfTest' }
 
 // Keep the existing Actions workflow untouched: its normal preBuild runs shared download checks.
 tasks.named('preBuild') { dependsOn 'mangaBatchSelfTest', 'archiveSelfTest' }
+
+// Geometry regressions for the narrower search bars; no screenshot/runtime claim.
+tasks.register('compileLayoutMetricsSelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/ui/LayoutMetrics.java',
+            '../tests/ui-polish/LayoutMetricsTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('layout-metrics-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('layoutMetricsSelfTest', JavaExec) {
+    dependsOn 'compileLayoutMetricsSelfTest'
+    classpath = files(layout.buildDirectory.dir('layout-metrics-self-test/classes'))
+    mainClass = 'LayoutMetricsTest'
+}
+tasks.named('check') { dependsOn 'layoutMetricsSelfTest' }
+tasks.named('preBuild') { dependsOn 'layoutMetricsSelfTest' }
+
+// Neutral dark-theme regression checks, independent of Android rendering.
+tasks.register('compileThemePaletteSelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/ui/ThemePalette.java',
+            '../tests/ui-polish/ThemePaletteTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('theme-palette-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('themePaletteSelfTest', JavaExec) {
+    dependsOn 'compileThemePaletteSelfTest'
+    classpath = files(layout.buildDirectory.dir('theme-palette-self-test/classes'))
+    mainClass = 'ThemePaletteTest'
+}
+tasks.named('check') { dependsOn 'themePaletteSelfTest' }
+tasks.named('preBuild') { dependsOn 'themePaletteSelfTest' }
+
+// Startup waits for a drawn shell and the first-frame minimum, never a wall-clock activity timer.
+tasks.register('compileStartupTimingSelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/ui/StartupTiming.java',
+            '../tests/ui-polish/StartupTimingTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('startup-timing-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('startupTimingSelfTest', JavaExec) {
+    dependsOn 'compileStartupTimingSelfTest'
+    classpath = files(layout.buildDirectory.dir('startup-timing-self-test/classes'))
+    mainClass = 'StartupTimingTest'
+}
+tasks.named('check') { dependsOn 'startupTimingSelfTest' }
+tasks.named('preBuild') { dependsOn 'startupTimingSelfTest' }
+
+// Joined-reader geometry and folder numeric ordering use the production helper classes.
+tasks.register('compileReaderGeometrySelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/core/ReaderGeometry.java', 'src/main/java/com/kage/reader/core/NaturalOrder.java', '../tests/reader-local/ReaderGeometryTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('reader-geometry-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('readerGeometrySelfTest', JavaExec) {
+    dependsOn 'compileReaderGeometrySelfTest'
+    classpath = files(layout.buildDirectory.dir('reader-geometry-self-test/classes'))
+    mainClass = 'ReaderGeometryTest'
+}
+tasks.named('preBuild') { dependsOn 'readerGeometrySelfTest' }
+tasks.named('check') { dependsOn 'readerGeometrySelfTest' }
+
+// Dedicated saved-search filtering exercises the same helper used by both search pages.
+tasks.register('compileSavedSearchQuerySelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/ui/SavedSearchQuery.java', '../tests/reader-local/SavedSearchQueryTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('saved-search-query-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('savedSearchQuerySelfTest', JavaExec) {
+    dependsOn 'compileSavedSearchQuerySelfTest'
+    classpath = files(layout.buildDirectory.dir('saved-search-query-self-test/classes'))
+    mainClass = 'SavedSearchQueryTest'
+}
+tasks.named('preBuild') { dependsOn 'savedSearchQuerySelfTest' }
+tasks.named('check') { dependsOn 'savedSearchQuerySelfTest' }
+
+// Recorded source release-date regression: production connector classes, no network.
+tasks.register('compileChapterDateSelfTest', JavaCompile) {
+    source files('../tests/reader-local/ChapterReleaseDateTest.java')
+    classpath = files(project(':source-engine').sourceSets.main.compileClasspath,project(':source-engine').sourceSets.main.output)
+    destinationDirectory = layout.buildDirectory.dir('chapter-date-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('chapterDateSelfTest', JavaExec) {
+    dependsOn 'compileChapterDateSelfTest'
+    classpath = files(layout.buildDirectory.dir('chapter-date-self-test/classes'),project(':source-engine').sourceSets.main.runtimeClasspath)
+    mainClass = 'com.kage.reader.sources.ChapterReleaseDateTest'
+    args rootProject.file('source-engine/src/test/resources/mass/mgeko-chapters.html').absolutePath
+}
+tasks.named('check') { dependsOn 'chapterDateSelfTest' }
+
+// Pure-Java regression checks for the actual bookmark title grouping used by both screens.
+tasks.register('compileBookmarkGroupsSelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/ui/BookmarkGroups.java',
+            '../database/src/main/java/com/kage/reader/database/BookmarkRecord.java',
+            '../database/src/main/java/com/kage/reader/database/MangaRecord.java',
+            '../tests/ui-polish/BookmarkGroupsTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('bookmark-groups-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('bookmarkGroupsSelfTest', JavaExec) {
+    dependsOn 'compileBookmarkGroupsSelfTest'
+    classpath = files(layout.buildDirectory.dir('bookmark-groups-self-test/classes'))
+    mainClass = 'BookmarkGroupsTest'
+}
+tasks.named('check') { dependsOn 'bookmarkGroupsSelfTest' }
+
+// Offline regressions for the null-cover crash and shared input validation.
+tasks.register('compileCrashSafetySelfTest', JavaCompile) {
+    source files('src/main/java/com/kage/reader/core/ImageSafety.java',
+            'src/main/java/com/kage/reader/core/ReaderSession.java',
+            '../tests/crash-safety/CrashSafetyTest.java')
+    classpath = files(project(':source-engine').sourceSets.main.compileClasspath,project(':source-engine').sourceSets.main.output)
+    destinationDirectory = layout.buildDirectory.dir('crash-safety-self-test/classes')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('crashSafetySelfTest', JavaExec) {
+    dependsOn 'compileCrashSafetySelfTest'
+    classpath = files(layout.buildDirectory.dir('crash-safety-self-test/classes'),project(':source-engine').sourceSets.main.runtimeClasspath)
+    mainClass = 'CrashSafetyTest'
+}
+tasks.named('preBuild') { dependsOn 'crashSafetySelfTest' }
+tasks.named('check') { dependsOn 'crashSafetySelfTest' }

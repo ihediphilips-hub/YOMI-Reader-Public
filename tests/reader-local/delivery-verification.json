@@ -1,0 +1,20 @@
+{
+  "version": "0.7.1",
+  "versionCode": 21,
+  "original_files_byte_identical": 2183,
+  "modified_original_files": [
+    "app/build.gradle",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/kage/reader/MainActivity.java",
+    "app/src/main/java/com/kage/reader/ReaderActivity.java",
+    "app/src/main/java/com/kage/reader/core/DownloadManager.java",
+    "app/src/main/java/com/kage/reader/core/ImageLoader.java",
+    "app/src/main/java/com/kage/reader/ui/FavouritesScreen.java"
+  ],
+  "new_signer_sha256": "c34e850facd22e09b67a7c1af9b14226879bc21243ebf65a545d75f5fd07fe6d",
+  "device_tests_executed": false,
+  "apk_sha256": {
+    "YOMI_Reader_0.7.1_Reader_Local.apk": "bc0aa866e0a326fe41290f72810bcd37ec63c832ef9c3e15294bc1fd7aaa1299",
+    "YOMI_Preview_0.7.1_Safe_Test.apk": "41088306457df603720a8fc5c35f13cd02442782f5d9f148a35256a1ef918aba"
+  }
+}

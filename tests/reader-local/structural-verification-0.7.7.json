@@ -1,0 +1,15 @@
+{
+  "slider_uses_chapter_local_max": true,
+  "slider_uses_chapter_local_progress": true,
+  "slider_seek_target_is_chapter_relative": true,
+  "slider_drag_counter_is_chapter_relative": true,
+  "slider_geometry_tested": true,
+  "browse_dropdown_is_anchored": true,
+  "browse_dropdown_is_themed": true,
+  "browse_dropdown_has_all_actions": true,
+  "browse_no_centered_menu": true,
+  "mgeko_reads_release_time": true,
+  "unknown_date_is_not_invented": true,
+  "dotted_month_parsed": true,
+  "chapter_list_shows_release_date": true
+}

@@ -29,7 +29,7 @@ import java.util.Set;
 public final class RepositoryIndex {
     public static final String FORMAT = "yomi-source-repository";
     public static final int FORMAT_VERSION = 1;
-    public static final int MAX_BYTES = 2 * 1024 * 1024;
+    public static final int MAX_BYTES = 8 * 1024 * 1024;
     public static final Set<String> ENGINES = Collections.unmodifiableSet(
             new HashSet<>(Arrays.asList("madara", "mangastream")));
 
@@ -50,7 +50,7 @@ public final class RepositoryIndex {
             throw new RepositoryException(RepositoryException.Kind.INVALID_JSON, "The repository returned an empty file.");
         }
         if (json.length() > MAX_BYTES) {
-            throw new RepositoryException(RepositoryException.Kind.TOO_LARGE, "The repository index is too large (over 2 MB).");
+            throw new RepositoryException(RepositoryException.Kind.TOO_LARGE, "The repository index is too large (over 8 MB).");
         }
         JsonElement root;
         try {
@@ -145,6 +145,15 @@ public final class RepositoryIndex {
         if (e.id == null || !e.id.trim().matches("[a-z0-9][a-z0-9_-]{1,47}")) return "invalid id (use 2-48 lower-case letters, digits, - or _).";
         if (e.name == null || e.name.trim().isEmpty() || e.name.length() > 80) return "missing or too long name.";
         if (!Versions.valid(e.version)) return "invalid version (use numbers like 1.2.3).";
+        if (e.isExtension()) {
+            if (!"1.6".equals(e.extensionLib)) return "unsupported extension API " + e.extensionLib + " (this build supports 1.6).";
+            if (e.externalSourceId <= 0 || e.versionCode <= 0 || e.packageName == null || !e.packageName.matches("[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+")) return "invalid extension identity.";
+            if (httpsHost(e.apkUrl) == null || !e.apkUrl.toLowerCase(Locale.ROOT).endsWith(".apk")) return "invalid APK download URL.";
+            if (e.signingKey == null || !e.signingKey.matches("[a-fA-F0-9]{64}")) return "invalid signing key.";
+            if (httpsHost(e.site) == null) return "invalid source website.";
+            e.hosts = new String[] { httpsHost(e.site) };
+            return null;
+        }
         if (e.engine == null || !ENGINES.contains(e.engine)) {
             return "unsupported engine \"" + e.engine + "\" (supported: madara, mangastream).";
         }

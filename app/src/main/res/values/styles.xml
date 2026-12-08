@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="KageTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:colorAccent">#D84B70</item>
+        <item name="android:colorAccent">#979BAA</item>
         <item name="android:statusBarColor">@color/kage_ink</item>
         <item name="android:navigationBarColor">@color/kage_ink</item>
         <item name="android:windowLightStatusBar">false</item>

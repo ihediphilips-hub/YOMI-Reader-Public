@@ -1,0 +1,36 @@
+{
+  "artifacts": [
+    {
+      "filename": "Yomi_0.7.13_Search_State_Fix.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.13",
+      "versionCode": 33,
+      "signer_sha256": "a7d43f68f4f108a321307045b01acc35bc78ce2bd4ba23ed6eece23ea766551d",
+      "sha256": "fbbaeddc47054e900faec480cb9898f2f4f1e27c6a8e79802191986ea5bf023e",
+      "size_bytes": 9748694
+    },
+    {
+      "filename": "Yomi_Preview_0.7.13_Search_State_Fix.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.13",
+      "versionCode": 33,
+      "signer_sha256": "a7d43f68f4f108a321307045b01acc35bc78ce2bd4ba23ed6eece23ea766551d",
+      "sha256": "a5b64e5a41224f6121f60bc31b8f70e9c944ca1fb2be09f1783d558db761fd1a",
+      "size_bytes": 9505157
+    }
+  ],
+  "signer_matches_0_7_12": true,
+  "builds_successful": [
+    "full-module-checks",
+    "final-app-checks-and-instrumentation-compilation",
+    "preview-apk"
+  ],
+  "source_checks": {
+    "checks": 4549,
+    "failures": 0,
+    "baseline_files_unchanged": 2243,
+    "scope": "Source structure/preservation only; no Android visual or interaction claims"
+  },
+  "device_tests_executed": false,
+  "visual_review_executed": false
+}

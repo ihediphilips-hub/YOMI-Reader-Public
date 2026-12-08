@@ -13,7 +13,7 @@ public final class DownloadRecoveryReceiver extends BroadcastReceiver {
             try{
                 DownloadManager manager=DownloadManager.get();long until=System.currentTimeMillis()+5000;while(!manager.isReady()&&System.currentTimeMillis()<until)Thread.sleep(20);
                 boolean unfinished=false;for(DownloadManager.Batch batch:manager.batches())if(!DownloadManager.DONE.equals(batch.status)&&!DownloadManager.CANCELLED.equals(batch.status))unfinished=true;
-                if(!unfinished)return;
+                if(!unfinished||!com.kage.reader.core.AppNotifications.allowed(context,com.kage.reader.core.AppNotifications.DOWNLOADS))return;
                 if(Build.VERSION.SDK_INT>=33&&context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)return;
                 NotificationManager notifications=(NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);String channel="download_recovery";
                 if(Build.VERSION.SDK_INT>=26)notifications.createNotificationChannel(new NotificationChannel(channel,"Download recovery",NotificationManager.IMPORTANCE_DEFAULT));

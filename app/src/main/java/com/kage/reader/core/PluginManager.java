@@ -28,23 +28,26 @@ import java.util.Set;
 
 /**
  * Owns repositories and repository-installed sources. Installing a plugin saves its definition and
- * registers a connector built on one of Yomi's own engines; nothing is downloaded as code.
+ * registers a built-in engine connector or a verified, explicitly trusted extension APK.
  */
 public final class PluginManager {
     /** Result of loading one repository. */
     public static final class RepoState {
         public final String url;
         public String name = "";
-        public RepositoryIndex index;      // null when nothing could be read at all
+        public volatile RepositoryIndex index;      // null when nothing could be read at all
         public String error;               // reason the latest refresh failed, if it did
         public boolean fromCache;          // listing comes from the saved copy, not the network
         public RepoState(String url) { this.url = url; }
     }
 
     private final RepositoryStore store;
+    private final ExtensionApkLoader extensionLoader;
     private final HttpClient http;
     private final SourceRegistry registry;
     private final Set<String> pluginIds = Collections.synchronizedSet(new HashSet<String>());
+    private volatile Map<String,Long> sourceUsage = Collections.emptyMap();
+    private final Map<String,String> loadErrors = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String, PluginEntry> installed = Collections.synchronizedMap(new LinkedHashMap<String, PluginEntry>());
     private final Map<String, RepoState> states = Collections.synchronizedMap(new LinkedHashMap<String, RepoState>());
     /** Built-in connectors that an installed plugin replaced; put back when the plugin is uninstalled. */
@@ -55,6 +58,7 @@ public final class PluginManager {
 
     public PluginManager(File dir, HttpClient http, SourceRegistry registry, String bundledJson) {
         this.store = new RepositoryStore(dir);
+        this.extensionLoader = new ExtensionApkLoader(KageApp.get(),http);
         this.http = http;
         this.registry = registry;
         RepoState b = new RepoState(BUNDLED_URL);
@@ -84,12 +88,13 @@ public final class PluginManager {
     /** Registers every saved plugin. Returns the number registered; failures are noted in the registry. */
     public int loadInstalled() {
         int n = 0;
+        try {sourceUsage=KageApp.get().db().sourceUsage();}catch(RuntimeException ignored){}
         for (PluginEntry e : store.installed()) {
-            try {
-                register(e);
-                installed.put(e.id, e);
-                n++;
-            } catch (Exception ex) {
+            installed.put(e.id,e);
+            try {register(e);n++;}
+            catch (Exception | LinkageError ex) {
+                loadErrors.put(e.sourceId(),"Plugin unavailable. Reinstall or update it.");
+                pluginIds.add(e.sourceId());
                 registry.addProblem("Plugin " + e.id + " not loaded: " + ex.getMessage());
             }
         }
@@ -97,33 +102,56 @@ public final class PluginManager {
     }
 
     private void register(PluginEntry e) throws Exception {
-        MangaSource existing = registry.getConnector(e.id);
-        if (existing != null && !pluginIds.contains(e.id)) {
-            // Only a built-in source of the same generic kind may be replaced; its library entries,
-            // history and pins keep working because the id stays the same.
-            if (!overridable(existing)) throw new IllegalStateException(e.name + " is already built into Yomi.");
-            replaced.put(e.id, existing);
-            registry.unregister(e.id);
-        }
-        SourceInfo info = e.toInfo();
-        MangaSource source = null;
-        try {
-            source = ConnectorFactory.create(info, http, e.toProfile());
-        } catch (IllegalArgumentException ex) {
-            // handled below
-        }
-        if (source == null) {
-            MangaSource old = replaced.remove(e.id);
-            if (old != null) registry.registerConnector(old);
-            throw new IllegalStateException("Yomi cannot run " + e.name + ".");
-        }
-        registry.registerConnector(source);
-        pluginIds.add(e.id);
+        String id=e.sourceId();
+        MangaSource existing=registry.getConnector(id);
+        MangaSource original=replaced.get(id);
+        if(original==null && existing!=null && !pluginIds.contains(id))original=existing;
+        MangaSource source;
+        if(e.isExtension())source=extensionLoader.load(e,false);
+        else source=ConnectorFactory.create(e.toInfo(),http,e.toProfile());
+        if(source==null)throw new IllegalStateException("Yomi cannot run " + e.name);
+        if(original!=null){replaced.put(id,original);if(e.isExtension())source=new LegacyRoutingSource(source,original);}
+        registry.registerConnector(source);pluginIds.add(id);
+    }
+    public com.kage.reader.extensions.MihonSourceBridge extensionBridge(String id){
+        MangaSource s=registry.getConnector(id);
+        if(s instanceof LegacyRoutingSource)s=((LegacyRoutingSource)s).extension;
+        return s instanceof com.kage.reader.extensions.MihonSourceBridge ? (com.kage.reader.extensions.MihonSourceBridge)s : null;
     }
 
     // ---------------------------------------------------------------- state
 
     public boolean isPlugin(String sourceId) { return pluginIds.contains(sourceId); }
+
+    public String loadError(String id){return loadErrors.get(id);}
+    /** Installed metadata remains visible even if a plugin cannot reload on this device. */
+    public List<SourceInfo> sourceEntries(){
+        Map<String,SourceInfo> all=new LinkedHashMap<>();
+        for(MangaSource source:registry.getWorking())all.put(source.getInfo().id,source.getInfo());
+        for(PluginEntry entry:installedEntries())if(!all.containsKey(entry.sourceId()))all.put(entry.sourceId(),entry.toInfo());
+        return com.kage.reader.sources.repo.SourceIdentity.displayed(new ArrayList<>(all.values()),new HashSet<>(pluginIds),sourceUsage);
+    }
+
+    /** Settings must use the same provider choice as Browse, including inactive source declarations. */
+    public List<SourceInfo> sourceSettingsEntries(){
+        Map<String,SourceInfo> all=new LinkedHashMap<>();
+        for(SourceInfo info:registry.getInfos())all.put(info.id,info);
+        for(PluginEntry entry:installedEntries())all.putIfAbsent(entry.sourceId(),entry.toInfo());
+        return com.kage.reader.sources.repo.SourceIdentity.displayed(new ArrayList<>(all.values()),new HashSet<>(pluginIds),sourceUsage);
+    }
+
+    /** The built-in source a repository plugin would replace: same website and language. */
+    public SourceInfo builtInFor(PluginEntry entry) {
+        if (entry == null || entry.site == null) return null;
+        String wanted = com.kage.reader.sources.repo.SourceIdentity.key(entry.site, entry.lang);
+        for (SourceInfo info : registry.getInfos()) {
+            if (pluginIds.contains(info.id)) continue;
+            String key = com.kage.reader.sources.repo.SourceIdentity.key(info.baseUrl, info.language);
+            if (wanted.length() > 0 && wanted.equals(key)) return info;
+            if (com.kage.reader.sources.repo.SourceIdentity.sameSite(info.baseUrl, entry.site, info.language, entry.lang)) return info;
+        }
+        return null;
+    }
 
     /** True for a source that ships inside Yomi (cannot be uninstalled). */
     public boolean isBuiltIn(String sourceId) {
@@ -137,7 +165,7 @@ public final class PluginManager {
         return RepositoryIndex.ENGINES.contains(engine == null ? "" : engine.toLowerCase());
     }
 
-    public PluginEntry installedEntry(String id) { return installed.get(id); }
+    public PluginEntry installedEntry(String id) { PluginEntry e=installed.get(id);if(e!=null)return e;synchronized(installed){for(PluginEntry value:installed.values())if(value.sourceId().equals(id))return value;}return null; }
 
     public List<PluginEntry> installedEntries() {
         synchronized (installed) { return new ArrayList<>(installed.values()); }
@@ -174,10 +202,10 @@ public final class PluginManager {
 
     /** The newest offered version of an installed plugin, or null when it is up to date. */
     public PluginEntry updateFor(String id) {
-        PluginEntry have = installed.get(id);
+        PluginEntry have = installedEntry(id);
         if (have == null) return null;
         for (PluginEntry e : available()) {
-            if (e.id.equals(id) && Versions.compare(e.version, have.version) > 0) return e;
+            if (e.id.equals(have.id) && Versions.compare(e.version, have.version) > 0) return e;
         }
         return null;
     }
@@ -213,12 +241,15 @@ public final class PluginManager {
     private RepositoryIndex fetch(String url) throws RepositoryException {
         String body;
         try {
-            body = http.getString(url, Collections.<String, String>emptyMap(), new CancellationToken());
+            if (url.toLowerCase(java.util.Locale.ROOT).endsWith(".pb")) {
+                body = com.kage.reader.sources.repo.ExtensionIndex.decode(http.getBytes(url,Collections.emptyMap(),new CancellationToken()),url);
+            } else body = http.getString(url, Collections.<String, String>emptyMap(), new CancellationToken());
         } catch (Exception e) {
             throw new RepositoryException(RepositoryException.Kind.UNREACHABLE,
                     "Could not download the repository (" + shorten(e.getMessage()) + "). Check the address and your connection.", e);
         }
         RepositoryIndex idx = RepositoryIndex.parse(body, url);
+        if(url.equals("https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb"))for(PluginEntry e:idx.entries)if(!"9add655a78e96c4ec7a53ef89dccb557cb5d767489fac5e785d671a5a75d4da2".equals(e.signingKey))throw new RepositoryException(RepositoryException.Kind.NOT_YOMI_FORMAT,"Keiyoushi signing key changed. Update Yomi rather than trusting it automatically.");
         try {
             store.cacheIndex(url, body);
         } catch (Exception ignored) {
@@ -292,38 +323,57 @@ public final class PluginManager {
     // ----------------------------------------------------- install / uninstall
 
     /** Installs or updates a plugin. Throws a user-readable IllegalStateException on failure. */
-    public void install(PluginEntry entry) throws Exception {
-        PluginEntry previous = installed.get(entry.id);
-        if (isBuiltIn(entry.id)) throw new IllegalStateException(entry.name + " is already built into Yomi.");
-        if (previous != null) registry.unregister(entry.id);   // a replaced built-in stays remembered in 'replaced'
-        pluginIds.remove(entry.id);
-        try {
-            register(entry);
-            store.saveInstalled(entry);
-        } catch (Exception e) {
-            registry.unregister(entry.id);
-            pluginIds.remove(entry.id);
-            if (previous != null) {          // roll back to the version that worked
-                try { register(previous); } catch (Exception ignored) { }
-            } else {
-                MangaSource original = replaced.remove(entry.id);   // put a replaced built-in back
-                if (original != null) registry.registerConnector(original);
-            }
-            throw e;
+    public synchronized void install(PluginEntry offered) throws Exception {
+        PluginEntry entry=new com.google.gson.Gson().fromJson(new com.google.gson.Gson().toJson(offered),PluginEntry.class);
+        PluginEntry previous=installedEntry(entry.id);
+        if(previous!=null){entry.canonicalId=previous.sourceId();entry.idStyle=previous.idStyle;
+            if(entry.isExtension()&&!entry.signingKey.equals(previous.signingKey))throw new IllegalStateException("Repository signing key changed. The working plugin was kept.");
+            if(entry.isExtension()&&entry.versionCode<previous.versionCode)throw new IllegalStateException("Extension downgrades are not allowed.");
+        } else {
+            Map<String,Long> usage;
+            try {usage=KageApp.get().db().sourceUsage();sourceUsage=usage;}catch(RuntimeException ignored){usage=sourceUsage;}
+            String matched=com.kage.reader.sources.repo.SourceIdentity.replacement(entry.site,entry.lang,registry.getInfos(),usage);
+            if(matched==null){SourceInfo built=builtInFor(entry);if(built!=null)matched=built.id;}
+            if(matched!=null)entry.canonicalId=matched;
+            PluginEntry owner=installedEntry(entry.sourceId());
+            if(owner!=null&&!owner.id.equals(entry.id))throw new IllegalStateException("Another installed plugin already provides this website and language. Uninstall it first; its built-in source will be restored.");
+            MangaSource old=registry.getConnector(entry.sourceId());
+            if(old!=null){entry.contentType=old.getInfo().contentType;if(com.kage.reader.sources.repo.RepositoryIndex.ENGINES.contains(old.getInfo().engine))entry.idStyle="path";}
         }
-        installed.put(entry.id, entry);
-        syncDatabase(entry);
+        // Build/verify before changing the active registry; a failed download never removes a source.
+        if(entry.isExtension())extensionLoader.load(entry,true);
+        MangaSource working=registry.getConnector(entry.sourceId());
+        MangaSource priorOriginal=replaced.get(entry.sourceId());
+        try {register(entry);store.saveInstalled(entry);}
+        catch(Exception error){if(working!=null)registry.registerConnector(working);else registry.unregister(entry.sourceId());if(previous==null)pluginIds.remove(entry.sourceId());if(priorOriginal==null)replaced.remove(entry.sourceId());else replaced.put(entry.sourceId(),priorOriginal);throw error;}
+        installed.put(entry.id,entry);excludeAuto(entry.id,false);loadErrors.remove(entry.sourceId());syncDatabase(entry);
     }
-
-    /** Removes the plugin definition. Library entries and history that belong to it are left untouched. */
-    public void uninstall(String id) {
-        registry.unregister(id);
-        pluginIds.remove(id);
-        installed.remove(id);
-        store.deleteInstalled(id);
-        MangaSource original = replaced.remove(id);
-        if (original != null) registry.registerConnector(original);   // the built-in comes back (hidden in Browse by default)
-        else KageApp.get().setEnabled(id, false);
+    private java.util.Set<String> autoExcluded(){return new java.util.HashSet<>(KageApp.get().getSharedPreferences("yomi_source_updates",0).getStringSet("auto_excluded",java.util.Collections.emptySet()));}
+    private void excludeAuto(String id,boolean exclude){java.util.Set<String> ids=autoExcluded();if(exclude)ids.add(id);else ids.remove(id);KageApp.get().getSharedPreferences("yomi_source_updates",0).edit().putStringSet("auto_excluded",ids).apply();}
+    public java.util.List<PluginEntry> autoUpdatePlan(){
+        java.util.List<PluginEntry> offers=available();java.util.Set<String> excluded=autoExcluded();
+        if(!KageApp.get().browsePrefs().autoReplaceBuiltins()){
+            java.util.List<PluginEntry> result=com.kage.reader.sources.repo.SourceUpdatePolicy.plan(installedEntries(),offers);result.removeIf(e->excluded.contains(e.id));return result;
+        }
+        java.util.List<SourceInfo> builtins=new java.util.ArrayList<>();for(SourceInfo info:registry.getInfos())if(!pluginIds.contains(info.id))builtins.add(info);
+        return com.kage.reader.sources.repo.SourceUpdatePolicy.plan(installedEntries(),offers,builtins,excluded);
+    }
+    /** Same lock as manual installation: recheck consent, enabled repo, native identity and trust. */
+    public synchronized boolean installAutoUpdate(PluginEntry offered)throws Exception{
+        if(!KageApp.get().browsePrefs().sourceAutoUpdate()||autoExcluded().contains(offered.id))return false;
+        boolean enabled=false;for(RepositoryStore.Repo repo:repositories())if(repo.enabled&&repo.url.equals(offered.repoUrl))enabled=true;if(!enabled)return false;
+        PluginEntry have=installed.get(offered.id);
+        if(have!=null){if(!com.kage.reader.sources.repo.SourceUpdatePolicy.eligible(have,offered))return false;}
+        else{
+            if(!KageApp.get().browsePrefs().autoReplaceBuiltins()||!com.kage.reader.sources.repo.SourceUpdatePolicy.replacementEligible(offered,builtInFor(offered)))return false;
+            for(PluginEntry other:installedEntries())if(com.kage.reader.sources.repo.SourceIdentity.sameSite(offered.site,other.site,offered.lang,other.lang))return false;
+        }
+        install(offered);return true;
+    }
+    public synchronized void uninstall(String id) {
+        PluginEntry entry=installedEntry(id);if(entry==null)return;excludeAuto(entry.id,true);String canonical=entry.sourceId();
+        registry.unregister(canonical);pluginIds.remove(canonical);installed.remove(entry.id);loadErrors.remove(canonical);store.deleteInstalled(entry.id);
+        MangaSource original=replaced.remove(canonical);if(original!=null)registry.registerConnector(original);else KageApp.get().setEnabled(canonical,false);
     }
 
     private void syncDatabase(PluginEntry e) {

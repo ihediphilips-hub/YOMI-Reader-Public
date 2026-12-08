@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "checks": 4412,
+  "byte_identical_baseline_files": 2178,
+  "scope": "source preservation and UI wiring only, not device rendering"
+}

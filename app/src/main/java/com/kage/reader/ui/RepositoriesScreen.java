@@ -12,7 +12,6 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.kage.reader.MainActivity;
 import com.kage.reader.core.Async;
@@ -26,6 +25,8 @@ import java.util.List;
 /** Repository list: switch a repository on or off, open it, copy its address, remove it, or add one. */
 public final class RepositoriesScreen extends Screen {
     private LinearLayout list;
+    private FrameLayout stateHolder;
+    private ScrollView scroll;
 
     public RepositoriesScreen(MainActivity activity) {
         super(activity);
@@ -41,16 +42,18 @@ public final class RepositoriesScreen extends Screen {
         }));
         list = Ui.vertical(activity);
         list.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 8), Ui.dp(activity, 16), Ui.dp(activity, 96));
-        ScrollView scroll = new ScrollView(activity);
+        FrameLayout content = new FrameLayout(activity);
+        scroll = new ScrollView(activity);
         scroll.addView(list);
-        page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        content.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        stateHolder = new FrameLayout(activity);
+        content.addView(stateHolder, new FrameLayout.LayoutParams(-1, -1));
+        page.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         root.addView(page, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        TextView add = Ui.button(activity, "+  Add", true, new View.OnClickListener() {
-            @Override public void onClick(View v) { showAddDialog(); }
-        });
+        IconView add = Ui.floatingPlus(activity,"Add repository",v->showAddDialog());
         add.setContentDescription("Add repository");
-        FrameLayout.LayoutParams alp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(activity, 56),
+        FrameLayout.LayoutParams alp = new FrameLayout.LayoutParams(Ui.dp(activity,56), Ui.dp(activity, 56),
                 Gravity.BOTTOM | Gravity.END);
         alp.setMargins(0, 0, Ui.dp(activity, 20), Ui.dp(activity, 24));
         root.addView(add, alp);
@@ -61,8 +64,12 @@ public final class RepositoriesScreen extends Screen {
     private void render() {
         list.removeAllViews();
         PluginManager pm = PluginManager.get();
-        List<RepositoryStore.Repo> repos = pm.repositories();
-        if (repos.isEmpty()) list.addView(Ui.emptyChibi(activity, "No repositories yet. Tap Add."));
+        List<RepositoryStore.Repo> repos = new java.util.ArrayList<>(pm.repositories());
+        repos.removeIf(r->PluginManager.isBundled(r.url));
+        stateHolder.removeAllViews();
+        stateHolder.setVisibility(repos.isEmpty() ? View.VISIBLE : View.GONE);
+        scroll.setVisibility(repos.isEmpty() ? View.GONE : View.VISIBLE);
+        if (repos.isEmpty()) stateHolder.addView(Ui.emptyChibi(activity, "No repositories yet. Tap + to add one."), Ui.center());
         for (RepositoryStore.Repo r : repos) list.addView(card(r));
     }
 
@@ -116,7 +123,7 @@ public final class RepositoriesScreen extends Screen {
                 ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (cm != null) {
                     cm.setPrimaryClip(ClipData.newPlainText("Yomi repository", r.url));
-                    Toast.makeText(activity, "Repository address copied", Toast.LENGTH_SHORT).show();
+                    com.kage.reader.ui.Ui.notice(activity,"Repository address copied");
                 }
             }
         }));
@@ -127,6 +134,7 @@ public final class RepositoriesScreen extends Screen {
                     @Override public void run() {
                         PluginManager.get().removeRepository(r.url);
                         render();
+                        Ui.notice(activity,"Repository deleted");
                     }
                 });
             }
@@ -158,8 +166,13 @@ public final class RepositoriesScreen extends Screen {
     }
 
     private void showAddDialog() {
+        Ui.dialog(activity).setTitle("Add repository").setItems(new String[]{"Add Keiyoushi (Mihon extensions)","Enter a repository link"},(d,which)->{
+            if(which==0)add("keiyoushi");else showManualDialog();
+        }).show();
+    }
+    private void showManualDialog() {
         final EditText input = new EditText(activity);
-        input.setHint("owner/repo or https://.../index.json");
+        input.setHint("Keiyoushi, owner/repo, or a JSON/PB index link");
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         input.setTextColor(Ui.TEXT);
@@ -176,10 +189,13 @@ public final class RepositoriesScreen extends Screen {
                 }).show();
     }
 
+    private android.app.Dialog checking;
+    @Override public void onDestroy(){Ui.close(checking);checking=null;super.onDestroy();}
     private void add(final String text) {
-        final android.app.ProgressDialog[] progress = new android.app.ProgressDialog[1];
+        if(checking!=null && checking.isShowing())return;
+        final android.app.Dialog[] progress = new android.app.Dialog[1];
         try {
-            progress[0] = android.app.ProgressDialog.show(activity, null, "Checking repository...", true, false);
+            checking=progress[0] = Ui.progress(activity, "Checking repository…");
         } catch (RuntimeException ignored) { }
         Async.run(new Async.Work<RepositoryIndex>() {
             @Override public RepositoryIndex run() throws Exception {
@@ -187,15 +203,14 @@ public final class RepositoriesScreen extends Screen {
             }
         }, new Async.Done<RepositoryIndex>() {
             @Override public void done(RepositoryIndex idx, Exception error) {
-                if (progress[0] != null) {
-                    try { progress[0].dismiss(); } catch (RuntimeException ignored) { }
-                }
+                Ui.close(progress[0]);checking=null;
                 if (!usable()) return;
                 if (error != null) {
                     Ui.message(activity, "Could not add repository", error.getMessage());
                     return;
                 }
                 render();
+                Ui.notice(activity,"Repository added");
                 String msg = idx.name + " added with " + idx.entries.size() + " source" + (idx.entries.size() == 1 ? "" : "s") + ".";
                 if (!idx.warnings.isEmpty()) {
                     StringBuilder sb = new StringBuilder(msg).append("\n\n").append(idx.warnings.size())

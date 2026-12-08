@@ -6,12 +6,21 @@ import com.kage.reader.sources.ConnectorProfile;
 import com.kage.reader.sources.SourceInfo;
 
 /**
- * One installable source ("plugin") described by a Yomi source repository. It is pure data: it
- * selects one of the generic engines already built into Yomi (Madara or MangaStream) and gives it
- * the site routes. No code is downloaded or executed.
+ * One installable source definition. Generic entries select built-in engines; Mihon entries
+ * identify an APK whose code is downloaded, signature-verified and run only after user approval.
  */
 public final class PluginEntry {
     public String id;
+    public String canonicalId = "";
+    public String idStyle = "absolute";
+    public String packageName = "";
+    public String apkUrl = "";
+    public String extensionLib = "";
+    public long versionCode;
+    public long externalSourceId;
+    public String signingKey = "";
+    public boolean isExtension() { return "mihon".equals(engine); }
+    public String sourceId() { return canonicalId == null || canonicalId.isEmpty() ? id : canonicalId; }
     public String name;
     /** Website of the source (opened by the Website button). */
     public String site;
@@ -33,7 +42,7 @@ public final class PluginEntry {
 
     public ConnectorProfile toProfile() {
         ConnectorProfile p = new ConnectorProfile();
-        p.sourceId = id;
+        p.sourceId = sourceId();
         p.type = engine;
         p.popular = popular;
         p.latest = isBlank(latest) ? null : latest;
@@ -45,7 +54,7 @@ public final class PluginEntry {
     }
 
     public SourceInfo toInfo() {
-        SourceInfo.Builder b = new SourceInfo.Builder(id, name)
+        SourceInfo.Builder b = new SourceInfo.Builder(sourceId(), name)
                 .baseUrl(baseUrl())
                 .language(lang == null ? "" : lang)
                 .contentType(contentType)
@@ -58,7 +67,7 @@ public final class PluginEntry {
         b.capability(Capability.POPULAR).capability(Capability.DETAILS)
                 .capability(Capability.CHAPTERS).capability(Capability.PAGES);
         if (!isBlank(latest)) b.capability(Capability.LATEST);
-        if (!isBlank(search)) b.capability(Capability.SEARCH);
+        if (isExtension() || !isBlank(search)) b.capability(Capability.SEARCH);
         return b.build();
     }
 

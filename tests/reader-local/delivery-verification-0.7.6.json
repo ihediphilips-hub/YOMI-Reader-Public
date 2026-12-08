@@ -1,0 +1,33 @@
+{
+  "apks": [
+    {
+      "file": "YOMI_Reader_0.7.6_Verification_Spacing.apk",
+      "package": "com.yomi.reader",
+      "version": "0.7.6",
+      "versionCode": 26,
+      "signerMatches075": true,
+      "sha256": "a81be8f3ef92811317053567d9a8918e2a7887c91563b19c93b5e18a1be905bf",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    },
+    {
+      "file": "YOMI_Preview_0.7.6_Safe_Test.apk",
+      "package": "com.yomi.reader.preview",
+      "version": "0.7.6",
+      "versionCode": 26,
+      "signerMatches075": true,
+      "sha256": "00eafdb375c5fe7a95ee4c2d42fb4b5363ab3f4434b23bfe4d72f6f89a2039c1",
+      "zipIntegrity": true,
+      "requiredDexContent": true
+    }
+  ],
+  "gradleCheckPassed": true,
+  "lintErrors": 0,
+  "lintWarnings": 96,
+  "requestedStructuralChecksPassed": 18,
+  "priorDesignChecksPassed": 13,
+  "instrumentationCompiled": true,
+  "instrumentationRun": false,
+  "visualReview": false,
+  "phoneAcceptanceTests": false
+}

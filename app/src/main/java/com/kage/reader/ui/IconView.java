@@ -150,14 +150,12 @@ public class IconView extends View {
                 c.drawLine(10, 17, 14, 17, stroke);
                 break;
             case PREV:
-                c.drawLine(7, 5, 7, 19, stroke);
                 path.moveTo(17, 6);
                 path.lineTo(10, 12);
                 path.lineTo(17, 18);
                 c.drawPath(path, stroke);
                 break;
             case NEXT:
-                c.drawLine(17, 5, 17, 19, stroke);
                 path.moveTo(7, 6);
                 path.lineTo(14, 12);
                 path.lineTo(7, 18);

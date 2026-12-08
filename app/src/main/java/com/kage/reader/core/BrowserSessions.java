@@ -18,6 +18,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /** First-party WebView cookie store, never exported or copied into preferences/files. */
 public final class BrowserSessions implements WebsiteSession, Application.ActivityLifecycleCallbacks {
+    private final SourceRegistry registry;
+    private int indexedCount=-1;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final CookieManager jar;
     private final String agent;
@@ -29,14 +31,12 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
     private final Set<String> browserSources=Collections.newSetFromMap(new ConcurrentHashMap<String,Boolean>());
     /** Pages the verification browser legitimately received, keyed by requested URL. */
     private final Map<String,Page> browserPages=new ConcurrentHashMap<>();
-    private static final long VERIFIED_GRACE_MS=12_000L;
     private static final long PAGE_TTL_MS=180_000L;
     private static final int PAGE_MAX_CHARS=3*1024*1024;
     private static final class Page {
         final String finalUrl, html; final long at;
         Page(String finalUrl,String html,long at){this.finalUrl=finalUrl;this.html=html;this.at=at;}
     }
-    private final Set<String> startupClearedSources=Collections.newSetFromMap(new ConcurrentHashMap<String,Boolean>());
     private final Map<String,Set<String>> sourceHosts=new HashMap<>();
     private final Map<String,AtomicLong> versions=new ConcurrentHashMap<>();
     private final Map<String,Long> deniedUntil=new ConcurrentHashMap<>();
@@ -62,13 +62,22 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
         }
     }
     public BrowserSessions(Application app,SourceRegistry registry) {
+        this.registry=registry;
         String detected;
         try {detected=WebSettings.getDefaultUserAgent(app);}
         catch(RuntimeException e){detected="Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 Yomi/0.6.3";}
         agent=detected; // Actual installed WebView UA where available; never a forged desktop browser identity.
         jar=CookieManager.getInstance();jar.setAcceptCookie(true);
+        refreshSources();
+        app.registerActivityLifecycleCallbacks(this);
+    }
+    /** Installed repository sources can appear after startup. Refresh before routing their requests. */
+    private synchronized void refreshSources() {
+        List<SourceInfo> all=registry.getInfos();
+        if(all.size()==indexedCount)return;
+        indexedCount=all.size();
         Map<String,ConnectorProfile> profiles=ConnectorFactory.profiles();
-        for(SourceInfo source:registry.getInfos()) {
+        for(SourceInfo source:all) {
             Set<String> hosts=new HashSet<>();String base=host(source.baseUrl);if(base==null)continue;
             hosts.add(base);
             if(base.startsWith("www."))hosts.add(base.substring(4));
@@ -86,37 +95,6 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
                 owners.putIfAbsent(h,canonical);
             }
         }
-        app.registerActivityLifecycleCallbacks(this);
-    }
-    private synchronized void clearPersistedClearanceForSource(String sourceId) {
-        if(sourceId==null || !startupClearedSources.add(sourceId))return;
-        Set<String> hosts;
-        synchronized(this){hosts=new HashSet<>(sourceHosts.getOrDefault(sourceId,Collections.emptySet()));}
-        boolean changed=false;
-        for(String h:hosts) {
-            String url="https://"+h+"/";
-            String current;
-            try {current=jar.getCookie(url);} catch(RuntimeException ignored) {continue;}
-            if(current==null)continue;
-            boolean found=false;
-            for(String part:current.split(";")) {
-                int eq=part.indexOf('=');
-                if(eq>0 && "cf_clearance".equalsIgnoreCase(part.substring(0,eq).trim())){found=true;break;}
-            }
-            if(!found)continue;
-            // Remove host-only and parent-domain variants. Other cookies (including
-            // authentication/session cookies) are deliberately left untouched.
-            try {
-                jar.setCookie(url,"cf_clearance=; Max-Age=0; Path=/");
-                String[] labels=h.split("\\.");
-                for(int i=0;i<labels.length-1;i++) {
-                    String domain=String.join(".",Arrays.copyOfRange(labels,i,labels.length));
-                    jar.setCookie(url,"cf_clearance=; Max-Age=0; Path=/; Domain=."+domain);
-                }
-                changed=true;
-            } catch(RuntimeException ignored) { /* malformed/unsupported cookie scope; keep app startup safe */ }
-        }
-        if(changed)try {jar.flush();} catch(RuntimeException ignored) { /* WebView will persist subsequent cookie changes */ }
     }
     public static String host(String url) {
         try {URI u=URI.create(url);return "https".equalsIgnoreCase(u.getScheme()) && u.getUserInfo()==null && (u.getPort()==-1 || u.getPort()==443) && u.getHost()!=null?u.getHost().toLowerCase(Locale.ROOT):null;}
@@ -125,6 +103,7 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
     public boolean owns(Pending p,String url) {String h=host(url);return h!=null && p.hosts.contains(h);}
     /** Register a CDN host only when a parser has returned it for this source. */
     @Override public synchronized void registerSourceHost(String sourceId,String url) {
+        refreshSources();
         String h=host(url);SourceInfo source=sourcesById.get(sourceId);
         if(h==null || source==null)return;
         SourceInfo owner=owners.putIfAbsent(h,source);
@@ -137,9 +116,8 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
     public String userAgent(){return agent;}
     public String cookies(String url) {
         String h=host(url);SourceInfo source;
-        synchronized(this){if(h==null)return null;source=owners.get(h);}
+        synchronized(this){refreshSources();if(h==null)return null;source=owners.get(h);}
         if(source==null)return null;
-        clearPersistedClearanceForSource(source.id);
         return jar.getCookie(url);
     }
     /** Host + path, so a redirected homepage can never be served for a details URL. */
@@ -149,7 +127,7 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
             URI u=URI.create(url);
             String path=u.getPath();if(path==null||path.isEmpty())path="/";
             while(path.length()>1 && path.endsWith("/"))path=path.substring(0,path.length()-1);
-            return (u.getHost()==null?"":u.getHost().toLowerCase(Locale.ROOT))+path;
+            return (u.getHost()==null?"":u.getHost().toLowerCase(Locale.ROOT))+path+(u.getRawQuery()==null?"":"?"+u.getRawQuery());
         } catch (RuntimeException e) {
             return url;
         }
@@ -239,39 +217,47 @@ public final class BrowserSessions implements WebsiteSession, Application.Activi
         else {verifiedAt.remove(p.source.id);deniedUntil.put(p.source.id,System.currentTimeMillis()+8_000);}
         p.done.countDown();p.browserToken.cancel();active=null;notifyAll();
     }
+    /** Reader explicitly requested a fresh visible browser check, even after cancelling one. */
+    public boolean verifyVisible(String url,Map<String,String> headers,CancellationToken token)throws SourceException {
+        return verifyInternal(url,headers,token,true);
+    }
     public boolean verify(String url,Map<String,String> headers,CancellationToken token)throws SourceException {
+        return verifyInternal(url,headers,token,false);
+    }
+    private boolean verifyInternal(String url,Map<String,String> headers,CancellationToken token,boolean force)throws SourceException {
         if(Looper.myLooper()==Looper.getMainLooper())throw SourceException.unsupported("verification on UI thread");
-        String h=host(url);if(h==null)return false;SourceInfo source;synchronized(this){source=owners.get(h);}if(source==null)return false;
-        clearPersistedClearanceForSource(source.id);
+        String h=host(url);if(h==null)return false;SourceInfo source;synchronized(this){refreshSources();source=owners.get(h);}if(source==null)return false;
+        token.throwIfCancelled();
+        if(force){browserPages.remove(pageKey(url));verifiedAt.remove(source.id);deniedUntil.remove(source.id);}
         // The browser already handed us this exact page after the reader cleared the check.
         if(browserHtml(url)!=null)return true;
-        // A clearance that was issued seconds ago is still propagating to the edge: answer the
-        // immediate retries without reopening the browser. Anything older is not trusted, otherwise
-        // a clearance the site later stops accepting would lock the reader out for the whole process.
-        Long verified=verifiedAt.get(source.id);
-        if(verified!=null && System.currentTimeMillis()-verified<VERIFIED_GRACE_MS)return true;
+        // A previous page's clearance does not prove this challenged URL is usable.
+        // Only the exact browser document above can skip a requested check.
+        // Otherwise a title/chapter request seconds after catalogue verification never shows a sheet.
         verifiedAt.remove(source.id);
         Long cooldown=deniedUntil.get(source.id);if(cooldown!=null && cooldown>System.currentTimeMillis())return false;
-        long deadline=System.currentTimeMillis()+180_000;Pending p;
+        long deadline=System.currentTimeMillis()+300_000;Pending p;
         try {
             synchronized(this) {
-                while(active!=null && !active.source.id.equals(source.id)) {
+                while(active!=null && (!active.source.id.equals(source.id) ||
+                        !pageKey(active.url).equals(pageKey(url)))) {
                     token.throwIfCancelled();if(System.currentTimeMillis()>deadline)return false;wait(100);
                 }
                 if(active==null) {
                     p=new Pending(ids.incrementAndGet(),source,url,headers,sourceHosts.get(source.id));
-                    p.silent=browserSources.contains(source.id);
+                    p.silent=false; // A requested check is always visible and manually completable.
                     active=p;
                     final Pending launch=p;
                     final long launchDeadline=System.currentTimeMillis()+5000;
                     main.post(new Runnable() { public void run() {
                         Activity a=foreground.get();
                         if(pending(launch.id)==null)return;
-                        if(a==null || a.isFinishing() || a.isDestroyed() || a instanceof VerificationActivity) {
+                        if(a==null || a.isFinishing() || a.isDestroyed()) {
                             if(System.currentTimeMillis()<launchDeadline){main.postDelayed(this,150);return;}
                             complete(launch.id,false);return;
                         }
-                        try { a.startActivity(new Intent(a,VerificationActivity.class).putExtra("requestId",launch.id).putExtra("silent",launch.silent)); }
+                        if(a instanceof VerificationActivity) {complete(launch.id,false);return;}
+                        try { a.startActivity(new Intent(a,VerificationActivity.class).putExtra("requestId",launch.id)); }
                         catch(RuntimeException e){complete(launch.id,false);}
                     }});
                 } else p=active;

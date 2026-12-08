@@ -29,6 +29,10 @@ public final class Async {
                     result = work.run();
                 } catch (Exception e) {
                     error = e;
+                } catch (OutOfMemoryError memory) {
+                    error = new java.io.IOException("Not enough memory to complete this operation. Try again.");
+                } catch (LinkageError unavailable) {
+                    error = new java.io.IOException("This source requires unavailable runtime support.", unavailable);
                 }
                 final T r = result;
                 final Exception err = error;

@@ -1,4 +1,5 @@
 <full-backup-content>
     <exclude domain="root" path="app_webview/" />
     <exclude domain="file" path="chapter-downloads.json" />
+    <exclude domain="file" path="extension-apks/" />
 </full-backup-content>

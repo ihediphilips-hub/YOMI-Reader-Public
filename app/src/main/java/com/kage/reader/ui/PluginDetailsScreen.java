@@ -3,143 +3,68 @@ package com.kage.reader.ui;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import android.widget.Toast;
-
-import com.kage.reader.KageApp;
+import android.graphics.drawable.GradientDrawable;
+import android.widget.*;
 import com.kage.reader.MainActivity;
 import com.kage.reader.core.Async;
 import com.kage.reader.core.PluginManager;
-import com.kage.reader.database.MangaRecord;
 import com.kage.reader.sources.repo.PluginEntry;
 
-import java.util.List;
-
-/** Details of an installed plugin: name, identifier, version, language, Uninstall, Website (and Update). */
+/** One reference-style details page for download taps and installed-source long presses. */
 public final class PluginDetailsScreen extends Screen {
     private final String pluginId;
-
-    public PluginDetailsScreen(MainActivity activity, String pluginId) {
-        super(activity);
-        this.pluginId = pluginId;
+    private final PluginEntry offered;
+    private LinearLayout content;
+    private boolean busy;
+    public PluginDetailsScreen(MainActivity activity,String pluginId){super(activity);this.pluginId=pluginId;this.offered=null;}
+    public PluginDetailsScreen(MainActivity activity,PluginEntry offered){super(activity);this.pluginId=offered.id;this.offered=offered;}
+    @Override protected View build(){
+        LinearLayout page=Ui.vertical(activity);page.setBackgroundColor(Ui.BG);
+        page.addView(Ui.topBar(activity,"Plugin details",()->activity.pop()));
+        ScrollView scroll=new ScrollView(activity);scroll.setFillViewport(false);
+        content=Ui.vertical(activity);content.setGravity(Gravity.CENTER_HORIZONTAL);
+        content.setPadding(Ui.dp(activity,24),Ui.dp(activity,24),Ui.dp(activity,24),Ui.dp(activity,32));
+        scroll.addView(content);page.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));render();return page;
     }
-
-    @Override
-    protected View build() {
-        final PluginManager pm = PluginManager.get();
-        final PluginEntry e = pm.installedEntry(pluginId);
-        LinearLayout page = Ui.vertical(activity);
-        page.setBackgroundColor(Ui.BG);
-        page.addView(Ui.topBar(activity, "Plugin details", new Runnable() {
-            @Override public void run() { activity.pop(); }
-        }));
-        if (e == null) {
-            page.addView(BrowseUi.message(activity, "This plugin is no longer installed."));
-            return page;
-        }
-
-        LinearLayout body = Ui.vertical(activity);
-        body.setGravity(Gravity.CENTER_HORIZONTAL);
-        body.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 24), Ui.dp(activity, 16), Ui.dp(activity, 24));
-        body.addView(BrowseUi.logo(activity, e.id, e.name, null, e.baseUrl(), 112));
-        TextView name = Ui.text(activity, e.name, 22, Ui.TEXT, true);
-        name.setPadding(0, Ui.dp(activity, 16), 0, Ui.dp(activity, 2));
-        body.addView(name);
-        body.addView(Ui.text(activity, e.id, 14, Ui.TEXT2, false));
-
-        LinearLayout facts = Ui.horizontal(activity);
-        facts.setPadding(0, Ui.dp(activity, 28), 0, Ui.dp(activity, 28));
-        facts.addView(fact(e.version, "Version"), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        facts.addView(fact(BrowseUi.languageName(e.lang), "Language"), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        body.addView(facts, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        final PluginEntry newer = pm.updateFor(e.id);
-        if (newer != null) {
-            LinearLayout.LayoutParams ulp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 52));
-            ulp.bottomMargin = Ui.dp(activity, 12);
-            body.addView(Ui.button(activity, "Update to " + newer.version, true, new View.OnClickListener() {
-                @Override public void onClick(View v) { update(newer); }
-            }), ulp);
-        }
-        LinearLayout buttons = Ui.horizontal(activity);
-        LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(0, Ui.dp(activity, 52), 1);
-        a.rightMargin = Ui.dp(activity, 8);
-        buttons.addView(Ui.button(activity, "Uninstall", false, new View.OnClickListener() {
-            @Override public void onClick(View v) { confirmUninstall(e); }
-        }), a);
-        buttons.addView(Ui.button(activity, "Website", true, new View.OnClickListener() {
-            @Override public void onClick(View v) { BrowseUi.openWebsite(activity, e.site); }
-        }), new LinearLayout.LayoutParams(0, Ui.dp(activity, 52), 1));
-        body.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        TextView from = Ui.text(activity, "Installed from " + (e.repoUrl.isEmpty() ? "a repository" : e.repoUrl), 12, Ui.TEXT2, false);
-        from.setGravity(Gravity.CENTER);
-        from.setPadding(0, Ui.dp(activity, 24), 0, 0);
-        body.addView(from);
-
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(body);
-        page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        return page;
+    @Override public void onResume(){if(content!=null&&!busy)render();}
+    private void render(){
+        content.removeAllViews();PluginManager pm=PluginManager.get();PluginEntry installed=pm.installedEntry(pluginId);
+        PluginEntry e=installed!=null?installed:offered;
+        if(e==null){content.addView(BrowseUi.message(activity,"Plugin not installed."));return;}
+        android.widget.FrameLayout logo=BrowseUi.logo(activity,e.sourceId(),e.name,null,e.baseUrl(),96);
+        ImageView image=(ImageView)logo.getChildAt(1);TextView placeholder=(TextView)logo.getChildAt(0);
+        com.kage.reader.KageApp.get().images().bindPluginLogo(image,placeholder,e.sourceId(),e.name,e.iconUrl,e.baseUrl(),true,96);content.addView(logo);
+        TextView title=Ui.text(activity,e.name,22,Ui.TEXT,false);title.setGravity(Gravity.CENTER);title.setPadding(0,Ui.dp(activity,16),0,Ui.dp(activity,2));content.addView(title);
+        TextView identifier=Ui.text(activity,e.sourceId(),14,Ui.TEXT2,false);identifier.setGravity(Gravity.CENTER);content.addView(identifier);
+        LinearLayout facts=Ui.horizontal(activity);facts.setPadding(0,Ui.dp(activity,28),0,Ui.dp(activity,28));
+        facts.addView(fact(e.version,"Version"),new LinearLayout.LayoutParams(0,-2,1));facts.addView(fact(BrowseUi.languageName(e.lang),"Language"),new LinearLayout.LayoutParams(0,-2,1));content.addView(facts,new LinearLayout.LayoutParams(-1,-2));
+        PluginEntry newer=installed==null?null:pm.updateFor(installed.id);
+        boolean needsReinstall=installed!=null&&pm.loadError(installed.sourceId())!=null;
+        PluginEntry target=newer!=null?newer:e;
+        if(newer!=null){TextView update=action("Update",true,v->install(target));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,Ui.dp(activity,48));lp.bottomMargin=Ui.dp(activity,12);content.addView(update,lp);}
+        LinearLayout buttons=Ui.horizontal(activity);
+        String label=busy?"Installing…":installed==null?(pm.builtInFor(e)!=null?"Update":"Install"):needsReinstall?"Reinstall":"Uninstall";
+        TextView primary=action(label,false,v->{if(installed==null||needsReinstall)install(target);else uninstall(installed);});primary.setEnabled(!busy);
+        LinearLayout.LayoutParams left=new LinearLayout.LayoutParams(0,Ui.dp(activity,48),1);left.rightMargin=Ui.dp(activity,12);buttons.addView(primary,left);
+        buttons.addView(action("Website",true,v->BrowseUi.openWebsite(activity,e.site)),new LinearLayout.LayoutParams(0,Ui.dp(activity,48),1));
+        content.addView(buttons,new LinearLayout.LayoutParams(-1,-2));
     }
-
-    private View fact(String value, String label) {
-        LinearLayout l = Ui.vertical(activity);
-        l.setGravity(Gravity.CENTER);
-        l.addView(Ui.text(activity, value, 16, Ui.TEXT, false));
-        l.addView(Ui.text(activity, label, 13, Ui.TEXT2, false));
-        return l;
+    private View fact(String value,String label){LinearLayout col=Ui.vertical(activity);col.setGravity(Gravity.CENTER_HORIZONTAL);col.addView(Ui.text(activity,value,16,Ui.TEXT,false));col.addView(Ui.text(activity,label,13,Ui.TEXT2,false));return col;}
+    private TextView action(String label,boolean filled,View.OnClickListener click){
+        TextView button=Ui.text(activity,label,14,filled?0xFF13354A:Ui.TEXT,false);button.setGravity(Gravity.CENTER);button.setMinHeight(Ui.dp(activity,48));
+        GradientDrawable face=Ui.round(activity,filled?0xFFB8DDF5:0x00000000,28);if(!filled)face.setStroke(Ui.dp(activity,1),Ui.TEXT2);
+        button.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(((Ui.TEXT&0x00FFFFFF)|0x1C000000)),face,null));button.setOnClickListener(click);button.setEnabled(!busy);return button;
     }
-
-    private void update(final PluginEntry newer) {
-        Async.run(new Async.Work<Boolean>() {
-            @Override public Boolean run() throws Exception {
-                PluginManager.get().install(newer);
-                return true;
-            }
-        }, new Async.Done<Boolean>() {
-            @Override public void done(Boolean ok, Exception error) {
-                if (error != null) {
-                    Toast.makeText(activity, "Update failed: " + error.getMessage(), Toast.LENGTH_LONG).show();
-                    return;
-                }
-                Toast.makeText(activity, newer.name + " updated to " + newer.version, Toast.LENGTH_SHORT).show();
-                if (usable()) {
-                    activity.pop();
-                    activity.push(new PluginDetailsScreen(activity, pluginId));
-                }
-            }
+    private void install(PluginEntry e){if(busy)return;String action=PluginManager.get().builtInFor(e)!=null||PluginManager.get().installedEntry(e.id)!=null?"Update":"Install";if(e.isExtension())Ui.confirm(activity,action+" plugin","Plugins run inside Yomi and can access app data. Trust this repository?",action,()->installConfirmed(e));else installConfirmed(e);}
+    private void installConfirmed(PluginEntry e){
+        boolean update=PluginManager.get().builtInFor(e)!=null||PluginManager.get().installedEntry(e.id)!=null;
+        busy=true;render();Async.run(()->{PluginManager.get().install(e);return true;},(ok,error)->{
+            busy=false;
+            Ui.notice(activity,error==null?e.name+(update?" updated":" installed"):"Install failed. "+error.getMessage());
+            if(usable())render();
         });
     }
-
-    private void confirmUninstall(final PluginEntry e) {
-        // Library entries of this source are kept; tell the user how many are affected.
-        Async.run(new Async.Work<Integer>() {
-            @Override public Integer run() {
-                int n = 0;
-                List<MangaRecord> favourites = KageApp.get().db().listFavourites();
-                for (MangaRecord m : favourites) if (e.id.equals(m.sourceId)) n++;
-                return n;
-            }
-        }, new Async.Done<Integer>() {
-            @Override public void done(Integer count, Exception error) {
-                if (!usable()) return;
-                int n = count == null ? 0 : count;
-                String msg = "Remove " + e.name + " from Yomi?";
-                if (n > 0) {
-                    msg += "\n\n" + n + " title" + (n == 1 ? "" : "s") + " from this source stay in your Library with their history "
-                            + "and progress, but cannot be opened until you install " + e.name + " again.";
-                }
-                Ui.confirm(activity, "Uninstall " + e.name, msg, "Uninstall", new Runnable() {
-                    @Override public void run() {
-                        PluginManager.get().uninstall(e.id);
-                        Toast.makeText(activity, e.name + " uninstalled", Toast.LENGTH_SHORT).show();
-                        activity.pop();
-                    }
-                });
-            }
-        });
-    }
+    private void uninstall(PluginEntry e){Ui.confirm(activity,"Uninstall plugin","Remove this plugin? Library, history and progress are kept.","Uninstall",()->{
+        busy=true;Async.run(()->{PluginManager.get().uninstall(e.id);return true;},(ok,error)->{busy=false;if(!usable())return;if(error==null){Ui.notice(activity,"Plugin removed.");activity.pop();}else{Ui.notice(activity,"Could not remove plugin.");render();}});
+    });}
 }

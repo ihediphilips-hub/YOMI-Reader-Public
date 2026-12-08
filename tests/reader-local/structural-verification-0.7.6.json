@@ -1,0 +1,20 @@
+{
+  "verification_force_visible": true,
+  "verification_ignores_cancel_cooldown": true,
+  "verification_page_scope_includes_query": true,
+  "new_plugin_sources_indexed": true,
+  "single_source_search_may_verify": true,
+  "catalogue_first_load_may_verify": true,
+  "catalogue_verify_action_is_explicit": true,
+  "parser_browser_request_is_retried": true,
+  "parser_requests_carry_source_ownership": true,
+  "interactive_http_waits_for_manual_check": true,
+  "local_empty_is_centered": true,
+  "local_heading_removed": true,
+  "circle_is_small": true,
+  "chapter_rows_are_spaced": true,
+  "chapter_rows_have_dividers": true,
+  "copy_is_brief": true,
+  "type_is_modest": true,
+  "no_toasts": true
+}

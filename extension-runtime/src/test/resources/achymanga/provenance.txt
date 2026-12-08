@@ -1,0 +1,2 @@
+Recorded 2026-12-07 from public AchyManga catalogue endpoints; only a[data-series-card] nodes retained. Not an Android or installed-extension execution test.
+{'popular-es': 13, 'popular-en': 3}

@@ -19,3 +19,5 @@ include ':database'
 
 include ':yomi-parsers', ':yomi-parser-processor'
 include ':yomi-engine'
+
+include ':extension-runtime'

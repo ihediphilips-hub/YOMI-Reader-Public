@@ -25,7 +25,8 @@ public final class Strips {
         row.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 8), Ui.dp(c, 12));
         int w = Ui.dp(c, 108);
         KageApp app = KageApp.get();
-        for (final MangaEntry e : entries) {
+        for (final MangaEntry e : entries == null ? java.util.Collections.<MangaEntry>emptyList() : entries) {
+            if (e == null || e.id == null || e.sourceId == null) continue;
             LinearLayout card = Ui.vertical(c);
             ImageView cover = new ImageView(c);
             cover.setScaleType(ImageView.ScaleType.CENTER_CROP);

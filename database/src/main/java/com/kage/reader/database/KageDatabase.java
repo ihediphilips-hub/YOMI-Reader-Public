@@ -388,6 +388,14 @@ public final class KageDatabase extends SQLiteOpenHelper {
 
     // --------------------------------------------------------------- sources
 
+    /** Read-only count of persisted titles per connector; used to choose a replacement ID. */
+    public Map<String,Long> sourceUsage() {
+        Map<String,Long> out=new HashMap<>();
+        try(Cursor c=getReadableDatabase().rawQuery("SELECT source_id, COUNT(*) FROM manga GROUP BY source_id",null)){
+            while(c.moveToNext())out.put(c.getString(0),c.getLong(1));
+        }return out;
+    }
+
     /** Stores source metadata (new sources start unpinned). Keeps the user's pin flag for sources that already exist. */
     public void syncSources(List<SourceRow> rows) {
         SQLiteDatabase db = getWritableDatabase();

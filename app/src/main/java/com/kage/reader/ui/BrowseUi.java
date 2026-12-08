@@ -13,7 +13,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.kage.reader.KageApp;
 import com.kage.reader.MainActivity;
@@ -49,27 +48,8 @@ final class BrowseUi {
         ImageView iv = new ImageView(activity);
         iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
         box.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        Bitmap bundled = null;
-        if (logoAsset != null && !logoAsset.isEmpty()) {
-            try (InputStream in = activity.getAssets().open("logos/" + logoAsset)) {
-                bundled = BitmapFactory.decodeStream(in);
-            } catch (Exception ignored) { }
-        }
-        Bitmap cached = null;
-        if (bundled == null && baseUrl != null && !baseUrl.isEmpty()) {
-            cached = KageApp.get().images().cachedLogo(sourceId, baseUrl);
-        }
-        if (bundled != null) {
-            iv.setImageBitmap(bundled);
-            letter.setVisibility(View.GONE);
-        } else if (cached != null) {
-            iv.setImageBitmap(cached);
-            letter.setVisibility(View.GONE);
-        } else if (baseUrl != null && !baseUrl.isEmpty()) {
-            KageApp.get().images().loadLogo(iv, sourceId, baseUrl, new Runnable() {
-                @Override public void run() { letter.setVisibility(View.GONE); }
-            });
-        }
+        if(logoAsset!=null&&!logoAsset.isEmpty())KageApp.get().images().loadAssetLogo(iv,activity,logoAsset,()->letter.setVisibility(View.GONE));
+        else KageApp.get().images().loadLogo(iv,sourceId,baseUrl,()->letter.setVisibility(View.GONE));
         box.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(activity, sizeDp), Ui.dp(activity, sizeDp)));
         return box;
     }
@@ -122,7 +102,7 @@ final class BrowseUi {
 
     /** Round icon button. */
     static IconView iconAction(MainActivity activity, IconView.Kind kind, String description, View.OnClickListener l) {
-        IconView i = new IconView(activity, kind, Ui.TEXT);
+        IconView i = new IconView(activity, kind, (kind==IconView.Kind.GLOBE||kind==IconView.Kind.DOWNLOAD)?Ui.ACCENT:Ui.TEXT);
         int pad = Ui.dp(activity, 12);
         i.setPadding(pad, pad, pad, pad);
         i.setBackground(Ui.interactive(activity, 0x00000000, 24));
@@ -135,13 +115,13 @@ final class BrowseUi {
     /** Opens a website in the browser. Returns false (and says so) if nothing can open it. */
     static void openWebsite(MainActivity activity, String url) {
         if (url == null || !url.startsWith("https://")) {
-            Toast.makeText(activity, "This entry has no website address.", Toast.LENGTH_SHORT).show();
+            com.kage.reader.ui.Ui.notice(activity,"This entry has no website address.");
             return;
         }
         try {
             activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
-            Toast.makeText(activity, "No app can open " + url, Toast.LENGTH_LONG).show();
+            com.kage.reader.ui.Ui.notice(activity,"No app can open " + url);
         }
     }
 

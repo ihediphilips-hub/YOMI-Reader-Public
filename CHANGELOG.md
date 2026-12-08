@@ -1,3 +1,35 @@
+# 0.7.9 — Verification return and bottom edge
+
+Watchdog-driven page-state/capture callbacks; real-page completion instead of repeated native probes; compatible embedded-widget cookies; bottom edge single inset. See REQUESTED-UI-0.7.9-VERIFICATION.md.
+
+# 0.7.8 — Menu position and visible verification
+
+Right-edge compact Browse dropdown; exact-URL verification routing; details/chapter Verify recovery; challenge spinner uncover + Reload; screenshots allowed for website checks. See REQUESTED-UI-0.7.8-VERIFICATION.md.
+
+# 0.7.8 — Menu position and visible verification
+
+Right-edge compact Browse dropdown; exact-URL verification routing; details/chapter Verify recovery; challenge spinner uncover + Reload; screenshots allowed for website checks. See REQUESTED-UI-0.7.8-VERIFICATION.md.
+
+# 0.7.7 — Reader slider, release dates and Browse menu
+
+Chapter-local page slider matching the counter; real MangaGeko release date parsing; compact anchored theme-aware Browse dropdown. See REQUESTED-UI-0.7.7-VERIFICATION.md.
+
+# 0.7.6 — Visible verification and spacing
+
+Visible, manually completable Cloudflare checks for all first-party sources; centred Local empty state; 20dp circular chapter selectors with 64dp rows; shorter copy and modest type. See REQUESTED-UI-0.7.6-VERIFICATION.md.
+
+# 0.7.5 — Circular selectors and dedicated search UI
+
+Circular chapter selectors; remove Local empty-state explanatory text and redundant action; dedicated Bookmarks/Local search pages matching the reference search-first layout; themed centered Browse overflow retaining all actions. See REQUESTED-UI-0.7.5-VERIFICATION.md for verification limits.
+
+# 0.7.4 — Search, whole-folder Local import, history clearing and joined reader
+
+Bookmarks/Local search; bookmark delete popup; Local/repository floating plus; private whole-manga folder imports; larger spaced download actions; non-destructive persistent history clearing; hide bundled repository row; stable reader geometry and bounded priority prefetch; next chapter appended in place. See SEARCH-FOLDER-READER-0.7.4-VERIFICATION.md for checks and phone-test limits.
+
+# 0.7.3 — Popup and component-style correction
+
+Centred download popups; separate sheet routes; neutral containers/buttons independent of icon/text colours; compact rounded-rectangle buttons; manual or hold-and-drag chapter selection with edge scrolling; no Select range or toast pills; revised startup fade. See POPUP-STYLE-0.7.3-VERIFICATION.md for verification limits.
+
 ## 0.7.0 — 2026-12-01
 
 - Source audit: every registerable source was inventoried (1,570 records), its domain resolved and fetched twice, and 437 sources that are definitively gone were removed from the catalogue — DNS-dead domains, expired/parked or resold domains, 404/410 homepages and placeholder pages. Removed ids are unregistered at start-up and their database rows are deleted, so they no longer occupy space in the app.

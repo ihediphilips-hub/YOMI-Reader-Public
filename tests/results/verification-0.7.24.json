@@ -1,0 +1,70 @@
+{
+  "version": "0.7.24",
+  "versionCode": 44,
+  "on_device_execution": false,
+  "ui_visual_verification": false,
+  "device_scroll_latency_measured": false,
+  "apks": [
+    {
+      "file": "Yomi_0.7.24_Auto_Source_Replacement.apk",
+      "package": "com.yomi.reader",
+      "sha256": "0557c4429dd95fddd60ff55d35b1a95fca8d4a1a500163e4acc70be22e4ec81b",
+      "signer_sha256": "9b238344104f765153ff207b2255fb8477d51f85992493243eb54645be58035e",
+      "matches_0723_signer": true
+    },
+    {
+      "file": "Yomi_Preview_0.7.24_Auto_Source_Replacement.apk",
+      "package": "com.yomi.reader.preview",
+      "sha256": "a4c7ecfbcb3fe5adf7a395873c343869dca9628a4891241c639a8fe7d828066c",
+      "signer_sha256": "9b238344104f765153ff207b2255fb8477d51f85992493243eb54645be58035e",
+      "matches_0723_signer": true
+    }
+  ],
+  "tests": {
+    "source-engine:test": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "extension-runtime:testDebugUnitTest": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "extension-runtime:testReleaseUnitTest": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app:testDebugUnitTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "app:testReleaseUnitTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    }
+  },
+  "lint_errors": 0,
+  "structural_checks": [
+    "Plugins rows use view types and recycled holders",
+    "No registry scan or synchronous logo disk decoding in Plugins row binding",
+    "Persistent notification master/category switches, permission and system channel settings added",
+    "Matching native-source replacements and installed-plugin updates share sequential background lane; consent, signature, enabled repository and manual exclusion rechecked",
+    "Auto install revalidates preference/existing installation/signature/package/source under manual-install lock",
+    "Native replacements queue even without installed plugins; same manual Update installer preserves source IDs; phone progress/results retained",
+    "Light toast uses white background/dark text; reader confirmation suppression unchanged"
+  ],
+  "limitations": [
+    "No connected Android device/emulator; no measured frame times or visual verification",
+    "External APK fixture unavailable: three app tests skipped per variant",
+    "Device instrumentation compiled, not executed"
+  ]
+}

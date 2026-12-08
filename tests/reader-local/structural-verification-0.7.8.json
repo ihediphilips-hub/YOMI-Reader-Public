@@ -1,0 +1,18 @@
+{
+  "menu_right_edge_uses_window_geometry": true,
+  "menu_width_matches_compact_reference": true,
+  "menu_anchor_unchanged_vertical": true,
+  "menu_neutral_theme_preserved": true,
+  "no_recent_clearance_false_success": true,
+  "exact_page_required_to_reuse_verification": true,
+  "different_pending_urls_serialized": true,
+  "explicit_verify_bypasses_cooldown": true,
+  "details_and_chapters_offer_verification": true,
+  "details_verify_refreshes_both": true,
+  "details_verify_origin_limited": true,
+  "capture_allowed": true,
+  "first_painted_challenge_uncovered": true,
+  "reload_available": true,
+  "no_certificate_bypass": true,
+  "no_permission_or_origin_relaxation": true
+}
